@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>منصة الاستماع الأمريكي — المستوى التأسيسي A1</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1120;--card:#151e32;--card-h:#1b2640;--surf:#0f172a;--bdr:rgba(148,163,184,.16);--txt:#f8fafc;--txt2:#cbd5e1;--mut:#94a3b8;--pri:#3b82f6;--gold:#f59e0b;--grn:#22c55e;--red:#ef4444}
+[data-theme="light"]{--bg:#f1f5f9;--card:#fff;--card-h:#f8fafc;--surf:#f8fafc;--bdr:rgba(15,23,42,.12);--txt:#0f172a;--txt2:#334155;--mut:#64748b;--pri:#2563eb;--gold:#d97706;--grn:#16a34a;--red:#dc2626}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;line-height:1.65}
+.hidden{display:none!important}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(11,17,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--bdr);padding:10px 14px}
+[data-theme="light"] .topbar{background:rgba(255,255,255,.94)}
+.topbar-in{max-width:1040px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer}
+.brand-ic{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#22c55e,#3b82f6);display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff}
+.brand h1{font-size:.95rem;font-weight:800}
+.brand span{font-size:.72rem;color:var(--mut);display:block}
+.top-act{display:flex;gap:6px;align-items:center}
+.ibtn{border:1px solid var(--bdr);background:var(--card);color:var(--txt);border-radius:10px;padding:7px 10px;font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none}
+.ibtn.gold{background:#f59e0b;color:#0f172a;border:none}
+.ibtn.ok{background:rgba(34,197,94,.16);color:var(--grn);border-color:rgba(34,197,94,.35)}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 14px 60px}
+.hero{border-radius:22px;padding:22px 18px;background:linear-gradient(135deg,#0f172a,#14532d);color:#fff;margin-bottom:18px;border:1px solid rgba(255,255,255,.12)}
+.hero h2{font-size:1.4rem;font-weight:900;margin:8px 0}
+.hero p{color:#cbd5e1;font-size:.9rem;margin-bottom:14px}
+.pcard{background:rgba(15,23,42,.55);border-radius:14px;padding:12px}
+.ptrack{height:8px;background:rgba(255,255,255,.14);border-radius:999px;overflow:hidden;margin-top:8px}
+.pbar{height:100%;width:0%;background:#22c55e;transition:width .3s}
+.sinput input{width:100%;background:var(--card);border:1.5px solid var(--bdr);color:var(--txt);border-radius:14px;padding:12px 14px;font-size:.92rem;font-family:inherit;margin-bottom:10px;outline:none}
+.pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
+.pill{white-space:nowrap;border:1px solid var(--bdr);background:var(--card);color:var(--txt2);padding:7px 13px;border-radius:999px;font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit}
+.pill.active{background:var(--pri);color:#fff;border-color:var(--pri)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:12px}
+.lcard{background:var(--card);border:1px solid var(--bdr);border-radius:16px;padding:15px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.lcard:hover{border-color:var(--pri);background:var(--card-h)}
+.ltop{display:flex;justify-content:space-between;align-items:center}
+.lid{font-family:'Plus Jakarta Sans',sans-serif;font-size:.78rem;font-weight:800;padding:3px 9px;border-radius:8px;background:rgba(34,197,94,.16);color:#4ade80}
+.bdg{font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px}
+.bdg-g{background:rgba(34,197,94,.15);color:var(--grn)}
+.bdg-l{background:rgba(245,158,11,.15);color:var(--gold)}
+.len{font-family:'Plus Jakarta Sans',sans-serif;direction:ltr;text-align:left;font-weight:800;font-size:.98rem;margin:8px 0 4px}
+.lar{font-size:.85rem;color:var(--mut)}
+.lmeta{display:flex;justify-content:space-between;font-size:.75rem;color:var(--mut);padding-top:8px;border-top:1px solid var(--bdr)}
+.lnav{display:flex;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.bbtn{border:1px solid var(--bdr);background:var(--card);color:var(--txt);padding:8px 13px;border-radius:12px;font-family:inherit;font-weight:800;font-size:.85rem;cursor:pointer}
+.lhcard{background:linear-gradient(135deg,#0f172a,#14532d);color:#fff;border-radius:20px;padding:18px;margin-bottom:14px}
+.lh-e{font-family:'Plus Jakarta Sans',sans-serif;direction:ltr;text-align:left;font-size:1.25rem;font-weight:800;margin:6px 0 4px}
+.lh-a{color:#cbd5e1;font-size:.92rem;margin-bottom:14px}
+.pbox{background:rgba(15,23,42,.75);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:14px}
+.pctrl{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px}
+.pskip{background:rgba(255,255,255,.12);color:#fff;border:none;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer}
+.pplay{width:52px;height:52px;border-radius:50%;border:none;background:var(--grn);color:#0f172a;font-size:1.25rem;font-weight:900;cursor:pointer}
+.srow{display:flex;align-items:center;gap:10px;direction:ltr;margin-bottom:10px}
+.sbar{flex:1;accent-color:#f59e0b;cursor:pointer}
+.spdrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.spds{display:flex;gap:5px;direction:ltr;flex-wrap:wrap}
+.sbtn{background:rgba(255,255,255,.12);color:#fff;border:none;border-radius:8px;padding:4px 8px;font-size:.75rem;font-weight:700;cursor:pointer}
+.sbtn.active{background:#f59e0b;color:#0f172a}
+.awarn{margin-top:10px;background:rgba(239,68,68,.2);border:1px solid rgba(239,68,68,.5);color:#fecaca;padding:8px 12px;border-radius:10px;font-size:.8rem;display:none}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
+.tbtn{white-space:nowrap;border:1px solid var(--bdr);background:var(--card);color:var(--txt2);padding:9px 14px;border-radius:12px;font-family:inherit;font-size:.84rem;font-weight:800;cursor:pointer}
+.tbtn.active{background:var(--pri);color:#fff;border-color:var(--pri)}
+.panel{background:var(--card);border:1px solid var(--bdr);border-radius:18px;padding:16px}
+.tgbtn{background:var(--pri);color:#fff;border:none;border-radius:10px;padding:7px 12px;font-family:inherit;font-weight:800;font-size:.82rem;cursor:pointer;margin-bottom:12px}
+.dwrap{display:flex;flex-direction:column;gap:10px;direction:ltr}
+.dwrap.blurred{filter:blur(7px);user-select:none;pointer-events:none}
+.turn{background:var(--surf);border:1px solid var(--bdr);border-radius:12px;padding:12px}
+.tspk{font-family:'Plus Jakarta Sans',sans-serif;font-size:.75rem;font-weight:800;color:#4ade80;margin-bottom:4px}
+.ttxt{font-family:'Plus Jakarta Sans',sans-serif;font-size:.95rem}
+.trap,.vcard,.sitem,.qq{background:var(--surf);border:1px solid var(--bdr);border-radius:12px;padding:12px;margin-bottom:10px}
+.vmean.masked{filter:blur(6px)}
+.qopt{width:100%;direction:ltr;text-align:left;font-family:'Plus Jakarta Sans',sans-serif;background:var(--card);border:1px solid var(--bdr);color:var(--txt);border-radius:10px;padding:10px 12px;margin-top:6px;cursor:pointer}
+.qopt.correct{border-color:var(--grn);background:rgba(34,197,94,.16);color:var(--grn);font-weight:800}
+.qopt.wrong{border-color:var(--red);background:rgba(239,68,68,.16);color:var(--red)}
+.fnav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.nbtn{flex:1;border:1px solid var(--bdr);background:var(--card);color:var(--txt);padding:11px;border-radius:12px;font-family:inherit;font-weight:800;cursor:pointer}
+.nbtn.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+.mbg{position:fixed;inset:0;background:rgba(2,6,23,.78);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{width:100%;max-width:420px;background:var(--card);border:1px solid var(--bdr);border-radius:20px;padding:20px;text-align:center}
+.cinput{width:100%;background:var(--surf);border:1.5px solid var(--bdr);color:var(--txt);border-radius:10px;padding:10px;font-size:1rem;font-weight:800;text-align:center;margin:12px 0}
+.bfull{width:100%;border:none;border-radius:10px;padding:11px;font-family:inherit;font-weight:800;cursor:pointer;display:block;text-decoration:none;margin-bottom:8px}
+.bact{background:var(--pri);color:#fff}
+.bwa{background:#16a34a;color:#fff}
+.bcan{background:transparent;color:var(--mut);border:1px solid var(--bdr)}
+footer{text-align:center;padding:20px;font-size:.8rem;color:var(--mut);border-top:1px solid var(--bdr);margin-top:24px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand" onclick="showHome()">
+      <div class="brand-ic">A1</div>
+      <div><h1>منصة الاستماع الأمريكي A1</h1><span id="ui-credit"></span></div>
+    </div>
+    <div class="top-act">
+      <a id="ui-main-link" href="index.html" class="ibtn">🏠 الرئيسية</a>
+      <button id="btn-unlock-top" class="ibtn gold" onclick="openUnlockModal()">🔓 تفعيل الكورس</button>
+      <button class="ibtn" id="btn-theme" onclick="toggleTheme()">☀️</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="view-home">
+    <div class="hero">
+      <div style="color:#86efac;font-size:.8rem;font-weight:800">🎧 المستوى التأسيسي A1 • تطابق 100% بين الصوت والنص</div>
+      <h2>تأسيس الاستماع للإنجليزية الأمريكية — المستوى A1</h2>
+      <p>حوارات أمريكية حقيقية وواضحة للمبتدئين، مع كشف فخاخ النطق الأساسية، التعبيرات اليومية، الترديد (Shadowing)، واختبار الفهم.</p>
+      <div class="pcard">
+        <div style="display:flex;justify-content:space-between;font-size:.84rem;font-weight:700">
+          <span>تقدّمك في مستوى A1</span>
+          <span id="ui-progress-text">0 / 5 دروس مكتملة (0%)</span>
+        </div>
+        <div class="ptrack"><div class="pbar" id="ui-progress-bar"></div></div>
+      </div>
+    </div>
+
+    <div class="sinput">
+      <input type="text" id="search-input" placeholder="ابحث عن درس في مستوى A1..." oninput="renderLessons()" />
+    </div>
+    <div class="pills" id="unit-pills"></div>
+    <div class="grid" id="lessons-grid"></div>
+  </section>
+
+  <section id="view-lesson" class="hidden">
+    <div class="lnav">
+      <button class="bbtn" onclick="showHome()">← العودة لقائمة الدروس</button>
+      <button class="bbtn" id="btn-mark-done" onclick="toggleCurrentDone()">⬜ تحديد كمكتمل</button>
+    </div>
+
+    <div class="lhcard">
+      <div id="lh-unit" style="font-size:.78rem;color:#86efac;font-weight:700"></div>
+      <div class="lh-e" id="lh-en"></div>
+      <div class="lh-a" id="lh-ar"></div>
+      <div class="pbox">
+        <audio id="audio-el" preload="metadata"></audio>
+        <div class="pctrl">
+          <button class="pskip" onclick="skipAudio(-5)">-5s ↺</button>
+          <button class="pplay" id="btn-play" onclick="togglePlay()">▶</button>
+          <button class="pskip" onclick="skipAudio(5)">↻ +5s</button>
+        </div>
+        <div class="srow">
+          <span id="t-cur" style="font-size:.78rem;min-width:38px;text-align:center">0:00</span>
+          <input type="range" class="sbar" id="seek-bar" min="0" max="100" value="0" step="0.1" />
+          <span id="t-dur" style="font-size:.78rem;min-width:38px;text-align:center">0:00</span>
+        </div>
+        <div class="spdrow">
+          <div class="spds" id="speed-pills">
+            <button class="sbtn" data-spd="0.75" onclick="setSpeed(0.75)">0.75x</button>
+            <button class="sbtn" data-spd="0.9" onclick="setSpeed(0.9)">0.9x</button>
+            <button class="sbtn active" data-spd="1" onclick="setSpeed(1)">1.0x</button>
+            <button class="sbtn" data-spd="1.15" onclick="setSpeed(1.15)">1.15x</button>
+          </div>
+          <button class="sbtn" id="btn-loop" onclick="toggleLoop()">🔁 تكرار: مغلق</button>
+        </div>
+        <div class="awarn" id="audio-warn"></div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tbtn active" data-tab="transcript" onclick="switchTab('transcript')">📜 النص الكامل</button>
+      <button class="tbtn" data-tab="traps" onclick="switchTab('traps')">⚡ فخاخ النطق</button>
+      <button class="tbtn" data-tab="vocab" onclick="switchTab('vocab')">💎 التعبيرات</button>
+      <button class="tbtn" data-tab="shadow" onclick="switchTab('shadow')">🗣️ الترديد</button>
+      <button class="tbtn" data-tab="quiz" onclick="switchTab('quiz')">✅ اختبار الفهم</button>
+    </div>
+
+    <div class="panel">
+      <div id="tab-transcript">
+        <button class="tgbtn" id="btn-blur" onclick="toggleBlur()">👁️ إظهار النص المكتوب</button>
+        <div class="dwrap blurred" id="dialogue-wrap"></div>
+      </div>
+      <div id="tab-traps" class="hidden"></div>
+      <div id="tab-vocab" class="hidden"></div>
+      <div id="tab-shadow" class="hidden"></div>
+      <div id="tab-quiz" class="hidden"></div>
+    </div>
+
+    <div class="fnav">
+      <button class="nbtn" id="btn-prev-lesson" onclick="stepLesson(-1)">→ الدرس السابق</button>
+      <button class="nbtn pri" id="btn-next-lesson" onclick="stepLesson(1)">الدرس التالي ←</button>
+    </div>
+  </section>
+</main>
+
+<div class="mbg hidden" id="unlock-modal" onclick="if(event.target===this) closeUnlockModal()">
+  <div class="modal">
+    <h3>افتح جميع دروس مستوى A1</h3>
+    <p id="ui-modal-desc" style="font-size:.86rem;color:var(--mut);margin-top:6px"></p>
+    <input type="text" id="code-input" class="cinput" placeholder="أدخل كود التفعيل هنا" />
+    <div id="modal-err" style="color:var(--red);font-size:.82rem;font-weight:700;margin-bottom:8px;display:none">كود التفعيل غير صحيح.</div>
+    <button class="bfull bact" onclick="verifyCode()">تفعيل الكورس الآن</button>
+    <a id="ui-wa-buy" class="bfull bwa" href="#" target="_blank">💬 اطلب كود التفعيل عبر واتساب</a>
+    <button class="bfull bcan" onclick="closeUnlockModal()">إغلاق</button>
+  </div>
+</div>
+
+<footer id="ui-footer"></footer>
+
+<script>
+const CONFIG = {"creditName": "إعداد: م/ عبدالرحمن أحمد", "mainSiteUrl": "index.html", "audioFolder": "audio/a1/", "freeLessonsCount": 2, "whatsappNumber": "201098872363", "priceLabel": "99 جنيه فقط (فودافون كاش فقط)", "validCodes": ["A1-KING", "A1-2026", "KING-A1-PRO"]};
+const LESSONS_DATA = [{"id": "A1-01", "unit": "Unit 1: First Meetings & Basics", "unit_ar": "الوحدة 1: التعارف والأساسيات", "title": "Saying Hello & Introducing Yourself", "title_ar": "التحية والتعريف بنفسك لأول مرة", "format": "Everyday Dialogue", "audio_file": "a1_lesson01.mp3", "estimated_duration_min": 1.2, "dialogue": [{"speaker": "Alex", "voice": "en-US-GuyNeural", "text": "Hi! I'm Alex. What's your name?"}, {"speaker": "Maya", "voice": "en-US-JennyNeural", "text": "Hello, Alex. My name is Maya. Nice to meet you."}, {"speaker": "Alex", "voice": "en-US-GuyNeural", "text": "Nice to meet you too, Maya. Are you new here?"}, {"speaker": "Maya", "voice": "en-US-JennyNeural", "text": "Yes, I am. Today is my first day in this class."}, {"speaker": "Alex", "voice": "en-US-GuyNeural", "text": "Welcome! Everyone here is very friendly."}, {"speaker": "Maya", "voice": "en-US-JennyNeural", "text": "Thank you so much. That makes me feel better."}], "pronunciation_traps": [{"phrase": "What's your", "spoken": "Whatcher", "explanation_ar": "في الكلام الأمريكي السريع، يندمج صوت t مع y ليصبح ch خفيفة.", "example": "Whatcher name?"}, {"phrase": "Nice to meet you", "spoken": "Nice ta meechu", "explanation_ar": "تخفيف to إلى ta ودمج meet مع you لصوت meechu.", "example": "Nice ta meechu too!"}, {"phrase": "I am", "spoken": "I'm", "explanation_ar": "الأمريكان نادراً ما يقولون I am كاملة في التقديم، بل يختصرونها دائماً لـ I'm.", "example": "Hi, I'm Alex."}], "vocabulary": [{"term": "Nice to meet you", "meaning_ar": "تشرفت بمقابلتك", "example": "Hello, Sarah. Nice to meet you."}, {"term": "first day", "meaning_ar": "أول يوم", "example": "Today is my first day at work."}, {"term": "friendly", "meaning_ar": "ودود / لطيف", "example": "The people here are very friendly."}, {"term": "feel better", "meaning_ar": "يشعر بتحسن / يرتاح نفسياً", "example": "Your smile makes me feel better."}, {"term": "Welcome", "meaning_ar": "أهلاً بك", "example": "Welcome to our English class!"}], "shadowing": ["Hi! I'm Alex. What's your name?", "My name is Maya. Nice to meet you.", "Today is my first day in this class.", "Everyone here is very friendly.", "Thank you so much. That makes me feel better."], "quiz": [{"question": "Why is Maya new in the class?", "options": ["Today is her first day", "She is the teacher", "She is visiting for one hour", "She is leaving today"], "correct_index": 0, "explanation_ar": "قالت مايا بوضوح: Today is my first day in this class."}, {"question": "How does Alex describe the people in the class?", "options": ["Very quiet", "Very busy", "Very friendly", "Very strict"], "correct_index": 2, "explanation_ar": "قال أليكس: Everyone here is very friendly."}, {"question": "How does Maya feel at the end of the conversation?", "options": ["Angry", "Better", "Tired", "Confused"], "correct_index": 1, "explanation_ar": "قالت: That makes me feel better."}]}, {"id": "A1-02", "unit": "Unit 1: First Meetings & Basics", "unit_ar": "الوحدة 1: التعارف والأساسيات", "title": "Where Are You From?", "title_ar": "من أين أنت؟ والحديث عن بلدك", "format": "Casual Chat", "audio_file": "a1_lesson02.mp3", "estimated_duration_min": 1.3, "dialogue": [{"speaker": "Sam", "voice": "en-US-GuyNeural", "text": "Hey, Omar! Where are you from?"}, {"speaker": "Omar", "voice": "en-US-ChristopherNeural", "text": "I'm from Egypt. I live in Cairo."}, {"speaker": "Sam", "voice": "en-US-GuyNeural", "text": "Oh, awesome! I really want to visit Cairo one day. What about you? Do you like it here?"}, {"speaker": "Omar", "voice": "en-US-ChristopherNeural", "text": "Yes, I love it. It's a little cold, though."}, {"speaker": "Sam", "voice": "en-US-GuyNeural", "text": "Haha, yeah. Chicago is always cold in winter."}, {"speaker": "Omar", "voice": "en-US-ChristopherNeural", "text": "True! In Cairo, the weather is usually warm and sunny."}], "pronunciation_traps": [{"phrase": "Where are you", "spoken": "Where-er-ya", "explanation_ar": "تخفيف are إلى er و you إلى ya في السؤال السريع.", "example": "Where-er-ya from?"}, {"phrase": "want to", "spoken": "wanna", "explanation_ar": "من أشهر اختصارات الإنجليزية الأمريكية اليومية.", "example": "I really wanna visit Cairo."}, {"phrase": "What about you", "spoken": "Whaddabout you", "explanation_ar": "تحوّل t في what إلى d خفيفة وربطها مع about.", "example": "Whaddabout you?"}], "vocabulary": [{"term": "awesome", "meaning_ar": "رائع / ممتاز (شائعة جداً بأمريكا)", "example": "Oh, awesome! I love that idea."}, {"term": "one day", "meaning_ar": "في يوم من الأيام", "example": "I want to travel to New York one day."}, {"term": "a little cold", "meaning_ar": "بارد قليلاً", "example": "It is a little cold outside today."}, {"term": "though", "meaning_ar": "لكن / ومع ذلك (في نهاية الجملة)", "example": "I like winter. It's very cold, though."}, {"term": "usually", "meaning_ar": "عادةً", "example": "The weather is usually sunny here."}], "shadowing": ["Hey, Omar! Where are you from?", "I'm from Egypt. I live in Cairo.", "I really want to visit Cairo one day.", "It's a little cold, though.", "In Cairo, the weather is usually warm and sunny."], "quiz": [{"question": "Where is Omar from?", "options": ["Chicago", "Cairo, Egypt", "London", "Dubai"], "correct_index": 1, "explanation_ar": "قال عمر: I'm from Egypt. I live in Cairo."}, {"question": "What does Omar say about the weather in Chicago?", "options": ["It is too hot", "It is a little cold", "It is always sunny", "It never rains"], "correct_index": 1, "explanation_ar": "قال: It's a little cold, though."}, {"question": "How is the weather usually in Cairo according to Omar?", "options": ["Cold and snowy", "Warm and sunny", "Rainy and dark", "Windy"], "correct_index": 1, "explanation_ar": "وصف طقس القاهرة بأنه عادةً دافئ ومشمس (warm and sunny)."}]}, {"id": "A1-03", "unit": "Unit 1: First Meetings & Basics", "unit_ar": "الوحدة 1: التعارف والأساسيات", "title": "Numbers, Phone Numbers & Emails", "title_ar": "الأرقام، رقم الهاتف، وتهجئة الإيميل", "format": "Front Desk", "audio_file": "a1_lesson03.mp3", "estimated_duration_min": 1.3, "dialogue": [{"speaker": "Emma", "voice": "en-US-AriaNeural", "text": "Can I get your phone number for the form?"}, {"speaker": "David", "voice": "en-US-GuyNeural", "text": "Sure. It's 555-0194."}, {"speaker": "Emma", "voice": "en-US-AriaNeural", "text": "Wait, was that 0-1-9-4?"}, {"speaker": "David", "voice": "en-US-GuyNeural", "text": "Yes, that's right. Five-five-five, oh-one-nine-four."}, {"speaker": "Emma", "voice": "en-US-AriaNeural", "text": "Got it. And what is your email address?"}, {"speaker": "David", "voice": "en-US-GuyNeural", "text": "It's david.smith at gmail dot com. All lowercase."}], "pronunciation_traps": [{"phrase": "0 (in phone numbers)", "spoken": "Oh", "explanation_ar": "في أرقام الهواتف بأمريكا، يُنطق الصفر غالباً (أو / Oh) بدل Zero.", "example": "Oh-one-nine-four."}, {"phrase": "Got it", "spoken": "God-it", "explanation_ar": "تحول t بين حرفين متحركين إلى d خفيفة (Flap T).", "example": "God-it. Thanks!"}, {"phrase": "Can I", "spoken": "C'n-I", "explanation_ar": "تخفيف can إلى c'n وربطها مع I بسرعة.", "example": "C'n-I get your phone number?"}], "vocabulary": [{"term": "form", "meaning_ar": "استمارة / نموذج بيانات", "example": "Please fill out this short form."}, {"term": "Sure", "meaning_ar": "بالتأكيد / طبعاً", "example": "Sure, I can help you with that."}, {"term": "Got it", "meaning_ar": "فهمت / تم التسجيل", "example": "Got it! I wrote down your number."}, {"term": "dot", "meaning_ar": "نقطة (في الإيميل والمواقع)", "example": "My email is ali dot hassan at gmail dot com."}, {"term": "lowercase", "meaning_ar": "حروف صغيرة (غير كابيتال)", "example": "The password is all lowercase."}], "shadowing": ["Can I get your phone number for the form?", "Yes, that's right. Five-five-five, oh-one-nine-four.", "Got it. And what is your email address?", "It's david.smith at gmail dot com.", "All lowercase."], "quiz": [{"question": "How did David pronounce the number '0' in his phone number?", "options": ["Zero", "Oh", "Nothing", "Ten"], "correct_index": 1, "explanation_ar": "نطق الصفر (oh) وهي الطريقة الأشهر في أرقام الهواتف الأمريكية."}, {"question": "What does Emma mean when she says 'Got it'?", "options": ["She lost the paper", "She understood and wrote it down", "She needs him to repeat", "She is leaving"], "correct_index": 1, "explanation_ar": "تعبير Got it يعني فهمت أو سجّلت المعلومة."}, {"question": "How is David's email written?", "options": ["All capital letters", "All numbers", "All lowercase", "With spaces"], "correct_index": 2, "explanation_ar": "قال في النهاية: All lowercase."}]}, {"id": "A1-04", "unit": "Unit 1: First Meetings & Basics", "unit_ar": "الوحدة 1: التعارف والأساسيات", "title": "Meeting a New Neighbor", "title_ar": "التعرف على جار جديد في العمارة", "format": "Neighborhood Chat", "audio_file": "a1_lesson04.mp3", "estimated_duration_min": 1.3, "dialogue": [{"speaker": "Lisa", "voice": "en-US-JennyNeural", "text": "Hi there! Are you moving into apartment 3B?"}, {"speaker": "Tom", "voice": "en-US-ChristopherNeural", "text": "Hi! Yes, I just moved in this morning. I'm Tom."}, {"speaker": "Lisa", "voice": "en-US-JennyNeural", "text": "I'm Lisa. I live right next door in 3A."}, {"speaker": "Tom", "voice": "en-US-ChristopherNeural", "text": "Oh, great to meet you, Lisa! Is this a quiet building?"}, {"speaker": "Lisa", "voice": "en-US-JennyNeural", "text": "Yes, very quiet. Let me know if you need anything."}, {"speaker": "Tom", "voice": "en-US-ChristopherNeural", "text": "Thanks a lot! I really appreciate it."}], "pronunciation_traps": [{"phrase": "Let me", "spoken": "Lemme", "explanation_ar": "اختصار شائع جداً في الكلام الأمريكي الطبيعي.", "example": "Lemme know if you need anything."}, {"phrase": "Thanks a lot", "spoken": "Thanks-uh-lot", "explanation_ar": "ربط الكلمات الثلاث معاً في نغمة واحدة سريعة.", "example": "Thanks-uh-lot!"}, {"phrase": "moved in", "spoken": "move-din", "explanation_ar": "ربط حرف d في نهاية moved مع in التي تليها.", "example": "I just move-din this morning."}], "vocabulary": [{"term": "move in", "meaning_ar": "ينتقل للسكن في بيت جديد", "example": "We move in next Friday."}, {"term": "apartment", "meaning_ar": "شقة سكنية", "example": "My apartment is on the third floor."}, {"term": "next door", "meaning_ar": "في الشقة المجاورة مباشرة", "example": "My best friend lives right next door."}, {"term": "Let me know", "meaning_ar": "أخبرني / بلّغني", "example": "Let me know if you need help."}, {"term": "I appreciate it", "meaning_ar": "أقدّر ذلك جداً (شكر مهذب)", "example": "Thanks for your help. I really appreciate it."}], "shadowing": ["Hi there! Are you moving into apartment 3B?", "Yes, I just moved in this morning.", "I live right next door in 3A.", "Let me know if you need anything.", "Thanks a lot! I really appreciate it."], "quiz": [{"question": "Which apartment is Tom moving into?", "options": ["3A", "3B", "2B", "4A"], "correct_index": 1, "explanation_ar": "سألته ليزا عن شقة 3B وأجابها بنعم."}, {"question": "Where does Lisa live?", "options": ["Across the street", "Next door in 3A", "On the first floor", "In another city"], "correct_index": 1, "explanation_ar": "قالت: I live right next door in 3A."}, {"question": "How is the building according to Lisa?", "options": ["Very noisy", "Very quiet", "Very old", "Very expensive"], "correct_index": 1, "explanation_ar": "قالت: Yes, very quiet."}]}, {"id": "A1-05", "unit": "Unit 1: First Meetings & Basics", "unit_ar": "الوحدة 1: التعارف والأساسيات", "title": "Asking for Simple Help Politely", "title_ar": "طلب مساعدة بسيطة بأدب في الشارع أو العمل", "format": "Polite Request", "audio_file": "a1_lesson05.mp3", "estimated_duration_min": 1.3, "dialogue": [{"speaker": "Nora", "voice": "en-US-AriaNeural", "text": "Excuse me. Could you help me for a second?"}, {"speaker": "Ben", "voice": "en-US-GuyNeural", "text": "Of course! What do you need?"}, {"speaker": "Nora", "voice": "en-US-AriaNeural", "text": "This box is really heavy. Could you hold the door open?"}, {"speaker": "Ben", "voice": "en-US-GuyNeural", "text": "No problem at all. Go right ahead."}, {"speaker": "Nora", "voice": "en-US-AriaNeural", "text": "Thank you! You're a lifesaver."}, {"speaker": "Ben", "voice": "en-US-GuyNeural", "text": "You're welcome! Have a great day."}], "pronunciation_traps": [{"phrase": "Could you", "spoken": "Couldja", "explanation_ar": "اندماج d مع y لتُنطق كودجا في الطلب المهذّب السريع.", "example": "Couldja help me for a second?"}, {"phrase": "What do you", "spoken": "Whaddaya", "explanation_ar": "اختصار أمريكي شهير جداً في الأسئلة اليومية.", "example": "Whaddaya need?"}, {"phrase": "for a second", "spoken": "fer-uh second", "explanation_ar": "تخفيف for إلى fer وربطها بـ a.", "example": "Help me fer-uh second."}], "vocabulary": [{"term": "Excuse me", "meaning_ar": "لو سمحت / معذرة", "example": "Excuse me, where is the exit?"}, {"term": "for a second", "meaning_ar": "للحظة / ثانية واحدة", "example": "Can you wait for a second?"}, {"term": "heavy", "meaning_ar": "ثقيل الوزن", "example": "This bag is very heavy."}, {"term": "No problem at all", "meaning_ar": "ولا يهمك / مفيش أي مشكلة", "example": "No problem at all, happy to help."}, {"term": "lifesaver", "meaning_ar": "منقذ (تُقال عند المساعدة في وقت مهم)", "example": "Thanks for the charger! You're a lifesaver."}], "shadowing": ["Excuse me. Could you help me for a second?", "Of course! What do you need?", "Could you hold the door open?", "No problem at all. Go right ahead.", "Thank you! You're a lifesaver."], "quiz": [{"question": "Why does Nora need help?", "options": ["She lost her keys", "She is carrying a heavy box", "She is late for a bus", "She forgot her name"], "correct_index": 1, "explanation_ar": "قالت: This box is really heavy."}, {"question": "What does Nora ask Ben to do?", "options": ["Carry the box to her car", "Hold the door open", "Call a taxi", "Open the box"], "correct_index": 1, "explanation_ar": "طلبت منه: Could you hold the door open?"}, {"question": "What does 'You're a lifesaver' mean here?", "options": ["He is a doctor", "She is very grateful for his help", "He saved her from water", "She is joking angrily"], "correct_index": 1, "explanation_ar": "تعبير أمريكي لطيف للشكر العميق على مساعدة جاءت في وقتها."}]}];
+const K_UNLOCK = "king_a1_unlocked_v1", K_DONE = "king_a1_done_v1", K_THEME = "king_theme_v1";
+let isUnlocked = localStorage.getItem(K_UNLOCK) === "true";
+let completedIds = new Set(JSON.parse(localStorage.getItem(K_DONE) || "[]"));
+let activeUnit = "ALL", currentIdx = 0;
+const audioEl = document.getElementById("audio-el"), seekBar = document.getElementById("seek-bar");
+
+document.getElementById("ui-credit").textContent = CONFIG.creditName;
+document.getElementById("ui-footer").textContent = `منصة الاستماع الأمريكي — المستوى A1 • ${CONFIG.creditName}`;
+document.getElementById("ui-main-link").href = CONFIG.mainSiteUrl;
+document.getElementById("ui-modal-desc").innerHTML = `أول <strong>${CONFIG.freeLessonsCount} دروس مجانية</strong> للتجربة. لفتح جميع دروس المستوى بسعر <strong>${CONFIG.priceLabel}</strong> أدخل الكود:`;
+document.getElementById("ui-wa-buy").href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent("السلام عليكم، محتاج كود تفعيل منصة الاستماع الأمريكي مستوى A1 (فودافون كاش).")}`;
+
+const st = localStorage.getItem(K_THEME) || "dark";
+document.documentElement.setAttribute("data-theme", st);
+document.getElementById("btn-theme").textContent = st === "dark" ? "☀️" : "🌙";
+function toggleTheme() {
+  const n = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", n);
+  localStorage.setItem(K_THEME, n);
+  document.getElementById("btn-theme").textContent = n === "dark" ? "☀️" : "🌙";
+}
+function updateUnlockBtn() {
+  const b = document.getElementById("btn-unlock-top");
+  if (isUnlocked) { b.textContent = "✅ مفعّل"; b.className = "ibtn ok"; b.onclick = null; }
+  else { b.textContent = "🔓 تفعيل الكورس"; b.className = "ibtn gold"; b.onclick = openUnlockModal; }
+}
+function updateProg() {
+  const t = LESSONS_DATA.length, d = completedIds.size, p = Math.round((d / t) * 100);
+  document.getElementById("ui-progress-text").textContent = `${d} / ${t} دروس مكتملة (${p}%)`;
+  document.getElementById("ui-progress-bar").style.width = `${p}%`;
+}
+function renderUnits() {
+  const seen = [], w = document.getElementById("unit-pills");
+  w.innerHTML = "";
+  const mk = (txt, val) => {
+    const b = document.createElement("button");
+    b.className = "pill" + (activeUnit === val ? " active" : "");
+    b.textContent = txt;
+    b.onclick = () => { activeUnit = val; renderUnits(); renderLessons(); };
+    w.appendChild(b);
+  };
+  mk(`الكل (${LESSONS_DATA.length})`, "ALL");
+  LESSONS_DATA.forEach(l => { if (!seen.includes(l.unit)) { seen.push(l.unit); mk(l.unit_ar, l.unit); } });
+}
+function isLocked(i) { return !isUnlocked && i >= CONFIG.freeLessonsCount; }
+function renderLessons() {
+  const q = document.getElementById("search-input").value.trim().toLowerCase();
+  const g = document.getElementById("lessons-grid");
+  g.innerHTML = "";
+  LESSONS_DATA.forEach((l, i) => {
+    if (activeUnit !== "ALL" && l.unit !== activeUnit) return;
+    if (q && !`${l.id} ${l.title} ${l.title_ar} ${l.unit_ar}`.toLowerCase().includes(q)) return;
+    const lk = isLocked(i), dn = completedIds.has(l.id);
+    const bdg = dn ? '<span class="bdg bdg-g">✅ مكتمل</span>' : lk ? '<span class="bdg bdg-l">🔒 مغلق</span>' : '<span class="bdg bdg-g">🎁 مجاني</span>';
+    const c = document.createElement("div");
+    c.className = "lcard";
+    c.onclick = () => openLesson(i);
+    c.innerHTML = `<div><div class="ltop"><span class="lid">${l.id}</span>${bdg}</div><div class="len">${l.title}</div><div class="lar">${l.title_ar}</div></div><div class="lmeta"><span>⏱️ ~${l.estimated_duration_min} د</span><span>🎵 ${l.audio_file}</span></div>`;
+    g.appendChild(c);
+  });
+}
+
+function openLesson(i) {
+  if (isLocked(i)) { openUnlockModal(); return; }
+  currentIdx = i;
+  const l = LESSONS_DATA[i];
+  document.getElementById("view-home").classList.add("hidden");
+  document.getElementById("view-lesson").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  document.getElementById("lh-unit").textContent = `${l.id} • ${l.unit_ar}`;
+  document.getElementById("lh-en").textContent = l.title;
+  document.getElementById("lh-ar").textContent = l.title_ar;
+  audioEl.pause();
+  document.getElementById("btn-play").textContent = "▶";
+  document.getElementById("t-cur").textContent = "0:00";
+  document.getElementById("t-dur").textContent = "0:00";
+  seekBar.value = 0;
+  document.getElementById("audio-warn").style.display = "none";
+  audioEl.src = CONFIG.audioFolder + l.audio_file;
+  audioEl.load();
+  updateDoneBtn();
+  renderContent(l);
+  switchTab("transcript");
+  document.getElementById("dialogue-wrap").classList.add("blurred");
+  document.getElementById("btn-blur").textContent = "👁️ إظهار النص المكتوب";
+  document.getElementById("btn-prev-lesson").disabled = i === 0;
+  document.getElementById("btn-next-lesson").disabled = i === LESSONS_DATA.length - 1;
+}
+function showHome() {
+  audioEl.pause();
+  document.getElementById("btn-play").textContent = "▶";
+  document.getElementById("view-lesson").classList.add("hidden");
+  document.getElementById("view-home").classList.remove("hidden");
+  renderLessons();
+  updateProg();
+}
+function stepLesson(d) { const t = currentIdx + d; if (t >= 0 && t < LESSONS_DATA.length) openLesson(t); }
+function updateDoneBtn() {
+  const lid = LESSONS_DATA[currentIdx].id;
+  document.getElementById("btn-mark-done").textContent = completedIds.has(lid) ? "✅ تم إكمال الدرس" : "⬜ تحديد كمكتمل";
+}
+function toggleCurrentDone() {
+  const lid = LESSONS_DATA[currentIdx].id;
+  if (completedIds.has(lid)) completedIds.delete(lid); else completedIds.add(lid);
+  localStorage.setItem(K_DONE, JSON.stringify([...completedIds]));
+  updateDoneBtn(); updateProg();
+}
+
+audioEl.addEventListener("error", () => {
+  const l = LESSONS_DATA[currentIdx];
+  const w = document.getElementById("audio-warn");
+  w.textContent = `⚠️ تعذّر تحميل الصوت (${CONFIG.audioFolder}${l.audio_file}). تأكد من رفع مجلد audio/a1 بجانب a1.html.`;
+  w.style.display = "block";
+});
+audioEl.addEventListener("loadedmetadata", () => { document.getElementById("t-dur").textContent = fmt(audioEl.duration); });
+audioEl.addEventListener("timeupdate", () => {
+  if (!audioEl.duration) return;
+  document.getElementById("t-cur").textContent = fmt(audioEl.currentTime);
+  seekBar.value = (audioEl.currentTime / audioEl.duration) * 100;
+});
+audioEl.addEventListener("ended", () => { if (!audioEl.loop) document.getElementById("btn-play").textContent = "▶"; });
+seekBar.addEventListener("input", () => { if (audioEl.duration) audioEl.currentTime = (seekBar.value / 100) * audioEl.duration; });
+function fmt(s) { if (!s || isNaN(s)) return "0:00"; return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`; }
+function togglePlay() {
+  if (audioEl.paused) { audioEl.play().then(() => { document.getElementById("btn-play").textContent = "❚❚"; }).catch(() => {}); }
+  else { audioEl.pause(); document.getElementById("btn-play").textContent = "▶"; }
+}
+function skipAudio(s) { if (audioEl.duration) audioEl.currentTime = Math.max(0, Math.min(audioEl.duration, audioEl.currentTime + s)); }
+function setSpeed(r) {
+  audioEl.playbackRate = r;
+  document.querySelectorAll("#speed-pills .sbtn").forEach(b => b.classList.toggle("active", parseFloat(b.dataset.spd) === r));
+}
+function toggleLoop() {
+  audioEl.loop = !audioEl.loop;
+  document.getElementById("btn-loop").textContent = audioEl.loop ? "🔁 تكرار: شغّال" : "🔁 تكرار: مغلق";
+}
+
+function switchTab(t) {
+  document.querySelectorAll(".tbtn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
+  ["transcript", "traps", "vocab", "shadow", "quiz"].forEach(x => document.getElementById("tab-" + x).classList.toggle("hidden", x !== t));
+}
+function toggleBlur() {
+  const bl = document.getElementById("dialogue-wrap").classList.toggle("blurred");
+  document.getElementById("btn-blur").textContent = bl ? "👁️ إظهار النص المكتوب" : "🙈 إخفاء النص";
+}
+
+function renderContent(l) {
+  const dw = document.getElementById("dialogue-wrap"); dw.innerHTML = "";
+  l.dialogue.forEach(t => {
+    const d = document.createElement("div"); d.className = "turn";
+    d.innerHTML = `<div class="tspk">${t.speaker}</div><div class="ttxt">${t.text}</div>`;
+    dw.appendChild(d);
+  });
+  const tw = document.getElementById("tab-traps"); tw.innerHTML = "";
+  l.pronunciation_traps.forEach(t => {
+    const d = document.createElement("div"); d.className = "trap";
+    d.innerHTML = `<div style="direction:ltr;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800">${t.phrase} ➔ <span style="color:var(--gold)">"${t.spoken}"</span></div><div style="font-size:.86rem;margin-top:4px">${t.explanation_ar}</div><div style="direction:ltr;font-size:.84rem;color:var(--mut);margin-top:4px">"${t.example}"</div>`;
+    tw.appendChild(d);
+  });
+  const vw = document.getElementById("tab-vocab"); vw.innerHTML = "";
+  l.vocabulary.forEach(v => {
+    const d = document.createElement("div"); d.className = "vcard";
+    d.innerHTML = `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong style="direction:ltr;font-family:'Plus Jakarta Sans',sans-serif;color:#60a5fa">${v.term}</strong><span class="vmean masked" style="color:var(--grn);font-weight:700">${v.meaning_ar}</span></div><div style="direction:ltr;font-size:.85rem;color:var(--txt2);margin-top:6px">"${v.example}"</div>`;
+    d.onclick = () => d.querySelector(".vmean").classList.toggle("masked");
+    vw.appendChild(d);
+  });
+  const sw = document.getElementById("tab-shadow"); sw.innerHTML = "";
+  l.shadowing.forEach((s, i) => {
+    const lb = document.createElement("label"); lb.className = "sitem";
+    lb.style.display = "flex"; lb.style.gap = "10px"; lb.style.alignItems = "center"; lb.style.direction = "ltr";
+    lb.innerHTML = `<input type="checkbox" /><span style="font-family:'Plus Jakarta Sans',sans-serif">${i + 1}. ${s}</span>`;
+    sw.appendChild(lb);
+  });
+  const qw = document.getElementById("tab-quiz"); qw.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  l.quiz.forEach((q, qi) => {
+    const bx = document.createElement("div"); bx.className = "qq";
+    bx.innerHTML = `<div style="direction:ltr;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800">${qi + 1}. ${q.question}</div>`;
+    q.options.forEach((op, oi) => {
+      const bt = document.createElement("button"); bt.className = "qopt";
+      bt.textContent = `${letters[oi]}) ${op}`;
+      bt.onclick = () => {
+        bx.querySelectorAll(".qopt").forEach((b, k) => {
+          b.disabled = true;
+          if (k === q.correct_index) b.classList.add("correct");
+          else if (k === oi) b.classList.add("wrong");
+        });
+        const note = document.createElement("div");
+        note.style.marginTop = "8px"; note.style.fontSize = ".85rem"; note.style.color = "var(--txt2)";
+        note.textContent = "📌 " + q.explanation_ar;
+        bx.appendChild(note);
+      };
+      bx.appendChild(bt);
+    });
+    qw.appendChild(bx);
+  });
+}
+
+function openUnlockModal() {
+  document.getElementById("modal-err").style.display = "none";
+  document.getElementById("code-input").value = "";
+  document.getElementById("unlock-modal").classList.remove("hidden");
+}
+function closeUnlockModal() { document.getElementById("unlock-modal").classList.add("hidden"); }
+function verifyCode() {
+  const v = document.getElementById("code-input").value.trim().toUpperCase();
+  if (CONFIG.validCodes.map(c => c.toUpperCase()).includes(v)) {
+    isUnlocked = true; localStorage.setItem(K_UNLOCK, "true");
+    closeUnlockModal(); updateUnlockBtn(); renderLessons();
+    alert("🎉 تم تفعيل مستوى A1 بنجاح!");
+  } else { document.getElementById("modal-err").style.display = "block"; }
+}
+
+updateUnlockBtn(); updateProg(); renderUnits(); renderLessons();
+</script>
+</body>
+</html>
