@@ -12,8 +12,8 @@
       --blue: #38bdf8;
       --purple: #a855f7;
       --emerald: #10b981;
-      --green: #22c55e;
       --amber: #f59e0b;
+      --green: #22c55e;
       --text: #f8fafc;
       --muted: #94a3b8;
       --border: rgba(148, 163, 184, 0.16);
@@ -26,7 +26,8 @@
       background-image:
         radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 35%),
         radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.14), transparent 35%),
-        radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.1), transparent 40%);
+        radial-gradient(circle at 20% 75%, rgba(16, 185, 129, 0.1), transparent 35%),
+        radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.1), transparent 35%);
       color: var(--text);
       min-height: 100vh;
       padding: 18px 16px 50px;
@@ -61,12 +62,12 @@
       font-size: 26px;
       font-weight: 800;
       margin-bottom: 8px;
-      background: linear-gradient(90deg, #fff, #38bdf8, #c084fc, #34d399);
+      background: linear-gradient(90deg, #fff, #38bdf8, #c084fc, #34d399, #fbbf24);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .hero p { font-size: 14px; color: var(--muted); max-width: 520px; margin: 0 auto 18px; }
+    .hero p { font-size: 14px; color: var(--muted); max-width: 540px; margin: 0 auto 18px; }
 
     .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
     .stat-box { background: rgba(7, 11, 20, 0.65); border: 1px solid var(--border); border-radius: 14px; padding: 10px 6px; }
@@ -79,10 +80,11 @@
 
     .bar-bg { background: #070b14; height: 10px; border-radius: 99px; overflow: hidden; }
     .bar-fill { height: 100%; width: 0%; border-radius: 99px; transition: width 0.5s ease; }
-    .bar-total { background: linear-gradient(90deg, var(--blue), var(--purple), var(--emerald)); }
+    .bar-total { background: linear-gradient(90deg, var(--blue), var(--purple), var(--emerald), var(--amber)); }
     .bar-a1 { background: linear-gradient(90deg, #0284c7, var(--blue)); }
     .bar-a2 { background: linear-gradient(90deg, #7e22ce, var(--purple)); }
     .bar-b1 { background: linear-gradient(90deg, #059669, var(--emerald)); }
+    .bar-b2 { background: linear-gradient(90deg, #d97706, var(--amber)); }
 
     .sec-title { font-size: 16px; font-weight: 800; margin: 22px 0 12px; display: flex; align-items: center; gap: 8px; }
     .levels-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
@@ -96,18 +98,16 @@
     .level-card.a1:hover { border-color: var(--blue); box-shadow: 0 8px 25px rgba(56, 189, 248, 0.12); transform: translateY(-2px); }
     .level-card.a2:hover { border-color: var(--purple); box-shadow: 0 8px 25px rgba(168, 85, 247, 0.12); transform: translateY(-2px); }
     .level-card.b1:hover { border-color: var(--emerald); box-shadow: 0 8px 25px rgba(16, 185, 129, 0.12); transform: translateY(-2px); }
-    .level-card.locked { opacity: 0.55; cursor: not-allowed; }
+    .level-card.b2:hover { border-color: var(--amber); box-shadow: 0 8px 25px rgba(245, 158, 11, 0.12); transform: translateY(-2px); }
 
     .lvl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .lvl-badge { font-size: 13px; font-weight: 800; padding: 4px 12px; border-radius: 99px; }
     .a1 .lvl-badge { background: rgba(56, 189, 248, 0.15); color: var(--blue); }
     .a2 .lvl-badge { background: rgba(168, 85, 247, 0.15); color: var(--purple); }
     .b1 .lvl-badge { background: rgba(16, 185, 129, 0.15); color: var(--emerald); }
-    .locked .lvl-badge { background: rgba(148, 163, 184, 0.15); color: var(--muted); }
+    .b2 .lvl-badge { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
 
     .lvl-status { font-size: 12px; color: var(--green); font-weight: 600; }
-    .locked .lvl-status { color: var(--amber); }
-
     .lvl-title { font-size: 19px; font-weight: 800; margin-bottom: 4px; }
     .lvl-desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
     .lvl-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
@@ -116,7 +116,7 @@
     .a1 .cta-btn { background: var(--blue); color: #082f49; }
     .a2 .cta-btn { background: var(--purple); color: #fff; }
     .b1 .cta-btn { background: var(--emerald); color: #022c22; }
-    .locked .cta-btn { background: var(--surface-2); color: var(--muted); }
+    .b2 .cta-btn { background: var(--amber); color: #451a03; }
 
     .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
     .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 12px; text-align: center; }
@@ -130,21 +130,21 @@
 <body>
 
   <section class="hero">
-    <div class="pill">🇺🇸 اللهجة الأمريكية الطبيعية • نظام الاستوديو</div>
+    <div class="pill">🇺🇸 اللهجة الأمريكية الطبيعية • نظام الاستوديو الكامل</div>
     <h1>كورس الاستماع الأمريكي الاحترافي</h1>
-    <p>درّب أذنك على فهم الأمريكان بالسرعة الطبيعية من الصفر حتى الطلاقة عبر حوارات واقعية ومنهجية الـ 5 خطوات.</p>
+    <p>درّب أذنك على فهم الأمريكان بالسرعة الطبيعية من الصفر (A1) حتى الطلاقة الكاملة (B2) عبر حوارات واقعية ومنهجية الـ 5 خطوات.</p>
     <div class="stats-row">
       <div class="stat-box">
-        <div class="stat-num">120</div>
+        <div class="stat-num">160</div>
         <div class="stat-lbl">درس استوديو</div>
       </div>
       <div class="stat-box">
-        <div class="stat-num">+10 ساعات</div>
+        <div class="stat-num">+13 ساعة</div>
         <div class="stat-lbl">صوتيات أمريكية</div>
       </div>
       <div class="stat-box">
-        <div class="stat-num">5 مراحل</div>
-        <div class="stat-lbl">لكل درس</div>
+        <div class="stat-num">4 مستويات</div>
+        <div class="stat-lbl">A1 • A2 • B1 • B2</div>
       </div>
     </div>
   </section>
@@ -152,7 +152,7 @@
   <section class="overall-card">
     <div class="overall-top">
       <span>📊 تقدمك الإجمالي في الكورس</span>
-      <strong id="totalText">0 / 120 درس (0%)</strong>
+      <strong id="totalText">0 / 160 درس (0%)</strong>
     </div>
     <div class="bar-bg">
       <div class="bar-fill bar-total" id="totalBar"></div>
@@ -211,15 +211,20 @@
     </a>
 
     <!-- B2 -->
-    <div class="level-card locked">
+    <a href="b2.html" class="level-card b2">
       <div class="lvl-head">
         <span class="lvl-badge">LEVEL B2</span>
-        <span class="lvl-status">🔒 قريباً</span>
+        <span class="lvl-status">● متاح بالكامل</span>
       </div>
       <div class="lvl-title">المستوى الرابع: فوق المتوسط والطلاقة التامة</div>
-      <div class="lvl-desc">قريباً — نقاشات متقدمة، بودكاست أمريكي سريع، وتفاصيل دقيقة في اللهجة الأمريكية.</div>
-      <div class="cta-btn">قريباً — تحت التجهيز</div>
-    </div>
+      <div class="lvl-desc">40 درساً (8 وحدات) بسرعة البودكاست الأمريكية الحقيقية: القيادة، الاقتصاد، علم النفس، الإعلام، السخرية الأمريكية، والربط الصوتي المتقدم.</div>
+      <div class="lvl-meta">
+        <span>إنجازك في B2</span>
+        <span id="b2Text">0 / 40 درس</span>
+      </div>
+      <div class="bar-bg"><div class="bar-fill bar-b2" id="b2Bar"></div></div>
+      <div class="cta-btn" id="b2Btn">ابدأ المستوى الرابع ⬅</div>
+    </a>
   </div>
 
   <div class="sec-title">⚡ منهجية الـ 5 خطوات داخل كل درس</div>
@@ -259,12 +264,14 @@
     const a1Done = JSON.parse(localStorage.getItem("a1_done_v2") || "[]").length;
     const a2Done = JSON.parse(localStorage.getItem("a2_done_v1") || "[]").length;
     const b1Done = JSON.parse(localStorage.getItem("b1_done_v1") || "[]").length;
-    const totalDone = a1Done + a2Done + b1Done;
+    const b2Done = JSON.parse(localStorage.getItem("b2_done_v1") || "[]").length;
+    const totalDone = a1Done + a2Done + b1Done + b2Done;
 
     const a1Pct = Math.round((a1Done / 40) * 100);
     const a2Pct = Math.round((a2Done / 40) * 100);
     const b1Pct = Math.round((b1Done / 40) * 100);
-    const totalPct = Math.round((totalDone / 120) * 100);
+    const b2Pct = Math.round((b2Done / 40) * 100);
+    const totalPct = Math.round((totalDone / 160) * 100);
 
     document.getElementById("a1Text").textContent = `${a1Done} / 40 درس (${a1Pct}%)`;
     document.getElementById("a1Bar").style.width = a1Pct + "%";
@@ -278,7 +285,11 @@
     document.getElementById("b1Bar").style.width = b1Pct + "%";
     if (b1Done > 0) document.getElementById("b1Btn").textContent = "متابعة المستوى الثالث ⬅";
 
-    document.getElementById("totalText").textContent = `${totalDone} / 120 درس (${totalPct}%)`;
+    document.getElementById("b2Text").textContent = `${b2Done} / 40 درس (${b2Pct}%)`;
+    document.getElementById("b2Bar").style.width = b2Pct + "%";
+    if (b2Done > 0) document.getElementById("b2Btn").textContent = "متابعة المستوى الرابع ⬅";
+
+    document.getElementById("totalText").textContent = `${totalDone} / 160 درس (${totalPct}%)`;
     document.getElementById("totalBar").style.width = totalPct + "%";
   </script>
 </body>
