@@ -3,12 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050811" />
   <title>أكاديمية الاستماع الأمريكي | American Listening Pro</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070b14;
-      --surface: #111827;
-      --surface-2: #1e293b;
+      --bg: #050811;
+      --surface: rgba(17, 24, 39, 0.78);
+      --surface-solid: #0f172a;
+      --surface-2: rgba(30, 41, 59, 0.72);
       --blue: #38bdf8;
       --purple: #a855f7;
       --emerald: #10b981;
@@ -19,278 +25,656 @@
       --border: rgba(148, 163, 184, 0.16);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
 
     body {
       background: var(--bg);
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 35%),
-        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.14), transparent 35%),
-        radial-gradient(circle at 20% 75%, rgba(16, 185, 129, 0.1), transparent 35%),
-        radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.1), transparent 35%);
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.15), transparent 36%),
+        radial-gradient(circle at 88% 16%, rgba(168, 85, 247, 0.14), transparent 36%),
+        radial-gradient(circle at 20% 78%, rgba(16, 185, 129, 0.1), transparent 35%),
+        radial-gradient(circle at 86% 88%, rgba(245, 158, 11, 0.12), transparent 35%);
       color: var(--text);
       min-height: 100vh;
-      padding: 18px 16px 50px;
-      max-width: 780px;
-      margin: auto;
-      line-height: 1.6;
+      padding-bottom: 56px;
+      line-height: 1.65;
     }
 
-    .hero {
-      text-align: center;
-      padding: 26px 16px 22px;
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.75), rgba(15, 23, 42, 0.9));
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      backdrop-filter: blur(12px);
+    .wrap { max-width: 820px; margin: auto; padding: 0 16px; }
+
+    /* الشريط العلوي */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(5, 8, 17, 0.86);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
       margin-bottom: 18px;
     }
+    .topbar-inner { max-width: 820px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 34px; height: 34px; border-radius: 10px; }
+    .brand-name { font-size: 16px; font-weight: 900; line-height: 1.2; }
+    .brand-en { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; color: var(--blue); letter-spacing: 1.2px; font-weight: 700; }
 
-    .pill {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--blue);
+    .top-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .pill-btn {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 11px; border-radius: 99px; font-size: 12px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 5px; cursor: pointer; text-decoration: none;
+    }
+    .pill-btn.vip { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.5); color: #fbbf24; }
+    .pill-btn.install { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.45); color: var(--blue); display: none; }
+
+    /* القسم الترحيبي الفاخر */
+    .hero {
+      background: linear-gradient(150deg, rgba(30, 41, 59, 0.78), rgba(10, 15, 28, 0.94));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 26px;
+      padding: 28px 20px 24px;
+      text-align: center;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(56, 189, 248, 0.14); color: var(--blue);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 5px 14px;
-      border-radius: 99px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 12px;
+      padding: 5px 14px; border-radius: 99px; font-size: 12px; font-weight: 800; margin-bottom: 14px;
     }
-
     .hero h1 {
-      font-size: 26px;
-      font-weight: 800;
-      margin-bottom: 8px;
-      background: linear-gradient(90deg, #fff, #38bdf8, #c084fc, #34d399, #fbbf24);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-size: clamp(24px, 5vw, 34px); font-weight: 900; line-height: 1.3; margin-bottom: 10px;
+      background: linear-gradient(95deg, #ffffff 10%, #38bdf8 45%, #c084fc 75%, #fbbf24 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
+    .hero-sub { font-size: 14px; color: #cbd5e1; max-width: 580px; margin: 0 auto 20px; }
 
-    .hero p { font-size: 14px; color: var(--muted); max-width: 540px; margin: 0 auto 18px; }
+    /* مشغّل العينة الصوتية الحية داخل الهيرو */
+    .sample-box {
+      background: rgba(5, 8, 17, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 18px;
+      padding: 14px;
+      max-width: 560px;
+      margin: 0 auto 20px;
+      text-align: right;
+    }
+    .sample-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .sample-lbl { font-size: 12px; font-weight: 800; color: var(--blue); }
+    .sample-tabs { display: flex; gap: 6px; }
+    .s-tab {
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .s-tab.active { background: var(--blue); color: #04101f; border-color: var(--blue); }
+    .sample-row { display: flex; align-items: center; gap: 12px; }
+    .sample-play {
+      width: 44px; height: 44px; border-radius: 50%; border: none; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--blue), #0284c7); color: #04101f;
+      font-size: 18px; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    }
+    .sample-info { flex: 1; min-width: 0; }
+    .sample-title { font-size: 13px; font-weight: 800; color: #fff; }
+    .sample-desc { font-size: 11px; color: var(--muted); }
+    .sample-waves { display: flex; gap: 3px; align-items: center; height: 22px; }
+    .sample-waves span { width: 3px; height: 6px; border-radius: 99px; background: var(--blue); opacity: 0.45; }
+    .sample-box.playing .sample-waves span { opacity: 1; animation: sWave 0.8s infinite alternate ease-in-out; }
+    @keyframes sWave { 0% { height: 5px; } 100% { height: 20px; } }
 
-    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-    .stat-box { background: rgba(7, 11, 20, 0.65); border: 1px solid var(--border); border-radius: 14px; padding: 10px 6px; }
-    .stat-num { font-size: 18px; font-weight: 800; color: #fff; }
+    .hero-ctas { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .btn-primary {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #451a03;
+      border: none; padding: 12px 22px; border-radius: 14px; font-size: 14px; font-weight: 900;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.28);
+    }
+    .btn-secondary {
+      background: var(--surface-2); color: #fff; border: 1px solid var(--border);
+      padding: 12px 20px; border-radius: 14px; font-size: 14px; font-weight: 800;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-secondary:hover { border-color: var(--blue); }
+
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    @media (max-width: 520px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
+    .stat-box { background: rgba(5, 8, 17, 0.65); border: 1px solid var(--border); border-radius: 14px; padding: 11px 8px; }
+    .stat-num { font-size: 18px; font-weight: 900; color: #fff; }
     .stat-lbl { font-size: 11px; color: var(--muted); }
 
-    .overall-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 22px; }
-    .overall-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 14px; }
-    .overall-top strong { color: var(--green); }
-
-    .bar-bg { background: #070b14; height: 10px; border-radius: 99px; overflow: hidden; }
-    .bar-fill { height: 100%; width: 0%; border-radius: 99px; transition: width 0.5s ease; }
+    /* لوحة تقدم الطالب + الرتبة */
+    .dash-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 18px; margin-bottom: 18px; backdrop-filter: blur(10px);
+    }
+    .dash-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .rank-badge {
+      background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34d399; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 800;
+    }
+    .bar-bg { background: #050811; height: 10px; border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; border-radius: 99px; transition: width 0.55s ease; }
     .bar-total { background: linear-gradient(90deg, var(--blue), var(--purple), var(--emerald), var(--amber)); }
     .bar-a1 { background: linear-gradient(90deg, #0284c7, var(--blue)); }
     .bar-a2 { background: linear-gradient(90deg, #7e22ce, var(--purple)); }
     .bar-b1 { background: linear-gradient(90deg, #059669, var(--emerald)); }
     .bar-b2 { background: linear-gradient(90deg, #d97706, var(--amber)); }
 
-    .sec-title { font-size: 16px; font-weight: 800; margin: 22px 0 12px; display: flex; align-items: center; gap: 8px; }
-    .levels-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    /* أدوات الذكاء والتقييم السريع */
+    .tools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 24px; }
+    @media (max-width: 560px) { .tools-grid { grid-template-columns: 1fr; } }
+    .tool-card {
+      text-decoration: none; color: var(--text);
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.72), rgba(15, 23, 42, 0.92));
+      border: 1px solid var(--border); border-radius: 18px; padding: 16px;
+      display: flex; align-items: center; gap: 13px; transition: 0.2s;
+    }
+    .tool-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+    .tool-ico {
+      width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 22px;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .tool-ico.gold { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.35); }
+    .tool-title { font-size: 15px; font-weight: 800; }
+    .tool-sub { font-size: 12px; color: var(--muted); }
 
+    .sec-title { font-size: 18px; font-weight: 900; margin: 26px 0 13px; display: flex; align-items: center; gap: 8px; }
+
+    /* كروت المستويات الأربعة */
+    .levels-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     .level-card {
       display: block; text-decoration: none; color: var(--text);
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 18px; padding: 18px;
+      border-radius: 20px; padding: 20px; backdrop-filter: blur(10px);
       transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
-    .level-card.a1:hover { border-color: var(--blue); box-shadow: 0 8px 25px rgba(56, 189, 248, 0.12); transform: translateY(-2px); }
-    .level-card.a2:hover { border-color: var(--purple); box-shadow: 0 8px 25px rgba(168, 85, 247, 0.12); transform: translateY(-2px); }
-    .level-card.b1:hover { border-color: var(--emerald); box-shadow: 0 8px 25px rgba(16, 185, 129, 0.12); transform: translateY(-2px); }
-    .level-card.b2:hover { border-color: var(--amber); box-shadow: 0 8px 25px rgba(245, 158, 11, 0.12); transform: translateY(-2px); }
+    .level-card.a1:hover { border-color: var(--blue); box-shadow: 0 10px 28px rgba(56, 189, 248, 0.14); transform: translateY(-2px); }
+    .level-card.a2:hover { border-color: var(--purple); box-shadow: 0 10px 28px rgba(168, 85, 247, 0.14); transform: translateY(-2px); }
+    .level-card.b1:hover { border-color: var(--emerald); box-shadow: 0 10px 28px rgba(16, 185, 129, 0.14); transform: translateY(-2px); }
+    .level-card.b2:hover { border-color: var(--amber); box-shadow: 0 10px 28px rgba(245, 158, 11, 0.14); transform: translateY(-2px); }
 
-    .lvl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .lvl-badge { font-size: 13px; font-weight: 800; padding: 4px 12px; border-radius: 99px; }
-    .a1 .lvl-badge { background: rgba(56, 189, 248, 0.15); color: var(--blue); }
-    .a2 .lvl-badge { background: rgba(168, 85, 247, 0.15); color: var(--purple); }
-    .b1 .lvl-badge { background: rgba(16, 185, 129, 0.15); color: var(--emerald); }
-    .b2 .lvl-badge { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
+    .lvl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+    .lvl-badge { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 99px; }
+    .a1 .lvl-badge { background: rgba(56, 189, 248, 0.16); color: var(--blue); }
+    .a2 .lvl-badge { background: rgba(168, 85, 247, 0.16); color: var(--purple); }
+    .b1 .lvl-badge { background: rgba(16, 185, 129, 0.16); color: var(--emerald); }
+    .b2 .lvl-badge { background: rgba(245, 158, 11, 0.16); color: var(--amber); }
 
-    .lvl-status { font-size: 12px; color: var(--green); font-weight: 600; }
-    .lvl-title { font-size: 19px; font-weight: 800; margin-bottom: 4px; }
+    .lvl-tag { font-size: 11px; color: #4ade80; font-weight: 800; background: rgba(34, 197, 94, 0.12); padding: 3px 10px; border-radius: 99px; }
+    .lvl-title { font-size: 19px; font-weight: 800; margin-bottom: 5px; }
     .lvl-desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
-    .lvl-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .lvl-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 700; }
 
-    .cta-btn { display: inline-block; margin-top: 14px; width: 100%; text-align: center; padding: 11px; border-radius: 12px; font-size: 14px; font-weight: 700; }
-    .a1 .cta-btn { background: var(--blue); color: #082f49; }
+    .cta-btn { display: block; margin-top: 14px; width: 100%; text-align: center; padding: 11px; border-radius: 13px; font-size: 14px; font-weight: 800; }
+    .a1 .cta-btn { background: var(--blue); color: #04101f; }
     .a2 .cta-btn { background: var(--purple); color: #fff; }
     .b1 .cta-btn { background: var(--emerald); color: #022c22; }
     .b2 .cta-btn { background: var(--amber); color: #451a03; }
 
-    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
-    .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 12px; text-align: center; }
-    .step-icon { font-size: 22px; margin-bottom: 6px; }
-    .step-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; color: #fff; }
+    /* مقارنة قبل وبعد */
+    .compare-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 560px) { .compare-grid { grid-template-columns: 1fr; } }
+    .cmp-box { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; }
+    .cmp-box.after { border-color: rgba(34, 197, 94, 0.45); background: linear-gradient(155deg, rgba(16, 185, 129, 0.1), rgba(15, 23, 42, 0.92)); }
+    .cmp-box h3 { font-size: 15px; font-weight: 800; margin-bottom: 10px; }
+    .cmp-box ul { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: #cbd5e1; }
+
+    /* منهجية الـ 5 خطوات */
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
+    .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 15px 12px; text-align: center; }
+    .step-icon { font-size: 24px; margin-bottom: 6px; }
+    .step-title { font-size: 13px; font-weight: 800; margin-bottom: 4px; color: #fff; }
     .step-text { font-size: 11px; color: var(--muted); }
 
-    footer { text-align: center; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+    /* بانر الاشتراك / الملكية */
+    .offer-banner {
+      margin-top: 26px;
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.16), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 22px; padding: 22px 18px; text-align: center;
+    }
+    .offer-banner h2 { font-size: 20px; font-weight: 900; color: #fbbf24; margin-bottom: 6px; }
+    .offer-banner p { font-size: 13px; color: #cbd5e1; max-width: 520px; margin: 0 auto 16px; }
+
+    footer {
+      text-align: center; margin-top: 34px; padding-top: 18px;
+      border-top: 1px solid var(--border); font-size: 12px; color: var(--muted);
+      display: flex; flex-direction: column; gap: 8px; align-items: center;
+    }
+    .admin-link { color: var(--muted); text-decoration: none; font-size: 11px; opacity: 0.55; }
+    .admin-link:hover { opacity: 1; color: var(--amber); }
+
+    /* بوابة تفعيل VIP */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.86); backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .vip-modal {
+      background: linear-gradient(160deg, #111827, #090d16);
+      border: 1px solid rgba(245, 158, 11, 0.45); border-radius: 24px;
+      padding: 24px 20px; width: 100%; max-width: 420px; text-align: center;
+    }
+    .code-input {
+      width: 100%; background: #050811; border: 1px solid var(--border); border-radius: 12px;
+      padding: 13px; color: #fff; font-size: 15px; font-weight: 800; text-align: center;
+      letter-spacing: 1.5px; text-transform: uppercase; margin: 12px 0 8px; direction: ltr;
+    }
+    .code-input:focus { outline: none; border-color: #fbbf24; }
+    .vip-err { color: #f87171; font-size: 12px; font-weight: 700; min-height: 18px; margin-bottom: 8px; }
+    .vip-wa-btn {
+      display: block; width: 100%; background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45); color: #4ade80; text-decoration: none;
+      padding: 11px; border-radius: 12px; font-size: 13px; font-weight: 800; margin-top: 8px;
+    }
+    .vip-close-btn { background: transparent; color: var(--muted); border: none; font-size: 13px; cursor: pointer; margin-top: 10px; }
   </style>
 </head>
 <body>
 
-  <section class="hero">
-    <div class="pill">🇺🇸 اللهجة الأمريكية الطبيعية • نظام الاستوديو الكامل</div>
-    <h1>كورس الاستماع الأمريكي الاحترافي</h1>
-    <p>درّب أذنك على فهم الأمريكان بالسرعة الطبيعية من الصفر (A1) حتى الطلاقة الكاملة (B2) عبر حوارات واقعية ومنهجية الـ 5 خطوات.</p>
-    <div class="stats-row">
-      <div class="stat-box">
-        <div class="stat-num">160</div>
-        <div class="stat-lbl">درس استوديو</div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="icon.svg" alt="Logo" />
+        <div>
+          <div class="brand-name" id="brandAr">أكاديمية الاستماع الأمريكي</div>
+          <div class="brand-en" id="brandEn">AMERICAN LISTENING PRO</div>
+        </div>
       </div>
-      <div class="stat-box">
-        <div class="stat-num">+13 ساعة</div>
-        <div class="stat-lbl">صوتيات أمريكية</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num">4 مستويات</div>
-        <div class="stat-lbl">A1 • A2 • B1 • B2</div>
+      <div class="top-actions">
+        <span class="pill-btn" id="streakPill">🔥 1</span>
+        <span class="pill-btn" id="xpPill">⚡ 0 XP</span>
+        <button class="pill-btn install" id="installBtn">📲 تثبيت التطبيق</button>
+        <button class="pill-btn vip" id="vipTopBtn">🔓 تفعيل VIP</button>
       </div>
     </div>
-  </section>
+  </header>
 
-  <section class="overall-card">
-    <div class="overall-top">
-      <span>📊 تقدمك الإجمالي في الكورس</span>
-      <strong id="totalText">0 / 160 درس (0%)</strong>
+  <main class="wrap">
+    <!-- الهيرو البيعي -->
+    <section class="hero">
+      <div class="hero-badge">🇺🇸 نظام استوديو متكامل • A1 حتى B2</div>
+      <h1 id="heroTitle">افهم الأمريكان بالسرعة الطبيعية<br>بدون ترجمة في عقلك</h1>
+      <p class="hero-sub" id="heroSub">منصة استماع وترديد أمريكي احترافية تضم 160 درس استوديو مقسّمة إلى 4 مستويات مع استوديو تسجيل لمقارنة نطقك، فخاخ النطق السريع، وشهادات إتمام رسمية.</p>
+
+      <!-- مشغّل العينة الصوتية الحية -->
+      <div class="sample-box" id="sampleBox">
+        <div class="sample-head">
+          <span class="sample-lbl">🎧 جرّب جودة الاستوديو بنفسك الآن</span>
+          <div class="sample-tabs">
+            <button class="s-tab active" data-sample="a1">عينة A1 (تأسيس)</button>
+            <button class="s-tab" data-sample="b2">عينة B2 (سرعة بودكاست)</button>
+          </div>
+        </div>
+        <div class="sample-row">
+          <button class="sample-play" id="samplePlayBtn" aria-label="تشغيل العينة">▶</button>
+          <div class="sample-info">
+            <div class="sample-title" id="sampleTitle">الدرس 1 — مستوى A1 (وضوح وتأسيس)</div>
+            <div class="sample-desc" id="sampleDesc">اضغط تشغيل واسمع الفرق في جودة الصوت والتدرج</div>
+          </div>
+          <div class="sample-waves">
+            <span style="animation-delay:0s"></span>
+            <span style="animation-delay:0.15s"></span>
+            <span style="animation-delay:0.3s"></span>
+            <span style="animation-delay:0.1s"></span>
+            <span style="animation-delay:0.25s"></span>
+            <span style="animation-delay:0.05s"></span>
+          </div>
+        </div>
+        <audio id="sampleAudio" preload="none"></audio>
+      </div>
+
+      <div class="hero-ctas">
+        <a href="#levelsSection" class="btn-primary">🚀 ابدأ التجربة المجانية الآن</a>
+        <a href="placement.html" class="btn-secondary">🎯 حدّد مستواك في 3 دقائق</a>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-num">160</div>
+          <div class="stat-lbl">درس استوديو كامل</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">+13 ساعة</div>
+          <div class="stat-lbl">صوتيات أمريكية</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">5 مراحل</div>
+          <div class="stat-lbl">لكل درس تفاعلي</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">4 شهادات</div>
+          <div class="stat-lbl">إتمام معتمدة PDF</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- لوحة التقدم والرتبة -->
+    <section class="dash-card">
+      <div class="dash-top">
+        <div>
+          <div style="font-size:14px;font-weight:800;">📊 تقدمك الإجمالي في الأكاديمية</div>
+          <div style="font-size:12px;color:var(--muted);" id="totalText">0 / 160 درس مكتمل (0%)</div>
+        </div>
+        <span class="rank-badge" id="rankBadge">🏅 الرتبة: مستكشف جديد</span>
+      </div>
+      <div class="bar-bg"><div class="bar-fill bar-total" id="totalBar"></div></div>
+    </section>
+
+    <!-- اختبار تحديد المستوى والشهادات -->
+    <section class="tools-grid">
+      <a href="placement.html" class="tool-card">
+        <div class="tool-ico">🎧</div>
+        <div>
+          <div class="tool-title">اختبار تحديد المستوى الصوتي</div>
+          <div class="tool-sub">تسمع مقاطع حقيقية والمنصة ترشح لك المستوى الأنسب فوراً</div>
+        </div>
+      </a>
+      <a href="certificate.html" class="tool-card">
+        <div class="tool-ico gold">🏆</div>
+        <div>
+          <div class="tool-title">مركز الشهادات الرسمية</div>
+          <div class="tool-sub">استخرج شهادة إتمام باسمك ورقم تسلسلي عند إنهاء أي مستوى</div>
+        </div>
+      </a>
+    </section>
+
+    <!-- المستويات الأربعة -->
+    <div class="sec-title" id="levelsSection">🎯 مسار الطلاقة الكامل (4 مستويات)</div>
+    <section class="levels-grid">
+      <a href="a1.html" class="level-card a1">
+        <div class="lvl-head">
+          <span class="lvl-badge">LEVEL A1 • BEGINNER</span>
+          <span class="lvl-tag" data-lvl-tag="a1">أول درسين مجاناً</span>
+        </div>
+        <div class="lvl-title">المستوى الأول: التأسيس وبناء الأذن اليومية</div>
+        <div class="lvl-desc">40 درساً (8 وحدات) تغطي التعارف، المطاعم، التسوق، المواصلات، العمل، والسفر بأساسيات النطق والربط الأمريكي.</div>
+        <div class="lvl-meta"><span>إنجازك في A1</span><span id="a1Text">0 / 40 درس</span></div>
+        <div class="bar-bg"><div class="bar-fill bar-a1" id="a1Bar"></div></div>
+        <div class="cta-btn" id="a1Btn">دخول المستوى الأول ⬅</div>
+      </a>
+
+      <a href="a2.html" class="level-card a2">
+        <div class="lvl-head">
+          <span class="lvl-badge">LEVEL A2 • ELEMENTARY</span>
+          <span class="lvl-tag" data-lvl-tag="a2">أول درسين مجاناً</span>
+        </div>
+        <div class="lvl-title">المستوى الثاني: ما قبل المتوسط والقصص الواقعية</div>
+        <div class="lvl-desc">40 درساً (8 وحدات) بحوارات أعمق وسرعة أقرب للطبيعي: حل المشاكل، السفر الطارئ، مقابلات العمل، والحياة اليومية.</div>
+        <div class="lvl-meta"><span>إنجازك في A2</span><span id="a2Text">0 / 40 درس</span></div>
+        <div class="bar-bg"><div class="bar-fill bar-a2" id="a2Bar"></div></div>
+        <div class="cta-btn" id="a2Btn">دخول المستوى الثاني ⬅</div>
+      </a>
+
+      <a href="b1.html" class="level-card b1">
+        <div class="lvl-head">
+          <span class="lvl-badge">LEVEL B1 • INTERMEDIATE</span>
+          <span class="lvl-tag" data-lvl-tag="b1">أول درسين مجاناً</span>
+        </div>
+        <div class="lvl-title">المستوى الثالث: المتوسط وفهم الأفلام والبودكاست</div>
+        <div class="lvl-desc">40 درساً (8 وحدات) بالتعبيرات الاصطلاحية (Idioms) والنطق الأمريكي السريع: العمل، الذكاء الاصطناعي، السفر، والمناظرات.</div>
+        <div class="lvl-meta"><span>إنجازك في B1</span><span id="b1Text">0 / 40 درس</span></div>
+        <div class="bar-bg"><div class="bar-fill bar-b1" id="b1Bar"></div></div>
+        <div class="cta-btn" id="b1Btn">دخول المستوى الثالث ⬅</div>
+      </a>
+
+      <a href="b2.html" class="level-card b2">
+        <div class="lvl-head">
+          <span class="lvl-badge">LEVEL B2 • UPPER-INTERMEDIATE</span>
+          <span class="lvl-tag" data-lvl-tag="b2">أول درسين مجاناً</span>
+        </div>
+        <div class="lvl-title">المستوى الرابع: فوق المتوسط والطلاقة الكاملة</div>
+        <div class="lvl-desc">40 درساً (8 وحدات) بسرعة البودكاست الحقيقية: القيادة، الاقتصاد، علم النفس، الإعلام، السخرية الأمريكية، والاختصارات المتقدمة.</div>
+        <div class="lvl-meta"><span>إنجازك في B2</span><span id="b2Text">0 / 40 درس</span></div>
+        <div class="bar-bg"><div class="bar-fill bar-b2" id="b2Bar"></div></div>
+        <div class="cta-btn" id="b2Btn">دخول المستوى الرابع ⬅</div>
+      </a>
+    </section>
+
+    <!-- قبل وبعد -->
+    <div class="sec-title">💡 لماذا تنجح هذه المنصة حيث تفشل الكورسات التقليدية؟</div>
+    <section class="compare-grid">
+      <div class="cmp-box">
+        <h3 style="color:#f87171;">❌ الطريقة التقليدية</h3>
+        <ul>
+          <li>• حفظ كلمات منفصلة بدون سياق صوتي حقيقي.</li>
+          <li>• إنجليزية كتب بطيئة لا يتحدث بها الأمريكان.</li>
+          <li>• استماع سلبي بدون ترديد أو اختبار لنطقك.</li>
+          <li>• تشتت بين عشرات القنوات بلا خطة واضحة.</li>
+        </ul>
+      </div>
+      <div class="cmp-box after">
+        <h3 style="color:#4ade80;">✅ نظام الاستوديو التفاعلي</h3>
+        <ul>
+          <li>• 160 حواراً أمريكياً حقيقياً متدرج السرعة والعمق.</li>
+          <li>• كشف فخاخ النطق السريع والربط الصوتي في كل درس.</li>
+          <li>• تكرار A-B + مسجّل صوت شخصي لمقارنة نطقك فوراً.</li>
+          <li>• مسار منظم، نقاط XP، واختبار فهم لكل درس.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- منهجية الـ 5 خطوات -->
+    <div class="sec-title">⚡ منهجية الـ 5 خطوات داخل كل درس</div>
+    <section class="steps-grid">
+      <div class="step-card"><div class="step-icon">🎧</div><div class="step-title">1. استماع أعمى</div><div class="step-text">تسمع الحوار بسرعة الأمريكان أولاً مع زر تكرار A-B.</div></div>
+      <div class="step-card"><div class="step-icon">🎯</div><div class="step-title">2. فخاخ النطق</div><div class="step-text">تفهم اختصارات الأمريكان والتعبيرات الاصطلاحية.</div></div>
+      <div class="step-card"><div class="step-icon">📜</div><div class="step-title">3. النص والترجمة</div><div class="step-text">النص كامل مع زر لإخفاء الترجمة العربية للتحدي.</div></div>
+      <div class="step-card"><div class="step-icon">🎙️</div><div class="step-title">4. استوديو الترديد</div><div class="step-text">سجّل صوتك وقارن نطقك بالمتحدث الأصلي مباشرة.</div></div>
+      <div class="step-card"><div class="step-icon">📝</div><div class="step-title">5. اختبار فوري</div><div class="step-text">تأكيد الفهم الدقيق مع كسب نقاط خبرة XP.</div></div>
+    </section>
+
+    <!-- بانر الاشتراك -->
+    <section class="offer-banner" id="offerBanner">
+      <h2>👑 افتح الـ 160 درس بالكامل مدى الحياة</h2>
+      <p>جرّب أول درسين في كل مستوى مجاناً، ولما تتأكد من الفرق، فعّل كود VIP لفتح جميع الدروس والشهادات دفعة واحدة بدون اشتراك شهري.</p>
+      <div class="hero-ctas" style="margin-bottom:0;">
+        <button class="btn-primary" id="openVipFooter">🔑 لدي كود تفعيل VIP</button>
+        <a href="#" target="_blank" class="btn-secondary" id="waDirectBtn">💬 اطلب الاشتراك عبر واتساب</a>
+      </div>
+    </section>
+
+    <footer>
+      <div id="footerCopy">جميع الحقوق محفوظة © أكاديمية الاستماع الأمريكي</div>
+      <a href="admin.html" class="admin-link">⚙️ بوابة الإدارة والتحكم (Admin)</a>
+    </footer>
+  </main>
+
+  <!-- نافذة تفعيل VIP -->
+  <div class="modal-backdrop" id="vipModal">
+    <div class="vip-modal">
+      <div style="font-size:40px;margin-bottom:6px;">👑</div>
+      <h2 style="font-size:20px;font-weight:900;color:#fbbf24;margin-bottom:6px;">تفعيل الوصول الكامل VIP</h2>
+      <p style="font-size:13px;color:var(--muted);">أدخل كود التفعيل لفتح جميع المستويات الأربعة (160 درساً) والشهادات مدى الحياة.</p>
+      <input type="text" id="vipCodeInput" class="code-input" placeholder="PRO-XXXX-XX" autocomplete="off" />
+      <div class="vip-err" id="vipErr"></div>
+      <button class="btn-primary" id="vipActivateBtn" style="width:100%;justify-content:center;">🔓 تفعيل الكود الآن</button>
+      <a href="#" target="_blank" class="vip-wa-btn" id="waModalBtn">💬 اطلب كود التفعيل عبر واتساب</a>
+      <button class="vip-close-btn" id="vipCloseBtn">إغلاق</button>
     </div>
-    <div class="bar-bg">
-      <div class="bar-fill bar-total" id="totalBar"></div>
-    </div>
-  </section>
-
-  <div class="sec-title">🎯 اختر مستواك وابدأ الآن</div>
-
-  <div class="levels-grid">
-    <!-- A1 -->
-    <a href="a1.html" class="level-card a1">
-      <div class="lvl-head">
-        <span class="lvl-badge">LEVEL A1</span>
-        <span class="lvl-status">● متاح بالكامل</span>
-      </div>
-      <div class="lvl-title">المستوى الأول: التأسيس والاستماع اليومي</div>
-      <div class="lvl-desc">40 درساً (8 وحدات) تغطي التعارف، المطاعم، التسوق، المواصلات، العمل، والسفر بأساسيات النطق الأمريكي.</div>
-      <div class="lvl-meta">
-        <span>إنجازك في A1</span>
-        <span id="a1Text">0 / 40 درس</span>
-      </div>
-      <div class="bar-bg"><div class="bar-fill bar-a1" id="a1Bar"></div></div>
-      <div class="cta-btn" id="a1Btn">ابدأ المستوى الأول ⬅</div>
-    </a>
-
-    <!-- A2 -->
-    <a href="a2.html" class="level-card a2">
-      <div class="lvl-head">
-        <span class="lvl-badge">LEVEL A2</span>
-        <span class="lvl-status">● متاح بالكامل</span>
-      </div>
-      <div class="lvl-title">المستوى الثاني: ما قبل المتوسط والقصص</div>
-      <div class="lvl-desc">40 درساً (8 وحدات) بحوارات أعمق وسرعة أقرب للطبيعي: حل المشاكل، السفر الطارئ، مقابلات العمل، والحياة اليومية.</div>
-      <div class="lvl-meta">
-        <span>إنجازك في A2</span>
-        <span id="a2Text">0 / 40 درس</span>
-      </div>
-      <div class="bar-bg"><div class="bar-fill bar-a2" id="a2Bar"></div></div>
-      <div class="cta-btn" id="a2Btn">ابدأ المستوى الثاني ⬅</div>
-    </a>
-
-    <!-- B1 -->
-    <a href="b1.html" class="level-card b1">
-      <div class="lvl-head">
-        <span class="lvl-badge">LEVEL B1</span>
-        <span class="lvl-status">● متاح بالكامل</span>
-      </div>
-      <div class="lvl-title">المستوى الثالث: المتوسط وفهم الأفلام والبودكاست</div>
-      <div class="lvl-desc">40 درساً (8 وحدات) بالتعبيرات الاصطلاحية (Idioms) والنطق الأمريكي السريع: العمل، الذكاء الاصطناعي، السفر، والمناظرات.</div>
-      <div class="lvl-meta">
-        <span>إنجازك في B1</span>
-        <span id="b1Text">0 / 40 درس</span>
-      </div>
-      <div class="bar-bg"><div class="bar-fill bar-b1" id="b1Bar"></div></div>
-      <div class="cta-btn" id="b1Btn">ابدأ المستوى الثالث ⬅</div>
-    </a>
-
-    <!-- B2 -->
-    <a href="b2.html" class="level-card b2">
-      <div class="lvl-head">
-        <span class="lvl-badge">LEVEL B2</span>
-        <span class="lvl-status">● متاح بالكامل</span>
-      </div>
-      <div class="lvl-title">المستوى الرابع: فوق المتوسط والطلاقة التامة</div>
-      <div class="lvl-desc">40 درساً (8 وحدات) بسرعة البودكاست الأمريكية الحقيقية: القيادة، الاقتصاد، علم النفس، الإعلام، السخرية الأمريكية، والربط الصوتي المتقدم.</div>
-      <div class="lvl-meta">
-        <span>إنجازك في B2</span>
-        <span id="b2Text">0 / 40 درس</span>
-      </div>
-      <div class="bar-bg"><div class="bar-fill bar-b2" id="b2Bar"></div></div>
-      <div class="cta-btn" id="b2Btn">ابدأ المستوى الرابع ⬅</div>
-    </a>
   </div>
 
-  <div class="sec-title">⚡ منهجية الـ 5 خطوات داخل كل درس</div>
-  <div class="steps-grid">
-    <div class="step-card">
-      <div class="step-icon">🎧</div>
-      <div class="step-title">1. استماع أعمى</div>
-      <div class="step-text">تسمع الحوار بسرعة الأمريكان الطبيعية أولاً.</div>
-    </div>
-    <div class="step-card">
-      <div class="step-icon">🎯</div>
-      <div class="step-title">2. فخاخ النطق</div>
-      <div class="step-text">تفهم إزاي الأمريكان بيدمجوا الكلمات.</div>
-    </div>
-    <div class="step-card">
-      <div class="step-icon">📜</div>
-      <div class="step-title">3. النص والترجمة</div>
-      <div class="step-text">النص كامل مع إمكانية إخفاء العربي.</div>
-    </div>
-    <div class="step-card">
-      <div class="step-icon">🗣️</div>
-      <div class="step-title">4. الترديد</div>
-      <div class="step-text">وقفات صمت حقيقية عشان تتكلم بصوت عالي.</div>
-    </div>
-    <div class="step-card">
-      <div class="step-icon">📝</div>
-      <div class="step-title">5. الاختبار</div>
-      <div class="step-text">اختبار سريع يثبت فهمك للدرس 100%.</div>
-    </div>
-  </div>
-
-  <footer>
-    جميع الحقوق محفوظة © كورس الاستماع الأمريكي الاحترافي
-  </footer>
-
+  <script src="config.js"></script>
   <script>
-    const a1Done = JSON.parse(localStorage.getItem("a1_done_v2") || "[]").length;
-    const a2Done = JSON.parse(localStorage.getItem("a2_done_v1") || "[]").length;
-    const b1Done = JSON.parse(localStorage.getItem("b1_done_v1") || "[]").length;
-    const b2Done = JSON.parse(localStorage.getItem("b2_done_v1") || "[]").length;
-    const totalDone = a1Done + a2Done + b1Done + b2Done;
+    (function () {
+      const DEFAULT_CFG = window.PLATFORM_CONFIG || {};
+      let cfg = DEFAULT_CFG;
+      try {
+        const ov = JSON.parse(localStorage.getItem("alp_brand_override") || "null");
+        if (ov && typeof ov === "object") cfg = Object.assign({}, DEFAULT_CFG, ov);
+      } catch (e) {}
 
-    const a1Pct = Math.round((a1Done / 40) * 100);
-    const a2Pct = Math.round((a2Done / 40) * 100);
-    const b1Pct = Math.round((b1Done / 40) * 100);
-    const b2Pct = Math.round((b2Done / 40) * 100);
-    const totalPct = Math.round((totalDone / 160) * 100);
+      // تطبيق هوية المنصة (White-Label)
+      if (cfg.brandName) {
+        document.getElementById("brandAr").textContent = cfg.brandName;
+        document.getElementById("footerCopy").textContent = `جميع الحقوق محفوظة © ${cfg.brandName}`;
+        document.title = `${cfg.brandName} | ${cfg.brandEn || "American Listening Pro"}`;
+      }
+      if (cfg.brandEn) document.getElementById("brandEn").textContent = cfg.brandEn;
+      if (cfg.tagline) document.getElementById("heroSub").textContent = cfg.tagline + " — 160 درس استوديو مع مسجّل نطق، فخاخ النطق السريع، وشهادات إتمام.";
 
-    document.getElementById("a1Text").textContent = `${a1Done} / 40 درس (${a1Pct}%)`;
-    document.getElementById("a1Bar").style.width = a1Pct + "%";
-    if (a1Done > 0) document.getElementById("a1Btn").textContent = "متابعة المستوى الأول ⬅";
+      const waUrl = `https://wa.me/${cfg.whatsappNumber || "201000000000"}?text=${encodeURIComponent(cfg.supportMessage || "أهلاً، عايز أشترك في المنصة")}`;
+      document.getElementById("waDirectBtn").href = waUrl;
+      document.getElementById("waModalBtn").href = waUrl;
 
-    document.getElementById("a2Text").textContent = `${a2Done} / 40 درس (${a2Pct}%)`;
-    document.getElementById("a2Bar").style.width = a2Pct + "%";
-    if (a2Done > 0) document.getElementById("a2Btn").textContent = "متابعة المستوى الثاني ⬅";
+      // التحقق من VIP
+      function verifyCode(raw) {
+        const code = (raw || "").trim().toUpperCase();
+        if (!code) return false;
+        const list = (cfg.validCodes || []).map(c => c.trim().toUpperCase());
+        if (list.includes(code)) return true;
+        const m = code.match(/^PRO-([A-Z0-9]{4})-(\d{2})$/);
+        if (m) {
+          const body = m[1], check = parseInt(m[2], 10), salt = "ALP_2026_KING";
+          let sum = 0;
+          for (let i = 0; i < body.length; i++) sum += body.charCodeAt(i) * (i + 7);
+          for (let i = 0; i < salt.length; i++) sum += salt.charCodeAt(i) * (i + 3);
+          return (sum % 97) === check;
+        }
+        return false;
+      }
 
-    document.getElementById("b1Text").textContent = `${b1Done} / 40 درس (${b1Pct}%)`;
-    document.getElementById("b1Bar").style.width = b1Pct + "%";
-    if (b1Done > 0) document.getElementById("b1Btn").textContent = "متابعة المستوى الثالث ⬅";
+      function refreshVipUI() {
+        const unlocked = !cfg.enablePaywall || localStorage.getItem("alp_vip_unlocked") === "true";
+        const topBtn = document.getElementById("vipTopBtn");
+        const banner = document.getElementById("offerBanner");
+        if (unlocked) {
+          topBtn.textContent = "👑 حساب VIP مفعل";
+          banner.style.display = "none";
+          document.querySelectorAll("[data-lvl-tag]").forEach(el => { el.textContent = "● مفتوح بالكامل"; });
+        } else {
+          topBtn.textContent = "🔓 تفعيل VIP";
+          const freeN = cfg.freeLessonsPerLevel || 2;
+          document.querySelectorAll("[data-lvl-tag]").forEach(el => { el.textContent = `أول ${freeN} مجاناً`; });
+        }
+      }
+      refreshVipUI();
 
-    document.getElementById("b2Text").textContent = `${b2Done} / 40 درس (${b2Pct}%)`;
-    document.getElementById("b2Bar").style.width = b2Pct + "%";
-    if (b2Done > 0) document.getElementById("b2Btn").textContent = "متابعة المستوى الرابع ⬅";
+      // Modal VIP
+      const vipModal = document.getElementById("vipModal");
+      const openModal = () => {
+        if (localStorage.getItem("alp_vip_unlocked") === "true" && cfg.enablePaywall) return;
+        document.getElementById("vipErr").textContent = "";
+        document.getElementById("vipCodeInput").value = "";
+        vipModal.classList.add("open");
+      };
+      document.getElementById("vipTopBtn").onclick = openModal;
+      document.getElementById("openVipFooter").onclick = openModal;
+      document.getElementById("vipCloseBtn").onclick = () => vipModal.classList.remove("open");
+      document.getElementById("vipActivateBtn").onclick = () => {
+        if (verifyCode(document.getElementById("vipCodeInput").value)) {
+          localStorage.setItem("alp_vip_unlocked", "true");
+          vipModal.classList.remove("open");
+          refreshVipUI();
+        } else {
+          document.getElementById("vipErr").textContent = "الكود غير صحيح — تأكد منه أو اطلب كودك عبر واتساب.";
+        }
+      };
 
-    document.getElementById("totalText").textContent = `${totalDone} / 160 درس (${totalPct}%)`;
-    document.getElementById("totalBar").style.width = totalPct + "%";
+      // مشغّل العينة الصوتية الحية (A1 مقابل B2)
+      const sampleAudio = document.getElementById("sampleAudio");
+      const sampleBox = document.getElementById("sampleBox");
+      const samplePlayBtn = document.getElementById("samplePlayBtn");
+      const sampleTitle = document.getElementById("sampleTitle");
+      const sampleDesc = document.getElementById("sampleDesc");
+      const paths = cfg.audioPaths || { a1: "audio/a1/a1_", b2: "audio/b2/b2_" };
+
+      const samples = {
+        a1: {
+          src: `${paths.a1}01.mp3`,
+          title: "الدرس 1 — مستوى A1 (تأسيس ووضوح)",
+          desc: "مناسب للمبتدئين لتدريب الأذن على الإيقاع الأمريكي الأساسي"
+        },
+        b2: {
+          src: `${paths.b2}01.mp3`,
+          title: "الدرس 1 — مستوى B2 (سرعة البودكاست الحقيقية)",
+          desc: "نقاش أمريكي طبيعي سريع بمفردات وتعبيرات متقدمة"
+        }
+      };
+
+      let activeSample = "a1";
+      sampleAudio.src = samples.a1.src;
+
+      document.querySelectorAll(".s-tab").forEach(btn => {
+        btn.onclick = () => {
+          const key = btn.dataset.sample;
+          if (key === activeSample) return;
+          activeSample = key;
+          document.querySelectorAll(".s-tab").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          sampleAudio.pause();
+          sampleAudio.src = samples[key].src;
+          sampleTitle.textContent = samples[key].title;
+          sampleDesc.textContent = samples[key].desc;
+          sampleAudio.play().catch(() => {});
+        };
+      });
+
+      samplePlayBtn.onclick = () => {
+        if (sampleAudio.paused) sampleAudio.play().catch(() => {});
+        else sampleAudio.pause();
+      };
+      sampleAudio.addEventListener("play", () => { samplePlayBtn.textContent = "⏸"; sampleBox.classList.add("playing"); });
+      sampleAudio.addEventListener("pause", () => { samplePlayBtn.textContent = "▶"; sampleBox.classList.remove("playing"); });
+      sampleAudio.addEventListener("ended", () => { samplePlayBtn.textContent = "▶"; sampleBox.classList.remove("playing"); });
+
+      // إحصائيات التقدم والرتبة والـ XP
+      const streak = parseInt(localStorage.getItem("alp_streak") || "1", 10);
+      const xp = parseInt(localStorage.getItem("alp_xp") || "0", 10);
+      document.getElementById("streakPill").textContent = `🔥 ${streak}`;
+      document.getElementById("xpPill").textContent = `⚡ ${xp} XP`;
+
+      const a1Done = JSON.parse(localStorage.getItem("a1_done_v2") || "[]").length;
+      const a2Done = JSON.parse(localStorage.getItem("a2_done_v1") || "[]").length;
+      const b1Done = JSON.parse(localStorage.getItem("b1_done_v1") || "[]").length;
+      const b2Done = JSON.parse(localStorage.getItem("b2_done_v1") || "[]").length;
+      const totalDone = a1Done + a2Done + b1Done + b2Done;
+
+      const setLvl = (id, count) => {
+        const pct = Math.round((count / 40) * 100);
+        document.getElementById(id + "Text").textContent = `${count} / 40 درس (${pct}%)`;
+        document.getElementById(id + "Bar").style.width = pct + "%";
+        if (count > 0) document.getElementById(id + "Btn").textContent = "متابعة التعلّم ⬅";
+      };
+      setLvl("a1", a1Done);
+      setLvl("a2", a2Done);
+      setLvl("b1", b1Done);
+      setLvl("b2", b2Done);
+
+      const totalPct = Math.round((totalDone / 160) * 100);
+      document.getElementById("totalText").textContent = `${totalDone} / 160 درس مكتمل (${totalPct}%)`;
+      document.getElementById("totalBar").style.width = totalPct + "%";
+
+      let rank = "🏅 الرتبة: مستكشف جديد";
+      if (totalDone >= 120) rank = "👑 الرتبة: متحدث أمريكي طليق";
+      else if (totalDone >= 80) rank = "💎 الرتبة: مستمع محترف";
+      else if (totalDone >= 40) rank = "🚀 الرتبة: متدرب واثق";
+      else if (totalDone >= 10) rank = "🔥 الرتبة: متعلم نشط";
+      document.getElementById("rankBadge").textContent = rank;
+
+      // تسجيل Service Worker وزر تثبيت التطبيق PWA
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+
+      let deferredPrompt = null;
+      const installBtn = document.getElementById("installBtn");
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        installBtn.style.display = "inline-flex";
+      });
+      installBtn.onclick = async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installBtn.style.display = "none";
+      };
+    })();
   </script>
 </body>
 </html>
