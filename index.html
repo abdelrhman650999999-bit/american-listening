@@ -11,6 +11,7 @@
       --surface-2: #1e293b;
       --blue: #38bdf8;
       --purple: #a855f7;
+      --emerald: #10b981;
       --green: #22c55e;
       --amber: #f59e0b;
       --text: #f8fafc;
@@ -24,7 +25,8 @@
       background: var(--bg);
       background-image:
         radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 35%),
-        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.14), transparent 35%);
+        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.14), transparent 35%),
+        radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.1), transparent 40%);
       color: var(--text);
       min-height: 100vh;
       padding: 18px 16px 50px;
@@ -33,7 +35,6 @@
       line-height: 1.6;
     }
 
-    /* Hero Section */
     .hero {
       text-align: center;
       padding: 26px 16px 22px;
@@ -42,8 +43,6 @@
       border-radius: 22px;
       backdrop-filter: blur(12px);
       margin-bottom: 18px;
-      position: relative;
-      overflow: hidden;
     }
 
     .pill {
@@ -62,121 +61,48 @@
       font-size: 26px;
       font-weight: 800;
       margin-bottom: 8px;
-      background: linear-gradient(90deg, #fff, #38bdf8, #c084fc);
+      background: linear-gradient(90deg, #fff, #38bdf8, #c084fc, #34d399);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .hero p {
-      font-size: 14px;
-      color: var(--muted);
-      max-width: 520px;
-      margin: 0 auto 18px;
-    }
+    .hero p { font-size: 14px; color: var(--muted); max-width: 520px; margin: 0 auto 18px; }
 
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .stat-box {
-      background: rgba(7, 11, 20, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 6px;
-    }
-
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .stat-box { background: rgba(7, 11, 20, 0.65); border: 1px solid var(--border); border-radius: 14px; padding: 10px 6px; }
     .stat-num { font-size: 18px; font-weight: 800; color: #fff; }
     .stat-lbl { font-size: 11px; color: var(--muted); }
 
-    /* Overall Progress */
-    .overall-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 22px;
-    }
-
-    .overall-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      font-size: 14px;
-    }
-
+    .overall-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 22px; }
+    .overall-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 14px; }
     .overall-top strong { color: var(--green); }
 
-    .bar-bg {
-      background: #070b14;
-      height: 10px;
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 99px;
-      transition: width 0.5s ease;
-    }
-
-    .bar-total { background: linear-gradient(90deg, var(--blue), var(--purple), var(--green)); }
+    .bar-bg { background: #070b14; height: 10px; border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; border-radius: 99px; transition: width 0.5s ease; }
+    .bar-total { background: linear-gradient(90deg, var(--blue), var(--purple), var(--emerald)); }
     .bar-a1 { background: linear-gradient(90deg, #0284c7, var(--blue)); }
     .bar-a2 { background: linear-gradient(90deg, #7e22ce, var(--purple)); }
+    .bar-b1 { background: linear-gradient(90deg, #059669, var(--emerald)); }
 
-    /* Section Title */
-    .sec-title {
-      font-size: 16px;
-      font-weight: 800;
-      margin: 22px 0 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Level Cards */
-    .levels-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
+    .sec-title { font-size: 16px; font-weight: 800; margin: 22px 0 12px; display: flex; align-items: center; gap: 8px; }
+    .levels-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
 
     .level-card {
-      display: block;
-      text-decoration: none;
-      color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
+      display: block; text-decoration: none; color: var(--text);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px;
       transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-      position: relative;
     }
-
     .level-card.a1:hover { border-color: var(--blue); box-shadow: 0 8px 25px rgba(56, 189, 248, 0.12); transform: translateY(-2px); }
     .level-card.a2:hover { border-color: var(--purple); box-shadow: 0 8px 25px rgba(168, 85, 247, 0.12); transform: translateY(-2px); }
+    .level-card.b1:hover { border-color: var(--emerald); box-shadow: 0 8px 25px rgba(16, 185, 129, 0.12); transform: translateY(-2px); }
     .level-card.locked { opacity: 0.55; cursor: not-allowed; }
 
-    .lvl-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .lvl-badge {
-      font-size: 13px;
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: 99px;
-    }
-
+    .lvl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .lvl-badge { font-size: 13px; font-weight: 800; padding: 4px 12px; border-radius: 99px; }
     .a1 .lvl-badge { background: rgba(56, 189, 248, 0.15); color: var(--blue); }
     .a2 .lvl-badge { background: rgba(168, 85, 247, 0.15); color: var(--purple); }
+    .b1 .lvl-badge { background: rgba(16, 185, 129, 0.15); color: var(--emerald); }
     .locked .lvl-badge { background: rgba(148, 163, 184, 0.15); color: var(--muted); }
 
     .lvl-status { font-size: 12px; color: var(--green); font-weight: 600; }
@@ -184,57 +110,21 @@
 
     .lvl-title { font-size: 19px; font-weight: 800; margin-bottom: 4px; }
     .lvl-desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .lvl-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
 
-    .lvl-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .cta-btn {
-      display: inline-block;
-      margin-top: 14px;
-      width: 100%;
-      text-align: center;
-      padding: 11px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
+    .cta-btn { display: inline-block; margin-top: 14px; width: 100%; text-align: center; padding: 11px; border-radius: 12px; font-size: 14px; font-weight: 700; }
     .a1 .cta-btn { background: var(--blue); color: #082f49; }
     .a2 .cta-btn { background: var(--purple); color: #fff; }
+    .b1 .cta-btn { background: var(--emerald); color: #022c22; }
     .locked .cta-btn { background: var(--surface-2); color: var(--muted); }
 
-    /* 5-Step Method */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-    }
-
-    .step-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 12px;
-      text-align: center;
-    }
-
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+    .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 12px; text-align: center; }
     .step-icon { font-size: 22px; margin-bottom: 6px; }
     .step-title { font-size: 13px; font-weight: 700; margin-bottom: 4px; color: #fff; }
     .step-text { font-size: 11px; color: var(--muted); }
 
-    footer {
-      text-align: center;
-      margin-top: 32px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--muted);
-    }
+    footer { text-align: center; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -245,11 +135,11 @@
     <p>درّب أذنك على فهم الأمريكان بالسرعة الطبيعية من الصفر حتى الطلاقة عبر حوارات واقعية ومنهجية الـ 5 خطوات.</p>
     <div class="stats-row">
       <div class="stat-box">
-        <div class="stat-num">80</div>
+        <div class="stat-num">120</div>
         <div class="stat-lbl">درس استوديو</div>
       </div>
       <div class="stat-box">
-        <div class="stat-num">+6 ساعات</div>
+        <div class="stat-num">+10 ساعات</div>
         <div class="stat-lbl">صوتيات أمريكية</div>
       </div>
       <div class="stat-box">
@@ -262,7 +152,7 @@
   <section class="overall-card">
     <div class="overall-top">
       <span>📊 تقدمك الإجمالي في الكورس</span>
-      <strong id="totalText">0 / 80 درس (0%)</strong>
+      <strong id="totalText">0 / 120 درس (0%)</strong>
     </div>
     <div class="bar-bg">
       <div class="bar-fill bar-total" id="totalBar"></div>
@@ -305,13 +195,29 @@
     </a>
 
     <!-- B1 -->
-    <div class="level-card locked">
+    <a href="b1.html" class="level-card b1">
       <div class="lvl-head">
         <span class="lvl-badge">LEVEL B1</span>
-        <span class="lvl-status">🔒 قريباً</span>
+        <span class="lvl-status">● متاح بالكامل</span>
       </div>
       <div class="lvl-title">المستوى الثالث: المتوسط وفهم الأفلام والبودكاست</div>
-      <div class="lvl-desc">جاري تجهيز 40 درساً متقدماً للتعبيرات الاصطلاحية (Idioms) والنطق الأمريكي السريع بدون تبطيء.</div>
+      <div class="lvl-desc">40 درساً (8 وحدات) بالتعبيرات الاصطلاحية (Idioms) والنطق الأمريكي السريع: العمل، الذكاء الاصطناعي، السفر، والمناظرات.</div>
+      <div class="lvl-meta">
+        <span>إنجازك في B1</span>
+        <span id="b1Text">0 / 40 درس</span>
+      </div>
+      <div class="bar-bg"><div class="bar-fill bar-b1" id="b1Bar"></div></div>
+      <div class="cta-btn" id="b1Btn">ابدأ المستوى الثالث ⬅</div>
+    </a>
+
+    <!-- B2 -->
+    <div class="level-card locked">
+      <div class="lvl-head">
+        <span class="lvl-badge">LEVEL B2</span>
+        <span class="lvl-status">🔒 قريباً</span>
+      </div>
+      <div class="lvl-title">المستوى الرابع: فوق المتوسط والطلاقة التامة</div>
+      <div class="lvl-desc">قريباً — نقاشات متقدمة، بودكاست أمريكي سريع، وتفاصيل دقيقة في اللهجة الأمريكية.</div>
       <div class="cta-btn">قريباً — تحت التجهيز</div>
     </div>
   </div>
@@ -352,11 +258,13 @@
   <script>
     const a1Done = JSON.parse(localStorage.getItem("a1_done_v2") || "[]").length;
     const a2Done = JSON.parse(localStorage.getItem("a2_done_v1") || "[]").length;
-    const totalDone = a1Done + a2Done;
+    const b1Done = JSON.parse(localStorage.getItem("b1_done_v1") || "[]").length;
+    const totalDone = a1Done + a2Done + b1Done;
 
     const a1Pct = Math.round((a1Done / 40) * 100);
     const a2Pct = Math.round((a2Done / 40) * 100);
-    const totalPct = Math.round((totalDone / 80) * 100);
+    const b1Pct = Math.round((b1Done / 40) * 100);
+    const totalPct = Math.round((totalDone / 120) * 100);
 
     document.getElementById("a1Text").textContent = `${a1Done} / 40 درس (${a1Pct}%)`;
     document.getElementById("a1Bar").style.width = a1Pct + "%";
@@ -366,7 +274,11 @@
     document.getElementById("a2Bar").style.width = a2Pct + "%";
     if (a2Done > 0) document.getElementById("a2Btn").textContent = "متابعة المستوى الثاني ⬅";
 
-    document.getElementById("totalText").textContent = `${totalDone} / 80 درس (${totalPct}%)`;
+    document.getElementById("b1Text").textContent = `${b1Done} / 40 درس (${b1Pct}%)`;
+    document.getElementById("b1Bar").style.width = b1Pct + "%";
+    if (b1Done > 0) document.getElementById("b1Btn").textContent = "متابعة المستوى الثالث ⬅";
+
+    document.getElementById("totalText").textContent = `${totalDone} / 120 درس (${totalPct}%)`;
     document.getElementById("totalBar").style.width = totalPct + "%";
   </script>
 </body>
