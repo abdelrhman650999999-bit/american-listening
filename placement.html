@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050811" />
+  <title>اختبار تحديد المستوى الصوتي | American Listening Pro</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050811;
+      --surface: rgba(17, 24, 39, 0.82);
+      --surface-2: rgba(30, 41, 59, 0.78);
+      --blue: #38bdf8;
+      --purple: #a855f7;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --green: #22c55e;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', system-ui, sans-serif; }
+    body {
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(168, 85, 247, 0.14), transparent 40%);
+      color: var(--text);
+      min-height: 100vh;
+      max-width: 720px;
+      margin: auto;
+      padding-bottom: 50px;
+      line-height: 1.65;
+    }
+
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 16px; background: rgba(5, 8, 17, 0.88); backdrop-filter: blur(14px);
+      position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border);
+    }
+    .topbar h1 { font-size: 16px; font-weight: 800; }
+    .topbar h1 span { color: var(--blue); }
+    .nav-btn {
+      background: var(--surface-2); color: var(--text); text-decoration: none;
+      border: 1px solid var(--border); padding: 7px 13px; border-radius: 10px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+
+    .container { padding: 18px 16px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 22px 18px; backdrop-filter: blur(12px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
+    }
+
+    .center { text-align: center; }
+    .pill {
+      display: inline-block; background: rgba(56, 189, 248, 0.15); color: var(--blue);
+      border: 1px solid rgba(56, 189, 248, 0.35); padding: 4px 14px; border-radius: 99px;
+      font-size: 12px; font-weight: 800; margin-bottom: 12px;
+    }
+    .title { font-size: 24px; font-weight: 900; margin-bottom: 8px; }
+    .sub { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+
+    .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 22px; }
+    .info-item { background: rgba(5, 8, 17, 0.65); border: 1px solid var(--border); border-radius: 14px; padding: 12px 8px; }
+    .info-num { font-size: 17px; font-weight: 900; color: #fff; }
+    .info-lbl { font-size: 11px; color: var(--muted); }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; background: linear-gradient(90deg, var(--blue), #0284c7); color: #04101f;
+      border: none; padding: 13px 20px; border-radius: 14px; font-size: 15px; font-weight: 900;
+      cursor: pointer; text-decoration: none;
+    }
+    .btn-gold {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #451a03;
+    }
+    .btn-ghost {
+      display: inline-block; width: 100%; background: transparent; color: var(--muted);
+      border: 1px solid var(--border); padding: 10px; border-radius: 12px;
+      font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 10px; text-decoration: none; text-align: center;
+    }
+
+    /* شريط تقدم الاختبار */
+    .prog-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 8px; font-weight: 700; }
+    .lvl-chip { font-family: 'Plus Jakarta Sans', sans-serif; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 800; }
+    .bar-bg { background: #050811; height: 8px; border-radius: 99px; overflow: hidden; margin-bottom: 18px; }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--purple), var(--amber)); transition: 0.35s; }
+
+    /* مشغل صوت الاختبار */
+    .audio-box {
+      background: rgba(5, 8, 17, 0.72); border: 1px solid var(--border);
+      border-radius: 18px; padding: 16px; margin-bottom: 18px;
+    }
+    .audio-note { font-size: 12px; color: var(--blue); font-weight: 700; margin-bottom: 12px; text-align: center; }
+    .audio-ctrl { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px; }
+    .play-btn {
+      width: 54px; height: 54px; border-radius: 50%; border: none;
+      background: linear-gradient(135deg, var(--blue), #0284c7); color: #04101f;
+      font-size: 20px; font-weight: 900; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
+    }
+    .skip-btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .scrub-row { display: flex; align-items: center; gap: 10px; direction: ltr; }
+    .time-txt { font-family: 'Plus Jakarta Sans', monospace; font-size: 12px; color: var(--muted); min-width: 36px; }
+    input[type="range"] { flex: 1; accent-color: var(--blue); cursor: pointer; }
+
+    .q-text { font-size: 16px; font-weight: 800; margin-bottom: 14px; color: #fff; }
+    .opt-btn {
+      display: block; width: 100%; text-align: right;
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 13px 15px; border-radius: 12px; margin-bottom: 9px;
+      font-size: 14px; font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .opt-btn:hover { border-color: var(--blue); background: rgba(56, 189, 248, 0.1); }
+    .opt-btn.skip-opt { color: var(--muted); background: rgba(15, 23, 42, 0.5); border-style: dashed; font-size: 13px; }
+
+    /* نتيجة الاختبار */
+    .res-badge {
+      display: inline-block; font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 32px; font-weight: 900; padding: 10px 28px; border-radius: 18px;
+      margin: 10px 0 12px; border: 2px solid;
+    }
+    .breakdown { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 18px 0 22px; text-align: right; }
+    .bd-item { background: rgba(5, 8, 17, 0.65); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .bd-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; margin-bottom: 6px; }
+    .bd-bar { height: 6px; background: #1e293b; border-radius: 99px; overflow: hidden; }
+    .bd-fill { height: 100%; border-radius: 99px; }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>اختبار تحديد <span>المستوى الصوتي</span></h1>
+    <a href="index.html" class="nav-btn">⬅ الرئيسية</a>
+  </header>
+
+  <main class="container">
+    <!-- شاشة البداية -->
+    <section id="introView" class="card center">
+      <span class="pill">🎯 تشخيص ذكي لمهارة الاستماع الأمريكي</span>
+      <h2 class="title">اعرف مستواك الحقيقي في 3 دقائق</h2>
+      <p class="sub">هتسمع 8 مقاطع استوديو حقيقية متدرجة الصعوبة من <strong>A1</strong> لحد سرعة البودكاست في <strong>B2</strong>، وبعدها المنصة هتحدد لك أفضل نقطة بداية.</p>
+
+      <div class="info-grid">
+        <div class="info-item"><div class="info-num">8</div><div class="info-lbl">مقاطع صوتية</div></div>
+        <div class="info-item"><div class="info-num">A1 – B2</div><div class="info-lbl">تدرج دقيق</div></div>
+        <div class="info-item"><div class="info-num">فوري</div><div class="info-lbl">تحليل وتوصية</div></div>
+      </div>
+
+      <button class="btn-primary" id="startBtn">🎧 ابدأ الاختبار الآن</button>
+      <div id="lastResultNote" style="margin-top:14px;font-size:12px;color:var(--muted);"></div>
+    </section>
+
+    <!-- شاشة الأسئلة -->
+    <section id="quizView" class="card hidden">
+      <div class="prog-row">
+        <span id="qCounter">سؤال 1 من 8</span>
+        <span class="lvl-chip" id="lvlChip">LEVEL A1</span>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" id="qProgBar"></div></div>
+
+      <div class="audio-box">
+        <div class="audio-note">🎧 اسمع الجزء الأول من المقطع (أول 40 ثانية — الحوار الطبيعي) ثم اختر الإجابة</div>
+        <audio id="testAudio" preload="metadata"></audio>
+        <div class="audio-ctrl">
+          <button class="skip-btn" id="skipBack">⏪ 5ث</button>
+          <button class="play-btn" id="playBtn">▶</button>
+          <button class="skip-btn" id="skipFwd">5ث ⏩</button>
+        </div>
+        <div class="scrub-row">
+          <span class="time-txt" id="curT">0:00</span>
+          <input type="range" id="scrub" min="0" max="100" value="0" step="0.1" />
+          <span class="time-txt" id="durT">0:00</span>
+        </div>
+      </div>
+
+      <div class="q-text" id="qText"></div>
+      <div id="optsBox"></div>
+    </section>
+
+    <!-- شاشة النتيجة -->
+    <section id="resultView" class="card center hidden">
+      <span class="pill">✅ نتيجة تشخيص الاستماع</span>
+      <h2 class="title">المستوى الأنسب لك للبدء هو:</h2>
+      <div class="res-badge" id="resBadge">B1</div>
+      <p class="sub" id="resDesc" style="margin-bottom:10px;"></p>
+
+      <div class="breakdown" id="breakdownBox"></div>
+
+      <a href="a1.html" id="goLevelBtn" class="btn-primary btn-gold">🚀 ابدأ التدريب في مستواك الآن</a>
+      <button class="btn-ghost" id="retryBtn">🔄 إعادة الاختبار مرة أخرى</button>
+    </section>
+  </main>
+
+  <script>
+    window.A1_DATA = [];
+    window.A2_DATA = [];
+    window.B1_DATA = [];
+    window.B2_DATA = [];
+  </script>
+  <script src="config.js"></script>
+  <script src="a1_p1.js"></script>
+  <script src="a2_p1.js"></script>
+  <script src="b1_p1.js"></script>
+  <script src="b2_p1.js"></script>
+  <script>
+    (function () {
+      const cfg = window.PLATFORM_CONFIG || {};
+      const paths = cfg.audioPaths || {
+        a1: "audio/a1/a1_",
+        a2: "audio/a1/a2/a2_",
+        b1: "audio/b1/b1_",
+        b2: "audio/b2/b2_"
+      };
+
+      const LEVEL_META = {
+        a1: {
+          code: "A1", name: "المستوى الأول (التأسيس)", color: "#38bdf8", url: "a1.html",
+          desc: "أذنك محتاجة تأسيس منظم على الإيقاع الأمريكي الأساسي والجمل اليومية الواضحة قبل الانتقال للسرعات العالية."
+        },
+        a2: {
+          code: "A2", name: "المستوى الثاني (ما قبل المتوسط)", color: "#a855f7", url: "a2.html",
+          desc: "عندك أساسيات جيدة! تبدأ من A2 عشان تتقن الحوارات الواقعية الأطول وحل المشاكل والسرعة شبه الطبيعية."
+        },
+        b1: {
+          code: "B1", name: "المستوى الثالث (المتوسط)", color: "#10b981", url: "b1.html",
+          desc: "أداؤك ممتاز في المستويات التأسيسية! مستواك الحقيقي B1 عشان تتقن التعبيرات الاصطلاحية (Idioms) وفهم الأفلام والبودكاست."
+        },
+        b2: {
+          code: "B2", name: "المستوى الرابع (فوق المتوسط — الطلاقة)", color: "#f59e0b", url: "b2.html",
+          desc: "ما شاء الله! أذنك جاهزة للتحدي الأقوى: نقاشات عميقة بسرعة البودكاست الأمريكية الحقيقية والسخرية والربط الصوتي المتقدم."
+        }
+      };
+
+      function pad(n) { return String(n).padStart(2, "0"); }
+      function fmt(s) {
+        if (!isFinite(s) || s < 0) return "0:00";
+        return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+      }
+
+      // تجميع 8 أسئلة حقيقية (سؤالين من كل مستوى) مباشرة من ملفات البيانات لضمان تطابق 100% مع الصوت
+      function buildQuestions() {
+        const sources = [
+          { key: "a1", data: window.A1_DATA },
+          { key: "a2", data: window.A2_DATA },
+          { key: "b1", data: window.B1_DATA },
+          { key: "b2", data: window.B2_DATA }
+        ];
+        const qs = [];
+        sources.forEach(src => {
+          const valid = (src.data || []).filter(l => l && l.quiz && l.quiz.length > 0).slice(0, 2);
+          valid.forEach(lesson => {
+            const qObj = lesson.quiz[0];
+            qs.push({
+              level: src.key,
+              audio: `${paths[src.key]}${pad(lesson.n)}.mp3`,
+              q: qObj.q,
+              o: qObj.o,
+              a: qObj.a
+            });
+          });
+        });
+        return qs;
+      }
+
+      const questions = buildQuestions();
+      let idx = 0;
+      const stats = {
+        a1: { c: 0, t: 0 },
+        a2: { c: 0, t: 0 },
+        b1: { c: 0, t: 0 },
+        b2: { c: 0, t: 0 }
+      };
+
+      const introView = document.getElementById("introView");
+      const quizView = document.getElementById("quizView");
+      const resultView = document.getElementById("resultView");
+      const audio = document.getElementById("testAudio");
+      const playBtn = document.getElementById("playBtn");
+      const scrub = document.getElementById("scrub");
+      const curT = document.getElementById("curT");
+      const durT = document.getElementById("durT");
+
+      // عرض آخر نتيجة محفوظة إن وجدت
+      const saved = localStorage.getItem("alp_placement_result");
+      if (saved && LEVEL_META[saved]) {
+        document.getElementById("lastResultNote").innerHTML =
+          `آخر نتيجة لك: <strong>${LEVEL_META[saved].code} — ${LEVEL_META[saved].name}</strong>`;
+      }
+
+      playBtn.onclick = () => {
+        if (audio.paused) audio.play().catch(() => {});
+        else audio.pause();
+      };
+      audio.addEventListener("play", () => { playBtn.textContent = "⏸"; });
+      audio.addEventListener("pause", () => { playBtn.textContent = "▶"; });
+      audio.addEventListener("ended", () => { playBtn.textContent = "▶"; });
+      audio.addEventListener("loadedmetadata", () => {
+        scrub.max = audio.duration || 100;
+        durT.textContent = fmt(audio.duration);
+      });
+      audio.addEventListener("timeupdate", () => {
+        scrub.value = audio.currentTime;
+        curT.textContent = fmt(audio.currentTime);
+      });
+      scrub.addEventListener("input", () => { audio.currentTime = parseFloat(scrub.value); });
+      document.getElementById("skipBack").onclick = () => { audio.currentTime = Math.max(0, audio.currentTime - 5); };
+      document.getElementById("skipFwd").onclick = () => { audio.currentTime = Math.min(audio.duration || 999, audio.currentTime + 5); };
+
+      function renderQuestion() {
+        const item = questions[idx];
+        const meta = LEVEL_META[item.level];
+
+        document.getElementById("qCounter").textContent = `سؤال ${idx + 1} من ${questions.length}`;
+        const chip = document.getElementById("lvlChip");
+        chip.textContent = `LEVEL ${meta.code}`;
+        chip.style.background = `${meta.color}22`;
+        chip.style.color = meta.color;
+        document.getElementById("qProgBar").style.width = `${Math.round((idx / questions.length) * 100)}%`;
+
+        audio.pause();
+        audio.src = item.audio;
+        scrub.value = 0;
+        curT.textContent = "0:00";
+        durT.textContent = "0:00";
+        playBtn.textContent = "▶";
+
+        document.getElementById("qText").textContent = item.q;
+        const optsBox = document.getElementById("optsBox");
+        optsBox.innerHTML = "";
+
+        item.o.forEach((opt, oi) => {
+          const b = document.createElement("button");
+          b.className = "opt-btn";
+          b.textContent = opt;
+          b.onclick = () => answer(oi === item.a);
+          optsBox.appendChild(b);
+        });
+
+        const skipBtn = document.createElement("button");
+        skipBtn.className = "opt-btn skip-opt";
+        skipBtn.textContent = "🤷‍♂️ لم أفهم المقطع — انتقل للسؤال التالي";
+        skipBtn.onclick = () => answer(false);
+        optsBox.appendChild(skipBtn);
+      }
+
+      function answer(isCorrect) {
+        const lvl = questions[idx].level;
+        stats[lvl].t++;
+        if (isCorrect) stats[lvl].c++;
+        idx++;
+        if (idx < questions.length) {
+          renderQuestion();
+        } else {
+          showResults();
+        }
+      }
+
+      function showResults() {
+        audio.pause();
+        quizView.classList.add("hidden");
+        resultView.classList.remove("hidden");
+
+        // تحديد المستوى بناءً على الإتقان التدرجي
+        const pct = (k) => stats[k].t ? (stats[k].c / stats[k].t) : 0;
+        let rec = "a1";
+        if (pct("a1") >= 0.5) {
+          rec = "a2";
+          if (pct("a2") >= 0.5) {
+            rec = "b1";
+            if (pct("b1") >= 1 && pct("b2") >= 0.5) {
+              rec = "b2";
+            }
+          }
+        }
+
+        localStorage.setItem("alp_placement_result", rec);
+        const meta = LEVEL_META[rec];
+        const badge = document.getElementById("resBadge");
+        badge.textContent = `LEVEL ${meta.code}`;
+        badge.style.color = meta.color;
+        badge.style.borderColor = meta.color;
+        badge.style.background = `${meta.color}1a`;
+
+        document.getElementById("resDesc").textContent = `${meta.name} — ${meta.desc}`;
+        const goBtn = document.getElementById("goLevelBtn");
+        goBtn.href = meta.url;
+        goBtn.textContent = `🚀 ابدأ الآن في ${meta.name}`;
+
+        const bd = document.getElementById("breakdownBox");
+        bd.innerHTML = ["a1", "a2", "b1", "b2"].map(k => {
+          const m = LEVEL_META[k];
+          const p = Math.round(pct(k) * 100);
+          return `
+            <div class="bd-item">
+              <div class="bd-top">
+                <span style="color:${m.color}">${m.code}</span>
+                <span>${stats[k].c} / ${stats[k].t} (${p}%)</span>
+              </div>
+              <div class="bd-bar"><div class="bd-fill" style="width:${p}%;background:${m.color}"></div></div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("startBtn").onclick = () => {
+        if (!questions.length) {
+          alert("تأكد من رفع ملفات الدروس (a1_p1.js إلى b2_p1.js) في نفس المجلد.");
+          return;
+        }
+        idx = 0;
+        ["a1", "a2", "b1", "b2"].forEach(k => { stats[k] = { c: 0, t: 0 }; });
+        introView.classList.add("hidden");
+        resultView.classList.add("hidden");
+        quizView.classList.remove("hidden");
+        renderQuestion();
+      };
+
+      document.getElementById("retryBtn").onclick = () => {
+        document.getElementById("startBtn").click();
+      };
+    })();
+  </script>
+</body>
+</html>
