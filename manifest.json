@@ -1,0 +1,21 @@
+{
+  "name": "American Listening Pro | أكاديمية الاستماع الأمريكي",
+  "short_name": "Listening Pro",
+  "description": "أكاديمية الاستماع الأمريكي الاحترافية من A1 حتى طلاقة B2 — 160 درس استوديو تفاعلي.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050811",
+  "theme_color": "#050811",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
