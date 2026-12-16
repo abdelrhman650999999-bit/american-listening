@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050811" />
+  <title>مركز الشهادات الرسمية | American Listening Pro</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050811;
+      --surface: rgba(17, 24, 39, 0.84);
+      --surface-2: rgba(30, 41, 59, 0.78);
+      --gold: #f59e0b;
+      --gold-2: #fbbf24;
+      --blue: #38bdf8;
+      --green: #22c55e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', system-ui, sans-serif; }
+    body {
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(245, 158, 11, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(56, 189, 248, 0.12), transparent 40%);
+      color: var(--text);
+      min-height: 100vh;
+      max-width: 820px;
+      margin: auto;
+      padding-bottom: 50px;
+      line-height: 1.6;
+    }
+
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 16px; background: rgba(5, 8, 17, 0.88); backdrop-filter: blur(14px);
+      position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border);
+    }
+    .topbar h1 { font-size: 16px; font-weight: 800; }
+    .topbar h1 span { color: var(--gold-2); }
+    .nav-btn {
+      background: var(--surface-2); color: var(--text); text-decoration: none;
+      border: 1px solid var(--border); padding: 7px 13px; border-radius: 10px;
+      font-size: 13px; font-weight: 700;
+    }
+
+    .container { padding: 18px 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 18px; margin-bottom: 16px;
+      backdrop-filter: blur(10px);
+    }
+
+    .lvl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 9px; margin-bottom: 16px; }
+    .lvl-btn {
+      background: rgba(5, 8, 17, 0.65); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 10px; color: var(--text); cursor: pointer;
+      text-align: center; transition: 0.2s;
+    }
+    .lvl-btn.active { border-color: var(--gold-2); background: rgba(245, 158, 11, 0.14); }
+    .lvl-btn .c-code { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 800; color: var(--gold-2); }
+    .lvl-btn .c-stat { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .lvl-btn.unlocked .c-stat { color: #4ade80; font-weight: 700; }
+
+    .form-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .name-input {
+      flex: 1; min-width: 210px; background: #050811; border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 14px; color: #fff; font-size: 15px; font-weight: 700;
+    }
+    .name-input:focus { outline: none; border-color: var(--gold-2); }
+
+    .btn-gold {
+      background: linear-gradient(90deg, var(--gold), var(--gold-2)); color: #451a03;
+      border: none; padding: 12px 20px; border-radius: 12px; font-size: 14px; font-weight: 900;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    }
+    .btn-sec {
+      background: var(--surface-2); color: #fff; border: 1px solid var(--border);
+      padding: 12px 18px; border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+    .btn-gold:disabled, .btn-sec:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .lock-msg {
+      background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fde68a; border-radius: 14px; padding: 12px 14px; font-size: 13px; margin-bottom: 14px;
+      display: none;
+    }
+    .lock-msg.show { display: block; }
+
+    .preview-wrap {
+      position: relative; border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(245, 158, 11, 0.4); background: #070b14;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    canvas#certCanvas { width: 100%; height: auto; display: block; }
+    .blur-lock { filter: blur(6px) brightness(0.65); }
+
+    .lock-overlay {
+      position: absolute; inset: 0; display: none; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; padding: 20px;
+      background: rgba(5, 8, 17, 0.45);
+    }
+    .lock-overlay.show { display: flex; }
+
+    .actions-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .actions-row button { flex: 1; min-width: 160px; }
+
+    @media print {
+      body { background: #fff; max-width: none; padding: 0; }
+      .topbar, .no-print { display: none !important; }
+      .container, .card { padding: 0; margin: 0; border: none; background: transparent; box-shadow: none; }
+      .preview-wrap { border: none; box-shadow: none; }
+      canvas#certCanvas { width: 100% !important; max-height: 100vh; object-fit: contain; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>🏆 مركز <span>الشهادات الرسمية</span></h1>
+    <a href="index.html" class="nav-btn">⬅ الرئيسية</a>
+  </header>
+
+  <main class="container">
+    <section class="card no-print">
+      <div style="font-size:14px;font-weight:800;margin-bottom:10px;">1. اختر الشهادة المطلوبة:</div>
+      <div class="lvl-grid" id="lvlGrid"></div>
+
+      <div class="lock-msg" id="lockMsg"></div>
+
+      <div style="font-size:14px;font-weight:800;margin-bottom:8px;">2. اكتب اسمك بالكامل (بالعربي أو الإنجليزي):</div>
+      <div class="form-row">
+        <input type="text" id="studentName" class="name-input" placeholder="مثال: Ahmed Mohamed أو أحمد محمد" maxlength="42" />
+        <button class="btn-gold" id="updateBtn">✨ تحديث الشهادة</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="preview-wrap">
+        <canvas id="certCanvas" width="1600" height="1130"></canvas>
+        <div class="lock-overlay" id="lockOverlay">
+          <div style="font-size:40px;margin-bottom:6px;">🔒</div>
+          <div style="font-size:17px;font-weight:900;color:#fbbf24;margin-bottom:4px;" id="overlayTitle">الشهادة مقفولة حالياً</div>
+          <div style="font-size:13px;color:#e2e8f0;max-width:360px;" id="overlaySub">أتمم الـ 40 درس في هذا المستوى لفتح التحميل الرسمي باسمك.</div>
+        </div>
+      </div>
+
+      <div class="actions-row no-print">
+        <button class="btn-gold" id="downloadBtn">⬇️ تحميل الشهادة بجودة عالية (PNG)</button>
+        <button class="btn-sec" id="printBtn">🖨️ طباعة / حفظ PDF</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const DEFAULT_CFG = window.PLATFORM_CONFIG || {};
+      let cfg = DEFAULT_CFG;
+      try {
+        const ov = JSON.parse(localStorage.getItem("alp_brand_override") || "null");
+        if (ov && typeof ov === "object") cfg = Object.assign({}, DEFAULT_CFG, ov);
+      } catch (e) {}
+
+      const adminDemo = localStorage.getItem("alp_admin_demo") === "true";
+
+      const getDone = (key) => {
+        try { return JSON.parse(localStorage.getItem(key) || "[]").length; }
+        catch (e) { return 0; }
+      };
+
+      const counts = {
+        a1: getDone("a1_done_v2"),
+        a2: getDone("a2_done_v1"),
+        b1: getDone("b1_done_v1"),
+        b2: getDone("b2_done_v1")
+      };
+      const totalAll = counts.a1 + counts.a2 + counts.b1 + counts.b2;
+
+      const CERTS = [
+        { key: "a1", code: "LEVEL A1", ar: "التأسيس والاستماع اليومي", en: "American Listening Foundation (CEFR A1)", done: counts.a1, req: 40, color: "#38bdf8" },
+        { key: "a2", code: "LEVEL A2", ar: "ما قبل المتوسط والقصص", en: "Elementary American Listening (CEFR A2)", done: counts.a2, req: 40, color: "#a855f7" },
+        { key: "b1", code: "LEVEL B1", ar: "المتوسط وفهم الأفلام والبودكاست", en: "Intermediate American Listening (CEFR B1)", done: counts.b1, req: 40, color: "#10b981" },
+        { key: "b2", code: "LEVEL B2", ar: "فوق المتوسط والطلاقة الكاملة", en: "Upper-Intermediate American Fluency (CEFR B2)", done: counts.b2, req: 40, color: "#f59e0b" },
+        { key: "all", code: "MASTER A1–B2", ar: "الدبلومة الشاملة (160 درساً)", en: "Complete American Listening Mastery (A1–B2)", done: totalAll, req: 160, color: "#fbbf24" }
+      ];
+
+      const params = new URLSearchParams(location.search);
+      let activeKey = CERTS.some(c => c.key === params.get("level")) ? params.get("level") : "a1";
+
+      const nameInput = document.getElementById("studentName");
+      nameInput.value = localStorage.getItem("alp_student_name") || "";
+
+      function getSerial(key, name) {
+        const seed = `${key}-${(name || "STUDENT").toUpperCase()}-2026`;
+        let h = 2166136261;
+        for (let i = 0; i < seed.length; i++) {
+          h ^= seed.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        const num = String(Math.abs(h) % 900000 + 100000);
+        return `ALP-${key.toUpperCase()}-2026-${num}`;
+      }
+
+      function renderGrid() {
+        const grid = document.getElementById("lvlGrid");
+        grid.innerHTML = CERTS.map(c => {
+          const unlocked = adminDemo || c.done >= c.req;
+          return `
+            <button class="lvl-btn ${c.key === activeKey ? "active" : ""} ${unlocked ? "unlocked" : ""}" data-k="${c.key}">
+              <div class="c-code">${c.code}</div>
+              <div class="c-stat">${unlocked ? "✓ جاهزة للاستخراج" : `🔒 ${c.done}/${c.req} درس`}</div>
+            </button>
+          `;
+        }).join("");
+
+        grid.querySelectorAll(".lvl-btn").forEach(btn => {
+          btn.onclick = () => {
+            activeKey = btn.dataset.k;
+            renderGrid();
+            drawCertificate();
+          };
+        });
+      }
+
+      function drawCertificate() {
+        const cert = CERTS.find(c => c.key === activeKey) || CERTS[0];
+        const unlocked = adminDemo || cert.done >= cert.req;
+        const student = (nameInput.value || "").trim() || "Student Full Name";
+        if (nameInput.value.trim()) localStorage.setItem("alp_student_name", nameInput.value.trim());
+
+        const canvas = document.getElementById("certCanvas");
+        const ctx = canvas.getContext("2d");
+        const W = canvas.width, H = canvas.height;
+
+        // الخلفية الملكية الكحلية
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, "#070c18");
+        bg.addColorStop(0.5, "#0f172a");
+        bg.addColorStop(1, "#050811");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // إضاءة ذهبية خفيفة في الخلفية
+        const glow = ctx.createRadialGradient(W / 2, H / 2, 50, W / 2, H / 2, 720);
+        glow.addColorStop(0, "rgba(245, 158, 11, 0.13)");
+        glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, H);
+
+        // الإطار الذهبي المزدوج الفاخر
+        const goldGrad = ctx.createLinearGradient(0, 0, W, H);
+        goldGrad.addColorStop(0, "#b45309");
+        goldGrad.addColorStop(0.3, "#fbbf24");
+        goldGrad.addColorStop(0.5, "#fef3c7");
+        goldGrad.addColorStop(0.75, "#f59e0b");
+        goldGrad.addColorStop(1, "#92400e");
+
+        ctx.strokeStyle = goldGrad;
+        ctx.lineWidth = 10;
+        ctx.strokeRect(44, 44, W - 88, H - 88);
+
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(66, 66, W - 132, H - 132);
+
+        // زوايا زخرفية ذهبية
+        const corners = [[66, 66, 1, 1], [W - 66, 66, -1, 1], [66, H - 66, 1, -1], [W - 66, H - 66, -1, -1]];
+        ctx.strokeStyle = "#fbbf24";
+        ctx.lineWidth = 5;
+        corners.forEach(([x, y, dx, dy]) => {
+          ctx.beginPath();
+          ctx.moveTo(x, y + dy * 48);
+          ctx.lineTo(x, y);
+          ctx.lineTo(x + dx * 48, y);
+          ctx.stroke();
+        });
+
+        ctx.textAlign = "center";
+
+        // اسم الأكاديمية
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = "800 30px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText((cfg.brandEn || "AMERICAN LISTENING PRO").toUpperCase(), W / 2, 155);
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "700 28px 'Cairo', sans-serif";
+        ctx.fillText(cfg.brandName || "أكاديمية الاستماع الأمريكي الاحترافي", W / 2, 205);
+
+        // خط فاصل
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.45)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - 220, 240);
+        ctx.lineTo(W / 2 + 220, 240);
+        ctx.stroke();
+
+        // عنوان الشهادة
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 64px 'Playfair Display', Georgia, serif";
+        ctx.fillText("CERTIFICATE OF ACHIEVEMENT", W / 2, 330);
+
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "600 26px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText("THIS OFFICIAL CERTIFICATE IS PROUDLY PRESENTED TO", W / 2, 395);
+
+        // اسم الطالب
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = "900 72px 'Cairo', 'Playfair Display', sans-serif";
+        ctx.fillText(student, W / 2, 505);
+
+        // خط تحت الاسم
+        ctx.strokeStyle = goldGrad;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - 360, 535);
+        ctx.lineTo(W / 2 + 360, 535);
+        ctx.stroke();
+
+        // وصف الإنجاز
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = "600 26px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText("For successfully completing all studio listening, shadowing, and comprehension assessments in:", W / 2, 600);
+
+        // شارة المستوى
+        ctx.fillStyle = cert.color;
+        ctx.font = "800 42px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText(cert.en, W / 2, 675);
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "700 30px 'Cairo', sans-serif";
+        ctx.fillText(`${cert.code} — ${cert.ar} (${cert.req} درس استوديو كامل)`, W / 2, 735);
+
+        // الختم الذهبي في المنتصف بالأسفل
+        const cx = W / 2, cy = 910;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 78, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(245, 158, 11, 0.14)";
+        ctx.fill();
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = goldGrad;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, 62, 0, Math.PI * 2);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#fbbf24";
+        ctx.stroke();
+
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = "900 24px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText("VERIFIED", cx, cy - 6);
+        ctx.font = "800 22px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillStyle = "#fff";
+        ctx.fillText(cert.code, cx, cy + 28);
+
+        // التوقيع والتاريخ والرقم التسلسلي
+        const dateStr = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+        const serial = getSerial(cert.key, student);
+
+        // يسار: التاريخ والرقم التسلسلي
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 24px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText(dateStr, 150, 910);
+        ctx.strokeStyle = "rgba(148,163,184,0.4)";
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(150, 928); ctx.lineTo(460, 928); ctx.stroke();
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "600 19px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText("DATE OF COMPLETION", 150, 958);
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = "700 19px 'Plus Jakarta Sans', monospace";
+        ctx.fillText(`ID: ${serial}`, 150, 995);
+
+        // يمين: اعتماد الأكاديمية
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "italic 700 32px 'Playfair Display', Georgia, serif";
+        ctx.fillText("Academy Director", W - 150, 910);
+        ctx.strokeStyle = "rgba(148,163,184,0.4)";
+        ctx.beginPath(); ctx.moveTo(W - 460, 928); ctx.lineTo(W - 150, 928); ctx.stroke();
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "600 19px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText("AUTHORIZED SIGNATURE", W - 150, 958);
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "700 18px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText("AMERICAN LISTENING PRO", W - 150, 995);
+
+        // تحديث حالة القفل
+        const lockMsg = document.getElementById("lockMsg");
+        const lockOverlay = document.getElementById("lockOverlay");
+        const dlBtn = document.getElementById("downloadBtn");
+        const prBtn = document.getElementById("printBtn");
+
+        if (unlocked) {
+          canvas.classList.remove("blur-lock");
+          lockOverlay.classList.remove("show");
+          lockMsg.classList.remove("show");
+          dlBtn.disabled = false;
+          prBtn.disabled = false;
+        } else {
+          canvas.classList.add("blur-lock");
+          lockOverlay.classList.add("show");
+          document.getElementById("overlaySub").textContent = `أنجزت حالياً ${cert.done} من ${cert.req} درس. أتمم باقي الدروس لفتح التحميل الرسمي لشهادة ${cert.code}.`;
+          lockMsg.classList.add("show");
+          lockMsg.innerHTML = `📌 متبقي لك <strong>${cert.req - cert.done} درس</strong> لفتح شهادة <strong>${cert.code}</strong> رسمياً. (ولمعاينتها أثناء العرض على مشترين، فعّل «وضع العرض» من لوحة المدير).`;
+          dlBtn.disabled = true;
+          prBtn.disabled = true;
+        }
+      }
+
+      document.getElementById("updateBtn").onclick = drawCertificate;
+      nameInput.addEventListener("input", drawCertificate);
+
+      document.getElementById("downloadBtn").onclick = () => {
+        const canvas = document.getElementById("certCanvas");
+        const link = document.createElement("a");
+        link.download = `Certificate_${activeKey.toUpperCase()}_${Date.now()}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      };
+
+      document.getElementById("printBtn").onclick = () => window.print();
+
+      // انتظار تحميل الخطوط قبل الرسم الأول
+      renderGrid();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(drawCertificate);
+      } else {
+        drawCertificate();
+      }
+    })();
+  </script>
+</body>
+</html>
