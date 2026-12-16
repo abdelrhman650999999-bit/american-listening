@@ -364,7 +364,7 @@
       <div class="bar-bg"><div class="bar-fill bar-total" id="totalBar"></div></div>
     </section>
 
-    <!-- اختبار تحديد المستوى والشهادات -->
+    <!-- اختبار تحديد المستوى والشهادات وبنك التعبيرات -->
     <section class="tools-grid">
       <a href="placement.html" class="tool-card">
         <div class="tool-ico">🎧</div>
@@ -378,6 +378,13 @@
         <div>
           <div class="tool-title">مركز الشهادات الرسمية</div>
           <div class="tool-sub">استخرج شهادة إتمام باسمك ورقم تسلسلي عند إنهاء أي مستوى</div>
+        </div>
+      </a>
+      <a href="vault.html" class="tool-card" style="grid-column: 1 / -1; border-color: rgba(168, 85, 247, 0.35);">
+        <div class="tool-ico" style="background: rgba(168, 85, 247, 0.15); border-color: rgba(168, 85, 247, 0.4);">📚</div>
+        <div>
+          <div class="tool-title">بنك الـ 320+ تعبير (Flashcards) • البحث الشامل • نقل التقدم</div>
+          <div class="tool-sub">راجع كل فخاخ النطق والـ Idioms بالصوت، ابحث في الـ 160 درس، وانقل تقدمك بين الأجهزة بكود واحد</div>
         </div>
       </a>
     </section>
@@ -507,7 +514,6 @@
         if (ov && typeof ov === "object") cfg = Object.assign({}, DEFAULT_CFG, ov);
       } catch (e) {}
 
-      // تطبيق هوية المنصة (White-Label)
       if (cfg.brandName) {
         document.getElementById("brandAr").textContent = cfg.brandName;
         document.getElementById("footerCopy").textContent = `جميع الحقوق محفوظة © ${cfg.brandName}`;
@@ -520,7 +526,6 @@
       document.getElementById("waDirectBtn").href = waUrl;
       document.getElementById("waModalBtn").href = waUrl;
 
-      // التحقق من VIP
       function verifyCode(raw) {
         const code = (raw || "").trim().toUpperCase();
         if (!code) return false;
@@ -553,7 +558,6 @@
       }
       refreshVipUI();
 
-      // Modal VIP
       const vipModal = document.getElementById("vipModal");
       const openModal = () => {
         if (localStorage.getItem("alp_vip_unlocked") === "true" && cfg.enablePaywall) return;
@@ -574,7 +578,6 @@
         }
       };
 
-      // مشغّل العينة الصوتية الحية (A1 مقابل B2)
       const sampleAudio = document.getElementById("sampleAudio");
       const sampleBox = document.getElementById("sampleBox");
       const samplePlayBtn = document.getElementById("samplePlayBtn");
@@ -621,7 +624,6 @@
       sampleAudio.addEventListener("pause", () => { samplePlayBtn.textContent = "▶"; sampleBox.classList.remove("playing"); });
       sampleAudio.addEventListener("ended", () => { samplePlayBtn.textContent = "▶"; sampleBox.classList.remove("playing"); });
 
-      // إحصائيات التقدم والرتبة والـ XP
       const streak = parseInt(localStorage.getItem("alp_streak") || "1", 10);
       const xp = parseInt(localStorage.getItem("alp_xp") || "0", 10);
       document.getElementById("streakPill").textContent = `🔥 ${streak}`;
@@ -655,7 +657,6 @@
       else if (totalDone >= 10) rank = "🔥 الرتبة: متعلم نشط";
       document.getElementById("rankBadge").textContent = rank;
 
-      // تسجيل Service Worker وزر تثبيت التطبيق PWA
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       }
