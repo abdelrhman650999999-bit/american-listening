@@ -3,28 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>المستوى الرابع B2</title>
+  <title>فحص B2</title>
   <link rel="stylesheet" href="studio.css" />
 </head>
 <body>
-  <script>window.B2_DATA = [];</script>
-  <script src="b2_p1.js"></script>
-  <script src="b2_p2.js"></script>
-  <script src="b2_p3.js"></script>
-  <script src="b2_p4.js"></script>
-  <script src="config.js"></script>
-  <script src="studio.js"></script>
+  <div id="debugBox" style="padding:20px;font-size:14px;direction:ltr;text-align:left;color:#fbbf24;">جاري الفحص...</div>
+
   <script>
-    initStudioLevel("b2", window.B2_DATA, [
-      "الوحدة 1: القيادة والاستراتيجية والمسار المهني",
-      "الوحدة 2: علم النفس واتخاذ القرار",
-      "الوحدة 3: الاقتصاد والاستثمار والاستهلاك",
-      "الوحدة 4: التكنولوجيا وأخلاقيات العصر الرقمي",
-      "الوحدة 5: المجتمع والحياة المعاصرة",
-      "الوحدة 6: علم الصحة وجودة الحياة",
-      "الوحدة 7: الإعلام وفن الحوار والفكاهة",
-      "الوحدة 8: الفلسفة وإتقان الطلاقة الأمريكية"
-    ]);
+    window.B2_DATA = [];
+    const logs = [];
+    window.onerror = function (msg, url, line) {
+      logs.push("❌ ERROR: " + msg + " | File: " + url + " | Line: " + line);
+    };
+  </script>
+  <script src="config.js" onload="logs.push('✅ config.js loaded')" onerror="logs.push('❌ config.js FAILED')"></script>
+  <script src="b2_p1.js" onload="logs.push('✅ b2_p1.js loaded')" onerror="logs.push('❌ b2_p1.js FAILED')"></script>
+  <script src="b2_p2.js" onload="logs.push('✅ b2_p2.js loaded')" onerror="logs.push('❌ b2_p2.js FAILED')"></script>
+  <script src="b2_p3.js" onload="logs.push('✅ b2_p3.js loaded')" onerror="logs.push('❌ b2_p3.js FAILED')"></script>
+  <script src="b2_p4.js" onload="logs.push('✅ b2_p4.js loaded')" onerror="logs.push('❌ b2_p4.js FAILED')"></script>
+  <script src="studio.js" onload="logs.push('✅ studio.js loaded')" onerror="logs.push('❌ studio.js FAILED')"></script>
+
+  <script>
+    setTimeout(() => {
+      const box = document.getElementById("debugBox");
+      logs.push("📦 B2_DATA count: " + (window.B2_DATA ? window.B2_DATA.length : "undefined"));
+      logs.push("⚙️ initStudioLevel type: " + typeof window.initStudioLevel);
+      if (box) box.innerHTML = logs.join("<br><br>");
+
+      if (typeof window.initStudioLevel === "function" && window.B2_DATA && window.B2_DATA.length > 0) {
+        initStudioLevel("b2", window.B2_DATA, [
+          "الوحدة 1: القيادة والاستراتيجية والمسار المهني",
+          "الوحدة 2: علم النفس واتخاذ القرار",
+          "الوحدة 3: الاقتصاد والاستثمار والاستهلاك",
+          "الوحدة 4: التكنولوجيا وأخلاقيات العصر الرقمي",
+          "الوحدة 5: المجتمع والحياة المعاصرة",
+          "الوحدة 6: علم الصحة وجودة الحياة",
+          "الوحدة 7: الإعلام وفن الحوار والفكاهة",
+          "الوحدة 8: الفلسفة وإتقان الطلاقة الأمريكية"
+        ]);
+      }
+    }, 600);
   </script>
 </body>
 </html>
