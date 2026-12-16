@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050811" />
+  <title>بنك التعبيرات والبحث والمزامنة | American Listening Pro</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050811;
+      --surface: rgba(17, 24, 39, 0.84);
+      --surface-2: rgba(30, 41, 59, 0.78);
+      --blue: #38bdf8;
+      --purple: #a855f7;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --green: #22c55e;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.17);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 38%),
+        radial-gradient(circle at 88% 85%, rgba(168, 85, 247, 0.14), transparent 38%);
+      color: var(--text);
+      min-height: 100vh;
+      max-width: 780px;
+      margin: auto;
+      padding-bottom: 60px;
+      line-height: 1.65;
+    }
+
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 16px; background: rgba(5, 8, 17, 0.88); backdrop-filter: blur(14px);
+      position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--border);
+    }
+    .topbar h1 { font-size: 16px; font-weight: 900; }
+    .topbar h1 span { color: var(--blue); }
+    .nav-btn {
+      background: var(--surface-2); color: var(--text); text-decoration: none;
+      border: 1px solid var(--border); padding: 7px 13px; border-radius: 10px;
+      font-size: 13px; font-weight: 700;
+    }
+
+    .container { padding: 16px; }
+
+    /* التبويبات الرئيسية */
+    .main-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+    .m-tab {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      padding: 11px 8px; border-radius: 14px; font-size: 13px; font-weight: 800;
+      cursor: pointer; transition: 0.2s; text-align: center;
+    }
+    .m-tab.active {
+      background: linear-gradient(135deg, var(--blue), #0284c7);
+      color: #04101f; border-color: var(--blue);
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.25);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 18px; margin-bottom: 14px;
+      backdrop-filter: blur(10px);
+    }
+
+    /* فلاتر المستويات */
+    .filter-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; scrollbar-width: none; }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .f-pill {
+      background: rgba(5, 8, 17, 0.7); color: var(--muted); border: 1px solid var(--border);
+      padding: 6px 13px; border-radius: 99px; font-size: 12px; font-weight: 800;
+      cursor: pointer; white-space: nowrap; transition: 0.2s;
+    }
+    .f-pill.active { background: rgba(56, 189, 248, 0.18); border-color: var(--blue); color: var(--blue); }
+    .f-pill.star-pill.active { background: rgba(245, 158, 11, 0.18); border-color: var(--amber); color: #fbbf24; }
+
+    /* بطاقة الفلاش كارد التفاعلية */
+    .fc-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 10px; }
+    .fc-stage {
+      perspective: 1000px;
+      margin-bottom: 14px;
+    }
+    .flashcard {
+      position: relative;
+      min-height: 250px;
+      border-radius: 22px;
+      background: linear-gradient(155deg, rgba(30, 41, 59, 0.92), rgba(9, 13, 24, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s, border-color 0.25s;
+      user-select: none;
+    }
+    .flashcard.flipped {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: linear-gradient(155deg, rgba(35, 29, 18, 0.92), rgba(11, 16, 29, 0.98));
+    }
+    .fc-badge {
+      position: absolute; top: 14px; right: 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 99px;
+      background: rgba(56, 189, 248, 0.16); color: var(--blue);
+    }
+    .fc-star {
+      position: absolute; top: 12px; left: 12px;
+      background: rgba(5, 8, 17, 0.65); border: 1px solid var(--border);
+      color: var(--muted); padding: 5px 10px; border-radius: 10px;
+      font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .fc-star.saved { color: #fbbf24; border-color: #fbbf24; background: rgba(245, 158, 11, 0.16); }
+
+    .fc-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      direction: ltr; font-size: clamp(22px, 5vw, 28px); font-weight: 800; color: #fff;
+      margin: 18px 0 14px; line-height: 1.35;
+    }
+    .fc-speak-btn {
+      background: rgba(56, 189, 248, 0.16); color: var(--blue);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 8px 16px; border-radius: 99px; font-size: 13px; font-weight: 800;
+      cursor: pointer; margin-bottom: 12px;
+    }
+    .fc-tip-hint { font-size: 12px; color: var(--muted); }
+
+    .fc-back { display: none; width: 100%; }
+    .flashcard.flipped .fc-front { display: none; }
+    .flashcard.flipped .fc-back { display: block; animation: fadeIn 0.2s ease; }
+    .fc-ar { font-size: 17px; font-weight: 700; color: #fde68a; margin: 14px 0 12px; line-height: 1.7; }
+    .fc-src { font-size: 12px; color: var(--muted); background: rgba(5, 8, 17, 0.55); padding: 6px 12px; border-radius: 10px; display: inline-block; }
+
+    .fc-controls { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
+    .btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 11px 14px; border-radius: 12px; font-size: 13px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none;
+    }
+    .btn:hover { border-color: var(--blue); }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--blue), #0284c7); color: #04101f; border: none;
+    }
+    .btn-gold {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #451a03; border: none;
+    }
+    .btn-wa {
+      background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.45); color: #4ade80;
+    }
+
+    .mode-switch {
+      display: flex; justify-content: space-between; align-items: center; margin-top: 12px;
+      padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted);
+    }
+
+    .list-item {
+      background: rgba(5, 8, 17, 0.6); border: 1px solid var(--border); border-radius: 13px;
+      padding: 12px; margin-bottom: 8px;
+    }
+    .list-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .list-en { font-family: 'Plus Jakarta Sans', sans-serif; direction: ltr; font-size: 15px; font-weight: 800; color: #fbbf24; }
+    .list-ar { font-size: 13px; color: #e2e8f0; }
+
+    /* البحث الشامل */
+    .search-input {
+      width: 100%; background: #050811; border: 1px solid var(--border);
+      border-radius: 14px; padding: 13px 16px; color: #fff; font-size: 15px; font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .search-input:focus { outline: none; border-color: var(--blue); }
+
+    .res-card {
+      background: rgba(5, 8, 17, 0.62); border: 1px solid var(--border); border-radius: 15px;
+      padding: 14px; margin-bottom: 9px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      text-decoration: none; color: var(--text); transition: 0.2s;
+    }
+    .res-card:hover { border-color: var(--blue); transform: translateY(-1px); }
+    .res-lvl {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 800;
+      padding: 3px 9px; border-radius: 99px; display: inline-block; margin-bottom: 4px;
+    }
+    .res-ar { font-size: 15px; font-weight: 800; }
+    .res-en { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; color: var(--muted); direction: ltr; text-align: right; }
+    .res-match { font-size: 12px; color: #fbbf24; margin-top: 4px; }
+
+    /* مزامنة ونقل التقدم */
+    .sync-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .s-box { background: #050811; border: 1px solid var(--border); border-radius: 13px; padding: 11px 6px; text-align: center; }
+    .s-num { font-size: 17px; font-weight: 900; color: #fff; }
+    .s-lbl { font-size: 11px; color: var(--muted); }
+
+    textarea.sync-box {
+      width: 100%; min-height: 92px; background: #050811; color: #38bdf8;
+      border: 1px solid var(--border); border-radius: 12px; padding: 11px;
+      font-family: monospace; font-size: 12px; direction: ltr; resize: vertical;
+      margin-bottom: 10px; word-break: break-all;
+    }
+    textarea.sync-box:focus { outline: none; border-color: var(--amber); }
+
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-row > * { flex: 1; min-width: 140px; }
+
+    .empty-state { text-align: center; padding: 30px 14px; color: var(--muted); font-size: 13px; }
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      background: #22c55e; color: #052e16; padding: 10px 20px; border-radius: 99px;
+      font-size: 13px; font-weight: 900; display: none; z-index: 100;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>📚 بنك التعبيرات <span>والأدوات الذكية</span></h1>
+    <a href="index.html" class="nav-btn">⬅ الرئيسية</a>
+  </header>
+
+  <main class="container">
+    <div class="main-tabs">
+      <button class="m-tab active" data-p="0">🃏 بطاقات المراجعة</button>
+      <button class="m-tab" data-p="1">🔍 البحث في 160 درس</button>
+      <button class="m-tab" data-p="2">☁️ نقل التقدم</button>
+    </div>
+
+    <!-- 1. بنك التعبيرات والـ Flashcards -->
+    <section class="panel active" id="p0">
+      <div class="card">
+        <div class="filter-row" id="fcFilters">
+          <button class="f-pill active" data-f="all">الكل (<span id="cntAll">0</span>)</button>
+          <button class="f-pill star-pill" data-f="saved">⭐ محفوظاتي (<span id="cntSaved">0</span>)</button>
+          <button class="f-pill" data-f="A1">A1</button>
+          <button class="f-pill" data-f="A2">A2</button>
+          <button class="f-pill" data-f="B1">B1</button>
+          <button class="f-pill" data-f="B2">B2</button>
+        </div>
+
+        <div id="fcDeckArea">
+          <div class="fc-meta">
+            <span id="fcCounter">بطاقة 0 من 0</span>
+            <span>اضغط على البطاقة لقلبها ↺</span>
+          </div>
+
+          <div class="fc-stage">
+            <div class="flashcard" id="flashcard">
+              <span class="fc-badge" id="fcBadge">A1</span>
+              <button class="fc-star" id="fcStarBtn">☆ حفظ</button>
+
+              <div class="fc-front">
+                <div class="fc-en" id="fcEn">...</div>
+                <button class="fc-speak-btn" id="fcSpeakBtn">🔊 اسمع النطق الأمريكي</button>
+                <div class="fc-tip-hint">اضغط في أي مكان لعرض المعنى والشرح بالعربي</div>
+              </div>
+
+              <div class="fc-back">
+                <div class="fc-en" id="fcEnBack" style="font-size:18px;color:#94a3b8;margin-bottom:6px;"></div>
+                <div class="fc-ar" id="fcAr">...</div>
+                <div class="fc-src" id="fcSrc">...</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc-controls">
+            <button class="btn" id="fcPrev">➡ السابق</button>
+            <button class="btn btn-gold" id="fcShuffle" title="خلط عشوائي">🔀 خلط</button>
+            <button class="btn btn-primary" id="fcNext">التالي ⬅</button>
+          </div>
+        </div>
+
+        <div id="fcEmpty" class="empty-state" style="display:none;">
+          لا توجد تعبيرات في هذا القسم بعد — اضغط زر <strong>☆ حفظ</strong> بجانب أي تعبير داخل الدروس لتجميع مفضلاتك هنا!
+        </div>
+
+        <div class="mode-switch">
+          <span>تقدر تتصفح التعبيرات كبطاقات أو كقائمة كاملة</span>
+          <button class="f-pill" id="toggleListBtn">📋 عرض كقائمة</button>
+        </div>
+      </div>
+
+      <div id="fcListBox" style="display:none;"></div>
+    </section>
+
+    <!-- 2. البحث الشامل في الـ 160 درس -->
+    <section class="panel" id="p1">
+      <div class="card">
+        <input type="search" id="globalSearch" class="search-input" placeholder="ابحث بالعربي أو الإنجليزي (مثال: مطار، راتب، airport، idiom...)" />
+        <div class="filter-row" id="srchFilters">
+          <button class="f-pill active" data-sl="all">كل المستويات (160)</button>
+          <button class="f-pill" data-sl="a1">A1</button>
+          <button class="f-pill" data-sl="a2">A2</button>
+          <button class="f-pill" data-sl="b1">B1</button>
+          <button class="f-pill" data-sl="b2">B2</button>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;font-weight:700;" id="srchCount"></div>
+        <div id="srchResults"></div>
+      </div>
+    </section>
+
+    <!-- 3. حفظ ونقل التقدم بين الأجهزة -->
+    <section class="panel" id="p2">
+      <div class="card">
+        <h2 style="font-size:17px;font-weight:900;color:var(--blue);margin-bottom:6px;">☁️ حفظ نسخة احتياطية من تقدمك</h2>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">لو هتغير موبايلك أو تفتح المنصة من جهاز تاني، انسخ كود المزامنة ده واحفظه عندك عشان ترجع كل دروسك المكتملة ونقاطك واشتراك الـ VIP في ثانية.</p>
+
+        <div class="sync-stats">
+          <div class="s-box"><div class="s-num" id="stLessons">0/160</div><div class="s-lbl">دروس مكتملة</div></div>
+          <div class="s-box"><div class="s-num" id="stXp">0 XP</div><div class="s-lbl">نقاط الخبرة</div></div>
+          <div class="s-box"><div class="s-num" id="stVip">مجاني</div><div class="s-lbl">حالة الحساب</div></div>
+        </div>
+
+        <textarea id="exportCode" class="sync-box" readonly></textarea>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="copySyncBtn">📋 نسخ كود المزامنة</button>
+          <a href="#" target="_blank" class="btn btn-wa" id="waSyncBtn">💬 احفظه على واتساب</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:17px;font-weight:900;color:#fbbf24;margin-bottom:6px;">📲 استعادة التقدم على هذا الجهاز</h2>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">الصق كود المزامنة اللي حفظته من جهازك القديم واضغط استعادة:</p>
+        <textarea id="importCode" class="sync-box" placeholder="الصق الكود هنا (يبدأ بـ ALP-SYNC-...)" style="color:#fbbf24;"></textarea>
+        <div id="importMsg" style="font-size:12px;font-weight:800;min-height:20px;margin-bottom:8px;"></div>
+        <button class="btn btn-gold" id="restoreSyncBtn" style="width:100%;">⚡ استعادة كل الدروس والاشتراك الآن</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">تم!</div>
+
+  <script>
+    window.A1_DATA = [];
+    window.A2_DATA = [];
+    window.B1_DATA = [];
+    window.B2_DATA = [];
+  </script>
+  <script src="config.js"></script>
+  <script src="a1_p1.js"></script><script src="a1_p2.js"></script><script src="a1_p3.js"></script><script src="a1_p4.js"></script>
+  <script src="a2_p1.js"></script><script src="a2_p2.js"></script><script src="a2_p3.js"></script><script src="a2_p4.js"></script>
+  <script src="b1_p1.js"></script><script src="b1_p2.js"></script><script src="b1_p3.js"></script><script src="b1_p4.js"></script>
+  <script src="b2_p1.js"></script><script src="b2_p2.js"></script><script src="b2_p3.js"></script><script src="b2_p4.js"></script>
+
+  <script>
+    (function () {
+      const COLORS = { A1: "#38bdf8", A2: "#a855f7", B1: "#10b981", B2: "#f59e0b" };
+      const URLS = { a1: "a1.html", a2: "a2.html", b1: "b1.html", b2: "b2.html" };
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.style.display = "block";
+        clearTimeout(t._t);
+        t._t = setTimeout(() => { t.style.display = "none"; }, 2200);
+      }
+
+      function speakUS(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "en-US";
+          u.rate = 0.92;
+          const voices = window.speechSynthesis.getVoices();
+          const us = voices.find(v => v.lang === "en-US" && /Google|Samantha|Aria|Jenny|Guy/i.test(v.name)) ||
+                     voices.find(v => v.lang && v.lang.startsWith("en-US"));
+          if (us) u.voice = us;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      // التبويبات الرئيسية
+      document.querySelectorAll(".m-tab").forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll(".m-tab").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("p" + btn.dataset.p).classList.add("active");
+          if (btn.dataset.p === "2") refreshSyncPanel();
+        };
+      });
+
+      // تجميع الدروس والتعبيرات من الـ 4 مستويات
+      const allLessons = [];
+      const allCards = [];
+
+      [
+        { key: "a1", code: "A1", data: window.A1_DATA },
+        { key: "a2", code: "A2", data: window.A2_DATA },
+        { key: "b1", code: "B1", data: window.B1_DATA },
+        { key: "b2", code: "B2", data: window.B2_DATA }
+      ].forEach(lvl => {
+        const sorted = (lvl.data || []).slice().sort((a, b) => a.n - b.n);
+        sorted.forEach(l => {
+          allLessons.push({ levelKey: lvl.key, code: lvl.code, ...l });
+          (l.traps || []).forEach(tr => {
+            allCards.push({
+              en: tr.p,
+              ar: tr.t,
+              code: lvl.code,
+              src: `مستوى ${lvl.code} • الدرس ${l.n}: ${l.ar}`
+            });
+          });
+        });
+      });
+
+      // المفضلة
+      function getSaved() {
+        try { return JSON.parse(localStorage.getItem("alp_saved_phrases") || "[]"); }
+        catch (e) { return []; }
+      }
+      function isSaved(en) {
+        return getSaved().some(x => (x.en || "").toLowerCase() === (en || "").toLowerCase());
+      }
+      function toggleSave(card) {
+        let list = getSaved();
+        const exists = list.some(x => (x.en || "").toLowerCase() === (card.en || "").toLowerCase());
+        if (exists) {
+          list = list.filter(x => (x.en || "").toLowerCase() !== (card.en || "").toLowerCase());
+        } else {
+          list.unshift({ en: card.en, tip: card.ar, level: card.code, savedAt: Date.now() });
+        }
+        localStorage.setItem("alp_saved_phrases", JSON.stringify(list));
+        updateCounters();
+        return !exists;
+      }
+
+      // ===== القسم 1: Flashcards =====
+      let activeFilter = "all";
+      let deck = [];
+      let fcIdx = 0;
+      let listMode = false;
+
+      function updateCounters() {
+        document.getElementById("cntAll").textContent = allCards.length;
+        document.getElementById("cntSaved").textContent = getSaved().length;
+      }
+
+      function buildDeck() {
+        if (activeFilter === "saved") {
+          deck = getSaved().map(x => ({
+            en: x.en,
+            ar: x.tip || "تعبير محفوظ من الدروس",
+            code: x.level || "VIP",
+            src: "⭐ من قائمة محفوظاتك الخاصة"
+          }));
+        } else if (activeFilter === "all") {
+          deck = allCards.slice();
+        } else {
+          deck = allCards.filter(c => c.code === activeFilter);
+        }
+        fcIdx = 0;
+        renderCard();
+        if (listMode) renderListView();
+      }
+
+      function renderCard() {
+        const deckArea = document.getElementById("fcDeckArea");
+        const emptyEl = document.getElementById("fcEmpty");
+        const fc = document.getElementById("flashcard");
+
+        if (!deck.length) {
+          deckArea.style.display = "none";
+          emptyEl.style.display = "block";
+          return;
+        }
+        deckArea.style.display = listMode ? "none" : "block";
+        emptyEl.style.display = "none";
+
+        const c = deck[fcIdx];
+        fc.classList.remove("flipped");
+        document.getElementById("fcCounter").textContent = `بطاقة ${fcIdx + 1} من ${deck.length}`;
+        const badge = document.getElementById("fcBadge");
+        badge.textContent = c.code;
+        badge.style.color = COLORS[c.code] || "#fbbf24";
+        badge.style.background = `${COLORS[c.code] || "#f59e0b"}22`;
+
+        document.getElementById("fcEn").textContent = c.en;
+        document.getElementById("fcEnBack").textContent = c.en;
+        document.getElementById("fcAr").textContent = c.ar;
+        document.getElementById("fcSrc").textContent = c.src;
+
+        const starBtn = document.getElementById("fcStarBtn");
+        const saved = isSaved(c.en);
+        starBtn.classList.toggle("saved", saved);
+        starBtn.textContent = saved ? "★ محفوظ" : "☆ حفظ";
+      }
+
+      function renderListView() {
+        const box = document.getElementById("fcListBox");
+        if (!listMode || !deck.length) { box.style.display = "none"; return; }
+        box.style.display = "block";
+        box.innerHTML = deck.map((c, i) => `
+          <div class="list-item">
+            <div class="list-top">
+              <span class="list-en">${esc(c.en)}</span>
+              <div style="display:flex;gap:5px;align-items:center;">
+                <span style="font-size:11px;font-weight:800;color:${COLORS[c.code] || "#fbbf24"};">${esc(c.code)}</span>
+                <button class="f-pill spk-li" data-i="${i}" style="padding:3px 9px;">🔊</button>
+              </div>
+            </div>
+            <div class="list-ar">${esc(c.ar)}</div>
+          </div>
+        `).join("");
+        box.querySelectorAll(".spk-li").forEach(b => {
+          b.onclick = () => speakUS(deck[parseInt(b.dataset.i, 10)].en);
+        });
+      }
+
+      document.getElementById("flashcard").onclick = () => {
+        document.getElementById("flashcard").classList.toggle("flipped");
+      };
+      document.getElementById("fcSpeakBtn").onclick = (e) => {
+        e.stopPropagation();
+        if (deck[fcIdx]) speakUS(deck[fcIdx].en);
+      };
+      document.getElementById("fcStarBtn").onclick = (e) => {
+        e.stopPropagation();
+        if (!deck[fcIdx]) return;
+        const now = toggleSave(deck[fcIdx]);
+        showToast(now ? "⭐ تم الحفظ في مفضلاتك" : "تمت الإزالة من المفضلة");
+        if (activeFilter === "saved") buildDeck();
+        else renderCard();
+      };
+      document.getElementById("fcNext").onclick = () => {
+        if (!deck.length) return;
+        fcIdx = (fcIdx + 1) % deck.length;
+        renderCard();
+      };
+      document.getElementById("fcPrev").onclick = () => {
+        if (!deck.length) return;
+        fcIdx = (fcIdx - 1 + deck.length) % deck.length;
+        renderCard();
+      };
+      document.getElementById("fcShuffle").onclick = () => {
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [deck[i], deck[j]] = [deck[j], deck[i]];
+        }
+        fcIdx = 0;
+        renderCard();
+        if (listMode) renderListView();
+        showToast("🔀 تم خلط البطاقات عشوائياً!");
+      };
+      document.getElementById("toggleListBtn").onclick = (e) => {
+        listMode = !listMode;
+        e.target.textContent = listMode ? "🃏 عرض كبطاقات" : "📋 عرض كقائمة";
+        renderCard();
+        renderListView();
+      };
+
+      document.querySelectorAll("#fcFilters .f-pill").forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll("#fcFilters .f-pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeFilter = btn.dataset.f;
+          buildDeck();
+        };
+      });
+
+      // ===== القسم 2: البحث الشامل =====
+      let srchLevel = "all";
+      const searchInput = document.getElementById("globalSearch");
+
+      function runSearch() {
+        const q = (searchInput.value || "").trim().toLowerCase();
+        const filtered = allLessons.filter(l => {
+          if (srchLevel !== "all" && l.levelKey !== srchLevel) return false;
+          if (!q) return true;
+          if ((l.ar || "").toLowerCase().includes(q)) return true;
+          if ((l.en || "").toLowerCase().includes(q)) return true;
+          if ((l.traps || []).some(t => (t.p || "").toLowerCase().includes(q) || (t.t || "").toLowerCase().includes(q))) return true;
+          if ((l.shadow || []).some(s => (s || "").toLowerCase().includes(q))) return true;
+          return false;
+        });
+
+        document.getElementById("srchCount").textContent = q
+          ? `تم العثور على ${filtered.length} درس مطابق لـ "${searchInput.value.trim()}"`
+          : `إجمالي الدروس المتاحة للبحث: ${filtered.length} درس`;
+
+        const box = document.getElementById("srchResults");
+        if (!filtered.length) {
+          box.innerHTML = `<div class="empty-state">لا توجد نتائج مطابقة — جرّب كلمة أخرى مثل "عمل"، "سفر"، أو تعبير بالإنجليزية.</div>`;
+          return;
+        }
+
+        box.innerHTML = filtered.slice(0, 40).map(l => {
+          const col = COLORS[l.code] || "#38bdf8";
+          const matchedTrap = q && (l.traps || []).find(t => (t.p || "").toLowerCase().includes(q) || (t.t || "").toLowerCase().includes(q));
+          return `
+            <a href="${URLS[l.levelKey]}" class="res-card">
+              <div style="flex:1;min-width:0;">
+                <span class="res-lvl" style="background:${col}22;color:${col};">${l.code} • الدرس ${l.n}</span>
+                <div class="res-ar">${esc(l.ar)}</div>
+                <div class="res-en">${esc(l.en)}</div>
+                ${matchedTrap ? `<div class="res-match">🎯 ${esc(matchedTrap.p)} — ${esc(matchedTrap.t)}</div>` : ""}
+              </div>
+              <span style="font-size:18px;color:var(--muted);">‹</span>
+            </a>
+          `;
+        }).join("");
+      }
+
+      searchInput.addEventListener("input", runSearch);
+      document.querySelectorAll("#srchFilters .f-pill").forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll("#srchFilters .f-pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          srchLevel = btn.dataset.sl;
+          runSearch();
+        };
+      });
+
+      // ===== القسم 3: مزامنة ونقل التقدم بين الأجهزة =====
+      const SYNC_KEYS = [
+        "a1_done_v2", "a2_done_v1", "b1_done_v1", "b2_done_v1",
+        "alp_xp", "alp_streak", "alp_last_day", "alp_vip_unlocked",
+        "alp_student_name", "alp_placement_result", "alp_saved_phrases"
+      ];
+
+      function encodeSync(obj) {
+        const bytes = new TextEncoder().encode(JSON.stringify(obj));
+        let bin = "";
+        bytes.forEach(b => { bin += String.fromCharCode(b); });
+        return "ALP-SYNC-" + btoa(bin);
+      }
+
+      function decodeSync(str) {
+        const clean = (str || "").trim();
+        if (!clean.startsWith("ALP-SYNC-")) throw new Error("bad_prefix");
+        const bin = atob(clean.slice(9));
+        const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+        const obj = JSON.parse(new TextDecoder().decode(bytes));
+        if (!obj || typeof obj !== "object" || obj.v !== 1 || !obj.d) throw new Error("bad_data");
+        return obj;
+      }
+
+      function refreshSyncPanel() {
+        const d = {};
+        SYNC_KEYS.forEach(k => {
+          const val = localStorage.getItem(k);
+          if (val !== null) d[k] = val;
+        });
+
+        const getLen = k => { try { return JSON.parse(d[k] || "[]").length; } catch (e) { return 0; } };
+        const total = getLen("a1_done_v2") + getLen("a2_done_v1") + getLen("b1_done_v1") + getLen("b2_done_v1");
+        const xp = parseInt(d.alp_xp || "0", 10);
+        const vip = d.alp_vip_unlocked === "true";
+
+        document.getElementById("stLessons").textContent = `${total}/160`;
+        document.getElementById("stXp").textContent = `${xp} XP`;
+        document.getElementById("stVip").textContent = vip ? "👑 VIP" : "مجاني";
+
+        const code = encodeSync({ v: 1, ts: Date.now(), d });
+        document.getElementById("exportCode").value = code;
+
+        const waMsg = `☁️ كود النسخة الاحتياطية لمنصة الاستماع الأمريكي:\n\n${code}\n\n(احتفظ بهذه الرسالة لاستعادة تقدمك على أي جهاز آخر)`;
+        document.getElementById("waSyncBtn").href = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
+      }
+
+      document.getElementById("copySyncBtn").onclick = () => {
+        const val = document.getElementById("exportCode").value;
+        navigator.clipboard.writeText(val).then(() => showToast("📋 تم نسخ كود المزامنة بنجاح!"));
+      };
+
+      document.getElementById("restoreSyncBtn").onclick = () => {
+        const raw = document.getElementById("importCode").value;
+        const msg = document.getElementById("importMsg");
+        try {
+          const parsed = decodeSync(raw);
+          SYNC_KEYS.forEach(k => {
+            if (parsed.d[k] !== undefined) localStorage.setItem(k, parsed.d[k]);
+          });
+          msg.style.color = "#4ade80";
+          msg.textContent = "✅ تمت استعادة تقدمك بالكامل بنجاح! (الدروس المكتملة + الـ XP + المفضلة + حالة VIP)";
+          updateCounters();
+          refreshSyncPanel();
+          showToast("✅ تمت الاستعادة بنجاح!");
+        } catch (e) {
+          msg.style.color = "#f87171";
+          msg.textContent = "❌ الكود غير صالح أو ناقص — تأكد من نسخه بالكامل بدايةً من ALP-SYNC-";
+        }
+      };
+
+      // التشغيل الأولي
+      updateCounters();
+      buildDeck();
+      runSearch();
+      refreshSyncPanel();
+    })();
+  </script>
+</body>
+</html>
