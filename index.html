@@ -80,8 +80,8 @@
     }
     .hero-badge {
       display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(56, 189, 248, 0.14); color: var(--blue);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(34, 197, 94, 0.14); color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
       padding: 5px 14px; border-radius: 99px; font-size: 12px; font-weight: 800; margin-bottom: 14px;
     }
     .hero h1 {
@@ -222,14 +222,14 @@
     .cmp-box h3 { font-size: 15px; font-weight: 800; margin-bottom: 10px; }
     .cmp-box ul { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: #cbd5e1; }
 
-    /* منهجية الـ 5 خطوات */
+    /* منهجية الـ 6 خطوات */
     .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
     .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 15px 12px; text-align: center; }
     .step-icon { font-size: 24px; margin-bottom: 6px; }
     .step-title { font-size: 13px; font-weight: 800; margin-bottom: 4px; color: #fff; }
     .step-text { font-size: 11px; color: var(--muted); }
 
-    /* بانر الاشتراك / الملكية */
+    /* بانر الاشتراك PRO */
     .offer-banner {
       margin-top: 26px;
       background: linear-gradient(145deg, rgba(245, 158, 11, 0.16), rgba(15, 23, 42, 0.95));
@@ -237,7 +237,7 @@
       border-radius: 22px; padding: 22px 18px; text-align: center;
     }
     .offer-banner h2 { font-size: 20px; font-weight: 900; color: #fbbf24; margin-bottom: 6px; }
-    .offer-banner p { font-size: 13px; color: #cbd5e1; max-width: 520px; margin: 0 auto 16px; }
+    .offer-banner p { font-size: 13px; color: #cbd5e1; max-width: 540px; margin: 0 auto 16px; }
 
     footer {
       text-align: center; margin-top: 34px; padding-top: 18px;
@@ -247,7 +247,7 @@
     .admin-link { color: var(--muted); text-decoration: none; font-size: 11px; opacity: 0.55; }
     .admin-link:hover { opacity: 1; color: var(--amber); }
 
-    /* بوابة تفعيل VIP */
+    /* بوابة تفعيل PRO */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.86); backdrop-filter: blur(10px);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
@@ -288,7 +288,7 @@
         <span class="pill-btn" id="streakPill">🔥 1</span>
         <span class="pill-btn" id="xpPill">⚡ 0 XP</span>
         <button class="pill-btn install" id="installBtn">📲 تثبيت التطبيق</button>
-        <button class="pill-btn vip" id="vipTopBtn">🔓 تفعيل VIP</button>
+        <button class="pill-btn vip" id="vipTopBtn">🔓 ترقية PRO</button>
       </div>
     </div>
   </header>
@@ -296,9 +296,9 @@
   <main class="wrap">
     <!-- الهيرو البيعي -->
     <section class="hero">
-      <div class="hero-badge">🇺🇸 نظام استوديو متكامل • A1 حتى B2</div>
+      <div class="hero-badge">🇺🇸 كل الـ 160 درس مجاناً بالكامل • A1 حتى B2</div>
       <h1 id="heroTitle">افهم الأمريكان بالسرعة الطبيعية<br>بدون ترجمة في عقلك</h1>
-      <p class="hero-sub" id="heroSub">منصة استماع وترديد أمريكي احترافية تضم 160 درس استوديو مقسّمة إلى 4 مستويات مع استوديو تسجيل لمقارنة نطقك، فخاخ النطق السريع، وشهادات إتمام رسمية.</p>
+      <p class="hero-sub" id="heroSub">منصة استماع وترديد أمريكي مجانية تضم 160 درس استوديو مقسّمة إلى 4 مستويات مع فخاخ النطق السريع، مسجّل صوت، وأدوات PRO ذكية لتقييم النطق بالذكاء الاصطناعي.</p>
 
       <!-- مشغّل العينة الصوتية الحية -->
       <div class="sample-box" id="sampleBox">
@@ -328,26 +328,26 @@
       </div>
 
       <div class="hero-ctas">
-        <a href="#levelsSection" class="btn-primary">🚀 ابدأ التجربة المجانية الآن</a>
+        <a href="#levelsSection" class="btn-primary">🚀 ابدأ التعلّم مجاناً الآن</a>
         <a href="placement.html" class="btn-secondary">🎯 حدّد مستواك في 3 دقائق</a>
       </div>
 
       <div class="stats-row">
         <div class="stat-box">
           <div class="stat-num">160</div>
-          <div class="stat-lbl">درس استوديو كامل</div>
+          <div class="stat-lbl">درس مجاني بالكامل</div>
         </div>
         <div class="stat-box">
           <div class="stat-num">+13 ساعة</div>
           <div class="stat-lbl">صوتيات أمريكية</div>
         </div>
         <div class="stat-box">
-          <div class="stat-num">5 مراحل</div>
+          <div class="stat-num">6 مراحل</div>
           <div class="stat-lbl">لكل درس تفاعلي</div>
         </div>
         <div class="stat-box">
-          <div class="stat-num">4 شهادات</div>
-          <div class="stat-lbl">إتمام معتمدة PDF</div>
+          <div class="stat-num">AI PRO</div>
+          <div class="stat-lbl">تقييم نطق وإملاء ذكي</div>
         </div>
       </div>
     </section>
@@ -376,7 +376,7 @@
       <a href="certificate.html" class="tool-card">
         <div class="tool-ico gold">🏆</div>
         <div>
-          <div class="tool-title">مركز الشهادات الرسمية</div>
+          <div class="tool-title">مركز الشهادات الرسمية 👑</div>
           <div class="tool-sub">استخرج شهادة إتمام باسمك ورقم تسلسلي عند إنهاء أي مستوى</div>
         </div>
       </a>
@@ -390,12 +390,12 @@
     </section>
 
     <!-- المستويات الأربعة -->
-    <div class="sec-title" id="levelsSection">🎯 مسار الطلاقة الكامل (4 مستويات)</div>
+    <div class="sec-title" id="levelsSection">🎯 مسار الطلاقة الكامل (كل الدروس مجانية)</div>
     <section class="levels-grid">
       <a href="a1.html" class="level-card a1">
         <div class="lvl-head">
           <span class="lvl-badge">LEVEL A1 • BEGINNER</span>
-          <span class="lvl-tag" data-lvl-tag="a1">أول درسين مجاناً</span>
+          <span class="lvl-tag" data-lvl-tag="a1">● مجاني بالكامل (40 درس)</span>
         </div>
         <div class="lvl-title">المستوى الأول: التأسيس وبناء الأذن اليومية</div>
         <div class="lvl-desc">40 درساً (8 وحدات) تغطي التعارف، المطاعم، التسوق، المواصلات، العمل، والسفر بأساسيات النطق والربط الأمريكي.</div>
@@ -407,7 +407,7 @@
       <a href="a2.html" class="level-card a2">
         <div class="lvl-head">
           <span class="lvl-badge">LEVEL A2 • ELEMENTARY</span>
-          <span class="lvl-tag" data-lvl-tag="a2">أول درسين مجاناً</span>
+          <span class="lvl-tag" data-lvl-tag="a2">● مجاني بالكامل (40 درس)</span>
         </div>
         <div class="lvl-title">المستوى الثاني: ما قبل المتوسط والقصص الواقعية</div>
         <div class="lvl-desc">40 درساً (8 وحدات) بحوارات أعمق وسرعة أقرب للطبيعي: حل المشاكل، السفر الطارئ، مقابلات العمل، والحياة اليومية.</div>
@@ -419,7 +419,7 @@
       <a href="b1.html" class="level-card b1">
         <div class="lvl-head">
           <span class="lvl-badge">LEVEL B1 • INTERMEDIATE</span>
-          <span class="lvl-tag" data-lvl-tag="b1">أول درسين مجاناً</span>
+          <span class="lvl-tag" data-lvl-tag="b1">● مجاني بالكامل (40 درس)</span>
         </div>
         <div class="lvl-title">المستوى الثالث: المتوسط وفهم الأفلام والبودكاست</div>
         <div class="lvl-desc">40 درساً (8 وحدات) بالتعبيرات الاصطلاحية (Idioms) والنطق الأمريكي السريع: العمل، الذكاء الاصطناعي، السفر، والمناظرات.</div>
@@ -431,7 +431,7 @@
       <a href="b2.html" class="level-card b2">
         <div class="lvl-head">
           <span class="lvl-badge">LEVEL B2 • UPPER-INTERMEDIATE</span>
-          <span class="lvl-tag" data-lvl-tag="b2">أول درسين مجاناً</span>
+          <span class="lvl-tag" data-lvl-tag="b2">● مجاني بالكامل (40 درس)</span>
         </div>
         <div class="lvl-title">المستوى الرابع: فوق المتوسط والطلاقة الكاملة</div>
         <div class="lvl-desc">40 درساً (8 وحدات) بسرعة البودكاست الحقيقية: القيادة، الاقتصاد، علم النفس، الإعلام، السخرية الأمريكية، والاختصارات المتقدمة.</div>
@@ -456,31 +456,32 @@
       <div class="cmp-box after">
         <h3 style="color:#4ade80;">✅ نظام الاستوديو التفاعلي</h3>
         <ul>
-          <li>• 160 حواراً أمريكياً حقيقياً متدرج السرعة والعمق.</li>
-          <li>• كشف فخاخ النطق السريع والربط الصوتي في كل درس.</li>
-          <li>• تكرار A-B + مسجّل صوت شخصي لمقارنة نطقك فوراً.</li>
-          <li>• مسار منظم، نقاط XP، واختبار فهم لكل درس.</li>
+          <li>• 160 حواراً أمريكياً مجانياً متدرج السرعة والعمق.</li>
+          <li>• كشف فخاخ النطق السريع والنطق باللمس لأي كلمة.</li>
+          <li>• تقييم نطق AI + تحدي إملاء + مدرّب ترديد آلي.</li>
+          <li>• هدف يومي، نقاط XP، وبطاقة مشاركة لإنجازك.</li>
         </ul>
       </div>
     </section>
 
-    <!-- منهجية الـ 5 خطوات -->
-    <div class="sec-title">⚡ منهجية الـ 5 خطوات داخل كل درس</div>
+    <!-- منهجية الـ 6 خطوات -->
+    <div class="sec-title">⚡ منهجية الـ 6 خطوات داخل كل درس</div>
     <section class="steps-grid">
-      <div class="step-card"><div class="step-icon">🎧</div><div class="step-title">1. استماع أعمى</div><div class="step-text">تسمع الحوار بسرعة الأمريكان أولاً مع زر تكرار A-B.</div></div>
-      <div class="step-card"><div class="step-icon">🎯</div><div class="step-title">2. فخاخ النطق</div><div class="step-text">تفهم اختصارات الأمريكان والتعبيرات الاصطلاحية.</div></div>
-      <div class="step-card"><div class="step-icon">📜</div><div class="step-title">3. النص والترجمة</div><div class="step-text">النص كامل مع زر لإخفاء الترجمة العربية للتحدي.</div></div>
-      <div class="step-card"><div class="step-icon">🎙️</div><div class="step-title">4. استوديو الترديد</div><div class="step-text">سجّل صوتك وقارن نطقك بالمتحدث الأصلي مباشرة.</div></div>
+      <div class="step-card"><div class="step-icon">🎧</div><div class="step-title">1. استماع أعمى</div><div class="step-text">تسمع الحوار بسرعة الأمريكان مع وضع المواصلات ومؤقت النوم.</div></div>
+      <div class="step-card"><div class="step-icon">🎯</div><div class="step-title">2. فخاخ النطق</div><div class="step-text">تفهم اختصارات الأمريكان وتحفظها في الفلاش كاردز.</div></div>
+      <div class="step-card"><div class="step-icon">📜</div><div class="step-title">3. النص والترجمة</div><div class="step-text">النطق باللمس لأي كلمة مع إخفاء الإنجليزي أو العربي للتحدي.</div></div>
+      <div class="step-card"><div class="step-icon">🤖</div><div class="step-title">4. ترديد AI</div><div class="step-text">تقييم نطقك بالذكاء الاصطناعي ومدرّب الترديد الآلي.</div></div>
       <div class="step-card"><div class="step-icon">📝</div><div class="step-title">5. اختبار فوري</div><div class="step-text">تأكيد الفهم الدقيق مع كسب نقاط خبرة XP.</div></div>
+      <div class="step-card"><div class="step-icon">✍️</div><div class="step-title">6. اسمع واكتب</div><div class="step-text">تحدي الإملاء الصوتي لتصحيح دقة سمعك حرفاً بحرف.</div></div>
     </section>
 
-    <!-- بانر الاشتراك -->
+    <!-- بانر الاشتراك PRO -->
     <section class="offer-banner" id="offerBanner">
-      <h2>👑 افتح الـ 160 درس بالكامل مدى الحياة</h2>
-      <p>جرّب أول درسين في كل مستوى مجاناً، ولما تتأكد من الفرق، فعّل كود VIP لفتح جميع الدروس والشهادات دفعة واحدة بدون اشتراك شهري.</p>
+      <h2>👑 فعّل أدوات PRO الذكية مدى الحياة</h2>
+      <p>كل الـ 160 درس مجانية 100%! فعّل كود PRO مرة واحدة فقط لفتح: <strong>تقييم النطق AI، تحدي اسمع واكتب، المدرّب الآلي، وضع المواصلات ومؤقت النوم، الفلاش كاردز، تصدير PDF، تكرار A-B، والشهادات الرسمية</strong>.</p>
       <div class="hero-ctas" style="margin-bottom:0;">
-        <button class="btn-primary" id="openVipFooter">🔑 لدي كود تفعيل VIP</button>
-        <a href="#" target="_blank" class="btn-secondary" id="waDirectBtn">💬 اطلب الاشتراك عبر واتساب</a>
+        <button class="btn-primary" id="openVipFooter">🔑 لدي كود تفعيل PRO</button>
+        <a href="#" target="_blank" class="btn-secondary" id="waDirectBtn">💬 اطلب كود PRO عبر واتساب</a>
       </div>
     </section>
 
@@ -490,17 +491,17 @@
     </footer>
   </main>
 
-  <!-- نافذة تفعيل VIP -->
+  <!-- نافذة تفعيل PRO -->
   <div class="modal-backdrop" id="vipModal">
     <div class="vip-modal">
       <div style="font-size:40px;margin-bottom:6px;">👑</div>
-      <h2 style="font-size:20px;font-weight:900;color:#fbbf24;margin-bottom:6px;">تفعيل الوصول الكامل VIP</h2>
-      <p style="font-size:13px;color:var(--muted);">أدخل كود التفعيل لفتح جميع المستويات الأربعة (160 درساً) والشهادات مدى الحياة.</p>
+      <h2 style="font-size:20px;font-weight:900;color:#fbbf24;margin-bottom:6px;">تفعيل ميزات PRO الذكية</h2>
+      <p style="font-size:13px;color:var(--muted);">أدخل كود التفعيل لفتح تقييم النطق AI، تحدي الإملاء، المدرّب الآلي، وضع المواصلات، الفلاش كاردز، تصدير PDF، والشهادات مدى الحياة.</p>
       <input type="text" id="vipCodeInput" class="code-input" placeholder="PRO-XXXX-XX" autocomplete="off" />
       <div class="vip-err" id="vipErr"></div>
       <button class="btn-primary" id="vipActivateBtn" style="width:100%;justify-content:center;">🔓 تفعيل الكود الآن</button>
-      <a href="#" target="_blank" class="vip-wa-btn" id="waModalBtn">💬 اطلب كود التفعيل عبر واتساب</a>
-      <button class="vip-close-btn" id="vipCloseBtn">إغلاق</button>
+      <a href="#" target="_blank" class="vip-wa-btn" id="waModalBtn">💬 اطلب كود PRO عبر واتساب</a>
+      <button class="vip-close-btn" id="vipCloseBtn">إغلاق والمتابعة مجاناً</button>
     </div>
   </div>
 
@@ -520,9 +521,9 @@
         document.title = `${cfg.brandName} | ${cfg.brandEn || "American Listening Pro"}`;
       }
       if (cfg.brandEn) document.getElementById("brandEn").textContent = cfg.brandEn;
-      if (cfg.tagline) document.getElementById("heroSub").textContent = cfg.tagline + " — 160 درس استوديو مع مسجّل نطق، فخاخ النطق السريع، وشهادات إتمام.";
+      if (cfg.tagline) document.getElementById("heroSub").textContent = cfg.tagline + " — 160 درس استوديو مجاناً بالكامل مع فخاخ النطق السريع وأدوات PRO الذكية.";
 
-      const waUrl = `https://wa.me/${cfg.whatsappNumber || "201000000000"}?text=${encodeURIComponent(cfg.supportMessage || "أهلاً، عايز أشترك في المنصة")}`;
+      const waUrl = `https://wa.me/${cfg.whatsappNumber || "201000000000"}?text=${encodeURIComponent(cfg.supportMessage || "أهلاً، عايز كود تفعيل ميزات PRO في التطبيق")}`;
       document.getElementById("waDirectBtn").href = waUrl;
       document.getElementById("waModalBtn").href = waUrl;
 
@@ -543,24 +544,23 @@
       }
 
       function refreshVipUI() {
-        const unlocked = !cfg.enablePaywall || localStorage.getItem("alp_vip_unlocked") === "true";
+        const unlocked = cfg.enablePaywall === false || localStorage.getItem("alp_vip_unlocked") === "true";
         const topBtn = document.getElementById("vipTopBtn");
         const banner = document.getElementById("offerBanner");
         if (unlocked) {
-          topBtn.textContent = "👑 حساب VIP مفعل";
+          topBtn.textContent = "👑 حساب PRO مفعل";
           banner.style.display = "none";
-          document.querySelectorAll("[data-lvl-tag]").forEach(el => { el.textContent = "● مفتوح بالكامل"; });
+          document.querySelectorAll("[data-lvl-tag]").forEach(el => { el.textContent = "👑 مفتوح + PRO"; });
         } else {
-          topBtn.textContent = "🔓 تفعيل VIP";
-          const freeN = cfg.freeLessonsPerLevel || 2;
-          document.querySelectorAll("[data-lvl-tag]").forEach(el => { el.textContent = `أول ${freeN} مجاناً`; });
+          topBtn.textContent = "🔓 ترقية PRO";
+          document.querySelectorAll("[data-lvl-tag]").forEach(el => { el.textContent = "● مجاني بالكامل (40 درس)"; });
         }
       }
       refreshVipUI();
 
       const vipModal = document.getElementById("vipModal");
       const openModal = () => {
-        if (localStorage.getItem("alp_vip_unlocked") === "true" && cfg.enablePaywall) return;
+        if (localStorage.getItem("alp_vip_unlocked") === "true" && cfg.enablePaywall !== false) return;
         document.getElementById("vipErr").textContent = "";
         document.getElementById("vipCodeInput").value = "";
         vipModal.classList.add("open");
