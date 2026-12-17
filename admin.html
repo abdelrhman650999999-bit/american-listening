@@ -134,7 +134,7 @@
     <section id="loginView" class="card login-box">
       <div style="font-size:40px;margin-bottom:8px;">🔐</div>
       <h2 style="font-size:20px;font-weight:900;margin-bottom:6px;">بوابة الإدارة السرية</h2>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">أدخل رمز المرور للتحكم في أكواد الـ VIP وتخصيص هوية المنصة.</p>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">أدخل رمز المرور للتحكم في أكواد PRO وتخصيص هوية المنصة.</p>
       <input type="password" id="pinInput" class="input" placeholder="أدخل رمز المدير (الافتراضي: 2026)" style="text-align:center;letter-spacing:3px;direction:ltr;" />
       <div id="pinErr" style="color:#f87171;font-size:12px;font-weight:700;min-height:18px;margin-bottom:8px;"></div>
       <button class="btn-gold" id="loginBtn" style="width:100%;">دخول لوحة التحكم ⬅</button>
@@ -143,15 +143,15 @@
     <!-- لوحة التحكم -->
     <div id="adminView" class="hidden">
       <div class="tabs">
-        <button class="tab active" data-t="0">🔑 مولّد أكواد VIP</button>
+        <button class="tab active" data-t="0">🔑 مولّد أكواد PRO</button>
         <button class="tab" data-t="1">🎨 تخصيص White-Label</button>
         <button class="tab" data-t="2">🎬 وضع العرض للمشترين</button>
       </div>
 
       <!-- 1. مولّد الأكواد -->
       <section class="card panel active" id="p0">
-        <h3 style="font-size:16px;font-weight:900;color:var(--gold-2);margin-bottom:6px;">توليد أكواد تفعيل VIP لا نهائية</h3>
-        <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">كل كود يتم توليده هنا مشفّر بتوقيع رياضي صحيح ويعمل فوراً لدى أي طالب بدون تعديل ملفات GitHub.</p>
+        <h3 style="font-size:16px;font-weight:900;color:var(--gold-2);margin-bottom:6px;">توليد أكواد تفعيل PRO</h3>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">كل كود يتم توليده هنا مطابق لمعادلة التحقق في الموقع ويعمل فوراً بدون تعديل ملفات GitHub.</p>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
           <button class="btn-gold" id="gen1">+ توليد كود واحد</button>
@@ -181,10 +181,10 @@
 
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
           <div style="flex:1;min-width:150px;">
-            <label class="lbl">تفعيل قفل الـ VIP؟</label>
+            <label class="lbl">تفعيل قفل أدوات PRO؟</label>
             <select id="wlPaywall" class="input">
-              <option value="true">نعم — القفل مفعل (للبيع)</option>
-              <option value="false">لا — المنصة مفتوحة بالكامل</option>
+              <option value="true">نعم — أدوات PRO بكود (99 ج.م)</option>
+              <option value="false">لا — كل الميزات مفتوحة</option>
             </select>
           </div>
           <div style="flex:1;min-width:150px;">
@@ -205,14 +205,14 @@
       <!-- 3. وضع العرض للمشترين -->
       <section class="card panel" id="p2">
         <h3 style="font-size:16px;font-weight:900;color:var(--gold-2);margin-bottom:6px;">أدوات العرض الاحترافي أمام المشترين</h3>
-        <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">تتحكم في حالة جهازك الحالي فقط لالتقاط سكرين شوتات فخمة أو عرض المنصة والشهادات بالكامل لأي مشتري.</p>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">تتحكم في حالة جهازك الحالي فقط لالتقاط سكرين شوتات أو استعراض المنصة والشهادات بالكامل.</p>
 
         <div class="demo-row">
           <div>
-            <div style="font-size:14px;font-weight:800;">حالة VIP على جهازك</div>
-            <div style="font-size:12px;color:var(--muted);" id="vipStatusTxt">...</div>
+            <div style="font-size:14px;font-weight:800;">حالة PRO على جهازك</div>
+            <div style="font-size:12px;color:var(--muted);" id="proStatusTxt">...</div>
           </div>
-          <button class="btn-sec" id="toggleVipBtn">تبديل VIP</button>
+          <button class="btn-sec" id="toggleProBtn">تبديل PRO</button>
         </div>
 
         <div class="demo-row">
@@ -225,8 +225,8 @@
 
         <div class="demo-row">
           <div>
-            <div style="font-size:14px;font-weight:800;">محاكاة تقدم طالب نشط (125/160 درس + 4200 XP)</div>
-            <div style="font-size:12px;color:var(--muted);">يملأ أشرطة التقدم والرتب لتصوير إعلانات مبهرة للمنصة</div>
+            <div style="font-size:14px;font-weight:800;">محاكاة تقدم طالب نشط (125/160 درس + 4250 XP)</div>
+            <div style="font-size:12px;color:var(--muted);">يملأ أشرطة التقدم والرتب لتصوير منشورات واضحة للمنصة</div>
           </div>
           <div style="display:flex;gap:6px;">
             <button class="btn-blue" id="simProgressBtn">تفعيل المحاكاة</button>
@@ -242,7 +242,6 @@
   <script src="config.js"></script>
   <script>
     (function () {
-      // غيّر رمز المدير من هنا بأي كلمة سر تحبها
       const ADMIN_PIN = "2026";
       const DEFAULT_CFG = window.PLATFORM_CONFIG || {};
 
@@ -253,7 +252,6 @@
         setTimeout(() => { t.style.display = "none"; }, 2200);
       }
 
-      // تسجيل الدخول
       function unlockAdmin() {
         document.getElementById("loginView").classList.add("hidden");
         document.getElementById("adminView").classList.remove("hidden");
@@ -277,7 +275,6 @@
 
       if (sessionStorage.getItem("alp_admin_ok") === "1") unlockAdmin();
 
-      // التبويبات
       document.querySelectorAll(".tab").forEach(btn => {
         btn.onclick = () => {
           document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
@@ -287,7 +284,6 @@
         };
       });
 
-      // توليد كود مطابق 100% لخوارزمية التحقق في studio.js و index.html
       function generateValidCode() {
         const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
         let body = "";
@@ -319,7 +315,7 @@
             navigator.clipboard.writeText(code).then(() => showToast(`تم نسخ الكود: ${code}`));
           };
           row.querySelector(".copy-wa").onclick = () => {
-            const msg = `🎉 أهلاً بك في أكاديمية الاستماع الأمريكي!\n\n✅ تم تفعيل اشتراكك VIP بنجاح.\n🔗 رابط المنصة:\n${siteUrl}\n\n🔑 كود التفعيل الخاص بك:\n*${code}*\n\nاضغط على زر "تفعيل VIP" أعلى الصفحة وأدخل الكود لفتح الـ 160 درس والشهادات مدى الحياة 🚀`;
+            const msg = `🎉 أهلاً بك في أكاديمية الاستماع الأمريكي!\n\n✅ تم تفعيل نسخة PRO بنجاح.\n🔗 رابط المنصة:\n${siteUrl}\n\n🔑 كود التفعيل الخاص بك:\n*${code}*\n\nاضغط على زر "ترقية PRO" أعلى الصفحة وأدخل الكود لفتح أدوات PRO والشهادات مدى الحياة 🚀`;
             navigator.clipboard.writeText(msg).then(() => showToast("تم نسخ رسالة التفعيل الجاهزة للواتساب!"));
           };
           list.appendChild(row);
@@ -330,7 +326,6 @@
       document.getElementById("gen5").onclick = () => renderGeneratedCodes(5);
       document.getElementById("gen10").onclick = () => renderGeneratedCodes(10);
 
-      // White-Label
       function getEffectiveCfg() {
         try {
           const ov = JSON.parse(localStorage.getItem("alp_brand_override") || "null");
@@ -346,7 +341,7 @@
         document.getElementById("wlTag").value = c.tagline || "";
         document.getElementById("wlWa").value = c.whatsappNumber || "";
         document.getElementById("wlPaywall").value = String(c.enablePaywall !== false);
-        document.getElementById("wlFree").value = c.freeLessonsPerLevel != null ? c.freeLessonsPerLevel : 2;
+        document.getElementById("wlFree").value = c.freeLessonsPerLevel != null ? c.freeLessonsPerLevel : 40;
       }
 
       function collectForm() {
@@ -356,7 +351,7 @@
           tagline: document.getElementById("wlTag").value.trim() || DEFAULT_CFG.tagline,
           whatsappNumber: document.getElementById("wlWa").value.trim() || DEFAULT_CFG.whatsappNumber,
           enablePaywall: document.getElementById("wlPaywall").value === "true",
-          freeLessonsPerLevel: parseInt(document.getElementById("wlFree").value || "2", 10)
+          freeLessonsPerLevel: parseInt(document.getElementById("wlFree").value || "40", 10)
         };
       }
 
@@ -381,19 +376,18 @@
         navigator.clipboard.writeText(out).then(() => showToast("تم نسخ كود config.js الكامل للحافظة!"));
       };
 
-      // وضع العرض للمشترين
       function refreshDemoStatus() {
-        const vip = localStorage.getItem("alp_vip_unlocked") === "true";
+        const pro = localStorage.getItem("alp_vip_unlocked") === "true";
         const cd = localStorage.getItem("alp_admin_demo") === "true";
-        document.getElementById("vipStatusTxt").textContent = vip ? "👑 VIP مفعل حالياً (الـ 160 درس مفتوحين)" : "🔒 النسخة المجانية (أول درسين فقط)";
+        document.getElementById("proStatusTxt").textContent = pro ? "👑 PRO مفعل حالياً على جهازك" : "● الـ 160 درس مجانية + أدوات PRO تنتظر الكود";
         document.getElementById("certDemoTxt").textContent = cd ? "✅ مفتوح — تقدر تستعرض وتحمّل جميع الشهادات" : "🔒 مقفول — يفتح فقط عند إتمام 40 درس";
       }
 
-      document.getElementById("toggleVipBtn").onclick = () => {
+      document.getElementById("toggleProBtn").onclick = () => {
         const next = localStorage.getItem("alp_vip_unlocked") !== "true";
         localStorage.setItem("alp_vip_unlocked", String(next));
         refreshDemoStatus();
-        showToast(next ? "تم تفعيل VIP على جهازك" : "تم العودة للنسخة المجانية");
+        showToast(next ? "تم تفعيل PRO على جهازك" : "تمت العودة للوضع المجاني + PRO");
       };
 
       document.getElementById("toggleCertDemoBtn").onclick = () => {
