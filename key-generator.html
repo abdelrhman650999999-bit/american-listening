@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مولّد أكواد العملاء — لوحة التحكم الخاصة</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
+    body {
+      background: #070b14; color: #f8fafc; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .card {
+      background: #111827; border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px; padding: 22px; width: 100%; max-width: 450px;
+    }
+    h1 { font-size: 19px; font-weight: 800; margin-bottom: 6px; color: #fbbf24; }
+    p.sub { font-size: 12.5px; color: #94a3b8; margin-bottom: 16px; line-height: 1.5; }
+    label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: #e2e8f0; }
+    select, input {
+      width: 100%; background: #070b14; border: 1px solid rgba(255,255,255,0.14);
+      color: #fff; padding: 11px 12px; border-radius: 12px; font-size: 14px; margin-bottom: 14px; outline: none;
+    }
+    .gen-btn {
+      width: 100%; background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff; border: none; padding: 13px; border-radius: 12px;
+      font-size: 15px; font-weight: 800; cursor: pointer;
+    }
+    .out-box {
+      margin-top: 16px; background: #070b14; border: 1px dashed rgba(16, 185, 129, 0.5);
+      border-radius: 14px; padding: 14px; display: none;
+    }
+    .out-box.show { display: block; }
+    .code-display {
+      font-size: 20px; font-weight: 900; text-align: center; color: #34d399;
+      letter-spacing: 1.5px; direction: ltr; margin-bottom: 10px; user-select: all;
+    }
+    .row-btns { display: flex; gap: 8px; }
+    .small-btn {
+      flex: 1; background: #1e293b; color: #fff; border: 1px solid rgba(255,255,255,0.1);
+      padding: 9px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .small-btn.ok { background: #059669; border-color: transparent; }
+    textarea.msg-box {
+      width: 100%; margin-top: 10px; background: #111827; color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 10px;
+      font-size: 12px; line-height: 1.5; resize: none; height: 125px;
+    }
+    .history-box {
+      margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .history-head {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+      font-size: 12px; color: #94a3b8; font-weight: 700;
+    }
+    .clear-link {
+      background: transparent; border: none; color: #f87171; font-size: 11px; cursor: pointer; font-weight: 700;
+    }
+    .hist-item {
+      background: #070b14; border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 10px; padding: 8px 10px; margin-bottom: 6px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px;
+    }
+    .hist-code { font-weight: 800; color: #fbbf24; direction: ltr; }
+    .hist-meta { color: #94a3b8; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🔑 مولّد أكواد العملاء الخاص</h1>
+    <p class="sub">اختار نوع الباقة عشان يطلعلك كود فريد وموقّع للعميل ده بس (مربوط بنفس <code>SECRET_SALT</code> اللي في <code>index.html</code>).</p>
+
+    <label>نوع الباقة:</label>
+    <select id="planSelect">
+      <option value="FULL">👑 كل المستويات + PRO (99 ج.م)</option>
+      <option value="A2">🔓 مستوى A2 فقط (50 ج.م)</option>
+      <option value="B1">🔓 مستوى B1 فقط (50 ج.م)</option>
+      <option value="B2">🔓 مستوى B2 فقط (50 ج.م)</option>
+    </select>
+
+    <label>اسم العميل أو ملاحظة (اختياري ليك إنت):</label>
+    <input type="text" id="buyerNote" placeholder="مثلاً: محمود - تحويل فودافون كاش" />
+
+    <button class="gen-btn" onclick="generateCode()">⚡ توليد كود جديد للعميل</button>
+
+    <div class="out-box" id="outBox">
+      <div class="code-display" id="codeOut"></div>
+      <div class="row-btns">
+        <button class="small-btn ok" id="copyCodeBtn" onclick="copyText(document.getElementById('codeOut').textContent, this)">📋 نسخ الكود</button>
+        <button class="small-btn" onclick="copyText(document.getElementById('msgOut').value, this)">💬 نسخ رسالة العميل</button>
+      </div>
+      <textarea class="msg-box" id="msgOut" readonly></textarea>
+    </div>
+
+    <div class="history-box">
+      <div class="history-head">
+        <span>📋 آخر الأكواد المولّدة على جهازك</span>
+        <button class="clear-link" onclick="clearHistory()">مسح السجل</button>
+      </div>
+      <div id="historyList"></div>
+    </div>
+  </div>
+
+  <script>
+    // نفس مفتاح السر الموجود في index.html
+    const SECRET_SALT = "KING_ALEX_2026_SECURE";
+    const HIST_KEY = "alp_generated_codes_v1";
+
+    function computeCheck(payload) {
+      const str = payload + "|" + SECRET_SALT;
+      let hash = 0;
+      for (let i = 0; i < str.length; i++) {
+        hash = (hash * 31 + str.charCodeAt(i) * (i + 5)) % 10000;
+      }
+      return String(hash).padStart(4, "0");
+    }
+
+    function randomToken(len = 4) {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let out = "";
+      for (let i = 0; i < len; i++) {
+        out += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return out;
+    }
+
+    function saveHistoryItem(code, plan, note) {
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); } catch (e) {}
+      list.unshift({
+        code,
+        plan,
+        note: note.trim() || "عميل",
+        time: new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" })
+      });
+      localStorage.setItem(HIST_KEY, JSON.stringify(list.slice(0, 15)));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const box = document.getElementById("historyList");
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); } catch (e) {}
+      if (!list.length) {
+        box.innerHTML = `<div style="font-size:12px;color:#64748b;text-align:center;padding:8px;">لم يتم توليد أكواد بعد.</div>`;
+        return;
+      }
+      box.innerHTML = list.map(item => `
+        <div class="hist-item">
+          <div>
+            <div class="hist-code">${item.code}</div>
+            <div class="hist-meta">${item.note} • ${item.plan} • ${item.time}</div>
+          </div>
+          <button class="small-btn" style="flex:0 0 auto;padding:6px 10px;" onclick="copyText('${item.code}', this)">نسخ</button>
+        </div>
+      `).join("");
+    }
+
+    function clearHistory() {
+      localStorage.removeItem(HIST_KEY);
+      renderHistory();
+    }
+
+    function generateCode() {
+      const plan = document.getElementById("planSelect").value;
+      const note = document.getElementById("buyerNote").value;
+      const token = randomToken(4);
+      const check = computeCheck(`${plan}-${token}`);
+      const code = `${plan}-${token}-${check}`;
+
+      const planLabel = plan === "FULL"
+        ? "كل المستويات (A2 + B1 + B2) + ميزات PRO مدى الحياة (99 ج.م)"
+        : `مستوى ${plan} فقط مدى الحياة (50 ج.م)`;
+
+      document.getElementById("codeOut").textContent = code;
+      document.getElementById("msgOut").value =
+`تم استلام التحويل بنجاح، تسلم يا بطل! 👑
+ده كود التفعيل الخاص بيك لفتح ${planLabel}:
+${code}
+
+طريقة التفعيل:
+1. افتح التطبيق واضغط على المستوى أو زر التفعيل.
+2. الصق الكود واضغط تفعيل الكود الآن.
+3. هيفتح معاك فوراً على جهازك.`;
+
+      document.getElementById("outBox").classList.add("show");
+      const btn = document.getElementById("copyCodeBtn");
+      btn.textContent = "📋 نسخ الكود";
+      btn.classList.remove("ok");
+
+      saveHistoryItem(code, plan, note);
+    }
+
+    function copyText(txt, btn) {
+      navigator.clipboard?.writeText(txt).catch(() => {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      });
+      const old = btn.textContent;
+      btn.textContent = "✅ تم النسخ";
+      btn.classList.add("ok");
+      setTimeout(() => { btn.textContent = old; btn.classList.remove("ok"); }, 1500);
+    }
+
+    renderHistory();
+  </script>
+</body>
+</html>
