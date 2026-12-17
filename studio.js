@@ -496,3 +496,776 @@
       '<div class="modal-backdrop" id="vipModal"><div class="vip-modal"><div class="vip-icon">👑</div><h2>تفعيل ميزات PRO الذكية</h2><div class="price-box"><div><span class="price-old">200 ج.م</span><span class="price-main">99 ج.م فقط</span></div><div class="price-sub">دفعة واحدة مدى الحياة — بدون أي اشتراك شهري (فودافون كاش / إنستاباي)</div></div><p style="font-size:12.5px;">بتفتحلك: <strong>المحادثة التفاعلية AI، تقييم النطق بلا حدود، حفظ الدروس بدون نت، سُلّم السرعة، بنك أخطائك، تحدي الإملاء، المدرّب الآلي، الفلاش كاردز، تصدير PDF، والشهادات الرسمية</strong>.</p><input type="text" id="vipCodeInput" class="code-input" placeholder="PRO-XXXX-XX" autocomplete="off" /><div class="vip-err" id="vipErr"></div><button class="vip-activate-btn" id="vipActivateBtn">🔓 تفعيل الكود الآن</button><a href="' + waUrl + '" target="_blank" class="vip-wa-btn">💬 اطلب كود PRO الآن عبر واتساب (99 ج.م)</a><button class="vip-close-btn" id="vipCloseBtn">إغلاق والمتابعة مجاناً</button></div></div>',
       '<div class="xp-toast" id="xpToast"></div>'
     ].join("");
+    const audio = document.getElementById("audioPlayer");
+    const waveBox = document.getElementById("waveBox");
+    const playFab = document.getElementById("playFab");
+    const scrubBar = document.getElementById("scrubBar");
+    const curTimeEl = document.getElementById("curTime");
+    const durTimeEl = document.getElementById("durTime");
+    const abLoopBtn = document.getElementById("abLoopBtn");
+    const autoPlayBtn = document.getElementById("autoPlayBtn");
+    const sleepBtn = document.getElementById("sleepBtn");
+    const ladderBtn = document.getElementById("ladderBtn");
+    const offlineBtn = document.getElementById("offlineBtn");
+    const vipModal = document.getElementById("vipModal");
+    const vipBadge = document.getElementById("vipBadge");
+    const recBtn = document.getElementById("recBtn");
+    const recStatus = document.getElementById("recStatus");
+    const recPlayback = document.getElementById("recPlayback");
+    const recAudio = document.getElementById("recAudio");
+    const sfxToggle = document.getElementById("sfxToggle");
+    const wordBar = document.getElementById("wordBar");
+    const coachBtn = document.getElementById("coachBtn");
+    const coachStatus = document.getElementById("coachStatus");
+
+    function requirePro(cb) {
+      if (isVipUnlocked()) cb();
+      else openVipModal();
+    }
+
+    function requireProOrTrial(cb) {
+      if (isVipUnlocked()) { cb(); return; }
+      const rem = getRemainingTrials();
+      if (rem > 0) {
+        consumeTrial();
+        const left = getRemainingTrials();
+        showToast(left > 0 ? ("🎁 تجربة مجانية! تبقى لك " + left + " محاولات AI") : "🎁 دي آخر تجربة مجانية للـ AI!");
+        updateTrialHint();
+        cb();
+      } else {
+        showToast("🔒 خلصت محاولاتك المجانية الـ 3 — فعّل PRO بـ 99 ج.م مدى الحياة!");
+        openVipModal();
+      }
+    }
+
+    function updateTrialHint() {
+      const el = document.getElementById("aiTrialHint");
+      if (!el) return;
+      if (isVipUnlocked()) {
+        el.innerHTML = 'اضغط <strong>🎤 قيّم نطقي AI</strong> جنب أي جملة لتحصل على نسبة دقة فورية (مفتوح بلا حدود 👑):';
+      } else {
+        const rem = getRemainingTrials();
+        el.innerHTML = 'اضغط <strong>🎤 قيّم نطقي AI</strong> للتجربة (متبقي لك <strong>' + rem + '</strong> محاولات مجانية):';
+      }
+    }
+
+    sfxToggle.onclick = () => {
+      const nextMuted = localStorage.getItem("alp_muted") !== "true";
+      localStorage.setItem("alp_muted", String(nextMuted));
+      sfxToggle.textContent = nextMuted ? "🔇" : "🔊";
+      if (!nextMuted) playSfx("star");
+    };
+
+    playFab.onclick = () => {
+      if (audio.paused) audio.play().catch(() => {});
+      else audio.pause();
+    };
+    audio.addEventListener("play", () => { playFab.textContent = "⏸"; waveBox.classList.add("playing"); });
+    audio.addEventListener("pause", () => { playFab.textContent = "▶"; waveBox.classList.remove("playing"); });
+    audio.addEventListener("ended", () => {
+      playFab.textContent = "▶";
+      waveBox.classList.remove("playing");
+      if (ladderStep > 0) {
+        if (ladderStep === 1) {
+          ladderStep = 2; audio.playbackRate = 1.0; audio.currentTime = 0;
+          showToast("🪜 سُلّم السرعة (2/3): السرعة الطبيعية 1.0x");
+          audio.play().catch(() => {});
+          return;
+        } else if (ladderStep === 2) {
+          ladderStep = 3; audio.playbackRate = 1.25; audio.currentTime = 0;
+          showToast("🪜 سُلّم السرعة (3/3): السرعة الفائقة 1.25x 🔥");
+          audio.play().catch(() => {});
+          return;
+        } else {
+          ladderStep = 0; audio.playbackRate = 1.0;
+          ladderBtn.classList.remove("on");
+          playSfx("win");
+          addXP(25, "🪜 أتممت تمرين سُلّم السرعة!");
+        }
+      }
+      if (autoPlayMode && currentNum < lessonsData.length) {
+        showToast("🚗 جاري تشغيل الدرس التالي تلقائياً...");
+        setTimeout(() => { openLesson(currentNum + 1); audio.play().catch(() => {}); }, 1200);
+      }
+    });
+    audio.addEventListener("loadedmetadata", () => {
+      scrubBar.max = audio.duration || 100;
+      durTimeEl.textContent = fmtTime(audio.duration);
+    });
+    audio.addEventListener("timeupdate", () => {
+      if (loopA !== null && loopB !== null && audio.currentTime >= loopB) audio.currentTime = loopA;
+      scrubBar.value = audio.currentTime;
+      curTimeEl.textContent = fmtTime(audio.currentTime);
+    });
+    scrubBar.addEventListener("input", () => { audio.currentTime = parseFloat(scrubBar.value); });
+    document.getElementById("skipBack").onclick = () => { audio.currentTime = Math.max(0, audio.currentTime - 10); };
+    document.getElementById("skipFwd").onclick = () => { audio.currentTime = Math.min(audio.duration || 999, audio.currentTime + 10); };
+
+    document.querySelectorAll(".spd").forEach(btn => {
+      btn.onclick = () => {
+        ladderStep = 0; ladderBtn.classList.remove("on");
+        audio.playbackRate = parseFloat(btn.dataset.rate);
+        document.querySelectorAll(".spd").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      };
+    });
+
+    ladderBtn.onclick = () => requirePro(() => {
+      if (ladderStep > 0) {
+        ladderStep = 0; audio.playbackRate = 1.0;
+        ladderBtn.classList.remove("on");
+        showToast("تم إيقاف سُلّم السرعة");
+      } else {
+        ladderStep = 1;
+        ladderBtn.classList.add("on");
+        audio.playbackRate = 0.8;
+        audio.currentTime = 0;
+        audio.play().catch(() => {});
+        showToast("🪜 سُلّم السرعة (1/3): البداية ببطء 0.8x");
+      }
+    });
+
+    async function checkOfflineStatus(url) {
+      offlineBtn.classList.remove("on");
+      offlineBtn.textContent = "📥 بدون نت 👑";
+      if (!("caches" in window)) return;
+      try {
+        const cache = await caches.open("alp-offline-audio-v1");
+        const match = await cache.match(url);
+        if (match) { offlineBtn.classList.add("on"); offlineBtn.textContent = "✅ محفوظ أوفلاين"; }
+      } catch (e) {}
+    }
+
+    offlineBtn.onclick = () => requirePro(async () => {
+      if (!("caches" in window)) { showToast("متصفحك لا يدعم الحفظ الأوفلاين"); return; }
+      const url = audio.src;
+      if (!url) return;
+      offlineBtn.textContent = "⏳ جاري الحفظ...";
+      try {
+        const cache = await caches.open("alp-offline-audio-v1");
+        await cache.add(url);
+        offlineBtn.classList.add("on");
+        offlineBtn.textContent = "✅ محفوظ أوفلاين";
+        playSfx("star");
+        showToast("📥 تم حفظ الدرس! تقدر تسمعه في المترو بدون نت");
+      } catch (e) {
+        offlineBtn.textContent = "📥 بدون نت 👑";
+        showToast("تأكد من اتصالك بالإنترنت أثناء الحفظ");
+      }
+    });
+
+    function resetAB() {
+      loopA = null; loopB = null;
+      abLoopBtn.classList.remove("ab-active");
+      abLoopBtn.textContent = "🔁 A-B 👑";
+    }
+
+    abLoopBtn.onclick = () => requirePro(() => {
+      if (loopA === null) {
+        loopA = audio.currentTime;
+        abLoopBtn.classList.add("ab-active");
+        abLoopBtn.textContent = "A: " + fmtTime(loopA) + " • حدد B";
+      } else if (loopB === null) {
+        if (audio.currentTime <= loopA + 0.5) { resetAB(); return; }
+        loopB = audio.currentTime;
+        abLoopBtn.textContent = "🔁 " + fmtTime(loopA) + " - " + fmtTime(loopB);
+        audio.currentTime = loopA;
+        audio.play().catch(() => {});
+      } else { resetAB(); }
+    });
+
+    autoPlayBtn.onclick = () => requirePro(() => {
+      autoPlayMode = !autoPlayMode;
+      autoPlayBtn.classList.toggle("on", autoPlayMode);
+      showToast(autoPlayMode ? "🚗 تم تفعيل وضع المواصلات (تشغيل متواصل)" : "تم إيقاف وضع المواصلات");
+    });
+
+    sleepBtn.onclick = () => requirePro(() => {
+      if (sleepTimerId) { clearTimeout(sleepTimerId); sleepTimerId = null; }
+      sleepMins = sleepMins === 0 ? 15 : (sleepMins === 15 ? 30 : 0);
+      if (sleepMins > 0) {
+        sleepBtn.classList.add("on");
+        sleepBtn.textContent = "🌙 " + sleepMins + "د";
+        showToast("🌙 سيتوقف الصوت تلقائياً بعد " + sleepMins + " دقيقة");
+        sleepTimerId = setTimeout(() => {
+          audio.pause(); autoPlayMode = false; autoPlayBtn.classList.remove("on");
+          sleepMins = 0; sleepBtn.classList.remove("on"); sleepBtn.textContent = "🌙 نوم 👑";
+          showToast("🌙 انتهى مؤقت النوم — تصبح على خير!");
+        }, sleepMins * 60000);
+      } else {
+        sleepBtn.classList.remove("on"); sleepBtn.textContent = "🌙 نوم 👑";
+        showToast("تم إلغاء مؤقت النوم");
+      }
+    });
+
+    document.getElementById("wordBarClose").onclick = () => wordBar.classList.remove("show");
+    function showWordBar(word) {
+      document.getElementById("wordBarTxt").textContent = word;
+      document.getElementById("wordBarSpk").onclick = () => speakUS(word, 0.72);
+      document.getElementById("wordBarTr").href = "https://translate.google.com/?sl=en&tl=ar&text=" + encodeURIComponent(word);
+      wordBar.classList.add("show");
+      speakUS(word, 0.82);
+    }
+
+    let fcList = [], fcIdx = 0;
+    const fcModal = document.getElementById("fcModal");
+    const fcCard = document.getElementById("fcCard");
+    function renderFlashcard() {
+      if (!fcList.length) {
+        document.getElementById("fcCounter").textContent = "0 / 0";
+        document.getElementById("fcFront").textContent = "لا توجد جمل محفوظة بعد!";
+        document.getElementById("fcBack").textContent = "اضغط على زر (☆ حفظ) جنب أي تعبير أو جملة في الدروس عشان تظهرلك هنا.";
+        fcCard.classList.add("flipped");
+        return;
+      }
+      const item = fcList[fcIdx];
+      document.getElementById("fcCounter").textContent = (fcIdx + 1) + " / " + fcList.length;
+      document.getElementById("fcFront").textContent = item.en;
+      document.getElementById("fcBack").textContent = item.tip || "";
+      fcCard.classList.remove("flipped");
+    }
+    document.getElementById("openFlashcardsBtn").onclick = () => requirePro(() => {
+      fcList = getSavedPhrases(); fcIdx = 0; renderFlashcard(); fcModal.classList.add("open");
+    });
+    fcCard.onclick = () => fcCard.classList.toggle("flipped");
+    document.getElementById("fcSpk").onclick = (e) => { e.stopPropagation(); if (fcList[fcIdx]) speakUS(fcList[fcIdx].en); };
+    document.getElementById("fcNext").onclick = () => { if (fcList.length) { fcIdx = (fcIdx + 1) % fcList.length; renderFlashcard(); } };
+    document.getElementById("fcPrev").onclick = () => { if (fcList.length) { fcIdx = (fcIdx - 1 + fcList.length) % fcList.length; renderFlashcard(); } };
+    document.getElementById("fcCloseBtn").onclick = () => fcModal.classList.remove("open");
+
+    const weakModal = document.getElementById("weakModal");
+    function renderWeakModal() {
+      const box = document.getElementById("weakListBox");
+      const list = getWeakWords();
+      document.getElementById("weakCount").textContent = list.length;
+      if (!list.length) {
+        box.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:18px;">مفيش أخطاء مسجلة حالياً! جرّب تقييم النطق AI أو تحدي الإملاء وأي كلمة تغلط فيها هتتجمع هنا أوتوماتيك.</div>';
+        return;
+      }
+      box.innerHTML = list.map(w => [
+        '<div class="weak-item">',
+          '<strong style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:15px;color:#fca5a5;">' + escHtml(w) + '</strong>',
+          '<div style="display:flex;gap:6px;">',
+            '<button class="icon-mini-btn w-spk" data-w="' + escHtml(w) + '">🔊 نطق</button>',
+            '<button class="icon-mini-btn w-done" data-w="' + escHtml(w) + '" style="color:#4ade80;border-color:#22c55e;">✓ أتقنتها</button>',
+          '</div>',
+        '</div>'
+      ].join("")).join("");
+      box.querySelectorAll(".w-spk").forEach(b => { b.onclick = () => speakUS(b.dataset.w, 0.78); });
+      box.querySelectorAll(".w-done").forEach(b => {
+        b.onclick = () => { removeWeakWord(b.dataset.w); playSfx("correct"); renderWeakModal(); };
+      });
+    }
+    document.getElementById("openWeakBtn").onclick = () => {
+      const cnt = getWeakWords().length;
+      if (!isVipUnlocked()) {
+        if (cnt > 0) showToast("🎯 عندك " + cnt + " كلمة في بنك أخطائك — فعّل PRO عشان تصلحهم!");
+        openVipModal();
+        return;
+      }
+      renderWeakModal();
+      weakModal.classList.add("open");
+    };
+    document.getElementById("weakCloseBtn").onclick = () => weakModal.classList.remove("open");
+
+    const rpStartBtn = document.getElementById("rpStartBtn");
+    const rpStage = document.getElementById("rpStage");
+    const rpLog = document.getElementById("rpLog");
+    const rpActionRow = document.getElementById("rpActionRow");
+
+    function stopRoleplay() {
+      rpActive = false;
+      rpStage.classList.remove("show");
+      rpStartBtn.textContent = "🎙️ ابدأ المحادثة التفاعلية مع AI";
+      if (activeRecog) { try { activeRecog.stop(); } catch (e) {} activeRecog = null; }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    rpStartBtn.onclick = () => {
+      if (rpActive) { stopRoleplay(); return; }
+      requireProOrTrial(() => {
+        const l = lessonsData.find(x => x.n === currentNum);
+        const lines = (l && l.lines) || [];
+        if (lines.length < 2) { showToast("لا يوجد حوار كافٍ في هذا الدرس"); return; }
+        audio.pause();
+        rpActive = true; rpIdx = 0;
+        rpStartBtn.textContent = "⏹ إنهاء المحادثة";
+        rpStage.classList.add("show");
+        rpLog.innerHTML = "";
+        runRoleplayTurn(lines);
+      });
+    };
+
+    function runRoleplayTurn(lines) {
+      if (!rpActive) return;
+      if (rpIdx >= lines.length || rpIdx >= 6) {
+        rpActionRow.innerHTML = '<div style="color:#4ade80;font-weight:800;font-size:13px;">🎉 أحسنت! أتممت المحادثة التفاعلية بنجاح!</div>';
+        playSfx("win"); addXP(35, "🎭 أتممت محادثة Roleplay AI!");
+        return;
+      }
+      const botLine = lines[rpIdx][1];
+      const userLine = lines[rpIdx + 1] ? lines[rpIdx + 1][1] : null;
+      const userAr = lines[rpIdx + 1] ? lines[rpIdx + 1][2] : "";
+      rpLog.innerHTML = '<div class="rp-bubble rp-bot">🤖 <strong>AI:</strong> ' + escHtml(botLine) + '</div>';
+      rpActionRow.innerHTML = '<div style="font-size:12px;color:#94a3b8;">🔊 استمع لرد الذكاء الاصطناعي...</div>';
+      speakUS(botLine, 0.92, () => {
+        if (!rpActive) return;
+        if (!userLine) { rpIdx += 2; runRoleplayTurn(lines); return; }
+        rpLog.innerHTML += '<div class="rp-bubble rp-you">🎙️ <strong>دورك تقول:</strong> ' + escHtml(userLine) + '<div style="font-size:11px;color:#cbd5e1;direction:rtl;text-align:right;margin-top:4px;">(' + escHtml(userAr) + ')</div></div>';
+        rpActionRow.innerHTML = '<button class="icon-mini-btn" id="rpSpeakBtn" style="flex:1;justify-content:center;border-color:#a855f7;color:#fff;padding:9px;">🎤 اضغط ورد بصوتك</button><button class="icon-mini-btn" id="rpSkipBtn">تخطي ⬅</button>';
+        document.getElementById("rpSkipBtn").onclick = () => { rpIdx += 2; runRoleplayTurn(lines); };
+        const spkBtn = document.getElementById("rpSpeakBtn");
+        spkBtn.onclick = () => {
+          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SR) { showToast("افتح من Google Chrome للتحدث بالمايك"); return; }
+          if (activeRecog) { try { activeRecog.stop(); } catch (e) {} }
+          const recog = new SR();
+          recog.lang = "en-US"; recog.interimResults = false; activeRecog = recog;
+          spkBtn.classList.add("listening"); spkBtn.textContent = "🎙️ بتكلم دلوقتي...";
+          recog.onresult = (e) => {
+            const tr = (e.results[0] && e.results[0][0] && e.results[0][0].transcript) || "";
+            const sc = scorePronunciation(userLine, tr);
+            playSfx(sc.pct >= 60 ? "correct" : "wrong");
+            showToast("🎯 دقة ردك: " + sc.pct + "%");
+            rpIdx += 2;
+            setTimeout(() => runRoleplayTurn(lines), 900);
+          };
+          recog.onerror = () => { spkBtn.classList.remove("listening"); spkBtn.textContent = "🎤 حاول تاني"; };
+          try { recog.start(); } catch (e) {}
+        };
+      });
+    }
+
+    document.getElementById("shareCardBtn").onclick = () => {
+      const c = document.createElement("canvas");
+      c.width = 540; c.height = 960;
+      const ctx = c.getContext("2d");
+      const grad = ctx.createLinearGradient(0, 0, 540, 960);
+      grad.addColorStop(0, "#0f172a"); grad.addColorStop(1, "#020617");
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 540, 960);
+      ctx.strokeStyle = lvl.accent; ctx.lineWidth = 4; ctx.strokeRect(24, 24, 492, 912);
+      ctx.fillStyle = lvl.accent; ctx.font = "bold 28px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(cfg.brandName || "أكاديمية الاستماع الأمريكي", 270, 120);
+      ctx.fillStyle = "#ffffff"; ctx.font = "bold 46px sans-serif"; ctx.fillText("إنجازي اليوم 🏆", 270, 220);
+      ctx.fillStyle = "#1e293b"; ctx.fillRect(60, 290, 420, 380);
+      ctx.fillStyle = "#94a3b8"; ctx.font = "bold 24px sans-serif"; ctx.fillText("المستوى الحالي", 270, 350);
+      ctx.fillStyle = lvl.accent; ctx.font = "bold 48px sans-serif";
+      ctx.fillText(lvl.code + " • " + completed.length + " / " + (lessonsData.length || 40) + " درس", 270, 415);
+      ctx.fillStyle = "#fbbf24"; ctx.font = "bold 36px sans-serif"; ctx.fillText("🔥 " + streak + " يوم التزام", 270, 515);
+      ctx.fillStyle = "#4ade80"; ctx.font = "bold 36px sans-serif"; ctx.fillText("⚡ " + getXP() + " XP", 270, 595);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "22px sans-serif"; ctx.fillText("درّب أذنك على الإنجليزي الأمريكي مجاناً", 270, 790);
+      ctx.fillStyle = lvl.accent; ctx.font = "bold 20px sans-serif"; ctx.fillText("abdelrhman650999999-bit.github.io", 270, 840);
+      const a = document.createElement("a");
+      a.download = "my-english-progress-" + lvl.code + ".png";
+      a.href = c.toDataURL("image/png"); a.click();
+      playSfx("win"); showToast("📸 تم تحميل بطاقة إنجازك — شاركها ستوري!");
+    };
+
+    document.getElementById("certBtn").onclick = () => requirePro(() => {
+      window.location.href = "certificate.html?level=" + encodeURIComponent(levelKey);
+    });
+
+    document.getElementById("exportPdfBtn").onclick = () => requirePro(() => {
+      const l = lessonsData.find(x => x.n === currentNum);
+      if (!l) return;
+      const note = localStorage.getItem("alp_note_" + levelKey + "_" + currentNum) || "";
+      const w = window.open("", "_blank");
+      if (!w) { showToast("يرجى السماح بفتح النوافذ المنبثقة للطباعة"); return; }
+      const html = [
+        '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>' + escHtml(l.ar) + '</title>',
+        '<style>body{font-family:Arial,sans-serif;padding:24px;color:#0f172a;line-height:1.7}h1{color:#0284c7;margin-bottom:4px}h2{border-bottom:2px solid #e2e8f0;padding-bottom:6px;margin-top:22px}.en{direction:ltr;text-align:left;font-weight:bold;color:#1e293b}.ar{color:#475569;margin-bottom:10px}.trap{background:#f8fafc;border-right:4px solid #0284c7;padding:8px 12px;margin-bottom:8px}</style></head><body>',
+        '<h1>' + escHtml(lvl.code) + ' - الدرس ' + l.n + ': ' + escHtml(l.ar) + '</h1>',
+        '<div class="en">' + escHtml(l.en) + '</div>',
+        '<h2>🎯 فخاخ النطق والتعبيرات</h2>',
+        (l.traps || []).map(t => '<div class="trap"><div class="en">' + escHtml(t.p) + '</div><div>' + escHtml(t.t) + '</div></div>').join(""),
+        '<h2>📜 النص الكامل والترجمة</h2>',
+        (l.lines || []).map(ln => '<div class="en">' + escHtml(ln[1]) + '</div><div class="ar">' + escHtml(ln[2]) + '</div>').join(""),
+        note ? '<h2>📝 ملاحظاتي الشخصية</h2><p>' + escHtml(note).replace(/\n/g, "<br>") + '</p>' : '',
+        '<script>window.onload=function(){window.print();};<\/script></body></html>'
+      ].join("");
+      w.document.write(html); w.document.close();
+    });
+
+    function stopCoach() {
+      coachRunning = false;
+      clearTimeout(coachTimer);
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      coachBtn.innerHTML = '🤖 جلسة الترديد الآلي (بدون لمس الموبايل) <span class="pro-pill">PRO</span>';
+      coachStatus.classList.remove("show");
+    }
+
+    coachBtn.onclick = () => requirePro(() => {
+      if (coachRunning) { stopCoach(); return; }
+      const l = lessonsData.find(x => x.n === currentNum);
+      const list = (l && l.shadow) || [];
+      if (!list.length) return;
+      audio.pause();
+      coachRunning = true;
+      coachBtn.textContent = "⏹ إيقاف المدرّب الآلي";
+      coachStatus.classList.add("show");
+      let idx = 0;
+      function runNext() {
+        if (!coachRunning) return;
+        if (idx >= list.length) { stopCoach(); playSfx("win"); addXP(30, "🤖 أتممت جلسة الترديد الآلي!"); return; }
+        const sentence = list[idx];
+        coachStatus.textContent = "🔊 اسمع الجملة (" + (idx + 1) + "/" + list.length + "): " + sentence;
+        speakUS(sentence, 0.9, () => {
+          if (!coachRunning) return;
+          let sec = 4;
+          function tick() {
+            if (!coachRunning) return;
+            if (sec <= 0) { idx++; runNext(); return; }
+            coachStatus.textContent = "🎙️ دورك تردد دلوقتي بصوت عالي... (" + sec + " ث)";
+            sec--;
+            coachTimer = setTimeout(tick, 1000);
+          }
+          tick();
+        });
+      }
+      runNext();
+    });
+
+    function stopRecorderIfRunning() {
+      if (mediaRecorder && mediaRecorder.state === "recording") mediaRecorder.stop();
+      if (activeRecog) { try { activeRecog.stop(); } catch (e) {} activeRecog = null; }
+      stopCoach();
+      stopRoleplay();
+    }
+
+    recBtn.onclick = async () => {
+      if (mediaRecorder && mediaRecorder.state === "recording") { mediaRecorder.stop(); return; }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        recStatus.textContent = "المتصفح لا يدعم التسجيل — جرّب Chrome أو Safari."; return;
+      }
+      try {
+        audio.pause();
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          const blob = new Blob(recChunks, { type: "audio/webm" });
+          if (recUrl) URL.revokeObjectURL(recUrl);
+          recUrl = URL.createObjectURL(blob);
+          recAudio.src = recUrl;
+          recPlayback.style.display = "block";
+          recBtn.classList.remove("recording");
+          recBtn.textContent = "● سجّل محاولة جديدة";
+          recStatus.textContent = "تم التسجيل! اسمع صوتك وقارنه بالمتحدث الأمريكي";
+          playSfx("correct"); addXP(15, "🎙️ تدريب نطق رائع");
+        };
+        mediaRecorder.start();
+        recBtn.classList.add("recording"); recBtn.textContent = "⏹ إيقاف التسجيل";
+        recStatus.textContent = "جاري التسجيل الآن... تحدث بصوت واضح!";
+      } catch (err) { recStatus.textContent = "يرجى السماح بصلاحية الميكروفون من المتصفح."; }
+    };
+
+    function runPronunciationCheck(targetText, btnEl, resultBoxEl) {
+      requireProOrTrial(() => {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          resultBoxEl.classList.add("show");
+          resultBoxEl.innerHTML = '<div style="font-size:12px;color:#fbbf24;">⚠️ متصفحك لا يدعم التقييم الصوتي المباشر — افتح المنصة من <strong>Google Chrome</strong>.</div>';
+          return;
+        }
+        if (activeRecog) { try { activeRecog.stop(); } catch (e) {} activeRecog = null; }
+        audio.pause();
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        const recog = new SR();
+        recog.lang = "en-US"; recog.interimResults = false; recog.maxAlternatives = 1;
+        activeRecog = recog;
+        btnEl.classList.add("listening"); btnEl.textContent = "🎙️ انطق الجملة الآن...";
+        recog.onresult = (e) => {
+          const transcript = (e.results[0] && e.results[0][0] && e.results[0][0].transcript) || "";
+          const scored = scorePronunciation(targetText, transcript);
+          const pct = scored.pct;
+          let cls = "score-lo", msg = "حاول مرة تانية ببطء ووضوح";
+          if (pct >= 80) { cls = "score-hi"; msg = "🔥 نطق أمريكي ممتاز!"; playSfx("win"); addXP(20, "🎯 دقة نطق " + pct + "%"); }
+          else if (pct >= 50) { cls = "score-mid"; msg = "👏 جيد جداً — قربت توصل للإتقان!"; playSfx("correct"); addXP(10, "👍 دقة نطق " + pct + "%"); }
+          else { playSfx("wrong"); }
+          const wordsHtml = scored.results.map(r => '<span class="' + (r.ok ? "w-ok" : "w-miss") + '">' + escHtml(r.word) + '</span>').join(" ");
+          resultBoxEl.classList.add("show");
+          resultBoxEl.innerHTML = [
+            '<div class="score-head"><span>' + msg + '</span><span class="score-badge ' + cls + '">' + pct + '% دقة</span></div>',
+            '<div class="score-words">' + wordsHtml + '</div>',
+            '<div class="heard-txt">Heard: "' + escHtml(transcript) + '"</div>'
+          ].join("");
+        };
+        recog.onerror = () => {
+          resultBoxEl.classList.add("show");
+          resultBoxEl.innerHTML = '<div style="font-size:12px;color:#fca5a5;">لم يتم التقاط صوت واضح — تأكد من السماح للميكروفون وتحدث قريباً من الهاتف.</div>';
+        };
+        recog.onend = () => { btnEl.classList.remove("listening"); btnEl.textContent = "🎤 قيّم نطقي AI"; activeRecog = null; };
+        try { recog.start(); } catch (e) { btnEl.classList.remove("listening"); btnEl.textContent = "🎤 قيّم نطقي AI"; }
+      });
+    }
+
+    function openTab(idx) {
+      if (idx === 5 && !isVipUnlocked()) { openVipModal(); return; }
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      const tabBtn = document.querySelector('.tab[data-tab="' + idx + '"]');
+      if (tabBtn) tabBtn.classList.add("active");
+      const panel = document.getElementById("tab" + idx);
+      if (panel) panel.classList.add("active");
+    }
+
+    document.querySelectorAll(".tab").forEach(t => { t.onclick = () => openTab(parseInt(t.dataset.tab, 10)); });
+    document.getElementById("toggleTrBtn").onclick = () => document.getElementById("transcriptBox").classList.toggle("hide-ar");
+    document.getElementById("toggleEnBtn").onclick = () => document.getElementById("transcriptBox").classList.toggle("hide-en");
+
+    function openVipModal() {
+      document.getElementById("vipErr").textContent = "";
+      document.getElementById("vipCodeInput").value = "";
+      vipModal.classList.add("open");
+    }
+    vipBadge.onclick = () => { if (!isVipUnlocked()) openVipModal(); };
+    document.getElementById("vipCloseBtn").onclick = () => vipModal.classList.remove("open");
+    document.getElementById("vipActivateBtn").onclick = () => {
+      if (verifyCode(document.getElementById("vipCodeInput").value)) {
+        localStorage.setItem("alp_vip_unlocked", "true");
+        vipModal.classList.remove("open");
+        vipBadge.textContent = "👑 PRO";
+        playSfx("win"); addXP(100, "👑 تم تفعيل PRO بنجاح!");
+        updateTrialHint();
+        renderList();
+      } else {
+        playSfx("wrong");
+        document.getElementById("vipErr").textContent = "الكود غير صحيح — تأكد من كتابته أو اطلبه عبر واتساب.";
+      }
+    };
+
+    function updateDailyUI() {
+      const cnt = getDailyCount();
+      const pct = Math.min(100, Math.round((cnt / 3) * 100));
+      document.getElementById("dailyText").textContent = cnt + " / 3 دروس" + (cnt >= 3 ? " ✅" : "");
+      document.getElementById("dailyBar").style.width = pct + "%";
+    }
+
+    function renderList() {
+      const box = document.getElementById("unitsContainer");
+      box.innerHTML = "";
+      const all = lessonsData.slice().sort((a, b) => a.n - b.n);
+      document.getElementById("weakCount").textContent = getWeakWords().length;
+      unitNames.forEach((uName, uIdx) => {
+        const uLessons = all.filter(l => Math.floor((l.n - 1) / 5) === uIdx);
+        if (!uLessons.length) return;
+        const h = document.createElement("div");
+        h.className = "unit-header"; h.textContent = uName; box.appendChild(h);
+        const list = document.createElement("div");
+        list.className = "lesson-list";
+        uLessons.forEach(l => {
+          const isDone = completed.includes(l.n);
+          const card = document.createElement("div");
+          card.className = "lesson-card" + (isDone ? " done" : "");
+          card.onclick = () => openLesson(l.n);
+          card.innerHTML = [
+            '<div class="badge">' + (isDone ? "✓" : l.n) + '</div>',
+            '<div class="l-meta"><div class="l-ar">' + escHtml(l.ar) + '</div><div class="l-en">' + escHtml(l.en) + '</div></div>',
+            '<div class="l-arrow">‹</div>'
+          ].join("");
+          list.appendChild(card);
+        });
+        box.appendChild(list);
+      });
+      const totalCount = all.length || 40;
+      const pct = Math.round((completed.length / totalCount) * 100);
+      document.getElementById("progressText").textContent = completed.length + " / " + totalCount + " درس (" + pct + "%)";
+      document.getElementById("progressBar").style.width = pct + "%";
+      updateDailyUI();
+      const certBanner = document.getElementById("certBanner");
+      if (completed.length >= totalCount) certBanner.classList.add("show");
+      else certBanner.classList.remove("show");
+    }
+
+    function openLesson(num) {
+      const l = lessonsData.find(x => x.n === num);
+      if (!l) return;
+      currentNum = num;
+      ladderStep = 0; ladderBtn.classList.remove("on");
+      resetAB(); stopRecorderIfRunning(); wordBar.classList.remove("show");
+      recPlayback.style.display = "none";
+      recStatus.textContent = "سجّل نفسك وأنت بتقرأ الحوار كامل واسمع صوتك";
+      document.getElementById("listView").style.display = "none";
+      document.getElementById("lessonView").style.display = "block";
+      document.getElementById("homeLink").style.display = "none";
+      document.getElementById("backToList").style.display = "inline-block";
+      document.getElementById("topTitle").innerHTML = escHtml(lvl.code) + " • الدرس <span>" + l.n + "</span>";
+      document.getElementById("roomAr").textContent = l.ar;
+      document.getElementById("roomEn").textContent = l.en;
+      const prefix = (cfg.audioPaths && cfg.audioPaths[levelKey]) || ("audio/" + levelKey + "/" + levelKey + "_");
+      audio.src = prefix + pad(l.n) + ".mp3";
+      checkOfflineStatus(audio.src);
+      scrubBar.value = 0; curTimeEl.textContent = "0:00"; durTimeEl.textContent = "0:00";
+
+      const noteEl = document.getElementById("lessonNoteInput");
+      const noteKey = "alp_note_" + levelKey + "_" + num;
+      noteEl.value = localStorage.getItem(noteKey) || "";
+      noteEl.oninput = () => localStorage.setItem(noteKey, noteEl.value);
+
+      const trapsBox = document.getElementById("trapsBox");
+      trapsBox.innerHTML = "";
+      (l.traps || []).forEach(t => {
+        const card = document.createElement("div");
+        card.className = "trap-card";
+        const saved = isPhraseSaved(t.p);
+        card.innerHTML = [
+          '<div class="trap-head">',
+            '<div class="trap-phrase" style="margin-bottom:0;">' + escHtml(t.p) + '</div>',
+            '<div class="trap-actions">',
+              '<button class="icon-mini-btn spk-btn">🔊 اسمع</button>',
+              '<button class="icon-mini-btn star-btn ' + (saved ? "saved" : "") + '">' + (saved ? "★ محفوظ" : "☆ حفظ") + '</button>',
+            '</div>',
+          '</div>',
+          '<div class="trap-tip">' + escHtml(t.t) + '</div>'
+        ].join("");
+        card.querySelector(".spk-btn").onclick = () => speakUS(t.p);
+        const starBtn = card.querySelector(".star-btn");
+        starBtn.onclick = () => {
+          const nowSaved = toggleSavePhrase(t.p, t.t, lvl.code);
+          starBtn.classList.toggle("saved", nowSaved);
+          starBtn.textContent = nowSaved ? "★ محفوظ" : "☆ حفظ";
+          if (nowSaved) showToast("⭐ تم الحفظ في الفلاش كاردز!");
+        };
+        trapsBox.appendChild(card);
+      });
+
+      const trBox = document.getElementById("transcriptBox");
+      trBox.classList.remove("hide-ar", "hide-en");
+      trBox.innerHTML = (l.lines || []).map(line => [
+        '<div class="line-card spk-' + escHtml(line[0]) + '">',
+          '<div class="line-en">' + wrapTappableWords(line[1]) + '</div>',
+          '<div class="line-ar">' + escHtml(line[2]) + '</div>',
+        '</div>'
+      ].join("")).join("");
+      trBox.querySelectorAll(".line-en").forEach(el => {
+        el.onclick = (e) => {
+          if (trBox.classList.contains("hide-en") && !el.classList.contains("revealed")) { el.classList.add("revealed"); return; }
+          if (e.target.classList.contains("tap-w")) showWordBar(e.target.dataset.w);
+        };
+      });
+
+      updateTrialHint();
+      const shadowBox = document.getElementById("shadowBox");
+      shadowBox.innerHTML = "";
+      (l.shadow || []).forEach((s, i) => {
+        const card = document.createElement("div");
+        card.className = "shadow-card";
+        const saved = isPhraseSaved(s);
+        card.innerHTML = [
+          '<div class="shadow-top"><div class="shadow-num">' + (i + 1) + '</div><div class="shadow-en">' + escHtml(s) + '</div></div>',
+          '<div class="shadow-actions">',
+            '<button class="icon-mini-btn ai-btn" style="border-color:var(--accent);color:var(--accent);">🎤 قيّم نطقي AI</button>',
+            '<button class="icon-mini-btn spk-btn">🔊 اسمع</button>',
+            '<button class="icon-mini-btn star-btn ' + (saved ? "saved" : "") + '">' + (saved ? "★ محفوظ" : "☆ حفظ") + '</button>',
+          '</div>',
+          '<div class="score-box"></div>'
+        ].join("");
+        const aiBtn = card.querySelector(".ai-btn");
+        const scoreBox = card.querySelector(".score-box");
+        aiBtn.onclick = () => runPronunciationCheck(s, aiBtn, scoreBox);
+        card.querySelector(".spk-btn").onclick = () => speakUS(s);
+        const starBtn = card.querySelector(".star-btn");
+        starBtn.onclick = () => {
+          const nowSaved = toggleSavePhrase(s, "جملة ترديد من درس: " + l.ar, lvl.code);
+          starBtn.classList.toggle("saved", nowSaved);
+          starBtn.textContent = nowSaved ? "★ محفوظ" : "☆ حفظ";
+          if (nowSaved) showToast("⭐ تم الحفظ في الفلاش كاردز!");
+        };
+        shadowBox.appendChild(card);
+      });
+
+      const dictBox = document.getElementById("dictationBox");
+      dictBox.innerHTML = "";
+      const dictSentences = (l.shadow && l.shadow.length) ? l.shadow.slice(0, 3) : (l.lines || []).slice(0, 3).map(x => x[1]);
+      dictSentences.forEach((sent, idx) => {
+        const card = document.createElement("div");
+        card.className = "dict-card";
+        card.innerHTML = [
+          '<div style="display:flex;justify-content:space-between;align-items:center;">',
+            '<strong style="font-size:13px;">جملة الإملاء #' + (idx + 1) + '</strong>',
+            '<div style="display:flex;gap:6px;"><button class="icon-mini-btn d-play">🔊 اسمع</button><button class="icon-mini-btn d-slow">🐢 بطيء</button></div>',
+          '</div>',
+          '<input type="text" class="dict-input" placeholder="اكتب الجملة بالإنجليزي هنا..." autocomplete="off" />',
+          '<button class="icon-mini-btn d-check" style="margin-top:8px;border-color:var(--accent);color:var(--accent);">✓ صحّح إجابتي</button>',
+          '<div class="score-box"></div>'
+        ].join("");
+        card.querySelector(".d-play").onclick = () => speakUS(sent, 0.92);
+        card.querySelector(".d-slow").onclick = () => speakUS(sent, 0.72);
+        const inp = card.querySelector(".dict-input");
+        const resBox = card.querySelector(".score-box");
+        card.querySelector(".d-check").onclick = () => {
+          const scored = scorePronunciation(sent, inp.value);
+          const cls = scored.pct >= 80 ? "score-hi" : (scored.pct >= 50 ? "score-mid" : "score-lo");
+          if (scored.pct >= 80) { playSfx("win"); addXP(20, "✍️ إملاء ممتاز!"); }
+          else if (scored.pct >= 50) { playSfx("correct"); addXP(10, "👍 إملاء جيد"); }
+          else { playSfx("wrong"); }
+          const wordsHtml = scored.results.map(r => '<span class="' + (r.ok ? "w-ok" : "w-miss") + '">' + escHtml(r.word) + '</span>').join(" ");
+          resBox.classList.add("show");
+          resBox.innerHTML = '<div class="score-head"><span>النتيجة:</span><span class="score-badge ' + cls + '">' + scored.pct + '%</span></div><div class="score-words">' + wordsHtml + '</div>';
+        };
+        dictBox.appendChild(card);
+      });
+
+      document.getElementById("quizBox").innerHTML = (l.quiz || []).map((q, qi) => [
+        '<div class="quiz-q" id="qq-' + qi + '">',
+          '<p>' + (qi + 1) + '. ' + escHtml(q.q) + '</p>',
+          q.o.map((opt, oi) => '<button class="opt-btn" data-qi="' + qi + '" data-oi="' + oi + '" data-a="' + q.a + '">' + escHtml(opt) + '</button>').join(""),
+          '<div class="quiz-exp" id="qexp-' + qi + '">💡 ' + escHtml(q.e) + '</div>',
+        '</div>'
+      ].join("")).join("");
+
+      document.querySelectorAll("#quizBox .opt-btn").forEach(btn => {
+        btn.onclick = () => {
+          const qi = parseInt(btn.dataset.qi, 10), oi = parseInt(btn.dataset.oi, 10), correct = parseInt(btn.dataset.a, 10);
+          const parent = document.getElementById("qq-" + qi);
+          const btns = parent.querySelectorAll(".opt-btn");
+          btns.forEach(b => b.disabled = true);
+          if (oi === correct) { btn.classList.add("correct"); playSfx("correct"); addXP(10, "✅ إجابة صحيحة"); }
+          else { btn.classList.add("wrong"); btns[correct].classList.add("correct"); playSfx("wrong"); }
+          document.getElementById("qexp-" + qi).style.display = "block";
+        };
+      });
+
+      document.getElementById("prevLessonBtn").style.visibility = num > 1 ? "visible" : "hidden";
+      document.getElementById("nextLessonBtn").style.visibility = num < lessonsData.length ? "visible" : "hidden";
+      updateDoneBtn(); openTab(0); window.scrollTo(0, 0);
+    }
+
+    document.getElementById("prevLessonBtn").onclick = () => openLesson(currentNum - 1);
+    document.getElementById("nextLessonBtn").onclick = () => openLesson(currentNum + 1);
+
+    function closeLesson() {
+      audio.pause(); resetAB(); stopRecorderIfRunning(); wordBar.classList.remove("show");
+      document.getElementById("lessonView").style.display = "none";
+      document.getElementById("listView").style.display = "block";
+      document.getElementById("homeLink").style.display = "inline-block";
+      document.getElementById("backToList").style.display = "none";
+      document.getElementById("topTitle").innerHTML = escHtml(lvl.name) + " <span>" + escHtml(lvl.code) + "</span>";
+      renderList();
+    }
+    document.getElementById("backToList").onclick = closeLesson;
+
+    function updateDoneBtn() {
+      const b = document.getElementById("doneBtn");
+      const isDone = completed.includes(currentNum);
+      b.className = "done-btn" + (isDone ? " is-done" : "");
+      b.textContent = isDone ? "✓ مكتمل" : "✓ تم الإنجاز";
+    }
+
+    document.getElementById("doneBtn").onclick = () => {
+      if (completed.includes(currentNum)) {
+        completed = completed.filter(x => x !== currentNum);
+      } else {
+        completed.push(currentNum); playSfx("win"); addXP(25, "🏆 أحسنت! أتممت الدرس");
+        const dc = incDailyCount();
+        if (dc === 3) setTimeout(() => addXP(50, "🎯 أنجزت هدف النهاردة (3 دروس)!"), 1400);
+      }
+      localStorage.setItem(lvl.storageKey, JSON.stringify(completed));
+      updateDoneBtn();
+    };
+
+    renderList();
+  };
+})();
