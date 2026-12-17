@@ -6,11 +6,11 @@ window.PLATFORM_CONFIG = {
 
   // 2. بيانات الواتساب والبيع
   whatsappNumber: "201098872363",
-  supportMessage: "أهلاً، جرّبت المنصة وعايز أشترك وأحصل على كود تفعيل VIP",
+  supportMessage: "أهلاً، جرّبت تطبيق أكاديمية الاستماع الأمريكي وعايز أشترك وأحصل على كود تفعيل ميزات PRO",
 
   // 3. إعدادات القفل والتجربة المجانية
   enablePaywall: true,
-  freeLessonsPerLevel: 2,
+  freeLessonsPerLevel: 40,
 
   // 4. أكواد تفعيل ثابتة (فاضية عشان الاعتماد يبقى على أكواد admin.html فقط)
   validCodes: [],
