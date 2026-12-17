@@ -1,21 +1,29 @@
 {
-  "name": "American Listening Pro | أكاديمية الاستماع الأمريكي",
-  "short_name": "Listening Pro",
+  "id": "/american-listening/",
+  "name": "أكاديمية الاستماع الأمريكي",
+  "short_name": "الاستماع الأمريكي",
   "description": "أكاديمية الاستماع الأمريكي الاحترافية من A1 حتى طلاقة B2 — 160 درس استوديو تفاعلي.",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "/american-listening/index.html",
+  "scope": "/american-listening/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#050811",
-  "theme_color": "#050811",
-  "lang": "ar",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
   "dir": "rtl",
+  "lang": "ar",
   "icons": [
     {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
 }
+
