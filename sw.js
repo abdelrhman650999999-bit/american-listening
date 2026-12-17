@@ -1,4 +1,4 @@
-const CACHE_NAME = "alp-shell-v1";
+const CACHE_NAME = "alp-shell-v2";
 const CORE_FILES = [
   "./index.html",
   "./config.js",
