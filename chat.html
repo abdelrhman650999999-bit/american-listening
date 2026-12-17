@@ -26,9 +26,9 @@
     body {
       background: var(--bg);
       background-image:
-        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.15), transparent 36%),
-        radial-gradient(circle at 88% 16%, rgba(168, 85, 247, 0.14), transparent 36%),
-        radial-gradient(circle at 80% 85%, rgba(16, 185, 129, 0.1), transparent 35%);
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 16%, rgba(168, 85, 247, 0.15), transparent 36%),
+        radial-gradient(circle at 80% 85%, rgba(16, 185, 129, 0.11), transparent 35%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
@@ -58,6 +58,7 @@
     }
     .chip.active { background: rgba(56, 189, 248, 0.16); border-color: var(--blue); color: var(--blue); }
     .chip.live-on { background: rgba(16, 185, 129, 0.18); border-color: var(--emerald); color: #34d399; }
+    .chip.vip { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.45); color: #fbbf24; }
     .chip.danger:hover { border-color: #f87171; color: #fca5a5; }
 
     .wrap {
@@ -117,6 +118,10 @@
       font-size: 12px; color: #cbd5e1; text-align: right; direction: rtl;
       border-top: 1px dashed rgba(148, 163, 184, 0.18); padding-top: 5px;
     }
+    .msg-vibe {
+      font-size: 11px; color: #fbbf24; text-align: right; direction: rtl;
+      background: rgba(245, 158, 11, 0.08); border-radius: 8px; padding: 4px 8px;
+    }
     .msg-foot {
       display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px;
     }
@@ -124,6 +129,25 @@
     .speak-mini {
       background: rgba(255, 255, 255, 0.08); border: none; color: var(--blue);
       padding: 3px 9px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+
+    .lock-card {
+      background: linear-gradient(155deg, rgba(245, 158, 11, 0.16), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 18px; padding: 16px; text-align: center;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .lock-title { font-size: 15px; font-weight: 900; color: #fbbf24; }
+    .lock-sub { font-size: 12px; color: #e2e8f0; }
+    .lock-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .lock-btn-gold {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #451a03;
+      border: none; padding: 9px 16px; border-radius: 12px; font-size: 12px; font-weight: 900; cursor: pointer;
+    }
+    .lock-btn-wa {
+      background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #4ade80; text-decoration: none; padding: 9px 16px; border-radius: 12px;
+      font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px;
     }
 
     .composer {
@@ -165,6 +189,24 @@
       background: #050811; color: #cbd5e1; border: 1px solid var(--border);
       border-radius: 8px; padding: 3px 7px; font-size: 11px; max-width: 190px;
     }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.86); backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .vip-modal {
+      background: linear-gradient(160deg, #111827, #090d16);
+      border: 1px solid rgba(245, 158, 11, 0.45); border-radius: 24px;
+      padding: 24px 20px; width: 100%; max-width: 400px; text-align: center;
+    }
+    .code-input {
+      width: 100%; background: #050811; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; color: #fff; font-size: 15px; font-weight: 800; text-align: center;
+      letter-spacing: 1.5px; text-transform: uppercase; margin: 12px 0 6px; direction: ltr;
+    }
+    .vip-err { color: #f87171; font-size: 12px; font-weight: 700; min-height: 18px; margin-bottom: 8px; }
+    .vip-close { background: transparent; color: var(--muted); border: none; font-size: 12px; cursor: pointer; margin-top: 8px; }
   </style>
 </head>
 <body>
@@ -173,6 +215,7 @@
     <div class="topbar-inner">
       <a href="index.html" class="brand-link">⬅ الرئيسية</a>
       <div class="top-btns">
+        <button class="chip vip" id="unlockChip">👑 تفعيل PRO</button>
         <button class="chip active" id="autoVoiceChip">🔊 نطق تلقائي</button>
         <button class="chip" id="handsFreeChip">🔁 استماع متواصل</button>
         <button class="chip active" id="transChip">🌐 ترجمة عربية</button>
@@ -185,9 +228,9 @@
     <section class="intro-strip">
       <div>
         <h1>💬 دردشة حرة مطورة (أنت تبدأ وبمزاجك)</h1>
-        <p>افتح أي موضوع يخطر على بالك — صوت أو كتابة — وهيمشي معاك حسب نبرتك وذاكرة الكلام.</p>
+        <p>افتح أي موضوع يخطر على بالك — صوت أو كتابة — وهيمشي معاك طبيعي ويربط خيوط كلامك.</p>
       </div>
-      <span class="live-pill" id="proStatus">● محرك محادثة متطور</span>
+      <span class="live-pill" id="proStatus">● متبقي 5 رسائل مجانية</span>
     </section>
 
     <section class="chat-box" id="chatBox">
@@ -218,8 +261,25 @@
     </section>
   </main>
 
+  <div class="modal-backdrop" id="vipModal">
+    <div class="vip-modal">
+      <div style="font-size:36px;margin-bottom:6px;">👑</div>
+      <h2 style="font-size:18px;font-weight:900;color:#fbbf24;margin-bottom:6px;">تفعيل PRO (99 ج.م مدى الحياة)</h2>
+      <p style="font-size:12px;color:var(--muted);">أدخل كود PRO لفتح الدردشة الحرة بلا حدود وجميع أدوات المنصة.</p>
+      <input type="text" id="vipCodeInput" class="code-input" placeholder="PRO-XXXX-XX" autocomplete="off" />
+      <div class="vip-err" id="vipErr"></div>
+      <button class="lock-btn-gold" id="vipActivateBtn" style="width:100%;">🔓 تفعيل الكود الآن</button>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="lock-btn-wa" id="modalWaLink" style="width:100%;justify-content:center;margin-top:8px;">💬 اطلب كود PRO (99 ج.م) واتساب</a>
+      <button class="vip-close" id="vipCloseBtn">إغلاق</button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
   <script>
     (function () {
+      const FREE_LIMIT = 5;
+      const WA_URL = "https://wa.me/201098872363?text=" + encodeURIComponent("السلام عليكم، أنا عايز أفعّل نسخة PRO في American Listening (99 ج.م مدى الحياة) ومحتاج تفاصيل الدفع على فودافون كاش (01098872363).");
+
       const chatBox = document.getElementById("chatBox");
       const emptyHint = document.getElementById("emptyHint");
       const msgInput = document.getElementById("msgInput");
@@ -232,14 +292,92 @@
       const handsFreeChip = document.getElementById("handsFreeChip");
       const transChip = document.getElementById("transChip");
       const clearChip = document.getElementById("clearChip");
+      const unlockChip = document.getElementById("unlockChip");
       const proStatus = document.getElementById("proStatus");
 
-      const isPro = localStorage.getItem("alp_vip_unlocked") === "true";
-      if (isPro) {
-        proStatus.textContent = "👑 PRO مفعل • محرك محادثة متطور";
-        proStatus.style.color = "#fbbf24";
-        proStatus.style.borderColor = "rgba(245, 158, 11, 0.45)";
-        proStatus.style.background = "rgba(245, 158, 11, 0.14)";
+      const vipModal = document.getElementById("vipModal");
+      const vipCodeInput = document.getElementById("vipCodeInput");
+      const vipErr = document.getElementById("vipErr");
+      document.getElementById("modalWaLink").href = WA_URL;
+
+      function isProUnlocked() {
+        return localStorage.getItem("alp_vip_unlocked") === "true";
+      }
+
+      function getFreeUsed() {
+        return parseInt(localStorage.getItem("alp_chat_free_used") || "0", 10);
+      }
+
+      function updateQuotaUI() {
+        if (isProUnlocked()) {
+          proStatus.textContent = "👑 PRO مفعل • محادثة مفتوحة بلا حدود";
+          proStatus.style.color = "#fbbf24";
+          proStatus.style.borderColor = "rgba(245, 158, 11, 0.45)";
+          proStatus.style.background = "rgba(245, 158, 11, 0.14)";
+          unlockChip.textContent = "👑 PRO مفعل";
+          return;
+        }
+        const rem = Math.max(0, FREE_LIMIT - getFreeUsed());
+        proStatus.textContent = rem > 0
+          ? `● متبقي ${rem} رسائل مجانية`
+          : "🔒 انتهت الرسائل المجانية (PRO بـ 99 ج.م)";
+      }
+      updateQuotaUI();
+
+      function verifyCode(raw) {
+        const code = (raw || "").trim().toUpperCase();
+        if (!code) return false;
+        const cfg = window.PLATFORM_CONFIG || {};
+        const list = (cfg.validCodes || []).map(c => c.trim().toUpperCase());
+        if (list.includes(code)) return true;
+        const m = code.match(/^PRO-([A-Z0-9]{4})-(\d{2})$/);
+        if (m) {
+          const body = m[1], check = parseInt(m[2], 10), salt = "ALP_2026_KING";
+          let sum = 0;
+          for (let i = 0; i < body.length; i++) sum += body.charCodeAt(i) * (i + 7);
+          for (let i = 0; i < salt.length; i++) sum += salt.charCodeAt(i) * (i + 3);
+          return (sum % 97) === check;
+        }
+        return false;
+      }
+
+      function openVipModal() {
+        vipErr.textContent = "";
+        vipCodeInput.value = "";
+        vipModal.classList.add("open");
+      }
+
+      unlockChip.onclick = () => {
+        if (!isProUnlocked()) openVipModal();
+      };
+      document.getElementById("vipCloseBtn").onclick = () => vipModal.classList.remove("open");
+      document.getElementById("vipActivateBtn").onclick = () => {
+        if (verifyCode(vipCodeInput.value)) {
+          localStorage.setItem("alp_vip_unlocked", "true");
+          vipModal.classList.remove("open");
+          document.querySelectorAll(".lock-card").forEach(el => el.remove());
+          updateQuotaUI();
+          statusText.textContent = "تم تفعيل PRO — كمل محادثتك براحتك";
+        } else {
+          vipErr.textContent = "الكود غير صحيح — اطلب كود PRO عبر واتساب.";
+        }
+      };
+
+      function showLockCard() {
+        if (document.querySelector(".lock-card")) return;
+        const card = document.createElement("div");
+        card.className = "lock-card";
+        card.innerHTML = `
+          <div class="lock-title">👑 خلّصت الـ 5 رسائل التجريبية المجانية</div>
+          <div class="lock-sub">فعّل باقة <strong>PRO بـ 99 ج.م مدى الحياة</strong> عبر فودافون كاش (01098872363) لفتح الدردشة الحرة بلا حدود وجميع أدوات المنصة.</div>
+          <div class="lock-actions">
+            <button class="lock-btn-gold" id="inlineUnlockBtn">🔑 إدخال كود PRO</button>
+            <a href="${WA_URL}" target="_blank" rel="noopener noreferrer" class="lock-btn-wa">💬 اطلب كود PRO (99 ج.م)</a>
+          </div>
+        `;
+        chatBox.appendChild(card);
+        chatBox.scrollTop = chatBox.scrollHeight;
+        document.getElementById("inlineUnlockBtn").onclick = openVipModal;
       }
 
       let autoVoice = true;
@@ -250,6 +388,7 @@
       const memory = {
         topics: [],
         lastTopic: "",
+        firstTopic: "",
         mood: "neutral",
         usedReplies: new Set(),
         turns: 0
@@ -284,9 +423,13 @@
         emptyHint.style.display = "block";
         memory.topics = [];
         memory.lastTopic = "";
+        memory.firstTopic = "";
         memory.mood = "neutral";
         memory.usedReplies.clear();
         memory.turns = 0;
+        if (!isProUnlocked() && getFreeUsed() >= FREE_LIMIT) {
+          showLockCard();
+        }
         statusText.textContent = "تم المسح — ابدأ موضوع جديد براحتك";
       };
 
@@ -339,7 +482,6 @@
         return chosen;
       }
 
-      // التقاط عبارة مركبة أو كلمة جوهرية من كلام العميل
       function extractFocus(raw) {
         const compounds = [
           "coffee shop", "ice coffee", "night shift", "morning shift", "football match",
@@ -377,6 +519,15 @@
         return "general";
       }
 
+      function buildNaturalTip(lower, topicRef) {
+        if (/\b(want to|wanna)\b/i.test(lower)) return "💡 في الكلام الأمريكي السريع: «want to» بتتخفف كتير وبتسمعها قريبة من «wanna».";
+        if (/\b(going to|gonna)\b/i.test(lower)) return "💡 في الكلام الأمريكي السريع: «going to» بتتقال خفيفة كأنها «gonna».";
+        if (/\b(kind of|sort of|kinda|sorta)\b/i.test(lower)) return "💡 الأمريكان بيخففوا «kind of / sort of» لـ «kinda / sorta» في الكلام العادي.";
+        if (/\b(because|cuz|cause)\b/i.test(lower)) return "💡 في الحكي اليومي السريع بتلاقي «because» بتتقال قصيرة ومخففة جداً.";
+        if (topicRef && memory.turns % 2 === 0) return `💡 تقدر تكمل في "${topicRef}" بجملة قصيرة ومباشرة زي ما بتفكر بالعربي.`;
+        return "";
+      }
+
       function generateHumanReply(userText) {
         memory.turns += 1;
         const clean = userText.trim();
@@ -389,17 +540,23 @@
           memory.mood = intent;
         }
         if (focus) {
+          if (!memory.firstTopic) memory.firstTopic = focus;
           memory.lastTopic = focus;
           if (!memory.topics.includes(focus)) memory.topics.push(focus);
         }
 
         const prevTopic = memory.topics.length > 1 ? memory.topics[memory.topics.length - 2] : "";
+        const callbackTopic = (memory.turns >= 3 && memory.firstTopic && memory.firstTopic !== focus)
+          ? memory.firstTopic
+          : "";
         const topicRef = focus || memory.lastTopic;
+        const tip = buildNaturalTip(lower, topicRef);
 
-        // 1. سؤال مباشر
+        let baseReply;
+
         if (clean.includes("?") || /^(what|why|how|when|where|who|which|do|does|did|is|are|can|could|would|should)\b/i.test(lower)) {
           if (topicRef) {
-            return pickUnique([
+            baseReply = pickUnique([
               {
                 en: isShort
                   ? `With ${topicRef}, it really depends on the moment. What’s your take?`
@@ -413,27 +570,25 @@
                 ar: `موضوع "${topicRef}" ليه أكتر من زاوية عند الناس. إنت أميل لإيه دلوقتي؟`
               },
               {
-                en: `That’s a fair question${prevTopic && prevTopic !== focus ? ", especially tying it back to " + prevTopic : ""}. How are you seeing it?`,
-                ar: `سؤال منطقي${prevTopic && prevTopic !== focus ? " خصوصاً بالربط مع " + prevTopic : ""}. شايفه إزاي؟`
+                en: `That’s a fair question${callbackTopic ? ", circling back to " + callbackTopic + " too" : prevTopic && prevTopic !== focus ? ", especially tying it back to " + prevTopic : ""}. How are you seeing it?`,
+                ar: `سؤال منطقي${callbackTopic ? "، وبيرجعنا لـ " + callbackTopic + " برضه" : prevTopic && prevTopic !== focus ? "، خصوصاً بالربط مع " + prevTopic : ""}. شايفه إزاي؟`
+              }
+            ]);
+          } else {
+            baseReply = pickUnique([
+              {
+                en: "Honestly, it depends on the vibe right now—no fixed rule. What’s your gut feeling?",
+                ar: "بصراحة بيفرق حسب المود الحالي ومفيش قاعدة ثابتة. إحساسك إيه؟"
+              },
+              {
+                en: "Fair question. It’s pretty open-ended depending on context—what are you leaning toward?",
+                ar: "سؤال وجيه، والموضوع مفتوح حسب السياق—إنت أميل لإيه؟"
               }
             ]);
           }
-          return pickUnique([
-            {
-              en: "Honestly, it depends on the vibe right now—no fixed rule. What’s your gut feeling?",
-              ar: "بصراحة بيفرق حسب المود الحالي ومفيش قاعدة ثابتة. إحساسك إيه؟"
-            },
-            {
-              en: "Fair question. It’s pretty open-ended depending on context—what are you leaning toward?",
-              ar: "سؤال وجيه، والموضوع مفتوح حسب السياق—إنت أميل لإيه؟"
-            }
-          ]);
-        }
-
-        // 2. مقارنة أو تفضيل
-        if (intent === "compare") {
+        } else if (intent === "compare") {
           const item = topicRef || "that option";
-          return pickUnique([
+          baseReply = pickUnique([
             {
               en: `Comparing options like ${item} always makes the trade-offs clearer. What makes that side stand out for you?`,
               ar: `المقارنة بين اختيارات زي "${item}" بتوضح الفروق أكتر. إيه اللي بيميز الجانب ده بالنسبة لك؟`
@@ -443,11 +598,8 @@
               ar: `أيوة، الاختيار بيرجع للي يناسب يومك أكتر. ليه "${item}" حاسس إنه الأنسب ليك؟`
             }
           ]);
-        }
-
-        // 3. اتفاق وتأكيد
-        if (intent === "agree") {
-          return pickUnique([
+        } else if (intent === "agree") {
+          baseReply = pickUnique([
             {
               en: isShort
                 ? "Right on. Where do you want to take this next?"
@@ -461,12 +613,9 @@
               ar: "متفق معاك تماماً. كمل في أي حاجة تانية بتفكر فيها."
             }
           ]);
-        }
-
-        // 4. نفي أو رفض أو استبعاد
-        if (intent === "negation") {
+        } else if (intent === "negation") {
           const item = topicRef || "that";
-          return pickUnique([
+          baseReply = pickUnique([
             {
               en: `Makes sense—not everyone’s into ${item}, and there’s no pressure. What do you prefer instead?`,
               ar: `مفهوم—مش الكل حابب "${item}" ومفيش أي ضغط. بتفضل إيه بداله؟`
@@ -476,11 +625,8 @@
               ar: `حقك، استبعاد "${item}" بيوضح الصورة أكتر. إيه الأقرب لأسلوبك؟`
             }
           ]);
-        }
-
-        // 5. مشاعر ومزاج
-        if (intent === "low_energy") {
-          return pickUnique([
+        } else if (intent === "low_energy") {
+          baseReply = pickUnique([
             {
               en: isShort
                 ? "Low energy hits hard. Gonna rest soon or push through?"
@@ -494,10 +640,8 @@
               ar: "فاهمك—قلة الراحة بتغير إيقاع اليوم كله. بقالك فترة على الوضع ده؟"
             }
           ]);
-        }
-
-        if (intent === "heavy") {
-          return pickUnique([
+        } else if (intent === "heavy") {
+          baseReply = pickUnique([
             {
               en: "Fair enough, we all hit heavy patches. You don’t have to fix it all at once—say whatever’s on your mind.",
               ar: "حقك، كلنا بنمر بفترات تقيلة. مش لازم تحل كل حاجة مرة واحدة—قول اللي في دماغك."
@@ -507,10 +651,8 @@
               ar: "سامعك. الكلام العادي أحياناً بيخفف الضغط شوية. إيه اللي شاغل بالك؟"
             }
           ]);
-        }
-
-        if (intent === "upbeat") {
-          return pickUnique([
+        } else if (intent === "upbeat") {
+          baseReply = pickUnique([
             {
               en: isShort
                 ? "Love that energy. What’s going good today?"
@@ -524,21 +666,20 @@
               ar: "حاجه حلوة—كمل على نفس الحماس. بتعمل إيه كمان؟"
             }
           ]);
-        }
-
-        // 6. سياق وموضوع مستمر
-        if (topicRef) {
-          const bridge = prevTopic && prevTopic !== focus
+        } else if (topicRef) {
+          const bridge = callbackTopic
+            ? `Bringing ${callbackTopic} back into the picture, `
+            : prevTopic && prevTopic !== focus
             ? `Connecting this with ${prevTopic} from earlier, `
             : "";
-          return pickUnique([
+          baseReply = pickUnique([
             {
               en: isShort
                 ? `${bridge}${topicRef}—tell me more about that.`
                 : `${bridge}${topicRef} is an interesting thread to follow. Tell me a bit more about what’s going on with it.`,
               ar: isShort
-                ? `${prevTopic && prevTopic !== focus ? "ربطاً بكلامك عن " + prevTopic + "، " : ""}"${topicRef}"—احكيلي أكتر عن ده.`
-                : `${prevTopic && prevTopic !== focus ? "ربطاً بكلامك عن " + prevTopic + "، " : ""}موضوع "${topicRef}" حلو نكمل فيه. احكيلي أكتر إيه اللي حاصل؟`
+                ? `${callbackTopic ? "بالرجوع لموضوع " + callbackTopic + "، " : prevTopic && prevTopic !== focus ? "ربطاً بكلامك عن " + prevTopic + "، " : ""}"${topicRef}"—احكيلي أكتر عن ده.`
+                : `${callbackTopic ? "بالرجوع لموضوع " + callbackTopic + "، " : prevTopic && prevTopic !== focus ? "ربطاً بكلامك عن " + prevTopic + "، " : ""}موضوع "${topicRef}" حلو نكمل فيه. احكيلي أكتر إيه اللي حاصل؟`
             },
             {
               en: `Got it—${topicRef}. Keep going with your thought, I’m right with you.`,
@@ -549,26 +690,27 @@
               ar: `امم، "${topicRef}"… زاوية حلوة. إيه اللي خلاك تفتكرها دلوقتي؟`
             }
           ]);
+        } else {
+          baseReply = pickUnique([
+            {
+              en: "Yeah, I’m following along. Take it wherever you want—no pressure.",
+              ar: "أيوة، أنا متابع معاك. ودّي الكلام في أي حتة عايزها من غير ضغط."
+            },
+            {
+              en: "Fair enough. Keep going with whatever comes next for you.",
+              ar: "تمام. كمل بأي حاجة تيجي بعد كده."
+            },
+            {
+              en: "Got it. Just talk naturally and jump to whatever’s on your mind.",
+              ar: "وصلت. اتكلم بطبيعتك وادخل في اللي في دماغك."
+            }
+          ]);
         }
 
-        // 7. شبكة أمان شاملة لأي جملة قصيرة أو عامة
-        return pickUnique([
-          {
-            en: "Yeah, I’m following along. Take it wherever you want—no pressure.",
-            ar: "أيوة، أنا متابع معاك. ودّي الكلام في أي حتة عايزها من غير ضغط."
-          },
-          {
-            en: "Fair enough. Keep going with whatever comes next for you.",
-            ar: "تمام. كمل بأي حاجة تيجي بعد كده."
-          },
-          {
-            en: "Got it. Just talk naturally and jump to whatever’s on your mind.",
-            ar: "وصلت. اتكلم بطبيعتك وادخل في اللي في دماغك."
-          }
-        ]);
+        return Object.assign({}, baseReply, { tip });
       }
 
-      function appendMessage(role, enText, arText, tag) {
+      function appendMessage(role, enText, arText, tag, tipText) {
         if (emptyHint) emptyHint.style.display = "none";
 
         const div = document.createElement("div");
@@ -585,6 +727,13 @@
           arEl.textContent = arText;
           arEl.style.display = showTrans ? "block" : "none";
           div.appendChild(arEl);
+        }
+
+        if (tipText) {
+          const tipEl = document.createElement("div");
+          tipEl.className = "msg-vibe";
+          tipEl.textContent = tipText;
+          div.appendChild(tipEl);
         }
 
         const foot = document.createElement("div");
@@ -612,6 +761,10 @@
 
       function startMicSafe() {
         if (!rec || isListening) return;
+        if (!isProUnlocked() && getFreeUsed() >= FREE_LIMIT) {
+          showLockCard();
+          return;
+        }
         try { rec.start(); } catch (e) {}
       }
 
@@ -619,13 +772,30 @@
         const trimmed = (text || "").trim();
         if (!trimmed) return;
 
-        appendMessage("user", trimmed, "", sourceTag || "إنت");
+        if (!isProUnlocked()) {
+          const used = getFreeUsed();
+          if (used >= FREE_LIMIT) {
+            showLockCard();
+            statusText.textContent = "فعّل PRO (99 ج.م) لإكمال المحادثة";
+            return;
+          }
+          localStorage.setItem("alp_chat_free_used", String(used + 1));
+          updateQuotaUI();
+        }
+
+        appendMessage("user", trimmed, "", sourceTag || "إنت", "");
         msgInput.value = "";
         statusText.textContent = "بيفكر في رد طبيعي...";
 
         setTimeout(() => {
           const reply = generateHumanReply(trimmed);
-          appendMessage("bot", reply.en, reply.ar, "رد طبيعي");
+          appendMessage("bot", reply.en, reply.ar, "رد طبيعي", reply.tip);
+          if (!isProUnlocked() && getFreeUsed() >= FREE_LIMIT) {
+            showLockCard();
+            statusText.textContent = "انتهت الرسائل المجانية — اطلب كود PRO بـ 99 ج.م";
+            if (autoVoice) speakEn(reply.en);
+            return;
+          }
           statusText.textContent = "جاهز — كمل في نفس الموضوع أو غيّره براحتك";
           if (autoVoice) {
             speakEn(reply.en, () => {
@@ -681,6 +851,11 @@
           statusText.textContent = "المايك غير مدعوم هنا — اكتب رسالتك وهرد عليك على طول";
           msgInput.focus();
         };
+      }
+
+      if (!isProUnlocked() && getFreeUsed() >= FREE_LIMIT) {
+        if (emptyHint) emptyHint.style.display = "none";
+        showLockCard();
       }
     })();
   </script>
