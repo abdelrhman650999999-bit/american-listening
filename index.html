@@ -42,7 +42,6 @@
 
     .wrap { max-width: 820px; margin: auto; padding: 0 16px; }
 
-    /* الشريط العلوي */
     .topbar {
       position: sticky; top: 0; z-index: 30;
       background: rgba(5, 8, 17, 0.86);
@@ -66,7 +65,6 @@
     .pill-btn.vip { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.5); color: #fbbf24; }
     .pill-btn.install { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.45); color: var(--blue); display: none; }
 
-    /* القسم الترحيبي الفاخر */
     .hero {
       background: linear-gradient(150deg, rgba(30, 41, 59, 0.78), rgba(10, 15, 28, 0.94));
       border: 1px solid rgba(255, 255, 255, 0.09);
@@ -91,7 +89,6 @@
     }
     .hero-sub { font-size: 14px; color: #cbd5e1; max-width: 580px; margin: 0 auto 20px; }
 
-    /* مشغّل العينة الصوتية الحية داخل الهيرو */
     .sample-box {
       background: rgba(5, 8, 17, 0.72);
       border: 1px solid rgba(56, 189, 248, 0.28);
@@ -144,7 +141,6 @@
     .stat-num { font-size: 18px; font-weight: 900; color: #fff; }
     .stat-lbl { font-size: 11px; color: var(--muted); }
 
-    /* لوحة تقدم الطالب + الرتبة */
     .dash-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
       padding: 18px; margin-bottom: 18px; backdrop-filter: blur(10px);
@@ -162,7 +158,6 @@
     .bar-b1 { background: linear-gradient(90deg, #059669, var(--emerald)); }
     .bar-b2 { background: linear-gradient(90deg, #d97706, var(--amber)); }
 
-    /* أدوات الذكاء والتقييم السريع */
     .tools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 24px; }
     @media (max-width: 560px) { .tools-grid { grid-template-columns: 1fr; } }
     .tool-card {
@@ -184,7 +179,6 @@
 
     .sec-title { font-size: 18px; font-weight: 900; margin: 26px 0 13px; display: flex; align-items: center; gap: 8px; }
 
-    /* كروت المستويات الأربعة */
     .levels-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     .level-card {
       display: block; text-decoration: none; color: var(--text);
@@ -215,7 +209,6 @@
     .b1 .cta-btn { background: var(--emerald); color: #022c22; }
     .b2 .cta-btn { background: var(--amber); color: #451a03; }
 
-    /* مقارنة قبل وبعد */
     .compare-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     @media (max-width: 560px) { .compare-grid { grid-template-columns: 1fr; } }
     .cmp-box { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; }
@@ -223,14 +216,12 @@
     .cmp-box h3 { font-size: 15px; font-weight: 800; margin-bottom: 10px; }
     .cmp-box ul { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: #cbd5e1; }
 
-    /* منهجية الـ 6 خطوات */
     .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
     .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 15px 12px; text-align: center; }
     .step-icon { font-size: 24px; margin-bottom: 6px; }
     .step-title { font-size: 13px; font-weight: 800; margin-bottom: 4px; color: #fff; }
     .step-text { font-size: 11px; color: var(--muted); }
 
-    /* بانر الاشتراك PRO */
     .offer-banner {
       margin-top: 26px;
       background: linear-gradient(145deg, rgba(245, 158, 11, 0.16), rgba(15, 23, 42, 0.95));
@@ -248,7 +239,6 @@
     .admin-link { color: var(--muted); text-decoration: none; font-size: 11px; opacity: 0.55; }
     .admin-link:hover { opacity: 1; color: var(--amber); }
 
-    /* بوابة تفعيل PRO */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.86); backdrop-filter: blur(10px);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
@@ -295,13 +285,11 @@
   </header>
 
   <main class="wrap">
-    <!-- الهيرو البيعي -->
     <section class="hero">
       <div class="hero-badge">🇺🇸 كل الـ 160 درس مجاناً بالكامل • A1 حتى B2</div>
       <h1 id="heroTitle">افهم الأمريكان بالسرعة الطبيعية<br>بدون ترجمة في عقلك</h1>
       <p class="hero-sub" id="heroSub">منصة استماع وترديد أمريكي مجانية تضم 160 درس استوديو مقسّمة إلى 4 مستويات مع فخاخ النطق السريع، مسجّل صوت، وأدوات PRO ذكية لتقييم النطق بالذكاء الاصطناعي.</p>
 
-      <!-- مشغّل العينة الصوتية الحية -->
       <div class="sample-box" id="sampleBox">
         <div class="sample-head">
           <span class="sample-lbl">🎧 جرّب جودة الاستوديو بنفسك الآن</span>
@@ -353,7 +341,6 @@
       </div>
     </section>
 
-    <!-- لوحة التقدم والرتبة -->
     <section class="dash-card">
       <div class="dash-top">
         <div>
@@ -365,7 +352,6 @@
       <div class="bar-bg"><div class="bar-fill bar-total" id="totalBar"></div></div>
     </section>
 
-    <!-- اختبار تحديد المستوى والشهادات والدردشة وبنك التعبيرات -->
     <section class="tools-grid">
       <a href="placement.html" class="tool-card">
         <div class="tool-ico">🎧</div>
@@ -385,7 +371,7 @@
         <div class="tool-ico emerald">💬</div>
         <div>
           <div class="tool-title">دردشة حرة مطورة (أنت تبدأ وبمزاجك • صوت وكتابة)</div>
-          <div class="tool-sub">افتح أي موضوع في دماغك والمنصة تمشي معاك طبيعي بنطق أمريكي وذاكرة كلام</div>
+          <div class="tool-sub">5 رسائل مجانية ثم PRO بـ 99 ج.م — افتح أي موضوع والمنصة تمشي معاك بنطق أمريكي وذاكرة كلام</div>
         </div>
       </a>
       <a href="vault.html" class="tool-card" style="grid-column: 1 / -1; border-color: rgba(168, 85, 247, 0.35);">
@@ -397,7 +383,6 @@
       </a>
     </section>
 
-    <!-- المستويات الأربعة -->
     <div class="sec-title" id="levelsSection">🎯 مسار الطلاقة الكامل (كل الدروس مجانية)</div>
     <section class="levels-grid">
       <a href="a1.html" class="level-card a1">
@@ -449,7 +434,6 @@
       </a>
     </section>
 
-    <!-- قبل وبعد -->
     <div class="sec-title">💡 لماذا تنجح هذه المنصة حيث تفشل الكورسات التقليدية؟</div>
     <section class="compare-grid">
       <div class="cmp-box">
@@ -472,7 +456,6 @@
       </div>
     </section>
 
-    <!-- منهجية الـ 6 خطوات -->
     <div class="sec-title">⚡ منهجية الـ 6 خطوات داخل كل درس</div>
     <section class="steps-grid">
       <div class="step-card"><div class="step-icon">🎧</div><div class="step-title">1. استماع أعمى</div><div class="step-text">تسمع الحوار بسرعة الأمريكان مع وضع المواصلات ومؤقت النوم.</div></div>
@@ -483,7 +466,6 @@
       <div class="step-card"><div class="step-icon">✍️</div><div class="step-title">6. اسمع واكتب</div><div class="step-text">تحدي الإملاء الصوتي لتصحيح دقة سمعك حرفاً بحرف.</div></div>
     </section>
 
-    <!-- بانر الاشتراك PRO -->
     <section class="offer-banner" id="offerBanner">
       <h2>👑 فعّل أدوات PRO الذكية مدى الحياة (99 ج.م فقط)</h2>
       <p>كل الـ 160 درس مجانية 100%! فعّل كود PRO بـ <strong>99 ج.م دفعة واحدة مدى الحياة</strong> عبر فودافون كاش لفتح: <strong>تقييم النطق AI، تحدي اسمع واكتب، المدرّب الآلي، وضع المواصلات ومؤقت النوم، الفلاش كاردز، تصدير PDF، تكرار A-B، والشهادات الرسمية</strong>.</p>
@@ -499,7 +481,6 @@
     </footer>
   </main>
 
-  <!-- نافذة تفعيل PRO -->
   <div class="modal-backdrop" id="vipModal">
     <div class="vip-modal">
       <div style="font-size:40px;margin-bottom:6px;">👑</div>
@@ -532,7 +513,7 @@
       if (cfg.tagline) document.getElementById("heroSub").textContent = cfg.tagline + " — 160 درس استوديو مجاناً بالكامل مع فخاخ النطق السريع وأدوات PRO الذكية.";
 
       const waNumber = "201098872363";
-      const waText = "السلام عليكم، أنا عايز أفعّل نسخة PRO في American Listening (99 ج.م مدى الحياة) ومحتاج تفاصيل الدفع على فودافون كاش.";
+      const waText = "السلام عليكم، أنا عايز أفعّل نسخة PRO في American Listening (99 ج.م مدى الحياة) ومحتاج تفاصيل الدفع على فودافون كاش (01098872363).";
       const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`;
       document.getElementById("waDirectBtn").href = waUrl;
       document.getElementById("waModalBtn").href = waUrl;
