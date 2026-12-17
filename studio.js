@@ -181,7 +181,6 @@
     return dp[m][n];
   }
 
-  // Weaknesses Bank Helpers
   function getWeakWords() {
     try { return JSON.parse(localStorage.getItem("alp_weak_words") || "[]"); }
     catch (e) { return []; }
@@ -237,7 +236,6 @@
     return { pct: pct, results: results };
   }
 
-  // 3-Trial Freemium Logic
   function getRemainingTrials() {
     const val = localStorage.getItem("alp_ai_trials");
     if (val === null) { localStorage.setItem("alp_ai_trials", "3"); return 3; }
@@ -384,7 +382,7 @@
     let autoPlayMode = false;
     let sleepTimerId = null, sleepMins = 0;
     let coachRunning = false, coachTimer = null;
-    let ladderStep = 0; // 0 = off, 1 = 0.8x, 2 = 1.0x, 3 = 1.25x
+    let ladderStep = 0;
     let rpActive = false, rpIdx = 0;
 
     const waText = encodeURIComponent(cfg.supportMessage || "أهلاً، عايز كود تفعيل ميزات PRO بعرض الـ 99 جنيه");
@@ -410,7 +408,6 @@
         '<a href="index.html" id="homeLink" class="nav-btn">⬅ الرئيسية</a>',
         '<button id="backToList" class="nav-btn" style="display:none;">⬅ الدروس</button>',
       '</div>',
-
       '<div id="listView" class="container">',
         '<div class="progress-card">',
           '<div class="progress-row">',
@@ -434,7 +431,6 @@
         '</div>',
         '<div id="unitsContainer"></div>',
       '</div>',
-
       '<div id="lessonView" class="container">',
         '<div class="studio-player">',
           '<div class="room-title-ar" id="roomAr"></div>',
@@ -465,7 +461,6 @@
             '<button class="done-btn" id="doneBtn">✓ تم الإنجاز</button>',
           '</div>',
         '</div>',
-
         '<div class="tabs" id="tabsBar">',
           '<button class="tab active" data-tab="0">1️⃣ الاستماع</button>',
           '<button class="tab" data-tab="1">2️⃣ فخاخ النطق</button>',
@@ -474,507 +469,30 @@
           '<button class="tab" data-tab="4">5️⃣ الاختبار</button>',
           '<button class="tab" data-tab="5">6️⃣ اسمع واكتب 👑</button>',
         '</div>',
-
         '<div class="panel active" id="tab0">',
           '<h3>🎧 الخطوة 1: الاستماع الأعمى</h3>',
           '<p class="hint">اسمع الحوار بالسرعة الأمريكية الطبيعية أولاً بدون فتح النص. تقدر تصدّر ملخص الدرس كامل PDF أو تكتب ملاحظاتك الخاصة تحت:</p>',
-          '<div style="margin-bottom:12px;">',
-            '<button class="q-tool-btn" id="exportPdfBtn" style="width:100%;">📄 تصدير ملخص الدرس PDF للطباعة والمراجعة <span class="pro-pill">PRO</span></button>',
-          '</div>',
-          '<div class="trap-card" style="border-right-color: var(--accent);">',
-            '<div class="trap-tip"><strong>مراحل ملف الاستوديو (5 دقائق):</strong><br>1. الحوار بالسرعة الأمريكية الطبيعية.<br>2. تفكيك واضح للتعبيرات والربط الصوتي.<br>3. ترديد جملة بجملة مع وقفات صمت حقيقية.<br>4. تثبيت أهم 3 تعبيرات أمريكية في الدرس.<br>5. التحدي النهائي بالسرعة الكاملة.</div>',
-          '</div>',
-          '<div class="notes-box">',
-            '<div style="font-size:13px;font-weight:800;">📝 دفتر ملاحظاتي لهذا الدرس (يتحفظ تلقائياً)</div>',
-            '<textarea id="lessonNoteInput" placeholder="اكتب هنا أي كلمة جديدة أو ملاحظة سمعتها في الدرس..."></textarea>',
-          '</div>',
+          '<div style="margin-bottom:12px;"><button class="q-tool-btn" id="exportPdfBtn" style="width:100%;">📄 تصدير ملخص الدرس PDF للطباعة والمراجعة <span class="pro-pill">PRO</span></button></div>',
+          '<div class="trap-card" style="border-right-color: var(--accent);"><div class="trap-tip"><strong>مراحل ملف الاستوديو (5 دقائق):</strong><br>1. الحوار بالسرعة الأمريكية الطبيعية.<br>2. تفكيك واضح للتعبيرات والربط الصوتي.<br>3. ترديد جملة بجملة مع وقفات صمت حقيقية.<br>4. تثبيت أهم 3 تعبيرات أمريكية في الدرس.<br>5. التحدي النهائي بالسرعة الكاملة.</div></div>',
+          '<div class="notes-box"><div style="font-size:13px;font-weight:800;">📝 دفتر ملاحظاتي لهذا الدرس (يتحفظ تلقائياً)</div><textarea id="lessonNoteInput" placeholder="اكتب هنا أي كلمة جديدة أو ملاحظة سمعتها في الدرس..."></textarea></div>',
         '</div>',
-
-        '<div class="panel" id="tab1">',
-          '<h3>🎯 الخطوة 2: فخاخ النطق والتعبيرات</h3>',
-          '<p class="hint">اسمع نطق كل تعبير منفرداً (🔊) أو احفظه بالنجوم (⭐) لمراجعته في الفلاش كاردز:</p>',
-          '<div id="trapsBox"></div>',
-        '</div>',
-
-        '<div class="panel" id="tab2">',
-          '<h3>📜 الخطوة 3: النص الكامل والترجمة</h3>',
-          '<p class="hint">💡 اضغط على أي كلمة إنجليزية عشان تسمع نطقها فوراً أو تترجمها!</p>',
-          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">',
-            '<button class="toggle-tr" id="toggleTrBtn" style="flex:1;margin:0;">إخفاء/إظهار العربي</button>',
-            '<button class="toggle-tr" id="toggleEnBtn" style="flex:1;margin:0;">إخفاء/إظهار الإنجليزي</button>',
-          '</div>',
-          '<div id="transcriptBox"></div>',
-        '</div>',
-
+        '<div class="panel" id="tab1"><h3>🎯 الخطوة 2: فخاخ النطق والتعبيرات</h3><p class="hint">اسمع نطق كل تعبير منفرداً (🔊) أو احفظه بالنجوم (⭐) لمراجعته في الفلاش كاردز:</p><div id="trapsBox"></div></div>',
+        '<div class="panel" id="tab2"><h3>📜 الخطوة 3: النص الكامل والترجمة</h3><p class="hint">💡 اضغط على أي كلمة إنجليزية عشان تسمع نطقها فوراً أو تترجمها!</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;"><button class="toggle-tr" id="toggleTrBtn" style="flex:1;margin:0;">إخفاء/إظهار العربي</button><button class="toggle-tr" id="toggleEnBtn" style="flex:1;margin:0;">إخفاء/إظهار الإنجليزي</button></div><div id="transcriptBox"></div></div>',
         '<div class="panel" id="tab3">',
           '<h3>🗣️ الخطوة 4: المحادثة التفاعلية وتقييم النطق AI</h3>',
-          '<div class="rp-box">',
-            '<div style="font-size:14px;font-weight:900;color:#d8b4fe;margin-bottom:4px;">🎭 وضع المحادثة التفاعلية (Roleplay AI)</div>',
-            '<div style="font-size:12px;color:#cbd5e1;margin-bottom:10px;">التطبيق هيتكلم دور في الحوار، وأنت هترد عليه بصوتك في الدور التاني!</div>',
-            '<button class="q-tool-btn" id="rpStartBtn" style="width:100%;border-color:#a855f7;color:#fff;">🎙️ ابدأ المحادثة التفاعلية مع AI</button>',
-            '<div class="rp-stage" id="rpStage">',
-              '<div id="rpLog"></div>',
-              '<div id="rpActionRow" style="display:flex;gap:8px;margin-top:8px;"></div>',
-            '</div>',
-          '</div>',
-          '<div class="coach-bar">',
-            '<button class="q-tool-btn" id="coachBtn" style="border-color:var(--accent);color:#fff;">🤖 جلسة الترديد الآلي (بدون لمس الموبايل) <span class="pro-pill">PRO</span></button>',
-            '<div class="coach-status" id="coachStatus"></div>',
-          '</div>',
+          '<div class="rp-box"><div style="font-size:14px;font-weight:900;color:#d8b4fe;margin-bottom:4px;">🎭 وضع المحادثة التفاعلية (Roleplay AI)</div><div style="font-size:12px;color:#cbd5e1;margin-bottom:10px;">التطبيق هيتكلم دور في الحوار، وأنت هترد عليه بصوتك في الدور التاني!</div><button class="q-tool-btn" id="rpStartBtn" style="width:100%;border-color:#a855f7;color:#fff;">🎙️ ابدأ المحادثة التفاعلية مع AI</button><div class="rp-stage" id="rpStage"><div id="rpLog"></div><div id="rpActionRow" style="display:flex;gap:8px;margin-top:8px;"></div></div></div>',
+          '<div class="coach-bar"><button class="q-tool-btn" id="coachBtn" style="border-color:var(--accent);color:#fff;">🤖 جلسة الترديد الآلي (بدون لمس الموبايل) <span class="pro-pill">PRO</span></button><div class="coach-status" id="coachStatus"></div></div>',
           '<p class="hint" id="aiTrialHint">اضغط <strong>🎤 قيّم نطقي AI</strong> جنب أي جملة لتحصل على نسبة دقة فورية:</p>',
           '<div id="shadowBox"></div>',
-          '<div class="recorder-box" style="margin-top:14px;">',
-            '<div class="rec-title">🎙️ مسجّل المقارنة الحرة</div>',
-            '<div class="rec-sub" id="recStatus">سجّل نفسك وأنت بتقرأ الحوار كامل واسمع صوتك</div>',
-            '<div class="rec-controls"><button class="rec-btn" id="recBtn">● ابدأ التسجيل</button></div>',
-            '<div class="rec-playback" id="recPlayback"><audio id="recAudio" controls></audio></div>',
-          '</div>',
+          '<div class="recorder-box" style="margin-top:14px;"><div class="rec-title">🎙️ مسجّل المقارنة الحرة</div><div class="rec-sub" id="recStatus">سجّل نفسك وأنت بتقرأ الحوار كامل واسمع صوتك</div><div class="rec-controls"><button class="rec-btn" id="recBtn">● ابدأ التسجيل</button></div><div class="rec-playback" id="recPlayback"><audio id="recAudio" controls></audio></div></div>',
         '</div>',
-
-        '<div class="panel" id="tab4">',
-          '<h3>📝 الخطوة 5: اختبار الفهم السريع</h3>',
-          '<div id="quizBox"></div>',
-        '</div>',
-
-        '<div class="panel" id="tab5">',
-          '<h3>✍️ الخطوة 6: تحدي «اسمع واكتب» (Dictation) <span class="pro-pill">PRO</span></h3>',
-          '<p class="hint">اسمع الجملة واكتب اللي سمعته بالإنجليزي عشان تختبر دقة سمعك حرف بحرف:</p>',
-          '<div id="dictationBox"></div>',
-        '</div>',
-
-        '<div style="display:flex;justify-content:space-between;gap:10px;margin-top:16px;">',
-          '<button class="nav-btn" id="prevLessonBtn" style="flex:1;padding:11px;">➡ الدرس السابق</button>',
-          '<button class="nav-btn" id="nextLessonBtn" style="flex:1;padding:11px;border-color:var(--accent);color:var(--accent);">الدرس التالي ⬅</button>',
-        '</div>',
+        '<div class="panel" id="tab4"><h3>📝 الخطوة 5: اختبار الفهم السريع</h3><div id="quizBox"></div></div>',
+        '<div class="panel" id="tab5"><h3>✍️ الخطوة 6: تحدي «اسمع واكتب» (Dictation) <span class="pro-pill">PRO</span></h3><p class="hint">اسمع الجملة واكتب اللي سمعته بالإنجليزي عشان تختبر دقة سمعك حرف بحرف:</p><div id="dictationBox"></div></div>',
+        '<div style="display:flex;justify-content:space-between;gap:10px;margin-top:16px;"><button class="nav-btn" id="prevLessonBtn" style="flex:1;padding:11px;">➡ الدرس السابق</button><button class="nav-btn" id="nextLessonBtn" style="flex:1;padding:11px;border-color:var(--accent);color:var(--accent);">الدرس التالي ⬅</button></div>',
       '</div>',
-
-      '<div class="word-bar" id="wordBar">',
-        '<span class="word-bar-txt" id="wordBarTxt"></span>',
-        '<button class="icon-mini-btn" id="wordBarSpk">🔊 بطيء</button>',
-        '<a class="icon-mini-btn" id="wordBarTr" target="_blank" style="text-decoration:none;">🌐 ترجمة</a>',
-        '<button class="icon-mini-btn" id="wordBarClose">✕</button>',
-      '</div>',
-
-      '<div class="modal-backdrop" id="fcModal">',
-        '<div class="fc-modal">',
-          '<div style="display:flex;justify-content:space-between;align-items:center;">',
-            '<h3 style="margin:0;">🃏 مراجعة الفلاش كاردز</h3>',
-            '<span id="fcCounter" style="font-size:12px;color:#94a3b8;font-weight:700;"></span>',
-          '</div>',
-          '<div class="fc-card" id="fcCard">',
-            '<div class="fc-front" id="fcFront"></div>',
-            '<div class="fc-back" id="fcBack"></div>',
-            '<div style="font-size:11px;color:#64748b;margin-top:14px;">(اضغط على البطاقة لقلبها)</div>',
-          '</div>',
-          '<div style="display:flex;gap:8px;justify-content:center;margin-bottom:12px;">',
-            '<button class="icon-mini-btn" id="fcPrev">➡ السابق</button>',
-            '<button class="icon-mini-btn" id="fcSpk">🔊 نطق</button>',
-            '<button class="icon-mini-btn" id="fcNext">التالي ⬅</button>',
-          '</div>',
-          '<button class="vip-close-btn" id="fcCloseBtn" style="width:100%;">إغلاق</button>',
-        '</div>',
-      '</div>',
-
-      '<div class="modal-backdrop" id="weakModal">',
-        '<div class="fc-modal">',
-          '<h3 style="margin:0 0 6px;">🎯 بنك أخطائي الذكي</h3>',
-          '<p style="font-size:12px;color:#94a3b8;margin-bottom:12px;">الكلمات اللي غلطت في نطقها أو إملائها — اسمع نطقها الصح واضغط ✓ لما تتقنها:</p>',
-          '<div id="weakListBox" style="text-align:right;max-height:50vh;overflow-y:auto;"></div>',
-          '<button class="vip-close-btn" id="weakCloseBtn" style="width:100%;margin-top:10px;">إغلاق</button>',
-        '</div>',
-      '</div>',
-
-      '<div class="modal-backdrop" id="vipModal">',
-        '<div class="vip-modal">',
-          '<div class="vip-icon">👑</div>',
-          '<h2>تفعيل ميزات PRO الذكية</h2>',
-          '<div class="price-box">',
-            '<div><span class="price-old">200 ج.م</span><span class="price-main">99 ج.م فقط</span></div>',
-            '<div class="price-sub">دفعة واحدة مدى الحياة — بدون أي اشتراك شهري (فودافون كاش / إنستاباي)</div>',
-          '</div>',
-          '<p style="font-size:12.5px;">بتفتحلك: <strong>المحادثة التفاعلية AI، تقييم النطق بلا حدود، حفظ الدروس بدون نت، سُلّم السرعة، بنك أخطائك، تحدي الإملاء، المدرّب الآلي، الفلاش كاردز، تصدير PDF، والشهادات الرسمية</strong>.</p>',
-          '<input type="text" id="vipCodeInput" class="code-input" placeholder="PRO-XXXX-XX" autocomplete="off" />',
-          '<div class="vip-err" id="vipErr"></div>',
-          '<button class="vip-activate-btn" id="vipActivateBtn">🔓 تفعيل الكود الآن</button>',
-          '<a href="' + waUrl + '" target="_blank" class="vip-wa-btn">💬 اطلب كود PRO الآن عبر واتساب (99 ج.م)</a>',
-          '<button class="vip-close-btn" id="vipCloseBtn">إغلاق والمتابعة مجاناً</button>',
-        '</div>',
-      '</div>',
-
+      '<div class="word-bar" id="wordBar"><span class="word-bar-txt" id="wordBarTxt"></span><button class="icon-mini-btn" id="wordBarSpk">🔊 بطيء</button><a class="icon-mini-btn" id="wordBarTr" target="_blank" style="text-decoration:none;">🌐 ترجمة</a><button class="icon-mini-btn" id="wordBarClose">✕</button></div>',
+      '<div class="modal-backdrop" id="fcModal"><div class="fc-modal"><div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;">🃏 مراجعة الفلاش كاردز</h3><span id="fcCounter" style="font-size:12px;color:#94a3b8;font-weight:700;"></span></div><div class="fc-card" id="fcCard"><div class="fc-front" id="fcFront"></div><div class="fc-back" id="fcBack"></div><div style="font-size:11px;color:#64748b;margin-top:14px;">(اضغط على البطاقة لقلبها)</div></div><div style="display:flex;gap:8px;justify-content:center;margin-bottom:12px;"><button class="icon-mini-btn" id="fcPrev">➡ السابق</button><button class="icon-mini-btn" id="fcSpk">🔊 نطق</button><button class="icon-mini-btn" id="fcNext">التالي ⬅</button></div><button class="vip-close-btn" id="fcCloseBtn" style="width:100%;">إغلاق</button></div></div>',
+      '<div class="modal-backdrop" id="weakModal"><div class="fc-modal"><h3 style="margin:0 0 6px;">🎯 بنك أخطائي الذكي</h3><p style="font-size:12px;color:#94a3b8;margin-bottom:12px;">الكلمات اللي غلطت في نطقها أو إملائها — اسمع نطقها الصح واضغط ✓ لما تتقنها:</p><div id="weakListBox" style="text-align:right;max-height:50vh;overflow-y:auto;"></div><button class="vip-close-btn" id="weakCloseBtn" style="width:100%;margin-top:10px;">إغلاق</button></div></div>',
+      '<div class="modal-backdrop" id="vipModal"><div class="vip-modal"><div class="vip-icon">👑</div><h2>تفعيل ميزات PRO الذكية</h2><div class="price-box"><div><span class="price-old">200 ج.م</span><span class="price-main">99 ج.م فقط</span></div><div class="price-sub">دفعة واحدة مدى الحياة — بدون أي اشتراك شهري (فودافون كاش / إنستاباي)</div></div><p style="font-size:12.5px;">بتفتحلك: <strong>المحادثة التفاعلية AI، تقييم النطق بلا حدود، حفظ الدروس بدون نت، سُلّم السرعة، بنك أخطائك، تحدي الإملاء، المدرّب الآلي، الفلاش كاردز، تصدير PDF، والشهادات الرسمية</strong>.</p><input type="text" id="vipCodeInput" class="code-input" placeholder="PRO-XXXX-XX" autocomplete="off" /><div class="vip-err" id="vipErr"></div><button class="vip-activate-btn" id="vipActivateBtn">🔓 تفعيل الكود الآن</button><a href="' + waUrl + '" target="_blank" class="vip-wa-btn">💬 اطلب كود PRO الآن عبر واتساب (99 ج.م)</a><button class="vip-close-btn" id="vipCloseBtn">إغلاق والمتابعة مجاناً</button></div></div>',
       '<div class="xp-toast" id="xpToast"></div>'
     ].join("");
-
-    const audio = document.getElementById("audioPlayer");
-    const waveBox = document.getElementById("waveBox");
-    const playFab = document.getElementById("playFab");
-    const scrubBar = document.getElementById("scrubBar");
-    const curTimeEl = document.getElementById("curTime");
-    const durTimeEl = document.getElementById("durTime");
-    const abLoopBtn = document.getElementById("abLoopBtn");
-    const autoPlayBtn = document.getElementById("autoPlayBtn");
-    const sleepBtn = document.getElementById("sleepBtn");
-    const ladderBtn = document.getElementById("ladderBtn");
-    const offlineBtn = document.getElementById("offlineBtn");
-    const vipModal = document.getElementById("vipModal");
-    const vipBadge = document.getElementById("vipBadge");
-    const recBtn = document.getElementById("recBtn");
-    const recStatus = document.getElementById("recStatus");
-    const recPlayback = document.getElementById("recPlayback");
-    const recAudio = document.getElementById("recAudio");
-    const sfxToggle = document.getElementById("sfxToggle");
-    const wordBar = document.getElementById("wordBar");
-    const coachBtn = document.getElementById("coachBtn");
-    const coachStatus = document.getElementById("coachStatus");
-
-    function requirePro(cb) {
-      if (isVipUnlocked()) cb();
-      else openVipModal();
-    }
-
-    function requireProOrTrial(cb) {
-      if (isVipUnlocked()) { cb(); return; }
-      const rem = getRemainingTrials();
-      if (rem > 0) {
-        consumeTrial();
-        const left = getRemainingTrials();
-        showToast(left > 0 ? ("🎁 تجربة مجانية! تبقى لك " + left + " محاولات AI") : "🎁 دي آخر تجربة مجانية للـ AI!");
-        updateTrialHint();
-        cb();
-      } else {
-        showToast("🔒 خلصت محاولاتك المجانية الـ 3 — فعّل PRO بـ 99 ج.م مدى الحياة!");
-        openVipModal();
-      }
-    }
-
-    function updateTrialHint() {
-      const el = document.getElementById("aiTrialHint");
-      if (!el) return;
-      if (isVipUnlocked()) {
-        el.innerHTML = 'اضغط <strong>🎤 قيّم نطقي AI</strong> جنب أي جملة لتحصل على نسبة دقة فورية (مفتوح بلا حدود 👑):';
-      } else {
-        const rem = getRemainingTrials();
-        el.innerHTML = 'اضغط <strong>🎤 قيّم نطقي AI</strong> للتجربة (متبقي لك <strong>' + rem + '</strong> محاولات مجانية):';
-      }
-    }
-
-    sfxToggle.onclick = () => {
-      const nextMuted = localStorage.getItem("alp_muted") !== "true";
-      localStorage.setItem("alp_muted", String(nextMuted));
-      sfxToggle.textContent = nextMuted ? "🔇" : "🔊";
-      if (!nextMuted) playSfx("star");
-    };
-
-    playFab.onclick = () => {
-      if (audio.paused) audio.play().catch(() => {});
-      else audio.pause();
-    };
-    audio.addEventListener("play", () => { playFab.textContent = "⏸"; waveBox.classList.add("playing"); });
-    audio.addEventListener("pause", () => { playFab.textContent = "▶"; waveBox.classList.remove("playing"); });
-    audio.addEventListener("ended", () => {
-      playFab.textContent = "▶";
-      waveBox.classList.remove("playing");
-      if (ladderStep > 0) {
-        if (ladderStep === 1) {
-          ladderStep = 2; audio.playbackRate = 1.0; audio.currentTime = 0;
-          showToast("🪜 سُلّم السرعة (2/3): السرعة الطبيعية 1.0x");
-          audio.play().catch(() => {});
-          return;
-        } else if (ladderStep === 2) {
-          ladderStep = 3; audio.playbackRate = 1.25; audio.currentTime = 0;
-          showToast("🪜 سُلّم السرعة (3/3): السرعة الفائقة 1.25x 🔥");
-          audio.play().catch(() => {});
-          return;
-        } else {
-          ladderStep = 0; audio.playbackRate = 1.0;
-          ladderBtn.classList.remove("on");
-          playSfx("win");
-          addXP(25, "🪜 أتممت تمرين سُلّم السرعة!");
-        }
-      }
-      if (autoPlayMode && currentNum < lessonsData.length) {
-        showToast("🚗 جاري تشغيل الدرس التالي تلقائياً...");
-        setTimeout(() => { openLesson(currentNum + 1); audio.play().catch(() => {}); }, 1200);
-      }
-    });
-    audio.addEventListener("loadedmetadata", () => {
-      scrubBar.max = audio.duration || 100;
-      durTimeEl.textContent = fmtTime(audio.duration);
-    });
-    audio.addEventListener("timeupdate", () => {
-      if (loopA !== null && loopB !== null && audio.currentTime >= loopB) audio.currentTime = loopA;
-      scrubBar.value = audio.currentTime;
-      curTimeEl.textContent = fmtTime(audio.currentTime);
-    });
-    scrubBar.addEventListener("input", () => { audio.currentTime = parseFloat(scrubBar.value); });
-    document.getElementById("skipBack").onclick = () => { audio.currentTime = Math.max(0, audio.currentTime - 10); };
-    document.getElementById("skipFwd").onclick = () => { audio.currentTime = Math.min(audio.duration || 999, audio.currentTime + 10); };
-
-    document.querySelectorAll(".spd").forEach(btn => {
-      btn.onclick = () => {
-        ladderStep = 0; ladderBtn.classList.remove("on");
-        audio.playbackRate = parseFloat(btn.dataset.rate);
-        document.querySelectorAll(".spd").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-      };
-    });
-
-    // Speed Ladder (PRO)
-    ladderBtn.onclick = () => requirePro(() => {
-      if (ladderStep > 0) {
-        ladderStep = 0; audio.playbackRate = 1.0;
-        ladderBtn.classList.remove("on");
-        showToast("تم إيقاف سُلّم السرعة");
-      } else {
-        ladderStep = 1;
-        ladderBtn.classList.add("on");
-        audio.playbackRate = 0.8;
-        audio.currentTime = 0;
-        audio.play().catch(() => {});
-        showToast("🪜 سُلّم السرعة (1/3): البداية ببطء 0.8x");
-      }
-    });
-
-    // Offline Save (PRO)
-    async function checkOfflineStatus(url) {
-      offlineBtn.classList.remove("on");
-      offlineBtn.textContent = "📥 بدون نت 👑";
-      if (!("caches" in window)) return;
-      try {
-        const cache = await caches.open("alp-offline-audio-v1");
-        const match = await cache.match(url);
-        if (match) { offlineBtn.classList.add("on"); offlineBtn.textContent = "✅ محفوظ أوفلاين"; }
-      } catch (e) {}
-    }
-
-    offlineBtn.onclick = () => requirePro(async () => {
-      if (!("caches" in window)) { showToast("متصفحك لا يدعم الحفظ الأوفلاين"); return; }
-      const url = audio.src;
-      if (!url) return;
-      offlineBtn.textContent = "⏳ جاري الحفظ...";
-      try {
-        const cache = await caches.open("alp-offline-audio-v1");
-        await cache.add(url);
-        offlineBtn.classList.add("on");
-        offlineBtn.textContent = "✅ محفوظ أوفلاين";
-        playSfx("star");
-        showToast("📥 تم حفظ الدرس! تقدر تسمعه في المترو بدون نت");
-      } catch (e) {
-        offlineBtn.textContent = "📥 بدون نت 👑";
-        showToast("تأكد من اتصالك بالإنترنت أثناء الحفظ");
-      }
-    });
-
-    function resetAB() {
-      loopA = null; loopB = null;
-      abLoopBtn.classList.remove("ab-active");
-      abLoopBtn.textContent = "🔁 A-B 👑";
-    }
-
-    abLoopBtn.onclick = () => requirePro(() => {
-      if (loopA === null) {
-        loopA = audio.currentTime;
-        abLoopBtn.classList.add("ab-active");
-        abLoopBtn.textContent = "A: " + fmtTime(loopA) + " • حدد B";
-      } else if (loopB === null) {
-        if (audio.currentTime <= loopA + 0.5) { resetAB(); return; }
-        loopB = audio.currentTime;
-        abLoopBtn.textContent = "🔁 " + fmtTime(loopA) + " - " + fmtTime(loopB);
-        audio.currentTime = loopA;
-        audio.play().catch(() => {});
-      } else { resetAB(); }
-    });
-
-    autoPlayBtn.onclick = () => requirePro(() => {
-      autoPlayMode = !autoPlayMode;
-      autoPlayBtn.classList.toggle("on", autoPlayMode);
-      showToast(autoPlayMode ? "🚗 تم تفعيل وضع المواصلات (تشغيل متواصل)" : "تم إيقاف وضع المواصلات");
-    });
-
-    sleepBtn.onclick = () => requirePro(() => {
-      if (sleepTimerId) { clearTimeout(sleepTimerId); sleepTimerId = null; }
-      sleepMins = sleepMins === 0 ? 15 : (sleepMins === 15 ? 30 : 0);
-      if (sleepMins > 0) {
-        sleepBtn.classList.add("on");
-        sleepBtn.textContent = "🌙 " + sleepMins + "د";
-        showToast("🌙 سيتوقف الصوت تلقائياً بعد " + sleepMins + " دقيقة");
-        sleepTimerId = setTimeout(() => {
-          audio.pause(); autoPlayMode = false; autoPlayBtn.classList.remove("on");
-          sleepMins = 0; sleepBtn.classList.remove("on"); sleepBtn.textContent = "🌙 نوم 👑";
-          showToast("🌙 انتهى مؤقت النوم — تصبح على خير!");
-        }, sleepMins * 60000);
-      } else {
-        sleepBtn.classList.remove("on"); sleepBtn.textContent = "🌙 نوم 👑";
-        showToast("تم إلغاء مؤقت النوم");
-      }
-    });
-
-    document.getElementById("wordBarClose").onclick = () => wordBar.classList.remove("show");
-    function showWordBar(word) {
-      document.getElementById("wordBarTxt").textContent = word;
-      document.getElementById("wordBarSpk").onclick = () => speakUS(word, 0.72);
-      document.getElementById("wordBarTr").href = "https://translate.google.com/?sl=en&tl=ar&text=" + encodeURIComponent(word);
-      wordBar.classList.add("show");
-      speakUS(word, 0.82);
-    }
-
-    // Flashcards Modal (PRO)
-    let fcList = [], fcIdx = 0;
-    const fcModal = document.getElementById("fcModal");
-    const fcCard = document.getElementById("fcCard");
-    function renderFlashcard() {
-      if (!fcList.length) {
-        document.getElementById("fcCounter").textContent = "0 / 0";
-        document.getElementById("fcFront").textContent = "لا توجد جمل محفوظة بعد!";
-        document.getElementById("fcBack").textContent = "اضغط على زر (☆ حفظ) جنب أي تعبير أو جملة في الدروس عشان تظهرلك هنا.";
-        fcCard.classList.add("flipped");
-        return;
-      }
-      const item = fcList[fcIdx];
-      document.getElementById("fcCounter").textContent = (fcIdx + 1) + " / " + fcList.length;
-      document.getElementById("fcFront").textContent = item.en;
-      document.getElementById("fcBack").textContent = item.tip || "";
-      fcCard.classList.remove("flipped");
-    }
-    document.getElementById("openFlashcardsBtn").onclick = () => requirePro(() => {
-      fcList = getSavedPhrases(); fcIdx = 0; renderFlashcard(); fcModal.classList.add("open");
-    });
-    fcCard.onclick = () => fcCard.classList.toggle("flipped");
-    document.getElementById("fcSpk").onclick = (e) => { e.stopPropagation(); if (fcList[fcIdx]) speakUS(fcList[fcIdx].en); };
-    document.getElementById("fcNext").onclick = () => { if (fcList.length) { fcIdx = (fcIdx + 1) % fcList.length; renderFlashcard(); } };
-    document.getElementById("fcPrev").onclick = () => { if (fcList.length) { fcIdx = (fcIdx - 1 + fcList.length) % fcList.length; renderFlashcard(); } };
-    document.getElementById("fcCloseBtn").onclick = () => fcModal.classList.remove("open");
-
-    // Weaknesses Bank Modal (PRO)
-    const weakModal = document.getElementById("weakModal");
-    function renderWeakModal() {
-      const box = document.getElementById("weakListBox");
-      const list = getWeakWords();
-      document.getElementById("weakCount").textContent = list.length;
-      if (!list.length) {
-        box.innerHTML = '<div style="text-align:center;color:#94a3b8;padding:18px;">مفيش أخطاء مسجلة حالياً! جرّب تقييم النطق AI أو تحدي الإملاء وأي كلمة تغلط فيها هتتجمع هنا أوتوماتيك.</div>';
-        return;
-      }
-      box.innerHTML = list.map(w => [
-        '<div class="weak-item">',
-          '<strong style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:15px;color:#fca5a5;">' + escHtml(w) + '</strong>',
-          '<div style="display:flex;gap:6px;">',
-            '<button class="icon-mini-btn w-spk" data-w="' + escHtml(w) + '">🔊 نطق</button>',
-            '<button class="icon-mini-btn w-done" data-w="' + escHtml(w) + '" style="color:#4ade80;border-color:#22c55e;">✓ أتقنتها</button>',
-          '</div>',
-        '</div>'
-      ].join("")).join("");
-      box.querySelectorAll(".w-spk").forEach(b => { b.onclick = () => speakUS(b.dataset.w, 0.78); });
-      box.querySelectorAll(".w-done").forEach(b => {
-        b.onclick = () => {
-          removeWeakWord(b.dataset.w);
-          playSfx("correct");
-          renderWeakModal();
-        };
-      });
-    }
-    document.getElementById("openWeakBtn").onclick = () => {
-      const cnt = getWeakWords().length;
-      if (!isVipUnlocked()) {
-        if (cnt > 0) showToast("🎯 عندك " + cnt + " كلمة في بنك أخطائك — فعّل PRO عشان تصلحهم!");
-        openVipModal();
-        return;
-      }
-      renderWeakModal();
-      weakModal.classList.add("open");
-    };
-    document.getElementById("weakCloseBtn").onclick = () => weakModal.classList.remove("open");
-
-    // Roleplay Interactive Mode (AI + 3-Trial Freemium)
-    const rpStartBtn = document.getElementById("rpStartBtn");
-    const rpStage = document.getElementById("rpStage");
-    const rpLog = document.getElementById("rpLog");
-    const rpActionRow = document.getElementById("rpActionRow");
-
-    function stopRoleplay() {
-      rpActive = false;
-      rpStage.classList.remove("show");
-      rpStartBtn.textContent = "🎙️ ابدأ المحادثة التفاعلية مع AI";
-      if (activeRecog) { try { activeRecog.stop(); } catch (e) {} activeRecog = null; }
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    }
-
-    rpStartBtn.onclick = () => {
-      if (rpActive) { stopRoleplay(); return; }
-      requireProOrTrial(() => {
-        const l = lessonsData.find(x => x.n === currentNum);
-        const lines = (l && l.lines) || [];
-        if (lines.length < 2) { showToast("لا يوجد حوار كافٍ في هذا الدرس"); return; }
-        audio.pause();
-        rpActive = true;
-        rpIdx = 0;
-        rpStartBtn.textContent = "⏹ إنهاء المحادثة";
-        rpStage.classList.add("show");
-        rpLog.innerHTML = "";
-        runRoleplayTurn(lines);
-      });
-    };
-
-    function runRoleplayTurn(lines) {
-      if (!rpActive) return;
-      if (rpIdx >= lines.length || rpIdx >= 6) {
-        rpActionRow.innerHTML = '<div style="color:#4ade80;font-weight:800;font-size:13px;">🎉 أحسنت! أتممت المحادثة التفاعلية بنجاح!</div>';
-        playSfx("win");
-        addXP(35, "🎭 أتممت محادثة Roleplay AI!");
-        return;
-      }
-      const botLine = lines[rpIdx][1];
-      const userLine = lines[rpIdx + 1] ? lines[rpIdx + 1][1] : null;
-      const userAr = lines[rpIdx + 1] ? lines[rpIdx + 1][2] : "";
-
-      rpLog.innerHTML = '<div class="rp-bubble rp-bot">🤖 <strong>AI:</strong> ' + escHtml(botLine) + '</div>';
-      rpActionRow.innerHTML = '<div style="font-size:12px;color:#94a3b8;">🔊 استمع لرد الذكاء الاصطناعي...</div>';
-
-      speakUS(botLine, 0.92, () => {
-        if (!rpActive) return;
-        if (!userLine) { rpIdx += 2; runRoleplayTurn(lines); return; }
-        rpLog.innerHTML += '<div class="rp-bubble rp-you">🎙️ <strong>دورك تقول:</strong> ' + escHtml(userLine) + '<div style="font-size:11px;color:#cbd5e1;direction:rtl;text-align:right;margin-top:4px;">(' + escHtml(userAr) + ')</div></div>';
-        rpActionRow.innerHTML = '<button class="icon-mini-btn" id="rpSpeakBtn" style="flex:1;justify-content:center;border-color:#a855f7;color:#fff;padding:9px;">🎤 اضغط ورد بصوتك</button><button class="icon-mini-btn" id="rpSkipBtn">تخطي ⬅</button>';
-        document.getElementById("rpSkipBtn").onclick = () => { rpIdx += 2; runRoleplayTurn(lines); };
-        const spkBtn = document.getElementById("rpSpeakBtn");
-        spkBtn.onclick = () => {
-          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-          if (!SR) { showToast("افتح من Google Chrome للتحدث بالمايك"); return; }
-          if (activeRecog) { try { activeRecog.stop(); } catch (e) {} }
-          const recog = new SR();
-          recog.lang = "en-US"; recog.interimResults = false;
-          activeRecog = recog;
-          spkBtn.classList.add("listening");
-          spkBtn.textContent = "🎙️ بتكلم دلوقتي...";
-          recog.onresult = (e) => {
-            const tr = (e.results[0] && e.results[0][0] && e.results[0][0].transcript) || "";
-            const sc = scorePronunciation(userLine, tr);
-            playSfx(sc.pct >= 60 ? "correct" : "wrong");
-            showToast("🎯 دقة ردك: " + sc.pct + "%");
-            rpIdx += 2;
-            setTimeout(() => runRoleplayTurn(lines), 900);
-          };
-          recog.onerror = () => { spkBtn.classList.remove("listening"); spkBtn.textContent = "🎤 حاول تاني"; };
-          try { recog.start(); } catch (e) {}
-        };
-      });
-    }
-
-    // Shareable Story Card (Free)
-    document.getElementById("shareCardBtn").onclick = () => {
-      const c = document.createElement("canvas");
-      c.width = 540; c.height = 960;
-      const ctx = c.getContext("2d");
-      const grad = ctx.createLinearGradient(0, 0, 540, 960);
-      grad.addColorStop(0, "#0f172a"); grad.addColorStop(1, "#020617");
-      ctx.fillStyle = grad; ctx.fillRect(0, 0, 540, 960);
-      ctx.strokeStyle = lvl.accent; ctx.lineWidth = 4; ctx.strokeRect(24, 24, 492, 912);
-      ctx.fillStyle = lvl.accent; ctx.font = "bold 28px sans-serif"; ctx.textAlign = "center";
-      ctx.fillText(cfg.brandName || "أكاديمية الاستماع الأمريكي", 270, 120);
-      ctx.fillStyle = "#ffffff"; ctx.font = "bold 46px sans-serif"; ctx.fillText("إنجازي اليوم 🏆", 270, 220);
-      ctx.fillStyle = "#1e293b"; ctx.fillRect(60, 290, 420, 380);
-      ctx.fillStyle = "#94a3b8"; ctx.font = "bold 24px sans-serif"; ctx.fillText("المستوى الحالي", 270, 350);
-      ctx.fillStyle = lvl.accent; ctx.font = "bold 48px sans-serif";
-      ctx.fillText(lvl.code + " • " + completed.length + " / " + (lessonsData.length || 40) + " درس", 270, 415);
-      ctx.fillStyle = "#fbbf24"; ctx.font = "bold 36px sans-serif"; ctx.fillText("🔥 " + streak + " يوم التزام", 270, 515);
-      ctx.fillStyle = "#4ade80"; ctx.font = "bold 36px sans-serif"; ctx.fillText("⚡ " + getXP() + " XP", 270, 595);
-      ctx.fillStyle = "#cbd5e1"; ctx.font = "22px sans-serif"; ctx.fillText("درّب أ
