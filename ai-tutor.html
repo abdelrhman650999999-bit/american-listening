@@ -166,7 +166,7 @@
       <div class="avatar">A</div>
       <div>
         <div class="coach-name">Alex AI <span style="color:var(--amber);font-size:10px;">V3</span></div>
-        <div class="coach-status" id="statusText">متصل الآن • سريع ⚡</div>
+        <div class="coach-status" id="statusText">متصل الآن • صوت بشري 🎙️</div>
       </div>
     </div>
     <div class="header-actions">
@@ -298,6 +298,7 @@
     let isElsaListening = false;
     let elsaIndex = 0;
     let recognition = null;
+    let currentAudio = null;
 
     const chatEl = document.getElementById("chat");
     const textInput = document.getElementById("textInput");
@@ -344,20 +345,37 @@
       });
     });
 
-    function speakText(text, onEndCallback) {
-      if (!("speechSynthesis" in window)) { if (onEndCallback) onEndCallback(); return; }
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "en-US";
-      utter.rate = LEVEL_SPEED[currentLevel] || 0.98;
-      const voices = window.speechSynthesis.getVoices();
-      const preferred = voices.find(v => /Google US English|Samantha|Aria|Guy|Jenny|Natural/i.test(v.name) && v.lang.startsWith("en-US"))
-                     || voices.find(v => v.lang === "en-US")
-                     || voices.find(v => v.lang.startsWith("en"));
-      if (preferred) utter.voice = preferred;
-      utter.onstart = () => { if (isLiveMode) { liveOrb.className = "orb speaking"; liveState.textContent = "Alex بيتكلم..."; } };
-      utter.onend = () => { if (isLiveMode) liveOrb.className = "orb"; if (onEndCallback) onEndCallback(); };
-      window.speechSynthesis.speak(utter);
+    async function speakText(text, onEndCallback) {
+      if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+      try {
+        if (isLiveMode) { liveOrb.className = "orb speaking"; liveState.textContent = "Alex بيتكلم..."; }
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mode: "tts", text })
+        });
+        if (!res.ok) throw new Error("TTS fallback");
+
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        currentAudio = new Audio(url);
+        currentAudio.playbackRate = currentLevel === "A1" ? 0.9 : 1.0;
+        currentAudio.onended = () => {
+          URL.revokeObjectURL(url);
+          if (isLiveMode) liveOrb.className = "orb";
+          if (onEndCallback) onEndCallback();
+        };
+        await currentAudio.play();
+      } catch (e) {
+        if (!("speechSynthesis" in window)) { if (onEndCallback) onEndCallback(); return; }
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = LEVEL_SPEED[currentLevel] || 0.98;
+        utter.onend = () => { if (isLiveMode) liveOrb.className = "orb"; if (onEndCallback) onEndCallback(); };
+        window.speechSynthesis.speak(utter);
+      }
     }
 
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -381,7 +399,7 @@
         document.getElementById("micBtn").classList.remove("listening");
         document.getElementById("elsaMicBtn").classList.remove("listening");
         document.getElementById("elsaMicBtn").textContent = "🎤 انطق الآن";
-        statusText.textContent = "متصل الآن • سريع ⚡";
+        statusText.textContent = "متصل الآن • صوت بشري 🎙️";
       };
       recognition.onresult = (e) => {
         const transcript = e.results[0][0].transcript.trim();
@@ -479,7 +497,9 @@
       speakText(greet, () => { if (isLiveMode) startListening(false); });
     });
     document.getElementById("endLiveBtn").addEventListener("click", () => {
-      isLiveMode = false; window.speechSynthesis.cancel();
+      isLiveMode = false;
+      if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+      window.speechSynthesis.cancel();
       if (recognition && isListening) recognition.stop();
       liveOverlay.classList.remove("show");
       if (history.length >= 2) generateReport();
@@ -558,7 +578,7 @@
         }
       } catch (e) {
         addBotMessage({ reply: "Connection hiccup! Say that again?", arabic: "مشكلة اتصال، عيد كلامك؟" }, true);
-      } finally { statusText.textContent = "متصل الآن • سريع ⚡"; }
+      } finally { statusText.textContent = "متصل الآن • صوت بشري 🎙️"; }
     }
 
     document.getElementById("sendBtn").addEventListener("click", () => { if (textInput.value.trim()) sendMessage(textInput.value.trim()); });
