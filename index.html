@@ -477,11 +477,11 @@
 
     <!-- بانر الاشتراك PRO -->
     <section class="offer-banner" id="offerBanner">
-      <h2>👑 فعّل أدوات PRO الذكية مدى الحياة</h2>
-      <p>كل الـ 160 درس مجانية 100%! فعّل كود PRO مرة واحدة فقط لفتح: <strong>تقييم النطق AI، تحدي اسمع واكتب، المدرّب الآلي، وضع المواصلات ومؤقت النوم، الفلاش كاردز، تصدير PDF، تكرار A-B، والشهادات الرسمية</strong>.</p>
+      <h2>👑 فعّل أدوات PRO الذكية مدى الحياة (99 ج.م فقط)</h2>
+      <p>كل الـ 160 درس مجانية 100%! فعّل كود PRO بـ <strong>99 ج.م دفعة واحدة مدى الحياة</strong> عبر فودافون كاش لفتح: <strong>تقييم النطق AI، تحدي اسمع واكتب، المدرّب الآلي، وضع المواصلات ومؤقت النوم، الفلاش كاردز، تصدير PDF، تكرار A-B، والشهادات الرسمية</strong>.</p>
       <div class="hero-ctas" style="margin-bottom:0;">
         <button class="btn-primary" id="openVipFooter">🔑 لدي كود تفعيل PRO</button>
-        <a href="#" target="_blank" class="btn-secondary" id="waDirectBtn">💬 اطلب كود PRO عبر واتساب</a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" id="waDirectBtn">💬 اطلب كود PRO (99 ج.م) عبر واتساب</a>
       </div>
     </section>
 
@@ -495,12 +495,12 @@
   <div class="modal-backdrop" id="vipModal">
     <div class="vip-modal">
       <div style="font-size:40px;margin-bottom:6px;">👑</div>
-      <h2 style="font-size:20px;font-weight:900;color:#fbbf24;margin-bottom:6px;">تفعيل ميزات PRO الذكية</h2>
-      <p style="font-size:13px;color:var(--muted);">أدخل كود التفعيل لفتح تقييم النطق AI، تحدي الإملاء، المدرّب الآلي، وضع المواصلات، الفلاش كاردز، تصدير PDF، والشهادات مدى الحياة.</p>
+      <h2 style="font-size:20px;font-weight:900;color:#fbbf24;margin-bottom:6px;">تفعيل ميزات PRO الذكية (99 ج.م)</h2>
+      <p style="font-size:13px;color:var(--muted);">أدخل كود التفعيل لفتح تقييم النطق AI، تحدي الإملاء، المدرّب الآلي، وضع المواصلات، الفلاش كاردز، تصدير PDF، والشهادات بـ 99 ج.م دفعة واحدة مدى الحياة.</p>
       <input type="text" id="vipCodeInput" class="code-input" placeholder="PRO-XXXX-XX" autocomplete="off" />
       <div class="vip-err" id="vipErr"></div>
       <button class="btn-primary" id="vipActivateBtn" style="width:100%;justify-content:center;">🔓 تفعيل الكود الآن</button>
-      <a href="#" target="_blank" class="vip-wa-btn" id="waModalBtn">💬 اطلب كود PRO عبر واتساب</a>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="vip-wa-btn" id="waModalBtn">💬 اطلب كود PRO (99 ج.م) عبر واتساب</a>
       <button class="vip-close-btn" id="vipCloseBtn">إغلاق والمتابعة مجاناً</button>
     </div>
   </div>
@@ -523,7 +523,9 @@
       if (cfg.brandEn) document.getElementById("brandEn").textContent = cfg.brandEn;
       if (cfg.tagline) document.getElementById("heroSub").textContent = cfg.tagline + " — 160 درس استوديو مجاناً بالكامل مع فخاخ النطق السريع وأدوات PRO الذكية.";
 
-      const waUrl = `https://wa.me/${cfg.whatsappNumber || "201000000000"}?text=${encodeURIComponent(cfg.supportMessage || "أهلاً، عايز كود تفعيل ميزات PRO في التطبيق")}`;
+      const waNumber = "201098872363";
+      const waText = "السلام عليكم، أنا عايز أفعّل نسخة PRO في American Listening (99 ج.م مدى الحياة) ومحتاج تفاصيل الدفع على فودافون كاش.";
+      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`;
       document.getElementById("waDirectBtn").href = waUrl;
       document.getElementById("waModalBtn").href = waUrl;
 
