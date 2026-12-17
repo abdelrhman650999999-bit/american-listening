@@ -101,12 +101,37 @@
     .lock-overlay {
       position: absolute; inset: 0; display: none; flex-direction: column;
       align-items: center; justify-content: center; text-align: center; padding: 20px;
-      background: rgba(5, 8, 17, 0.45);
+      background: rgba(5, 8, 17, 0.55);
     }
     .lock-overlay.show { display: flex; }
 
     .actions-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
     .actions-row button { flex: 1; min-width: 160px; }
+
+    /* نافذة تفعيل PRO */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.86); backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .vip-modal {
+      background: linear-gradient(160deg, #111827, #090d16);
+      border: 1px solid rgba(245, 158, 11, 0.45); border-radius: 24px;
+      padding: 24px 20px; width: 100%; max-width: 420px; text-align: center;
+    }
+    .code-input {
+      width: 100%; background: #050811; border: 1px solid var(--border); border-radius: 12px;
+      padding: 13px; color: #fff; font-size: 15px; font-weight: 800; text-align: center;
+      letter-spacing: 1.5px; text-transform: uppercase; margin: 12px 0 8px; direction: ltr;
+    }
+    .code-input:focus { outline: none; border-color: #fbbf24; }
+    .vip-err { color: #f87171; font-size: 12px; font-weight: 700; min-height: 18px; margin-bottom: 8px; }
+    .vip-wa-btn {
+      display: block; width: 100%; background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45); color: #4ade80; text-decoration: none;
+      padding: 11px; border-radius: 12px; font-size: 13px; font-weight: 800; margin-top: 8px;
+    }
+    .vip-close-btn { background: transparent; color: var(--muted); border: none; font-size: 13px; cursor: pointer; margin-top: 10px; }
 
     @media print {
       body { background: #fff; max-width: none; padding: 0; }
@@ -120,7 +145,7 @@
 <body>
 
   <header class="topbar">
-    <h1>🏆 مركز <span>الشهادات الرسمية</span></h1>
+    <h1>🏆 مركز <span>الشهادات الرسمية 👑</span></h1>
     <a href="index.html" class="nav-btn">⬅ الرئيسية</a>
   </header>
 
@@ -144,7 +169,8 @@
         <div class="lock-overlay" id="lockOverlay">
           <div style="font-size:40px;margin-bottom:6px;">🔒</div>
           <div style="font-size:17px;font-weight:900;color:#fbbf24;margin-bottom:4px;" id="overlayTitle">الشهادة مقفولة حالياً</div>
-          <div style="font-size:13px;color:#e2e8f0;max-width:360px;" id="overlaySub">أتمم الـ 40 درس في هذا المستوى لفتح التحميل الرسمي باسمك.</div>
+          <div style="font-size:13px;color:#e2e8f0;max-width:360px;margin-bottom:12px;" id="overlaySub">أتمم الـ 40 درس في هذا المستوى لفتح التحميل الرسمي باسمك.</div>
+          <button class="btn-gold" id="overlayProBtn" style="display:none;">👑 تفعيل PRO لفتح الشهادات</button>
         </div>
       </div>
 
@@ -154,6 +180,19 @@
       </div>
     </section>
   </main>
+
+  <div class="modal-backdrop no-print" id="vipModal">
+    <div class="vip-modal">
+      <div style="font-size:40px;margin-bottom:6px;">👑</div>
+      <h2 style="font-size:20px;font-weight:900;color:#fbbf24;margin-bottom:6px;">تفعيل ميزات PRO الذكية</h2>
+      <p style="font-size:13px;color:var(--muted);">أدخل كود التفعيل لفتح الشهادات الرسمية وجميع أدوات PRO الذكية مدى الحياة.</p>
+      <input type="text" id="vipCodeInput" class="code-input" placeholder="PRO-XXXX-XX" autocomplete="off" />
+      <div class="vip-err" id="vipErr"></div>
+      <button class="btn-gold" id="vipActivateBtn" style="width:100%;">🔓 تفعيل الكود الآن</button>
+      <a href="#" target="_blank" class="vip-wa-btn" id="waModalBtn">💬 اطلب كود PRO عبر واتساب</a>
+      <button class="vip-close-btn" id="vipCloseBtn">إغلاق</button>
+    </div>
+  </div>
 
   <script src="config.js"></script>
   <script>
@@ -166,6 +205,49 @@
       } catch (e) {}
 
       const adminDemo = localStorage.getItem("alp_admin_demo") === "true";
+
+      function isProUnlocked() {
+        if (adminDemo || cfg.enablePaywall === false) return true;
+        return localStorage.getItem("alp_vip_unlocked") === "true";
+      }
+
+      function verifyCode(raw) {
+        const code = (raw || "").trim().toUpperCase();
+        if (!code) return false;
+        const list = (cfg.validCodes || []).map(c => c.trim().toUpperCase());
+        if (list.includes(code)) return true;
+        const m = code.match(/^PRO-([A-Z0-9]{4})-(\d{2})$/);
+        if (m) {
+          const body = m[1], check = parseInt(m[2], 10), salt = "ALP_2026_KING";
+          let sum = 0;
+          for (let i = 0; i < body.length; i++) sum += body.charCodeAt(i) * (i + 7);
+          for (let i = 0; i < salt.length; i++) sum += salt.charCodeAt(i) * (i + 3);
+          return (sum % 97) === check;
+        }
+        return false;
+      }
+
+      const waUrl = `https://wa.me/${cfg.whatsappNumber || "201000000000"}?text=${encodeURIComponent(cfg.supportMessage || "أهلاً، عايز كود تفعيل ميزات PRO في التطبيق")}`;
+      document.getElementById("waModalBtn").href = waUrl;
+
+      const vipModal = document.getElementById("vipModal");
+      const openVipModal = () => {
+        document.getElementById("vipErr").textContent = "";
+        document.getElementById("vipCodeInput").value = "";
+        vipModal.classList.add("open");
+      };
+      document.getElementById("overlayProBtn").onclick = openVipModal;
+      document.getElementById("vipCloseBtn").onclick = () => vipModal.classList.remove("open");
+      document.getElementById("vipActivateBtn").onclick = () => {
+        if (verifyCode(document.getElementById("vipCodeInput").value)) {
+          localStorage.setItem("alp_vip_unlocked", "true");
+          vipModal.classList.remove("open");
+          renderGrid();
+          drawCertificate();
+        } else {
+          document.getElementById("vipErr").textContent = "الكود غير صحيح — تأكد منه أو اطلب كودك عبر واتساب.";
+        }
+      };
 
       const getDone = (key) => {
         try { return JSON.parse(localStorage.getItem(key) || "[]").length; }
@@ -207,12 +289,14 @@
 
       function renderGrid() {
         const grid = document.getElementById("lvlGrid");
+        const pro = isProUnlocked();
         grid.innerHTML = CERTS.map(c => {
-          const unlocked = adminDemo || c.done >= c.req;
+          const unlocked = adminDemo || (pro && c.done >= c.req);
+          const statTxt = unlocked ? "✓ جاهزة للاستخراج" : (!pro ? "👑 ميزة PRO" : `🔒 ${c.done}/${c.req} درس`);
           return `
             <button class="lvl-btn ${c.key === activeKey ? "active" : ""} ${unlocked ? "unlocked" : ""}" data-k="${c.key}">
               <div class="c-code">${c.code}</div>
-              <div class="c-stat">${unlocked ? "✓ جاهزة للاستخراج" : `🔒 ${c.done}/${c.req} درس`}</div>
+              <div class="c-stat">${statTxt}</div>
             </button>
           `;
         }).join("");
@@ -228,7 +312,8 @@
 
       function drawCertificate() {
         const cert = CERTS.find(c => c.key === activeKey) || CERTS[0];
-        const unlocked = adminDemo || cert.done >= cert.req;
+        const pro = isProUnlocked();
+        const unlocked = adminDemo || (pro && cert.done >= cert.req);
         const student = (nameInput.value || "").trim() || "Student Full Name";
         if (nameInput.value.trim()) localStorage.setItem("alp_student_name", nameInput.value.trim());
 
@@ -236,7 +321,6 @@
         const ctx = canvas.getContext("2d");
         const W = canvas.width, H = canvas.height;
 
-        // الخلفية الملكية الكحلية
         const bg = ctx.createLinearGradient(0, 0, W, H);
         bg.addColorStop(0, "#070c18");
         bg.addColorStop(0.5, "#0f172a");
@@ -244,14 +328,12 @@
         ctx.fillStyle = bg;
         ctx.fillRect(0, 0, W, H);
 
-        // إضاءة ذهبية خفيفة في الخلفية
         const glow = ctx.createRadialGradient(W / 2, H / 2, 50, W / 2, H / 2, 720);
         glow.addColorStop(0, "rgba(245, 158, 11, 0.13)");
         glow.addColorStop(1, "rgba(0, 0, 0, 0)");
         ctx.fillStyle = glow;
         ctx.fillRect(0, 0, W, H);
 
-        // الإطار الذهبي المزدوج الفاخر
         const goldGrad = ctx.createLinearGradient(0, 0, W, H);
         goldGrad.addColorStop(0, "#b45309");
         goldGrad.addColorStop(0.3, "#fbbf24");
@@ -266,7 +348,6 @@
         ctx.lineWidth = 2.5;
         ctx.strokeRect(66, 66, W - 132, H - 132);
 
-        // زوايا زخرفية ذهبية
         const corners = [[66, 66, 1, 1], [W - 66, 66, -1, 1], [66, H - 66, 1, -1], [W - 66, H - 66, -1, -1]];
         ctx.strokeStyle = "#fbbf24";
         ctx.lineWidth = 5;
@@ -280,7 +361,6 @@
 
         ctx.textAlign = "center";
 
-        // اسم الأكاديمية
         ctx.fillStyle = "#fbbf24";
         ctx.font = "800 30px 'Plus Jakarta Sans', sans-serif";
         ctx.fillText((cfg.brandEn || "AMERICAN LISTENING PRO").toUpperCase(), W / 2, 155);
@@ -289,7 +369,6 @@
         ctx.font = "700 28px 'Cairo', sans-serif";
         ctx.fillText(cfg.brandName || "أكاديمية الاستماع الأمريكي الاحترافي", W / 2, 205);
 
-        // خط فاصل
         ctx.strokeStyle = "rgba(251, 191, 36, 0.45)";
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -297,7 +376,6 @@
         ctx.lineTo(W / 2 + 220, 240);
         ctx.stroke();
 
-        // عنوان الشهادة
         ctx.fillStyle = "#ffffff";
         ctx.font = "800 64px 'Playfair Display', Georgia, serif";
         ctx.fillText("CERTIFICATE OF ACHIEVEMENT", W / 2, 330);
@@ -306,12 +384,10 @@
         ctx.font = "600 26px 'Plus Jakarta Sans', sans-serif";
         ctx.fillText("THIS OFFICIAL CERTIFICATE IS PROUDLY PRESENTED TO", W / 2, 395);
 
-        // اسم الطالب
         ctx.fillStyle = "#fbbf24";
         ctx.font = "900 72px 'Cairo', 'Playfair Display', sans-serif";
         ctx.fillText(student, W / 2, 505);
 
-        // خط تحت الاسم
         ctx.strokeStyle = goldGrad;
         ctx.lineWidth = 3;
         ctx.beginPath();
@@ -319,12 +395,10 @@
         ctx.lineTo(W / 2 + 360, 535);
         ctx.stroke();
 
-        // وصف الإنجاز
         ctx.fillStyle = "#e2e8f0";
         ctx.font = "600 26px 'Plus Jakarta Sans', sans-serif";
         ctx.fillText("For successfully completing all studio listening, shadowing, and comprehension assessments in:", W / 2, 600);
 
-        // شارة المستوى
         ctx.fillStyle = cert.color;
         ctx.font = "800 42px 'Plus Jakarta Sans', sans-serif";
         ctx.fillText(cert.en, W / 2, 675);
@@ -333,7 +407,6 @@
         ctx.font = "700 30px 'Cairo', sans-serif";
         ctx.fillText(`${cert.code} — ${cert.ar} (${cert.req} درس استوديو كامل)`, W / 2, 735);
 
-        // الختم الذهبي في المنتصف بالأسفل
         const cx = W / 2, cy = 910;
         ctx.beginPath();
         ctx.arc(cx, cy, 78, 0, Math.PI * 2);
@@ -356,11 +429,9 @@
         ctx.fillStyle = "#fff";
         ctx.fillText(cert.code, cx, cy + 28);
 
-        // التوقيع والتاريخ والرقم التسلسلي
         const dateStr = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
         const serial = getSerial(cert.key, student);
 
-        // يسار: التاريخ والرقم التسلسلي
         ctx.textAlign = "left";
         ctx.fillStyle = "#ffffff";
         ctx.font = "700 24px 'Plus Jakarta Sans', sans-serif";
@@ -375,7 +446,6 @@
         ctx.font = "700 19px 'Plus Jakarta Sans', monospace";
         ctx.fillText(`ID: ${serial}`, 150, 995);
 
-        // يمين: اعتماد الأكاديمية
         ctx.textAlign = "right";
         ctx.fillStyle = "#ffffff";
         ctx.font = "italic 700 32px 'Playfair Display', Georgia, serif";
@@ -389,9 +459,11 @@
         ctx.font = "700 18px 'Plus Jakarta Sans', sans-serif";
         ctx.fillText("AMERICAN LISTENING PRO", W - 150, 995);
 
-        // تحديث حالة القفل
         const lockMsg = document.getElementById("lockMsg");
         const lockOverlay = document.getElementById("lockOverlay");
+        const overlayTitle = document.getElementById("overlayTitle");
+        const overlaySub = document.getElementById("overlaySub");
+        const overlayProBtn = document.getElementById("overlayProBtn");
         const dlBtn = document.getElementById("downloadBtn");
         const prBtn = document.getElementById("printBtn");
 
@@ -401,12 +473,24 @@
           lockMsg.classList.remove("show");
           dlBtn.disabled = false;
           prBtn.disabled = false;
+        } else if (!pro) {
+          canvas.classList.add("blur-lock");
+          lockOverlay.classList.add("show");
+          overlayTitle.textContent = "👑 الشهادات الرسمية ميزة PRO";
+          overlaySub.textContent = "فعّل حساب PRO لفتح استخراج الشهادات المعتمدة باسمك ورقمك التسلسلي لجميع المستويات.";
+          overlayProBtn.style.display = "inline-flex";
+          lockMsg.classList.add("show");
+          lockMsg.innerHTML = `👑 استخراج الشهادات الرسمية متاح لحسابات <strong>PRO</strong> فقط. اضغط على زر التفعيل بالأسفل لإدخال كودك أو طلبه عبر واتساب.`;
+          dlBtn.disabled = true;
+          prBtn.disabled = true;
         } else {
           canvas.classList.add("blur-lock");
           lockOverlay.classList.add("show");
-          document.getElementById("overlaySub").textContent = `أنجزت حالياً ${cert.done} من ${cert.req} درس. أتمم باقي الدروس لفتح التحميل الرسمي لشهادة ${cert.code}.`;
+          overlayTitle.textContent = "🔒 الشهادة مقفولة حالياً";
+          overlaySub.textContent = `أنجزت حالياً ${cert.done} من ${cert.req} درس. أتمم باقي الدروس لفتح التحميل الرسمي لشهادة ${cert.code}.`;
+          overlayProBtn.style.display = "none";
           lockMsg.classList.add("show");
-          lockMsg.innerHTML = `📌 متبقي لك <strong>${cert.req - cert.done} درس</strong> لفتح شهادة <strong>${cert.code}</strong> رسمياً. (ولمعاينتها أثناء العرض على مشترين، فعّل «وضع العرض» من لوحة المدير).`;
+          lockMsg.innerHTML = `📌 متبقي لك <strong>${cert.req - cert.done} درس</strong> لفتح شهادة <strong>${cert.code}</strong> رسمياً.`;
           dlBtn.disabled = true;
           prBtn.disabled = true;
         }
@@ -416,6 +500,7 @@
       nameInput.addEventListener("input", drawCertificate);
 
       document.getElementById("downloadBtn").onclick = () => {
+        if (!isProUnlocked()) { openVipModal(); return; }
         const canvas = document.getElementById("certCanvas");
         const link = document.createElement("a");
         link.download = `Certificate_${activeKey.toUpperCase()}_${Date.now()}.png`;
@@ -423,9 +508,11 @@
         link.click();
       };
 
-      document.getElementById("printBtn").onclick = () => window.print();
+      document.getElementById("printBtn").onclick = () => {
+        if (!isProUnlocked()) { openVipModal(); return; }
+        window.print();
+      };
 
-      // انتظار تحميل الخطوط قبل الرسم الأول
       renderGrid();
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(drawCertificate);
