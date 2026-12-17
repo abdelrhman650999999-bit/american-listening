@@ -184,11 +184,13 @@
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 20px; padding: 20px; backdrop-filter: blur(10px);
       transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      cursor: pointer;
     }
     .level-card.a1:hover { border-color: var(--blue); box-shadow: 0 10px 28px rgba(56, 189, 248, 0.14); transform: translateY(-2px); }
     .level-card.a2:hover { border-color: var(--purple); box-shadow: 0 10px 28px rgba(168, 85, 247, 0.14); transform: translateY(-2px); }
     .level-card.b1:hover { border-color: var(--emerald); box-shadow: 0 10px 28px rgba(16, 185, 129, 0.14); transform: translateY(-2px); }
     .level-card.b2:hover { border-color: var(--amber); box-shadow: 0 10px 28px rgba(245, 158, 11, 0.14); transform: translateY(-2px); }
+    .level-card.locked-card { border-color: rgba(245, 158, 11, 0.28); }
 
     .lvl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
     .lvl-badge { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 99px; }
@@ -198,6 +200,7 @@
     .b2 .lvl-badge { background: rgba(245, 158, 11, 0.16); color: var(--amber); }
 
     .lvl-tag { font-size: 11px; color: #4ade80; font-weight: 800; background: rgba(34, 197, 94, 0.12); padding: 3px 10px; border-radius: 99px; }
+    .lvl-tag.locked { color: #fbbf24; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); }
     .lvl-title { font-size: 19px; font-weight: 800; margin-bottom: 5px; }
     .lvl-desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
     .lvl-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 700; }
@@ -207,6 +210,7 @@
     .a2 .cta-btn { background: var(--purple); color: #fff; }
     .b1 .cta-btn { background: var(--emerald); color: #022c22; }
     .b2 .cta-btn { background: var(--amber); color: #451a03; }
+    .locked-card .cta-btn { background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #451a03; }
 
     .compare-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     @media (max-width: 560px) { .compare-grid { grid-template-columns: 1fr; } }
@@ -246,12 +250,25 @@
     .vip-modal {
       background: linear-gradient(160deg, #111827, #090d16);
       border: 1px solid rgba(245, 158, 11, 0.45); border-radius: 24px;
-      padding: 24px 20px; width: 100%; max-width: 420px; text-align: center;
+      padding: 24px 20px; width: 100%; max-width: 440px; text-align: center;
     }
+    .plans-box {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+      margin: 12px 0; text-align: right;
+    }
+    .plan-card {
+      background: rgba(5, 8, 17, 0.78); border: 1px solid var(--border);
+      border-radius: 14px; padding: 11px;
+    }
+    .plan-card.best { border-color: rgba(245, 158, 11, 0.55); background: rgba(245, 158, 11, 0.08); }
+    .plan-price { font-size: 17px; font-weight: 900; color: #fbbf24; }
+    .plan-name { font-size: 12px; font-weight: 800; color: #fff; margin-bottom: 3px; }
+    .plan-sub { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
     .code-input {
       width: 100%; background: #050811; border: 1px solid var(--border); border-radius: 12px;
       padding: 13px; color: #fff; font-size: 15px; font-weight: 800; text-align: center;
-      letter-spacing: 1.5px; text-transform: uppercase; margin: 12px 0 8px; direction: ltr;
+      letter-spacing: 1.5px; text-transform: uppercase; margin: 10px 0 8px; direction: ltr;
     }
     .code-input:focus { outline: none; border-color: #fbbf24; }
     .vip-err { color: #f87171; font-size: 12px; font-weight: 700; min-height: 18px; margin-bottom: 8px; }
@@ -285,9 +302,9 @@
 
   <main class="wrap">
     <section class="hero">
-      <div class="hero-badge">🇺🇸 كل الـ 160 درس مجاناً بالكامل • A1 حتى B2</div>
+      <div class="hero-badge">🇺🇸 مستوى A1 مجاني بالكامل • باقات 50 ج.م و 99 ج.م</div>
       <h1 id="heroTitle">افهم الأمريكان بالسرعة الطبيعية<br>بدون ترجمة في عقلك</h1>
-      <p class="hero-sub" id="heroSub">منصة استماع وترديد أمريكي مجانية تضم 160 درس استوديو مقسّمة إلى 4 مستويات مع فخاخ النطق السريع، مسجّل صوت، وأدوات PRO ذكية لتقييم النطق بالذكاء الاصطناعي.</p>
+      <p class="hero-sub" id="heroSub">منصة استماع وترديد أمريكي تضم 160 درس استوديو مقسّمة إلى 4 مستويات مع فخاخ النطق السريع، مسجّل صوت، وأدوات PRO ذكية لتقييم النطق بالذكاء الاصطناعي.</p>
 
       <div class="sample-box" id="sampleBox">
         <div class="sample-head">
@@ -323,7 +340,7 @@
       <div class="stats-row">
         <div class="stat-box">
           <div class="stat-num">160</div>
-          <div class="stat-lbl">درس مجاني بالكامل</div>
+          <div class="stat-lbl">درس استوديو</div>
         </div>
         <div class="stat-box">
           <div class="stat-num">+13 ساعة</div>
@@ -334,8 +351,8 @@
           <div class="stat-lbl">لكل درس تفاعلي</div>
         </div>
         <div class="stat-box">
-          <div class="stat-num">AI PRO</div>
-          <div class="stat-lbl">تقييم نطق وإملاء ذكي</div>
+          <div class="stat-num">50 / 99 ج.م</div>
+          <div class="stat-lbl">باقات مرنة مدى الحياة</div>
         </div>
       </div>
     </section>
@@ -375,9 +392,9 @@
       </a>
     </section>
 
-    <div class="sec-title" id="levelsSection">🎯 مسار الطلاقة الكامل (كل الدروس مجانية)</div>
+    <div class="sec-title" id="levelsSection">🎯 مسار الطلاقة الكامل</div>
     <section class="levels-grid">
-      <a href="a1.html" class="level-card a1">
+      <a href="a1.html" class="level-card a1" data-lvl="a1">
         <div class="lvl-head">
           <span class="lvl-badge">LEVEL A1 • BEGINNER</span>
           <span class="lvl-tag" data-lvl-tag="a1">● مجاني بالكامل (40 درس)</span>
@@ -389,40 +406,40 @@
         <div class="cta-btn" id="a1Btn">دخول المستوى الأول ⬅</div>
       </a>
 
-      <a href="a2.html" class="level-card a2">
+      <a href="a2.html" class="level-card a2" data-lvl="a2">
         <div class="lvl-head">
           <span class="lvl-badge">LEVEL A2 • ELEMENTARY</span>
-          <span class="lvl-tag" data-lvl-tag="a2">● مجاني بالكامل (40 درس)</span>
+          <span class="lvl-tag locked" data-lvl-tag="a2">🔒 50 ج.م للمستوى • 99 ج.م للكل</span>
         </div>
         <div class="lvl-title">المستوى الثاني: ما قبل المتوسط والقصص الواقعية</div>
         <div class="lvl-desc">40 درساً (8 وحدات) بحوارات أعمق وسرعة أقرب للطبيعي: حل المشاكل، السفر الطارئ، مقابلات العمل، والحياة اليومية.</div>
         <div class="lvl-meta"><span>إنجازك في A2</span><span id="a2Text">0 / 40 درس</span></div>
         <div class="bar-bg"><div class="bar-fill bar-a2" id="a2Bar"></div></div>
-        <div class="cta-btn" id="a2Btn">دخول المستوى الثاني ⬅</div>
+        <div class="cta-btn" id="a2Btn">🔒 فتح المستوى الثاني (50 ج.م)</div>
       </a>
 
-      <a href="b1.html" class="level-card b1">
+      <a href="b1.html" class="level-card b1" data-lvl="b1">
         <div class="lvl-head">
           <span class="lvl-badge">LEVEL B1 • INTERMEDIATE</span>
-          <span class="lvl-tag" data-lvl-tag="b1">● مجاني بالكامل (40 درس)</span>
+          <span class="lvl-tag locked" data-lvl-tag="b1">🔒 50 ج.م للمستوى • 99 ج.م للكل</span>
         </div>
         <div class="lvl-title">المستوى الثالث: المتوسط وفهم الأفلام والبودكاست</div>
         <div class="lvl-desc">40 درساً (8 وحدات) بالتعبيرات الاصطلاحية (Idioms) والنطق الأمريكي السريع: العمل، الذكاء الاصطناعي، السفر، والمناظرات.</div>
         <div class="lvl-meta"><span>إنجازك في B1</span><span id="b1Text">0 / 40 درس</span></div>
         <div class="bar-bg"><div class="bar-fill bar-b1" id="b1Bar"></div></div>
-        <div class="cta-btn" id="b1Btn">دخول المستوى الثالث ⬅</div>
+        <div class="cta-btn" id="b1Btn">🔒 فتح المستوى الثالث (50 ج.م)</div>
       </a>
 
-      <a href="b2.html" class="level-card b2">
+      <a href="b2.html" class="level-card b2" data-lvl="b2">
         <div class="lvl-head">
           <span class="lvl-badge">LEVEL B2 • UPPER-INTERMEDIATE</span>
-          <span class="lvl-tag" data-lvl-tag="b2">● مجاني بالكامل (40 درس)</span>
+          <span class="lvl-tag locked" data-lvl-tag="b2">🔒 50 ج.م للمستوى • 99 ج.م للكل</span>
         </div>
         <div class="lvl-title">المستوى الرابع: فوق المتوسط والطلاقة الكاملة</div>
         <div class="lvl-desc">40 درساً (8 وحدات) بسرعة البودكاست الحقيقية: القيادة، الاقتصاد، علم النفس، الإعلام، السخرية الأمريكية، والاختصارات المتقدمة.</div>
         <div class="lvl-meta"><span>إنجازك في B2</span><span id="b2Text">0 / 40 درس</span></div>
         <div class="bar-bg"><div class="bar-fill bar-b2" id="b2Bar"></div></div>
-        <div class="cta-btn" id="b2Btn">دخول المستوى الرابع ⬅</div>
+        <div class="cta-btn" id="b2Btn">🔒 فتح المستوى الرابع (50 ج.م)</div>
       </a>
     </section>
 
@@ -440,7 +457,7 @@
       <div class="cmp-box after">
         <h3 style="color:#4ade80;">✅ نظام الاستوديو التفاعلي</h3>
         <ul>
-          <li>• 160 حواراً أمريكياً مجانياً متدرج السرعة والعمق.</li>
+          <li>• 160 حواراً أمريكياً متدرج السرعة والعمق (A1 مجاني بالكامل).</li>
           <li>• كشف فخاخ النطق السريع والنطق باللمس لأي كلمة.</li>
           <li>• تقييم نطق AI + تحدي إملاء + مدرّب ترديد آلي.</li>
           <li>• هدف يومي، نقاط XP، وبطاقة مشاركة لإنجازك.</li>
@@ -459,11 +476,11 @@
     </section>
 
     <section class="offer-banner" id="offerBanner">
-      <h2>👑 فعّل أدوات PRO الذكية مدى الحياة (99 ج.م فقط)</h2>
-      <p>كل الـ 160 درس مجانية 100%! فعّل كود PRO بـ <strong>99 ج.م دفعة واحدة مدى الحياة</strong> عبر فودافون كاش لفتح: <strong>تقييم النطق AI، تحدي اسمع واكتب، المدرّب الآلي، وضع المواصلات ومؤقت النوم، الفلاش كاردز، تصدير PDF، تكرار A-B، والشهادات الرسمية</strong>.</p>
+      <h2>👑 اختار الباقة المناسبة ليك مدى الحياة</h2>
+      <p>مستوى <strong>A1</strong> مجاني بالكامل! عايز مستوى واحد بس (<strong>A2 أو B1 أو B2</strong>)؟ بـ <strong>50 ج.م فقط</strong> — أو افتح <strong>كل المستويات + أدوات PRO</strong> مرة واحدة بـ <strong>99 ج.م فقط</strong> عبر فودافون كاش.</p>
       <div class="hero-ctas" style="margin-bottom:0;">
-        <button class="btn-primary" id="openVipFooter">🔑 لدي كود تفعيل PRO</button>
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" id="waDirectBtn">💬 اطلب كود PRO (99 ج.م) عبر واتساب</a>
+        <button class="btn-primary" id="openVipFooter">🔑 أدخل كود التفعيل</button>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" id="waDirectBtn">💬 اطلب كودك عبر واتساب</a>
       </div>
     </section>
 
@@ -475,14 +492,28 @@
 
   <div class="modal-backdrop" id="vipModal">
     <div class="vip-modal">
-      <div style="font-size:40px;margin-bottom:6px;">👑</div>
-      <h2 style="font-size:20px;font-weight:900;color:#fbbf24;margin-bottom:6px;">تفعيل ميزات PRO الذكية (99 ج.م)</h2>
-      <p style="font-size:13px;color:var(--muted);">أدخل كود التفعيل لفتح تقييم النطق AI، تحدي الإملاء، المدرّب الآلي، وضع المواصلات، الفلاش كاردز، تصدير PDF، والشهادات بـ 99 ج.م دفعة واحدة مدى الحياة.</p>
-      <input type="text" id="vipCodeInput" class="code-input" placeholder="PRO-XXXX-XX" autocomplete="off" />
+      <div style="font-size:38px;margin-bottom:4px;">👑</div>
+      <h2 id="vipModalTitle" style="font-size:19px;font-weight:900;color:#fbbf24;margin-bottom:4px;">فتح المستويات وأدوات PRO</h2>
+      <p style="font-size:12.5px;color:var(--muted);">مستوى A1 مجاني بالكامل. اختار مستوى واحد بـ 50 ج.م أو كل المستويات بـ 99 ج.م:</p>
+
+      <div class="plans-box">
+        <div class="plan-card">
+          <div class="plan-name">مستوى واحد فقط</div>
+          <div class="plan-price">50 ج.م</div>
+          <div class="plan-sub">يفتح مستوى واحد (A2 أو B1 أو B2) مدى الحياة</div>
+        </div>
+        <div class="plan-card best">
+          <div class="plan-name">كل المستويات + PRO</div>
+          <div class="plan-price">99 ج.م</div>
+          <div class="plan-sub">يفتح A2 + B1 + B2 + أدوات PRO مدى الحياة</div>
+        </div>
+      </div>
+
+      <input type="text" id="vipCodeInput" class="code-input" placeholder="مثال: FULL-XXXX-XXXX أو A2-XXXX-XXXX" autocomplete="off" />
       <div class="vip-err" id="vipErr"></div>
       <button class="btn-primary" id="vipActivateBtn" style="width:100%;justify-content:center;">🔓 تفعيل الكود الآن</button>
-      <a href="#" target="_blank" rel="noopener noreferrer" class="vip-wa-btn" id="waModalBtn">💬 اطلب كود PRO (99 ج.م) عبر واتساب</a>
-      <button class="vip-close-btn" id="vipCloseBtn">إغلاق والمتابعة مجاناً</button>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="vip-wa-btn" id="waModalBtn">💬 اطلب كود التفعيل عبر واتساب</a>
+      <button class="vip-close-btn" id="vipCloseBtn">إغلاق والمتابعة في A1 المجاني</button>
     </div>
   </div>
 
@@ -502,58 +533,165 @@
         document.title = `${cfg.brandName} | ${cfg.brandEn || "American Listening Pro"}`;
       }
       if (cfg.brandEn) document.getElementById("brandEn").textContent = cfg.brandEn;
-      if (cfg.tagline) document.getElementById("heroSub").textContent = cfg.tagline + " — 160 درس استوديو مجاناً بالكامل مع فخاخ النطق السريع وأدوات PRO الذكية.";
+      if (cfg.tagline) document.getElementById("heroSub").textContent = cfg.tagline + " — 160 درس استوديو مع مستوى A1 مجاني بالكامل وباقات 50 ج.م و 99 ج.م.";
 
       const waNumber = "201098872363";
-      const waText = "السلام عليكم، أنا عايز أفعّل نسخة PRO في American Listening (99 ج.م مدى الحياة) ومحتاج تفاصيل الدفع على فودافون كاش (01098872363).";
+      const waText = "السلام عليكم، أنا عايز أفعّل في American Listening (مستوى واحد بـ 50 ج.م أو كل المستويات بـ 99 ج.م) ومحتاج تفاصيل الدفع على فودافون كاش (01098872363).";
       const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`;
       document.getElementById("waDirectBtn").href = waUrl;
       document.getElementById("waModalBtn").href = waUrl;
 
-      function verifyCode(raw) {
-        const code = (raw || "").trim().toUpperCase();
-        if (!code) return false;
-        const list = (cfg.validCodes || []).map(c => c.trim().toUpperCase());
-        if (list.includes(code)) return true;
-        const m = code.match(/^PRO-([A-Z0-9]{4})-(\d{2})$/);
-        if (m) {
-          const body = m[1], check = parseInt(m[2], 10), salt = "ALP_2026_KING";
-          let sum = 0;
-          for (let i = 0; i < body.length; i++) sum += body.charCodeAt(i) * (i + 7);
-          for (let i = 0; i < salt.length; i++) sum += salt.charCodeAt(i) * (i + 3);
-          return (sum % 97) === check;
+      // يجب أن يطابق نفس مفتاح السر في key-generator.html
+      const SECRET_SALT = "KING_ALEX_2026_SECURE";
+
+      function computeCheck(payload) {
+        const str = payload + "|" + SECRET_SALT;
+        let hash = 0;
+        for (let i = 0; i < str.length; i++) {
+          hash = (hash * 31 + str.charCodeAt(i) * (i + 5)) % 10000;
         }
-        return false;
+        return String(hash).padStart(4, "0");
       }
 
+      function getUnlockedLevels() {
+        try {
+          const arr = JSON.parse(localStorage.getItem("alp_unlocked_levels") || "[]");
+          return Array.isArray(arr) ? arr.map(x => String(x).toLowerCase()) : [];
+        } catch (e) { return []; }
+      }
+
+      function addUnlockedLevel(lvl) {
+        const cur = new Set(getUnlockedLevels());
+        cur.add(String(lvl).toLowerCase());
+        localStorage.setItem("alp_unlocked_levels", JSON.stringify([...cur]));
+      }
+
+      function isFullPro() {
+        return (
+          cfg.enablePaywall === false ||
+          localStorage.getItem("alp_vip_unlocked") === "true" ||
+          localStorage.getItem("isPro") === "true" ||
+          localStorage.getItem("pro_unlocked") === "true"
+        );
+      }
+
+      function isLevelUnlocked(lvl) {
+        if (lvl === "a1") return true;
+        if (isFullPro()) return true;
+        return getUnlockedLevels().includes(String(lvl).toLowerCase());
+      }
+
+      function verifyCode(raw) {
+        const code = (raw || "").trim().toUpperCase();
+        if (!code) return { ok: false };
+
+        // كود فريد مولّد لكل عميل بصيغة PLAN-XXXX-1234
+        const m = code.match(/^(FULL|A2|B1|B2)-([A-Z0-9]{4})-(\d{4})$/);
+        if (m) {
+          const plan = m[1];
+          const token = m[2];
+          const check = m[3];
+          if (computeCheck(`${plan}-${token}`) === check) {
+            if (plan === "FULL") return { ok: true, type: "full" };
+            return { ok: true, type: "single", level: plan.toLowerCase() };
+          }
+        }
+
+        // دعم أكواد config.js القديمة إن وجدت
+        const list = (cfg.validCodes || []).map(c => c.trim().toUpperCase());
+        if (list.includes(code)) return { ok: true, type: "full" };
+
+        return { ok: false };
+      }
+
+      const lvlTitles = {
+        a1: "دخول المستوى الأول ⬅",
+        a2: "دخول المستوى الثاني ⬅",
+        b1: "دخول المستوى الثالث ⬅",
+        b2: "دخول المستوى الرابع ⬅"
+      };
+
       function refreshVipUI() {
-        const unlocked = cfg.enablePaywall === false || localStorage.getItem("alp_vip_unlocked") === "true";
+        const full = isFullPro();
         const topBtn = document.getElementById("vipTopBtn");
         const banner = document.getElementById("offerBanner");
-        if (unlocked) {
+        const unlockedList = getUnlockedLevels();
+
+        if (full) {
           topBtn.textContent = "👑 حساب PRO مفعل";
           banner.style.display = "none";
-          document.querySelectorAll("[data-lvl-tag]").forEach(el => { el.textContent = "👑 مفتوح + PRO"; });
+        } else if (unlockedList.length > 0) {
+          topBtn.textContent = `🔓 مفتوح (${unlockedList.map(x => x.toUpperCase()).join(", ")})`;
+          banner.style.display = "";
         } else {
           topBtn.textContent = "🔓 ترقية PRO";
-          document.querySelectorAll("[data-lvl-tag]").forEach(el => { el.textContent = "● مجاني بالكامل (40 درس)"; });
+          banner.style.display = "";
         }
+
+        ["a1", "a2", "b1", "b2"].forEach(lvl => {
+          const card = document.querySelector(`.level-card[data-lvl="${lvl}"]`);
+          const tag = document.querySelector(`[data-lvl-tag="${lvl}"]`);
+          const btn = document.getElementById(lvl + "Btn");
+          if (!card || !tag || !btn) return;
+
+          if (lvl === "a1") {
+            card.classList.remove("locked-card");
+            tag.classList.remove("locked");
+            tag.textContent = "● مجاني بالكامل (40 درس)";
+            if (!btn.textContent.includes("متابعة")) btn.textContent = lvlTitles[lvl];
+            return;
+          }
+
+          if (isLevelUnlocked(lvl)) {
+            card.classList.remove("locked-card");
+            tag.classList.remove("locked");
+            tag.textContent = full ? "👑 مفتوح + PRO" : "🔓 مفتوح (40 درس)";
+            if (!btn.textContent.includes("متابعة")) btn.textContent = lvlTitles[lvl];
+          } else {
+            card.classList.add("locked-card");
+            tag.classList.add("locked");
+            tag.textContent = "🔒 50 ج.م للمستوى • 99 ج.م للكل";
+            btn.textContent = "🔒 فتح المستوى (50 ج.م) أو الكل (99 ج.م)";
+          }
+        });
       }
       refreshVipUI();
 
       const vipModal = document.getElementById("vipModal");
-      const openModal = () => {
-        if (localStorage.getItem("alp_vip_unlocked") === "true" && cfg.enablePaywall !== false) return;
+      const openModal = (targetLvl) => {
+        if (isFullPro()) return;
+        document.getElementById("vipModalTitle").textContent = targetLvl
+          ? `🔒 فتح مستوى ${targetLvl.toUpperCase()} (50 ج.م) أو الكل (99 ج.م)`
+          : "👑 فتح المستويات وأدوات PRO";
         document.getElementById("vipErr").textContent = "";
         document.getElementById("vipCodeInput").value = "";
         vipModal.classList.add("open");
       };
-      document.getElementById("vipTopBtn").onclick = openModal;
-      document.getElementById("openVipFooter").onclick = openModal;
+
+      document.querySelectorAll(".level-card[data-lvl]").forEach(card => {
+        card.addEventListener("click", (e) => {
+          const lvl = card.dataset.lvl;
+          if (!isLevelUnlocked(lvl)) {
+            e.preventDefault();
+            openModal(lvl);
+          }
+        });
+      });
+
+      document.getElementById("vipTopBtn").onclick = () => openModal(null);
+      document.getElementById("openVipFooter").onclick = () => openModal(null);
       document.getElementById("vipCloseBtn").onclick = () => vipModal.classList.remove("open");
+
       document.getElementById("vipActivateBtn").onclick = () => {
-        if (verifyCode(document.getElementById("vipCodeInput").value)) {
-          localStorage.setItem("alp_vip_unlocked", "true");
+        const res = verifyCode(document.getElementById("vipCodeInput").value);
+        if (res.ok) {
+          if (res.type === "full") {
+            localStorage.setItem("alp_vip_unlocked", "true");
+            localStorage.setItem("isPro", "true");
+            localStorage.setItem("pro_unlocked", "true");
+          } else if (res.type === "single" && res.level) {
+            addUnlockedLevel(res.level);
+          }
           vipModal.classList.remove("open");
           refreshVipUI();
         } else {
@@ -622,7 +760,7 @@
         const pct = Math.round((count / 40) * 100);
         document.getElementById(id + "Text").textContent = `${count} / 40 درس (${pct}%)`;
         document.getElementById(id + "Bar").style.width = pct + "%";
-        if (count > 0) document.getElementById(id + "Btn").textContent = "متابعة التعلّم ⬅";
+        if (count > 0 && isLevelUnlocked(id)) document.getElementById(id + "Btn").textContent = "متابعة التعلّم ⬅";
       };
       setLvl("a1", a1Done);
       setLvl("a2", a2Done);
