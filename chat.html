@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050811" />
+  <title>دردشة حرة مطورة | American Listening Pro</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050811;
+      --surface: rgba(17, 24, 39, 0.85);
+      --surface-2: rgba(30, 41, 59, 0.82);
+      --blue: #38bdf8;
+      --purple: #a855f7;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.15), transparent 36%),
+        radial-gradient(circle at 88% 16%, rgba(168, 85, 247, 0.14), transparent 36%),
+        radial-gradient(circle at 80% 85%, rgba(16, 185, 129, 0.1), transparent 35%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(5, 8, 17, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 780px; margin: auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand-link {
+      text-decoration: none; color: var(--text);
+      display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px;
+    }
+    .top-btns { display: flex; gap: 7px; flex-wrap: wrap; }
+    .chip {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 11px; border-radius: 99px; font-size: 12px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .chip.active { background: rgba(56, 189, 248, 0.16); border-color: var(--blue); color: var(--blue); }
+    .chip.live-on { background: rgba(16, 185, 129, 0.18); border-color: var(--emerald); color: #34d399; }
+    .chip.danger:hover { border-color: #f87171; color: #fca5a5; }
+
+    .wrap {
+      width: 100%; max-width: 780px; margin: auto; padding: 14px 14px 24px;
+      flex: 1; display: flex; flex-direction: column; gap: 12px;
+    }
+
+    .intro-strip {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 13px 16px; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .intro-strip h1 { font-size: 16px; font-weight: 900; color: #fff; }
+    .intro-strip p { font-size: 12px; color: var(--muted); }
+    .live-pill {
+      font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 99px;
+      background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .chat-box {
+      flex: 1; min-height: 360px; max-height: 62vh; overflow-y: auto;
+      background: rgba(9, 13, 24, 0.74); border: 1px solid var(--border);
+      border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
+      scroll-behavior: smooth;
+    }
+    .empty-hint {
+      margin: auto; text-align: center; max-width: 440px; padding: 20px 10px; color: var(--muted);
+    }
+    .empty-hint .ico { font-size: 32px; margin-bottom: 8px; }
+    .empty-hint .t { font-size: 14px; font-weight: 800; color: #e2e8f0; margin-bottom: 4px; }
+    .empty-hint .s { font-size: 12px; line-height: 1.65; }
+
+    .msg {
+      max-width: 85%; padding: 12px 15px; border-radius: 18px;
+      display: flex; flex-direction: column; gap: 5px; animation: popIn 0.2s ease;
+    }
+    @keyframes popIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .msg.user {
+      align-self: flex-start;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(2, 132, 199, 0.25));
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-bottom-right-radius: 5px;
+    }
+    .msg.bot {
+      align-self: flex-end;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 5px;
+    }
+    .msg-en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px; font-weight: 700; color: #fff;
+      direction: ltr; text-align: left; line-height: 1.5;
+    }
+    .msg-ar {
+      font-size: 12px; color: #cbd5e1; text-align: right; direction: rtl;
+      border-top: 1px dashed rgba(148, 163, 184, 0.18); padding-top: 5px;
+    }
+    .msg-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px;
+    }
+    .msg-tag { font-size: 10px; color: var(--muted); font-weight: 700; }
+    .speak-mini {
+      background: rgba(255, 255, 255, 0.08); border: none; color: var(--blue);
+      padding: 3px 9px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+
+    .composer {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 10px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .composer-row { display: flex; align-items: center; gap: 8px; }
+    .txt-in {
+      flex: 1; background: #050811; border: 1px solid var(--border); border-radius: 14px;
+      padding: 11px 13px; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px; direction: ltr; text-align: left; min-width: 0;
+    }
+    .txt-in:focus { outline: none; border-color: var(--blue); }
+    .txt-in::placeholder { font-family: 'Cairo', sans-serif; direction: rtl; text-align: right; color: var(--muted); font-size: 12px; }
+
+    .mic-btn {
+      width: 44px; height: 44px; border-radius: 14px; border: 1px solid rgba(168, 85, 247, 0.45);
+      background: rgba(168, 85, 247, 0.16); color: #e9d5ff; font-size: 18px;
+      cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    }
+    .mic-btn.listening {
+      background: rgba(239, 68, 68, 0.25); border-color: #f87171; color: #fecaca;
+      animation: pulseMic 1s infinite;
+    }
+    @keyframes pulseMic { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+    .send-btn {
+      background: linear-gradient(90deg, var(--blue), #0284c7); color: #04101f;
+      border: none; padding: 0 18px; height: 44px; border-radius: 14px;
+      font-size: 13px; font-weight: 900; cursor: pointer; flex-shrink: 0;
+    }
+
+    .status-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 11px; color: var(--muted); padding: 0 4px; flex-wrap: wrap;
+    }
+    .controls-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .voice-sel, .rate-sel {
+      background: #050811; color: #cbd5e1; border: 1px solid var(--border);
+      border-radius: 8px; padding: 3px 7px; font-size: 11px; max-width: 190px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand-link">⬅ الرئيسية</a>
+      <div class="top-btns">
+        <button class="chip active" id="autoVoiceChip">🔊 نطق تلقائي</button>
+        <button class="chip" id="handsFreeChip">🔁 استماع متواصل</button>
+        <button class="chip active" id="transChip">🌐 ترجمة عربية</button>
+        <button class="chip danger" id="clearChip">🗑️ مسح</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro-strip">
+      <div>
+        <h1>💬 دردشة حرة مطورة (أنت تبدأ وبمزاجك)</h1>
+        <p>افتح أي موضوع يخطر على بالك — صوت أو كتابة — وهيمشي معاك حسب نبرتك وذاكرة الكلام.</p>
+      </div>
+      <span class="live-pill" id="proStatus">● محرك محادثة متطور</span>
+    </section>
+
+    <section class="chat-box" id="chatBox">
+      <div class="empty-hint" id="emptyHint">
+        <div class="ico">🗣️</div>
+        <div class="t">ابدأ إنت بأي جملة في دماغك</div>
+        <div class="s">مفيش موضوع محدد ولا أسئلة إجبارية. اتكلم بالمايك أو اكتب بالإنجليزي عن يومك، فكرة، مقارنة، رأي، أو أي حاجة تانية.</div>
+      </div>
+    </section>
+
+    <section class="composer">
+      <div class="composer-row">
+        <button class="mic-btn" id="micBtn" title="تحدث بالمايك">🎤</button>
+        <input type="text" class="txt-in" id="msgInput" placeholder="اكتب أي حاجة بالإنجليزي وابدأ إنت..." autocomplete="off" />
+        <button class="send-btn" id="sendBtn">إرسال</button>
+      </div>
+      <div class="status-bar">
+        <span id="statusText">جاهز — ابدأ إنت بأي كلام</span>
+        <div class="controls-right">
+          <select class="rate-sel" id="rateSelect" title="سرعة النطق">
+            <option value="0.85">سرعة 0.85x (واضح)</option>
+            <option value="0.98" selected>سرعة 0.98x (طبيعي)</option>
+            <option value="1.1">سرعة 1.1x (سريع)</option>
+          </select>
+          <select class="voice-sel" id="voiceSelect" title="اختيار صوت أمريكي"></select>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const chatBox = document.getElementById("chatBox");
+      const emptyHint = document.getElementById("emptyHint");
+      const msgInput = document.getElementById("msgInput");
+      const sendBtn = document.getElementById("sendBtn");
+      const micBtn = document.getElementById("micBtn");
+      const statusText = document.getElementById("statusText");
+      const voiceSelect = document.getElementById("voiceSelect");
+      const rateSelect = document.getElementById("rateSelect");
+      const autoVoiceChip = document.getElementById("autoVoiceChip");
+      const handsFreeChip = document.getElementById("handsFreeChip");
+      const transChip = document.getElementById("transChip");
+      const clearChip = document.getElementById("clearChip");
+      const proStatus = document.getElementById("proStatus");
+
+      const isPro = localStorage.getItem("alp_vip_unlocked") === "true";
+      if (isPro) {
+        proStatus.textContent = "👑 PRO مفعل • محرك محادثة متطور";
+        proStatus.style.color = "#fbbf24";
+        proStatus.style.borderColor = "rgba(245, 158, 11, 0.45)";
+        proStatus.style.background = "rgba(245, 158, 11, 0.14)";
+      }
+
+      let autoVoice = true;
+      let handsFree = false;
+      let showTrans = true;
+      let voices = [];
+
+      const memory = {
+        topics: [],
+        lastTopic: "",
+        mood: "neutral",
+        usedReplies: new Set(),
+        turns: 0
+      };
+
+      autoVoiceChip.onclick = () => {
+        autoVoice = !autoVoice;
+        autoVoiceChip.classList.toggle("active", autoVoice);
+        if (!autoVoice && "speechSynthesis" in window) window.speechSynthesis.cancel();
+      };
+
+      handsFreeChip.onclick = () => {
+        handsFree = !handsFree;
+        handsFreeChip.classList.toggle("live-on", handsFree);
+        statusText.textContent = handsFree
+          ? "وضع الاستماع المتواصل شغال بعد كل رد"
+          : "وضع الإرسال اليدوي شغال";
+      };
+
+      transChip.onclick = () => {
+        showTrans = !showTrans;
+        transChip.classList.toggle("active", showTrans);
+        document.querySelectorAll(".msg-ar").forEach(el => {
+          el.style.display = showTrans ? "block" : "none";
+        });
+      };
+
+      clearChip.onclick = () => {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        chatBox.innerHTML = "";
+        chatBox.appendChild(emptyHint);
+        emptyHint.style.display = "block";
+        memory.topics = [];
+        memory.lastTopic = "";
+        memory.mood = "neutral";
+        memory.usedReplies.clear();
+        memory.turns = 0;
+        statusText.textContent = "تم المسح — ابدأ موضوع جديد براحتك";
+      };
+
+      function loadVoices() {
+        if (!("speechSynthesis" in window)) return;
+        voices = window.speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+        const usVoices = voices.filter(v => v.lang.toLowerCase().includes("us"));
+        const list = usVoices.length ? usVoices : voices;
+        voiceSelect.innerHTML = "";
+        if (!list.length) {
+          const opt = document.createElement("option");
+          opt.textContent = "صوت المتصفح الافتراضي";
+          voiceSelect.appendChild(opt);
+          return;
+        }
+        list.forEach((v, idx) => {
+          const opt = document.createElement("option");
+          opt.value = idx;
+          opt.textContent = v.name.replace(/Google|Microsoft/gi, "").trim() || v.lang;
+          voiceSelect.appendChild(opt);
+        });
+        window._usVoiceList = list;
+      }
+      loadVoices();
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+
+      function speakEn(text, onDone) {
+        if (!("speechSynthesis" in window) || !text) {
+          if (onDone) onDone();
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-US";
+        u.rate = parseFloat(rateSelect.value || "0.98");
+        const list = window._usVoiceList || voices;
+        if (list && list[voiceSelect.value]) u.voice = list[voiceSelect.value];
+        u.onend = () => { if (onDone) onDone(); };
+        u.onerror = () => { if (onDone) onDone(); };
+        window.speechSynthesis.speak(u);
+      }
+
+      function pickUnique(candidates) {
+        const fresh = candidates.filter(item => !memory.usedReplies.has(item.en));
+        const pool = fresh.length ? fresh : candidates;
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        memory.usedReplies.add(chosen.en);
+        return chosen;
+      }
+
+      // التقاط عبارة مركبة أو كلمة جوهرية من كلام العميل
+      function extractFocus(raw) {
+        const compounds = [
+          "coffee shop", "ice coffee", "night shift", "morning shift", "football match",
+          "soccer game", "video game", "road trip", "long day", "bad sleep", "good mood",
+          "social media", "job interview", "side hustle", "free time"
+        ];
+        const lower = raw.toLowerCase();
+        for (const phrase of compounds) {
+          if (lower.includes(phrase)) return phrase;
+        }
+
+        const stop = new Set([
+          "i","im","i'm","me","my","mine","we","us","our","you","your","he","him","his",
+          "she","her","it","its","they","them","their","a","an","the","and","or","but",
+          "so","to","of","in","on","at","for","with","from","by","about","as","into","like",
+          "is","am","are","was","were","be","been","being","have","has","had","do","does","did",
+          "will","would","can","could","should","just","really","very","too","also","even","then",
+          "there","here","that","this","those","these","what","when","where","why","how","who",
+          "not","no","never","dont","don't","didnt","didn't","cant","can't","wont","won't"
+        ]);
+        const words = lower
+          .replace(/[^a-z0-9'\s]/g, " ")
+          .split(/\s+/)
+          .filter(w => w.length > 2 && !stop.has(w));
+        return words.length ? words[words.length - 1] : "";
+      }
+
+      function detectIntent(lower) {
+        if (/\b(better than|worse than|instead of|rather than|prefer|compared to)\b/i.test(lower)) return "compare";
+        if (/\b(not|no|never|don't|dont|didn't|didnt|can't|cant|won't|wont|hardly|rarely)\b/i.test(lower)) return "negation";
+        if (/\b(same|me too|agreed|agree|true|exactly|right|totally|definitely|for sure)\b/i.test(lower)) return "agree";
+        if (/\b(tired|exhausted|sleepy|sleep|awake|late|drained)\b/i.test(lower)) return "low_energy";
+        if (/\b(stressed|anxious|worried|sad|down|upset|frustrated|annoyed|bored)\b/i.test(lower)) return "heavy";
+        if (/\b(happy|excited|glad|great|awesome|amazing|good|fine|chill|relaxed)\b/i.test(lower)) return "upbeat";
+        return "general";
+      }
+
+      function generateHumanReply(userText) {
+        memory.turns += 1;
+        const clean = userText.trim();
+        const lower = clean.toLowerCase();
+        const isShort = clean.split(/\s+/).length <= 4;
+        const focus = extractFocus(lower);
+        const intent = detectIntent(lower);
+
+        if (intent === "low_energy" || intent === "heavy" || intent === "upbeat") {
+          memory.mood = intent;
+        }
+        if (focus) {
+          memory.lastTopic = focus;
+          if (!memory.topics.includes(focus)) memory.topics.push(focus);
+        }
+
+        const prevTopic = memory.topics.length > 1 ? memory.topics[memory.topics.length - 2] : "";
+        const topicRef = focus || memory.lastTopic;
+
+        // 1. سؤال مباشر
+        if (clean.includes("?") || /^(what|why|how|when|where|who|which|do|does|did|is|are|can|could|would|should)\b/i.test(lower)) {
+          if (topicRef) {
+            return pickUnique([
+              {
+                en: isShort
+                  ? `With ${topicRef}, it really depends on the moment. What’s your take?`
+                  : `Good question about ${topicRef}. Honestly, it usually comes down to what feels real in the moment rather than a strict rule. What made you bring up ${topicRef}?`,
+                ar: isShort
+                  ? `في "${topicRef}" بتفرق حسب اللحظة. إنت رأيك إيه؟`
+                  : `سؤال حلو بخصوص "${topicRef}". بصراحة بيفرق حسب اللحظة أكتر من قاعدة ثابتة. إيه اللي خلاك تفتح النقطة دي؟`
+              },
+              {
+                en: `Hmm, with ${topicRef}, people look at it from pretty different angles. Where are you leaning right now?`,
+                ar: `موضوع "${topicRef}" ليه أكتر من زاوية عند الناس. إنت أميل لإيه دلوقتي؟`
+              },
+              {
+                en: `That’s a fair question${prevTopic && prevTopic !== focus ? ", especially tying it back to " + prevTopic : ""}. How are you seeing it?`,
+                ar: `سؤال منطقي${prevTopic && prevTopic !== focus ? " خصوصاً بالربط مع " + prevTopic : ""}. شايفه إزاي؟`
+              }
+            ]);
+          }
+          return pickUnique([
+            {
+              en: "Honestly, it depends on the vibe right now—no fixed rule. What’s your gut feeling?",
+              ar: "بصراحة بيفرق حسب المود الحالي ومفيش قاعدة ثابتة. إحساسك إيه؟"
+            },
+            {
+              en: "Fair question. It’s pretty open-ended depending on context—what are you leaning toward?",
+              ar: "سؤال وجيه، والموضوع مفتوح حسب السياق—إنت أميل لإيه؟"
+            }
+          ]);
+        }
+
+        // 2. مقارنة أو تفضيل
+        if (intent === "compare") {
+          const item = topicRef || "that option";
+          return pickUnique([
+            {
+              en: `Comparing options like ${item} always makes the trade-offs clearer. What makes that side stand out for you?`,
+              ar: `المقارنة بين اختيارات زي "${item}" بتوضح الفروق أكتر. إيه اللي بيميز الجانب ده بالنسبة لك؟`
+            },
+            {
+              en: `Yeah, choosing between things comes down to what fits your day best. Why does ${item} feel right to you?`,
+              ar: `أيوة، الاختيار بيرجع للي يناسب يومك أكتر. ليه "${item}" حاسس إنه الأنسب ليك؟`
+            }
+          ]);
+        }
+
+        // 3. اتفاق وتأكيد
+        if (intent === "agree") {
+          return pickUnique([
+            {
+              en: isShort
+                ? "Right on. Where do you want to take this next?"
+                : "Exactly—when something clicks, it just feels natural. What else is on your mind?",
+              ar: isShort
+                ? "مظبوط. تحب نكمل في إيه بعد كده؟"
+                : "بالظبط—لما الفكرة تظبط بتحسها طبيعية. إيه كمان في دماغك؟"
+            },
+            {
+              en: "Totally with you on that. Keep going with whatever else you’re thinking about.",
+              ar: "متفق معاك تماماً. كمل في أي حاجة تانية بتفكر فيها."
+            }
+          ]);
+        }
+
+        // 4. نفي أو رفض أو استبعاد
+        if (intent === "negation") {
+          const item = topicRef || "that";
+          return pickUnique([
+            {
+              en: `Makes sense—not everyone’s into ${item}, and there’s no pressure. What do you prefer instead?`,
+              ar: `مفهوم—مش الكل حابب "${item}" ومفيش أي ضغط. بتفضل إيه بداله؟`
+            },
+            {
+              en: `Fair enough, ruling out ${item} narrows things down. What’s more your style?`,
+              ar: `حقك، استبعاد "${item}" بيوضح الصورة أكتر. إيه الأقرب لأسلوبك؟`
+            }
+          ]);
+        }
+
+        // 5. مشاعر ومزاج
+        if (intent === "low_energy") {
+          return pickUnique([
+            {
+              en: isShort
+                ? "Low energy hits hard. Gonna rest soon or push through?"
+                : "Yeah, when your energy drops, everything feels a bit heavier. Are you planning to rest soon, or still pushing through?",
+              ar: isShort
+                ? "قلة الطاقة بتأثر جامد. هترتاح قريب ولا هتكمل؟"
+                : "أيوة، لما الطاقة تقل كل حاجة بتبان أثقل شوية. ناوي ترتاح قريب ولا لسه مكمل؟"
+            },
+            {
+              en: "I get that—running low on rest changes the whole rhythm of the day. How long has it been like this?",
+              ar: "فاهمك—قلة الراحة بتغير إيقاع اليوم كله. بقالك فترة على الوضع ده؟"
+            }
+          ]);
+        }
+
+        if (intent === "heavy") {
+          return pickUnique([
+            {
+              en: "Fair enough, we all hit heavy patches. You don’t have to fix it all at once—say whatever’s on your mind.",
+              ar: "حقك، كلنا بنمر بفترات تقيلة. مش لازم تحل كل حاجة مرة واحدة—قول اللي في دماغك."
+            },
+            {
+              en: "I hear you. Just talking things out casually can take some edge off. What’s taking up your head?",
+              ar: "سامعك. الكلام العادي أحياناً بيخفف الضغط شوية. إيه اللي شاغل بالك؟"
+            }
+          ]);
+        }
+
+        if (intent === "upbeat") {
+          return pickUnique([
+            {
+              en: isShort
+                ? "Love that energy. What’s going good today?"
+                : "Nice, that’s a solid mood to be in. What’s making things feel good right now?",
+              ar: isShort
+                ? "طاقة حلوة. إيه اللي ماشي كويس النهاردة؟"
+                : "جميل، مود حلو جداً. إيه اللي مخلي الأمور رايقة دلوقتي؟"
+            },
+            {
+              en: "Good to hear—keep that momentum going. What else are you up to?",
+              ar: "حاجه حلوة—كمل على نفس الحماس. بتعمل إيه كمان؟"
+            }
+          ]);
+        }
+
+        // 6. سياق وموضوع مستمر
+        if (topicRef) {
+          const bridge = prevTopic && prevTopic !== focus
+            ? `Connecting this with ${prevTopic} from earlier, `
+            : "";
+          return pickUnique([
+            {
+              en: isShort
+                ? `${bridge}${topicRef}—tell me more about that.`
+                : `${bridge}${topicRef} is an interesting thread to follow. Tell me a bit more about what’s going on with it.`,
+              ar: isShort
+                ? `${prevTopic && prevTopic !== focus ? "ربطاً بكلامك عن " + prevTopic + "، " : ""}"${topicRef}"—احكيلي أكتر عن ده.`
+                : `${prevTopic && prevTopic !== focus ? "ربطاً بكلامك عن " + prevTopic + "، " : ""}موضوع "${topicRef}" حلو نكمل فيه. احكيلي أكتر إيه اللي حاصل؟`
+            },
+            {
+              en: `Got it—${topicRef}. Keep going with your thought, I’m right with you.`,
+              ar: `تمام—"${topicRef}". كمل فكرتك، أنا متابع معاك.`
+            },
+            {
+              en: `Hmm, ${topicRef}… that’s a cool angle. What made you think of it right now?`,
+              ar: `امم، "${topicRef}"… زاوية حلوة. إيه اللي خلاك تفتكرها دلوقتي؟`
+            }
+          ]);
+        }
+
+        // 7. شبكة أمان شاملة لأي جملة قصيرة أو عامة
+        return pickUnique([
+          {
+            en: "Yeah, I’m following along. Take it wherever you want—no pressure.",
+            ar: "أيوة، أنا متابع معاك. ودّي الكلام في أي حتة عايزها من غير ضغط."
+          },
+          {
+            en: "Fair enough. Keep going with whatever comes next for you.",
+            ar: "تمام. كمل بأي حاجة تيجي بعد كده."
+          },
+          {
+            en: "Got it. Just talk naturally and jump to whatever’s on your mind.",
+            ar: "وصلت. اتكلم بطبيعتك وادخل في اللي في دماغك."
+          }
+        ]);
+      }
+
+      function appendMessage(role, enText, arText, tag) {
+        if (emptyHint) emptyHint.style.display = "none";
+
+        const div = document.createElement("div");
+        div.className = `msg ${role}`;
+
+        const enEl = document.createElement("div");
+        enEl.className = "msg-en";
+        enEl.textContent = enText;
+        div.appendChild(enEl);
+
+        if (arText) {
+          const arEl = document.createElement("div");
+          arEl.className = "msg-ar";
+          arEl.textContent = arText;
+          arEl.style.display = showTrans ? "block" : "none";
+          div.appendChild(arEl);
+        }
+
+        const foot = document.createElement("div");
+        foot.className = "msg-foot";
+
+        const tEl = document.createElement("span");
+        tEl.className = "msg-tag";
+        tEl.textContent = tag || (role === "user" ? "إنت" : "شريك محادثة");
+        foot.appendChild(tEl);
+
+        const spk = document.createElement("button");
+        spk.className = "speak-mini";
+        spk.textContent = "🔊 اسمع";
+        spk.onclick = () => speakEn(enText);
+        foot.appendChild(spk);
+
+        div.appendChild(foot);
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let rec = null;
+      let isListening = false;
+
+      function startMicSafe() {
+        if (!rec || isListening) return;
+        try { rec.start(); } catch (e) {}
+      }
+
+      function handleSend(text, sourceTag) {
+        const trimmed = (text || "").trim();
+        if (!trimmed) return;
+
+        appendMessage("user", trimmed, "", sourceTag || "إنت");
+        msgInput.value = "";
+        statusText.textContent = "بيفكر في رد طبيعي...";
+
+        setTimeout(() => {
+          const reply = generateHumanReply(trimmed);
+          appendMessage("bot", reply.en, reply.ar, "رد طبيعي");
+          statusText.textContent = "جاهز — كمل في نفس الموضوع أو غيّره براحتك";
+          if (autoVoice) {
+            speakEn(reply.en, () => {
+              if (handsFree && rec) startMicSafe();
+            });
+          } else if (handsFree && rec) {
+            startMicSafe();
+          }
+        }, 180);
+      }
+
+      sendBtn.onclick = () => handleSend(msgInput.value, "كتابة");
+      msgInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          handleSend(msgInput.value, "كتابة");
+        }
+      });
+
+      if (SpeechRec) {
+        rec = new SpeechRec();
+        rec.lang = "en-US";
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+
+        rec.onstart = () => {
+          isListening = true;
+          micBtn.classList.add("listening");
+          statusText.textContent = "🎙️ سامعك... اتكلم براحتك بالإنجليزي";
+        };
+
+        rec.onresult = (event) => {
+          const transcript = event.results[0][0].transcript;
+          handleSend(transcript, "صوت 🎤");
+        };
+
+        rec.onerror = () => {
+          statusText.textContent = "مفيش مشكلة، اكتب كلامك تحت وهرد عليك فوراً";
+        };
+
+        rec.onend = () => {
+          isListening = false;
+          micBtn.classList.remove("listening");
+        };
+
+        micBtn.onclick = () => {
+          if (!rec) return;
+          if (isListening) rec.stop();
+          else startMicSafe();
+        };
+      } else {
+        micBtn.onclick = () => {
+          statusText.textContent = "المايك غير مدعوم هنا — اكتب رسالتك وهرد عليك على طول";
+          msgInput.focus();
+        };
+      }
+    })();
+  </script>
+</body>
+</html>
