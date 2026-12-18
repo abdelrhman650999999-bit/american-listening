@@ -803,8 +803,21 @@
       document.getElementById("homeLink").style.display = "none"; document.getElementById("backToList").style.display = "inline-block";
       document.getElementById("topTitle").innerHTML = escHtml(lvl.code) + " • الدرس <span>" + l.n + "</span>";
       document.getElementById("roomAr").textContent = l.ar; document.getElementById("roomEn").textContent = l.en;
+
       const prefix = (cfg.audioPaths && cfg.audioPaths[levelKey]) || ("audio/" + levelKey + "/" + levelKey + "_");
-      audio.src = prefix + pad(l.n) + ".mp3";
+      const primarySrc = prefix + pad(l.n) + ".mp3";
+      const spacedSrc = (levelKey === "a2" && l.n === 7) ? primarySrc.replace(/_/g, " ") : "";
+
+      delete audio.dataset.retriedSpace;
+      audio.onerror = () => {
+        if (spacedSrc && audio.dataset.retriedSpace !== "1") {
+          audio.dataset.retriedSpace = "1";
+          audio.src = spacedSrc;
+          audio.load();
+        }
+      };
+      audio.src = primarySrc;
+
       checkOfflineStatus(audio.src);
       scrubBar.value = 0; curTimeEl.textContent = "0:00"; durTimeEl.textContent = "0:00";
 
