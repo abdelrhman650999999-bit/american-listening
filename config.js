@@ -18,7 +18,7 @@ window.PLATFORM_CONFIG = {
   // 5. مسارات ملفات الصوت
   audioPaths: {
     a1: "audio/a1/a1_",
-    a2: "audio/a2/a2_",
+    a2: "audio/a1/a2/a2_",
     b1: "audio/b1/b1_",
     b2: "audio/b2/b2_"
   },
