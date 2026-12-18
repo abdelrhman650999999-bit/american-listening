@@ -725,7 +725,7 @@
           const scored = scorePronunciation(targetText, transcript);
           const pct = scored.pct;
           let cls = "score-lo", msg = "حاول مرة تانية ببطء ووضوح";
-          if (pct >= 80) { cls = "score-hi"; msg = "🔥 نطق أمريكي ممتاز!"; playSfx("win"); addXP(20,          if (pct >= 80) { cls = "score-hi"; msg = "🔥 نطق أمريكي ممتاز!"; playSfx("win"); addXP(20, "🎯 دقة " + pct + "%"); }
+          if (pct >= 80) { cls = "score-hi"; msg = "🔥 نطق أمريكي ممتاز!"; playSfx("win"); addXP(20, "🎯 دقة " + pct + "%"); }
           else if (pct >= 50) { cls = "score-mid"; msg = "👏 جيد جداً"; playSfx("correct"); addXP(10, "👍 دقة " + pct + "%"); }
           else { playSfx("wrong"); }
           const wordsHtml = scored.results.map(r => '<span class="' + (r.ok ? "w-ok" : "w-miss") + '">' + escHtml(r.word) + '</span>').join(" ");
@@ -909,4 +909,3 @@
     renderList();
   };
 })();
-
