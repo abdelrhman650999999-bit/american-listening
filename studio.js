@@ -899,4 +899,54 @@
       });
 
       document.getElementById("prevLessonBtn").style.visibility = num > 1 ? "visible" : "hidden";
-      document.getElementById("nextLessonBtn").
+      document.getElementById("nextLessonBtn").style.visibility = num < lessonsData.length ? "visible" : "hidden";
+
+      const doneBtn = document.getElementById("doneBtn");
+      function syncDoneBtn() {
+        const isDone = completed.includes(currentNum);
+        doneBtn.classList.toggle("is-done", isDone);
+        doneBtn.textContent = isDone ? "✓ مكتمل" : "✓ تم الإنجاز";
+      }
+      syncDoneBtn();
+
+      doneBtn.onclick = () => {
+        const idx = completed.indexOf(currentNum);
+        if (idx === -1) {
+          completed.push(currentNum);
+          localStorage.setItem(lvl.storageKey, JSON.stringify(completed));
+          incDailyCount();
+          playSfx("win");
+          addXP(50, "✓ إتمام الدرس " + currentNum);
+        } else {
+          completed.splice(idx, 1);
+          localStorage.setItem(lvl.storageKey, JSON.stringify(completed));
+        }
+        syncDoneBtn();
+        renderList();
+      };
+
+      openTab(0);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("prevLessonBtn").onclick = () => {
+      if (currentNum > 1) openLesson(currentNum - 1);
+    };
+    document.getElementById("nextLessonBtn").onclick = () => {
+      if (currentNum < lessonsData.length) openLesson(currentNum + 1);
+    };
+    document.getElementById("backToList").onclick = () => {
+      audio.pause();
+      stopRecorderIfRunning();
+      wordBar.classList.remove("show");
+      document.getElementById("lessonView").style.display = "none";
+      document.getElementById("listView").style.display = "block";
+      document.getElementById("backToList").style.display = "none";
+      document.getElementById("homeLink").style.display = "inline-block";
+      document.getElementById("topTitle").innerHTML = escHtml(lvl.name) + " <span>" + escHtml(lvl.code) + "</span>";
+      renderList();
+    };
+
+    renderList();
+  };
+})();
