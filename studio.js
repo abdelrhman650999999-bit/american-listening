@@ -47,6 +47,11 @@
     const st = document.createElement("style");
     st.id = "alp-pro-styles";
     st.textContent = [
+      ".gamify-pills{display:flex;align-items:center;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none}",
+      ".gamify-pills::-webkit-scrollbar{display:none}",
+      ".g-pill{white-space:nowrap;flex-shrink:0}",
+      ".tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow-x:visible}",
+      ".tab{white-space:nowrap;font-size:11.5px;padding:8px 6px;text-align:center;min-width:0;overflow:hidden;text-overflow:ellipsis}",
       ".icon-mini-btn{background:rgba(15,23,42,0.9);color:#cbd5e1;border:1px solid rgba(148,163,184,0.22);border-radius:9px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:0.18s}",
       ".icon-mini-btn:hover{border-color:var(--accent);color:#fff}",
       ".icon-mini-btn.saved{background:rgba(245,158,11,0.18);border-color:#fbbf24;color:#fbbf24}",
@@ -107,6 +112,8 @@
       ".price-main{font-size:20px;font-weight:900;color:#fbbf24}",
       ".price-old{font-size:13px;color:#94a3b8;text-decoration:line-through;margin-right:6px}",
       ".price-sub{font-size:11.5px;color:#cbd5e1;margin-top:2px}",
+      ".pkg-wa-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}",
+      ".pkg-wa-btn{display:block;text-decoration:none;background:rgba(34,197,94,0.16);border:1px solid rgba(34,197,94,0.45);color:#86efac;border-radius:12px;padding:9px 8px;font-size:12px;font-weight:800;text-align:center}",
       ".weak-item{display:flex;justify-content:space-between;align-items:center;background:rgba(30,41,59,0.7);border:1px solid rgba(239,68,68,0.3);border-radius:11px;padding:9px 12px;margin-bottom:8px}"
     ].join("");
     document.head.appendChild(st);
@@ -346,8 +353,12 @@
     let coachRunning = false, coachTimer = null, ladderStep = 0;
     let rpActive = false, rpIdx = 0, rpSessionId = 0;
 
+    const waPhone = cfg.whatsappNumber || "201098872363";
     const waText = encodeURIComponent(cfg.supportMessage || "أهلاً، عايز كود تفعيل ميزات PRO بعرض الـ 99 جنيه");
-    const waUrl = "https://wa.me/" + (cfg.whatsappNumber || "201098872363") + "?text=" + waText;
+    const waUrl = "https://wa.me/" + waPhone + "?text=" + waText;
+    const waPkg50 = "https://wa.me/" + waPhone + "?text=" + encodeURIComponent("أهلاً، عايز كود تفعيل مستوى " + lvl.code + " (50 ج.م) عبر فودافون كاش");
+    const waPkg99 = "https://wa.me/" + waPhone + "?text=" + encodeURIComponent("أهلاً، عايز كود تفعيل الباقة الكاملة PRO (99 ج.م مدى الحياة) عبر فودافون كاش");
+
     const waveBarsHtml = Array.from({ length: 24 }, (_, i) => {
       const delay = ((i % 7) * 0.11).toFixed(2), dur = (0.55 + (i % 5) * 0.12).toFixed(2);
       return '<span class="wave-bar" style="animation-delay:' + delay + 's;animation-duration:' + dur + 's"></span>';
@@ -368,7 +379,7 @@
       '</div>',
       '<div id="listView" class="container">',
         '<div class="progress-card">',
-          '<div class="progress-row"><span>إنجازك في مستوى ' + escHtml(lvl.code) + ' (كل الدروس مجانية)</span><strong id="progressText">0 / ' + lessonsData.length + ' درس</strong></div>',
+          '<div class="progress-row"><span>إنجازك في مستوى ' + escHtml(lvl.code) + ' (A1 مجاني • 50/99 ج.م لـ PRO)</span><strong id="progressText">0 / ' + lessonsData.length + ' درس</strong></div>',
           '<div class="bar-bg"><div class="bar-fill" id="progressBar"></div></div>',
           '<div class="daily-box"><div class="daily-row"><span>🎯 هدف النهاردة (3 دروس)</span><strong id="dailyText">0 / 3</strong></div><div class="daily-bar-bg"><div class="daily-bar-fill" id="dailyBar"></div></div></div>',
           '<div class="quick-tools-grid">',
@@ -390,7 +401,7 @@
           '<div class="audio-tools-row"><div class="tool-group"><button class="ctrl-btn spd" data-rate="0.75">0.75x</button><button class="ctrl-btn spd active" data-rate="1">1x</button><button class="ctrl-btn spd" data-rate="1.25">1.25x</button><button class="ctrl-btn" id="ladderBtn">🪜 سُلّم 👑</button><button class="ctrl-btn" id="offlineBtn">📥 بدون نت 👑</button><button class="ctrl-btn" id="abLoopBtn">🔁 A-B 👑</button><button class="ctrl-btn" id="autoPlayBtn">🚗 مواصلات 👑</button><button class="ctrl-btn" id="sleepBtn">🌙 نوم 👑</button></div><button class="done-btn" id="doneBtn">✓ تم الإنجاز</button></div>',
         '</div>',
         '<div class="tabs" id="tabsBar">',
-          '<button class="tab active" data-tab="0">1️⃣ الاستماع</button><button class="tab" data-tab="1">2️⃣ فخاخ النطق</button><button class="tab" data-tab="2">3️⃣ النص والترجمة</button><button class="tab" data-tab="3">4️⃣ ترديد ومحادثة AI</button><button class="tab" data-tab="4">5️⃣ الاختبار</button><button class="tab" data-tab="5">6️⃣ اسمع واكتب 👑</button>',
+          '<button class="tab active" data-tab="0">1️⃣ الاستماع</button><button class="tab" data-tab="1">2️⃣ فخاخ النطق</button><button class="tab" data-tab="2">3️⃣ النص والترجمة</button><button class="tab" data-tab="3">4️⃣ ترديد AI</button><button class="tab" data-tab="4">5️⃣ الاختبار</button><button class="tab" data-tab="5">6️⃣ إملاء 👑</button>',
         '</div>',
         '<div class="panel active" id="tab0"><h3>🎧 الخطوة 1: الاستماع الأعمى</h3><p class="hint">اسمع الحوار بالسرعة الأمريكية الطبيعية أولاً بدون فتح النص.</p><div style="margin-bottom:12px;"><button class="q-tool-btn" id="exportPdfBtn" style="width:100%;">📄 تصدير ملخص الدرس PDF للطباعة والمراجعة <span class="pro-pill">PRO</span></button></div><div class="notes-box"><div style="font-size:13px;font-weight:800;">📝 دفتر ملاحظاتي لهذا الدرس</div><textarea id="lessonNoteInput" placeholder="اكتب هنا أي كلمة جديدة أو ملاحظة..."></textarea></div></div>',
         '<div class="panel" id="tab1"><h3>🎯 الخطوة 2: فخاخ النطق والتعبيرات</h3><div id="trapsBox"></div></div>',
@@ -403,7 +414,7 @@
       '<div class="word-bar" id="wordBar"><span class="word-bar-txt" id="wordBarTxt"></span><button class="icon-mini-btn" id="wordBarSpk">🔊 بطيء</button><a class="icon-mini-btn" id="wordBarTr" target="_blank" style="text-decoration:none;">🌐 ترجمة</a><button class="icon-mini-btn" id="wordBarClose">✕</button></div>',
       '<div class="modal-backdrop" id="fcModal"><div class="fc-modal"><div style="display:flex;justify-content:space-between;align-items:center;"><h3 style="margin:0;">🃏 مراجعة الفلاش كاردز</h3><span id="fcCounter" style="font-size:12px;color:#94a3b8;font-weight:700;"></span></div><div class="fc-card" id="fcCard"><div class="fc-front" id="fcFront"></div><div class="fc-back" id="fcBack"></div></div><div style="display:flex;gap:8px;justify-content:center;margin-bottom:12px;"><button class="icon-mini-btn" id="fcPrev">➡ السابق</button><button class="icon-mini-btn" id="fcSpk">🔊 نطق</button><button class="icon-mini-btn" id="fcNext">التالي ⬅</button></div><button class="vip-close-btn" id="fcCloseBtn" style="width:100%;">إغلاق</button></div></div>',
       '<div class="modal-backdrop" id="weakModal"><div class="fc-modal"><h3 style="margin:0 0 6px;">🎯 بنك أخطائي الذكي</h3><div id="weakListBox" style="text-align:right;max-height:50vh;overflow-y:auto;"></div><button class="vip-close-btn" id="weakCloseBtn" style="width:100%;margin-top:10px;">إغلاق</button></div></div>',
-      '<div class="modal-backdrop" id="vipModal"><div class="vip-modal"><div class="vip-icon">👑</div><h2>تفعيل ميزات PRO الذكية</h2><div class="price-box"><div><span class="price-old">200 ج.م</span><span class="price-main">99 ج.م فقط</span></div><div class="price-sub">دفعة واحدة مدى الحياة</div></div><input type="text" id="vipCodeInput" class="code-input" placeholder="PRO-XXXX-XX" autocomplete="off" /><div class="vip-err" id="vipErr"></div><button class="vip-activate-btn" id="vipActivateBtn">🔓 تفعيل الكود الآن</button><a href="' + waUrl + '" target="_blank" class="vip-wa-btn">💬 اطلب كود PRO عبر واتساب</a><button class="vip-close-btn" id="vipCloseBtn">إغلاق</button></div></div>',
+      '<div class="modal-backdrop" id="vipModal"><div class="vip-modal"><div class="vip-icon">👑</div><h2>تفعيل ميزات PRO الذكية</h2><div class="price-box"><div><span class="price-old">200 ج.م</span><span class="price-main">99 ج.م فقط</span></div><div class="price-sub">50 ج.م للمستوى • 99 ج.م لكل المستويات مدى الحياة</div></div><input type="text" id="vipCodeInput" class="code-input" placeholder="PRO-XXXX-XX" autocomplete="off" /><div class="vip-err" id="vipErr"></div><button class="vip-activate-btn" id="vipActivateBtn">🔓 تفعيل الكود الآن</button><div class="pkg-wa-grid"><a href="' + waPkg50 + '" target="_blank" class="pkg-wa-btn">اطلب ' + escHtml(lvl.code) + ' (50 ج.م)</a><a href="' + waPkg99 + '" target="_blank" class="pkg-wa-btn">الباقة الكاملة (99 ج.م)</a></div><a href="' + waUrl + '" target="_blank" class="vip-wa-btn" style="margin-top:8px;">💬 تواصل واتساب العام</a><button class="vip-close-btn" id="vipCloseBtn">إغلاق</button></div></div>',
       '<div class="xp-toast" id="xpToast"></div>'
     ].join("");
 
@@ -888,37 +899,4 @@
       });
 
       document.getElementById("prevLessonBtn").style.visibility = num > 1 ? "visible" : "hidden";
-      document.getElementById("nextLessonBtn").style.visibility = num < lessonsData.length ? "visible" : "hidden";
-      updateDoneBtn(); openTab(0); window.scrollTo(0, 0);
-    }
-
-    document.getElementById("prevLessonBtn").onclick = () => openLesson(currentNum - 1);
-    document.getElementById("nextLessonBtn").onclick = () => openLesson(currentNum + 1);
-
-    function closeLesson() {
-      audio.pause(); resetAB(); stopRecorderIfRunning(); wordBar.classList.remove("show");
-      document.getElementById("lessonView").style.display = "none"; document.getElementById("listView").style.display = "block";
-      document.getElementById("homeLink").style.display = "inline-block"; document.getElementById("backToList").style.display = "none";
-      document.getElementById("topTitle").innerHTML = escHtml(lvl.name) + " <span>" + escHtml(lvl.code) + "</span>";
-      renderList();
-    }
-    document.getElementById("backToList").onclick = closeLesson;
-
-    function updateDoneBtn() {
-      const b = document.getElementById("doneBtn"), isDone = completed.includes(currentNum);
-      b.className = "done-btn" + (isDone ? " is-done" : ""); b.textContent = isDone ? "✓ مكتمل" : "✓ تم الإنجاز";
-    }
-
-    document.getElementById("doneBtn").onclick = () => {
-      if (completed.includes(currentNum)) completed = completed.filter(x => x !== currentNum);
-      else {
-        completed.push(currentNum); playSfx("win"); addXP(25, "🏆 أتممت الدرس");
-        if (incDailyCount() === 3) setTimeout(() => addXP(50, "🎯 أنجزت هدف النهاردة!"), 1400);
-      }
-      localStorage.setItem(lvl.storageKey, JSON.stringify(completed)); updateDoneBtn();
-    };
-
-    window.addEventListener("beforeunload", () => { stopRecorderIfRunning(); audio.pause(); });
-    renderList();
-  };
-})();
+      document.getElementById("nextLessonBtn").
