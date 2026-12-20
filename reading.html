@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>مختبر القراءة الأمريكي PRO</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --card: #111827;
+    --inner: #0b1120;
+    --border: #1f2937;
+    --gold: #f59e0b;
+    --blue: #38bdf8;
+    --green: #10b981;
+    --red: #f43f5e;
+    --purple: #a855f7;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: var(--bg); color: var(--text); margin: 0; padding: 0 14px 60px; }
+
+  .top-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(7, 11, 20, 0.95); backdrop-filter: blur(10px);
+    padding: 14px 0 10px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+  }
+  .brand-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .brand-row h1 { margin: 0; font-size: 1.18rem; color: var(--gold); }
+  .speed-btn {
+    background: #1e293b; color: var(--blue); border: 1px solid rgba(56,189,248,0.4);
+    border-radius: 20px; padding: 5px 12px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+  }
+
+  .prog-wrap { margin-bottom: 10px; }
+  .prog-meta { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); margin-bottom: 5px; }
+  .prog-track { height: 7px; background: #1e293b; border-radius: 10px; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--green)); transition: width 0.35s ease; }
+
+  .filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  .f-chip {
+    background: var(--card); color: var(--muted); border: 1px solid var(--border);
+    border-radius: 20px; padding: 6px 14px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; cursor: pointer;
+  }
+  .f-chip.active { background: var(--gold); color: #070b14; border-color: var(--gold); }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 16px; margin-bottom: 18px;
+  }
+  .card.done { border-color: rgba(16, 185, 129, 0.55); }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .p-title { margin: 0; font-size: 1.05rem; font-weight: 700; direction: ltr; text-align: left; }
+  .lvl-badge { font-size: 0.72rem; padding: 4px 10px; border-radius: 20px; font-weight: 800; flex-shrink: 0; }
+  .lvl-A1 { background: rgba(16,185,129,0.16); color: var(--green); border: 1px solid rgba(16,185,129,0.35); }
+  .lvl-A2 { background: rgba(56,189,248,0.16); color: var(--blue); border: 1px solid rgba(56,189,248,0.35); }
+  .lvl-B1 { background: rgba(245,158,11,0.16); color: var(--gold); border: 1px solid rgba(245,158,11,0.35); }
+  .lvl-B2 { background: rgba(168,85,247,0.16); color: var(--purple); border: 1px solid rgba(168,85,247,0.35); }
+
+  .audio-bar { display: flex; gap: 8px; margin-bottom: 12px; }
+  .audio-btn {
+    flex: 1; background: rgba(245,158,11,0.14); color: var(--gold); border: 1px solid rgba(245,158,11,0.4);
+    border-radius: 10px; padding: 8px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  }
+  .stop-btn {
+    background: #1e293b; color: var(--muted); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 14px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  }
+
+  .passage-box {
+    background: var(--inner); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px; direction: ltr; text-align: left; font-size: 0.96rem; line-height: 1.75;
+    color: #e2e8f0; margin-bottom: 12px;
+  }
+
+  .vocab-box {
+    background: rgba(56,189,248,0.07); border: 1px solid rgba(56,189,248,0.25);
+    border-radius: 10px; padding: 10px 12px; margin-bottom: 14px;
+  }
+  .vocab-title { font-size: 0.78rem; font-weight: 700; color: var(--blue); margin-bottom: 6px; display: block; }
+  .vocab-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .v-tag {
+    background: #0f172a; border: 1px solid var(--border); border-radius: 8px;
+    padding: 4px 8px; font-size: 0.78rem; color: var(--text);
+  }
+  .v-tag b { color: var(--gold); }
+
+  .q-block { border-top: 1px dashed var(--border); padding-top: 12px; margin-top: 12px; }
+  .q-text { direction: ltr; text-align: left; font-size: 0.9rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .q-opt {
+    width: 100%; text-align: left; direction: ltr; padding: 9px 12px; margin-bottom: 6px;
+    border-radius: 9px; border: 1px solid var(--border); background: var(--inner); color: var(--text);
+    font-size: 0.86rem; font-weight: 600; cursor: pointer;
+  }
+  .q-opt.correct { background: rgba(16,185,129,0.2); border-color: var(--green); color: #6ee7b7; }
+  .q-opt.wrong { background: rgba(244,63,94,0.2); border-color: var(--red); color: #fda4af; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="brand-row">
+    <h1>📖 مختبر القراءة PRO</h1>
+    <button class="speed-btn" id="speedBtn" onclick="toggleSpeed()">السرعة: 1.0x</button>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-meta">
+      <span>تقدمك في القراءة</span>
+      <span id="progText">0 / 8 مكتملة</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  </div>
+  <div class="filters">
+    <button class="f-chip active" onclick="setLevel('ALL', this)">الكل</button>
+    <button class="f-chip" onclick="setLevel('A1', this)">A1 مبتدئ</button>
+    <button class="f-chip" onclick="setLevel('A2', this)">A2 أساسي</button>
+    <button class="f-chip" onclick="setLevel('B1', this)">B1 متوسط</button>
+    <button class="f-chip" onclick="setLevel('B2', this)">B2 فوق المتوسط</button>
+  </div>
+</div>
+
+<div id="passages-container"></div>
+
+<script>
+const passages = [
+  {
+    id: 1, level: "A1",
+    title: "1. Morning Coffee in New York",
+    text: "Sam wakes up at seven every morning. He takes a quick shower and walks to a small coffee shop near his apartment. He always orders a large black coffee and a bagel. The cashier knows his name and smiles. Sam drinks his coffee while reading the news on his phone, then he takes the subway to work.",
+    vocab: [["apartment", "شقة"], ["orders", "يطلب"], ["cashier", "كاشير"], ["subway", "مترو الأنفاق"]],
+    questions: [
+      { q: "What time does Sam wake up?", opts: ["At 6:00 AM", "At 7:00 AM", "At 8:00 AM"], ans: 1 },
+      { q: "How does Sam go to work?", opts: ["By car", "By bus", "By subway"], ans: 2 }
+    ]
+  },
+  {
+    id: 2, level: "A1",
+    title: "2. Buying a New Phone",
+    text: "Maya needs a new phone because her old one is very slow. She goes to an electronics store at the mall. She looks at two phones. The first one is expensive, but it has a great camera. The second one is cheaper and has a strong battery. Maya chooses the second phone because she travels a lot.",
+    vocab: [["expensive", "غالي"], ["cheaper", "أرخص"], ["battery", "بطارية"], ["chooses", "تختار"]],
+    questions: [
+      { q: "Why does Maya need a new phone?", opts: ["She lost it", "Her old one is slow", "The screen is broken"], ans: 1 },
+      { q: "Why did she pick the second phone?", opts: ["Great camera", "Strong battery", "Nice color"], ans: 1 }
+    ]
+  },
+  {
+    id: 3, level: "A2",
+    title: "3. A Busy Weekend",
+    text: "Last weekend, Omar planned to relax at home and watch movies. However, his friend Karim called him on Saturday morning and asked for help moving to a new apartment. Omar spent five hours carrying heavy boxes up the stairs. After they finished, Karim bought pizza for both of them. Even though Omar was tired, he was glad he helped his friend.",
+    vocab: [["however", "ومع ذلك"], ["carrying", "يحمل"], ["even though", "على الرغم من"], ["glad", "سعيد"]],
+    questions: [
+      { q: "What did Omar originally plan to do?", opts: ["Move apartments", "Relax and watch movies", "Go to a restaurant"], ans: 1 },
+      { q: "How did Karim thank Omar?", opts: ["He paid him money", "He bought pizza", "He drove him home"], ans: 1 }
+    ]
+  },
+  {
+    id: 4, level: "A2",
+    title: "4. Working from a Coffee Shop",
+    text: "Many freelancers prefer working from coffee shops instead of staying at home. The background noise actually helps some people focus better. Plus, getting dressed and leaving the house creates a clear line between work time and rest time. The only problem is finding a table near a power outlet when the place gets crowded.",
+    vocab: [["freelancers", "عاملون لحسابهم"], ["background noise", "ضوضاء الخلفية"], ["power outlet", "فيشة كهرباء"], ["crowded", "مزدحم"]],
+    questions: [
+      { q: "Why do some freelancers like coffee shops?", opts: ["Free food", "The background noise helps them focus", "Faster computers"], ans: 1 },
+      { q: "What is the main problem mentioned?", opts: ["Expensive coffee", "Finding a power outlet", "Rude staff"], ans: 1 }
+    ]
+  },
+  {
+    id: 5, level: "B1",
+    title: "5. Surviving a Job Interview",
+    text: "Most candidates get nervous during job interviews because they think it is an interrogation. In reality, an interview is a two-way conversation. Employers want to know if you can solve their problems, and you need to figure out if the company fits your goals. Preparing three strong stories about past challenges you overcame is much more effective than memorizing robotic answers.",
+    vocab: [["candidates", "المرشحون"], ["interrogation", "استجواب"], ["figure out", "يكتشف/يفهم"], ["overcame", "تغلّب على"]],
+    questions: [
+      { q: "How should you view a job interview?", opts: ["As a strict test", "As a two-way conversation", "As an interrogation"], ans: 1 },
+      { q: "What is better than memorizing robotic answers?", opts: ["Preparing stories about past challenges", "Talking very fast", "Asking about salary first"], ans: 0 }
+    ]
+  },
+  {
+    id: 6, level: "B1",
+    title: "6. Why Americans Love Small Talk",
+    text: "If you visit the United States, you might be surprised when a stranger in an elevator asks, 'How's it going?' Don't panic—they aren't expecting your life story. In American culture, small talk is a social lubricant used to break awkward silence and show friendliness. A simple 'Pretty good, how about you?' is usually the exact response they are looking for.",
+    vocab: [["stranger", "غريب"], ["social lubricant", "مُلطّف اجتماعي"], ["awkward silence", "صمت محرج"], ["response", "رد"]],
+    questions: [
+      { q: "What is the purpose of American small talk?", opts: ["To learn your life story", "To break awkward silence and be friendly", "To waste time"], ans: 1 },
+      { q: "What is the best reply to 'How's it going?' from a stranger?", opts: ["Ignore them", "Explain all your problems", "Say 'Pretty good, how about you?'"], ans: 2 }
+    ]
+  },
+  {
+    id: 7, level: "B2",
+    title: "7. The Hidden Cost of Remote Work",
+    text: "While remote work eliminates exhausting commutes and offers unprecedented flexibility, it also introduces subtle psychological hurdles. Without physical boundaries separating the office from the living room, employees frequently struggle to disconnect after hours. Over time, this 'always-on' mentality can erode productivity and lead to burnout, proving that autonomy requires strict personal discipline.",
+    vocab: [["eliminates", "يزيل/يلغي"], ["commutes", "مشاوير المواصلات"], ["erode", "يُضعف/يآكل"], ["burnout", "احتراق وظيفي"]],
+    questions: [
+      { q: "What is a major downside of remote work mentioned in the text?", opts: ["Longer commutes", "Difficulty disconnecting after work hours", "Lower salaries"], ans: 1 },
+      { q: "What does the author say autonomy requires?", opts: ["Strict personal discipline", "More meetings", "Bigger offices"], ans: 0 }
+    ]
+  },
+  {
+    id: 8, level: "B2",
+    title: "8. Breaking the Intermediate Plateau",
+    text: "Many English learners reach an intermediate level and suddenly feel stuck. They can understand the gist of a movie, yet they hesitate when speaking at natural speed. Linguists call this the 'intermediate plateau.' Breaking through it requires shifting from passive consumption to active production—specifically, shadowing native speakers and deliberately using newly learned expressions in real-time conversations.",
+    vocab: [["gist", "المعنى العام"], ["hesitate", "يتردد"], ["plateau", "مرحلة ثبات/جمود"], ["deliberately", "عمداً/بقصد"]],
+    questions: [
+      { q: "What characterizes the 'intermediate plateau'?", opts: ["Not knowing basic words", "Understanding the gist but hesitating while speaking", "Speaking too fast"], ans: 1 },
+      { q: "How can learners break through this stage?", opts: ["Only reading textbooks", "Shifting to active production like shadowing", "Stopping listening practice"], ans: 1 }
+    ]
+  }
+];
+
+let doneList = JSON.parse(localStorage.getItem('alp_reading_done') || '[]');
+let answeredState = {};
+let currentLevel = 'ALL';
+let speechRate = 0.95;
+
+function updateProgress() {
+  document.getElementById('progText').innerText = `${doneList.length} / ${passages.length} مكتملة`;
+  document.getElementById('progFill').style.width = `${(doneList.length / passages.length) * 100}%`;
+}
+
+function toggleSpeed() {
+  speechRate = speechRate === 0.95 ? 0.75 : 0.95;
+  document.getElementById('speedBtn').innerText = speechRate === 0.95 ? 'السرعة: 1.0x' : 'السرعة: 0.75x 🐢';
+}
+
+function setLevel(lvl, btn) {
+  currentLevel = lvl;
+  document.querySelectorAll('.f-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function readAloud(id) {
+  window.speechSynthesis.cancel();
+  const p = passages.find(x => x.id === id);
+  const u = new SpeechSynthesisUtterance(p.text);
+  u.lang = 'en-US';
+  u.rate = speechRate;
+  window.speechSynthesis.speak(u);
+}
+
+function stopAudio() {
+  window.speechSynthesis.cancel();
+}
+
+function render() {
+  const container = document.getElementById('passages-container');
+  container.innerHTML = '';
+  const list = currentLevel === 'ALL' ? passages : passages.filter(p => p.level === currentLevel);
+
+  list.forEach(p => {
+    const isDone = doneList.includes(p.id);
+    const card = document.createElement('div');
+    card.className = `card ${isDone ? 'done' : ''}`;
+    card.id = `p-card-${p.id}`;
+    card.innerHTML = `
+      <div class="card-head">
+        <span class="lvl-badge lvl-${p.level}">${p.level} ${isDone ? '✅' : ''}</span>
+        <h2 class="p-title">${p.title}</h2>
+      </div>
+      <div class="audio-bar">
+        <button class="audio-btn" onclick="readAloud(${p.id})">🔊 اسمع القطعة بالأمريكي</button>
+        <button class="stop-btn" onclick="stopAudio()">⏹️ إيقاف</button>
+      </div>
+      <div class="passage-box">${p.text}</div>
+      <div class="vocab-box">
+        <span class="vocab-title">💡 قاموس القطعة السريع:</span>
+        <div class="vocab-list">
+          ${p.vocab.map(v => `<span class="v-tag"><b>${v[0]}</b>: ${v[1]}</span>`).join('')}
+        </div>
+      </div>
+      ${p.questions.map((q, qIdx) => `
+        <div class="q-block">
+          <div class="q-text">Q${qIdx + 1}: ${q.q}</div>
+          ${q.opts.map((opt, oIdx) => `
+            <button class="q-opt" onclick="checkAns(this, ${p.id}, ${qIdx}, ${oIdx === q.ans})">${opt}</button>
+          `).join('')}
+        </div>
+      `).join('')}
+    `;
+    container.appendChild(card);
+  });
+}
+
+function checkAns(btn, pId, qIdx, isCorrect) {
+  const block = btn.parentElement;
+  block.querySelectorAll('.q-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+  if (isCorrect) {
+    btn.classList.add('correct');
+    if (!answeredState[pId]) answeredState[pId] = new Set();
+    answeredState[pId].add(qIdx);
+
+    const p = passages.find(x => x.id === pId);
+    if (answeredState[pId].size === p.questions.length && !doneList.includes(pId)) {
+      doneList.push(pId);
+      localStorage.setItem('alp_reading_done', JSON.stringify(doneList));
+      document.getElementById(`p-card-${pId}`).classList.add('done');
+      updateProgress();
+    }
+  } else {
+    btn.classList.add('wrong');
+  }
+}
+
+updateProgress();
+render();
+</script>
+</body>
+</html>
