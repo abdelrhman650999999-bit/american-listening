@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>معمل اللهجة الأمريكية PRO</title>
+<title>معمل اللهجة الأمريكية PRO — 20 سر</title>
 <style>
   :root {
     --bg: #070b14;
@@ -27,7 +27,7 @@
     padding: 14px 0 10px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
   }
   .brand-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  .brand-row h1 { margin: 0; font-size: 1.15rem; color: var(--gold); }
+  .brand-row h1 { margin: 0; font-size: 1.12rem; color: var(--gold); }
   .speed-btn {
     background: #1e293b; color: var(--blue); border: 1px solid rgba(56,189,248,0.4);
     border-radius: 20px; padding: 5px 12px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
@@ -57,6 +57,7 @@
   .b-t { background: rgba(245,158,11,0.15); color: var(--gold); border: 1px solid rgba(245,158,11,0.35); }
   .b-link { background: rgba(168,85,247,0.15); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.35); }
   .b-sound { background: rgba(56,189,248,0.15); color: var(--blue); border: 1px solid rgba(56,189,248,0.35); }
+  .b-rhythm { background: rgba(16,185,129,0.15); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); }
 
   .secret-box {
     background: rgba(56, 189, 248, 0.08); border-right: 3px solid var(--blue);
@@ -122,15 +123,16 @@
   <div class="prog-wrap">
     <div class="prog-meta">
       <span>أسرار اللهجة المتقنة</span>
-      <span id="progText">0 / 10 متقنة</span>
+      <span id="progText">0 / 20 متقنة</span>
     </div>
     <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
   </div>
   <div class="filters">
-    <button class="f-chip active" onclick="setFilter('all', this)">الكل (10)</button>
+    <button class="f-chip active" onclick="setFilter('all', this)">الكل (20)</button>
     <button class="f-chip" onclick="setFilter('t', this)">🔥 أسرار حرف T</button>
-    <button class="f-chip" onclick="setFilter('link', this)">🔗 الربط والاختصارات</button>
     <button class="f-chip" onclick="setFilter('sound', this)">🎙️ أصوات أمريكية</button>
+    <button class="f-chip" onclick="setFilter('link', this)">🔗 الربط والاختصارات</button>
+    <button class="f-chip" onclick="setFilter('rhythm', this)">🎵 الإيقاع والنغمة</button>
     <button class="f-chip" onclick="setFilter('done', this)">✅ متقنة</button>
   </div>
 </div>
@@ -143,181 +145,201 @@ const secrets = [
     id: 1, cat: "t", badge: "🔥 أسرار حرف T", badgeClass: "b-t",
     title: "1. الـ T الخفيفة السريعة (Flap T)",
     how: "لما حرف T أو TT ييجي بين صوتين متحركين (Vowels)، الأمريكان مش بينطقوه 'ت' تقيلة—بيلمسوا سقف الحلق لمسة سريعة بطرف اللسان فتطلع شبه 'د' خفيفة جداً.",
-    examples: [
-      ["water", "wader"],
-      ["better", "bedder"],
-      ["city", "cidy"],
-      ["computer", "compuder"]
-    ],
+    examples: [["water", "wader"], ["better", "bedder"], ["city", "cidy"], ["computer", "compuder"]],
     book: "I need a bottle of water later.",
     street: "I need a boddle of wader lader.",
     quizQ: "🎯 إزاي الأمريكي بينطق كلمة 'better' في الكلام السريع؟",
-    quiz: [
-      { text: "بي-تِر (بتاء واضحة وتقيلة)", ok: false },
-      { text: "بي-دِر (بدال خفيفة وسريعة)", ok: true }
-    ]
+    quiz: [{ text: "بي-تِر (بتاء واضحة وتقيلة)", ok: false }, { text: "بي-دِر (بدال خفيفة وسريعة)", ok: true }]
   },
   {
     id: 2, cat: "t", badge: "🔥 أسرار حرف T", badgeClass: "b-t",
     title: "2. الـ T الموقوفة (Stop T / Glottal T)",
     how: "لما الـ T تيجي في آخر الكلمة أو قبل حرف N (زي important / button)، وقف الهوا في حلقك فجأة من غير ما تطلّع صوت 'ت' خالص.",
-    examples: [
-      ["important", "impor'ant"],
-      ["button", "bu'n"],
-      ["mountain", "moun'n"],
-      ["that", "tha'"]
-    ],
+    examples: [["important", "impor'ant"], ["button", "bu'n"], ["mountain", "moun'n"], ["that", "tha'"]],
     book: "That is a very important button.",
     street: "Tha' iz a very impor'ant bu'n.",
     quizQ: "🎯 في كلمة 'mountain'، إيه اللي بيحصل لحرف الـ T في اللهجة الأمريكية؟",
-    quiz: [
-      { text: "بيتوقف الهوا في الحلق ومش بيطلع صوت T واضح", ok: true },
-      { text: "بتتنطق T تقيلة جداً زي ماونتين", ok: false }
-    ]
+    quiz: [{ text: "بيتوقف الهوا في الحلق ومش بيطلع صوت T واضح", ok: true }, { text: "بتتنطق T تقيلة جداً زي ماونتين", ok: false }]
   },
   {
     id: 3, cat: "t", badge: "🔥 أسرار حرف T", badgeClass: "b-t",
     title: "3. اختفاء الـ T بعد حرف N (Silent T)",
     how: "في الكلام الأمريكي الطبيعي، لو جت T بعد حرف N (زي internet أو twenty)، غالباً بتتشال تماماً عشان الكلام يبقى أسرع وأسلس.",
-    examples: [
-      ["internet", "innernet"],
-      ["interview", "innerview"],
-      ["twenty", "twenny"],
-      ["center", "cenner"]
-    ],
+    examples: [["internet", "innernet"], ["interview", "innerview"], ["twenty", "twenny"], ["center", "cenner"]],
     book: "I have a job interview at twenty past ten.",
     street: "I have a job innerview at twenny past ten.",
     quizQ: "🎯 أنطق كلمة 'internet' بالأمريكي السريع إزاي؟",
-    quiz: [
-      { text: "إن-تِر-نِت", ok: false },
-      { text: "إن-نِر-نِت (من غير T)", ok: true }
-    ]
+    quiz: [{ text: "إن-تِر-نِت", ok: false }, { text: "إن-نِر-نِت (من غير T)", ok: true }]
   },
   {
     id: 4, cat: "sound", badge: "🎙️ أصوات أمريكية", badgeClass: "b-sound",
     title: "4. حرف الـ R الأمريكي (The American R)",
     how: "السر رقم 1 في اللهجة الأمريكية: ارجع بلسانك لورا شوية ولفّه لفوق من غير ما يلمس سقف بقّك أبداً، وضم شفايفك سنة بسيطة (عكس الـ 'ر' العربي اللي بترعش).",
-    examples: [
-      ["really", "rrr-eally"],
-      ["car", "caaar"],
-      ["world", "wrrrld"],
-      ["work", "wrrrk"]
-    ],
+    examples: [["really", "rrr-eally"], ["car", "caaar"], ["world", "wrrrld"], ["work", "wrrrk"]],
     book: "Her red car works really well.",
     street: "Herrr rrred carrr wrrrks rrreally well.",
     quizQ: "🎯 إيه القاعدة الذهبية لنطق الـ R الأمريكي صح؟",
-    quiz: [
-      { text: "لسانك يلف لورا من غير ما يلمس سقف الحلق", ok: true },
-      { text: "لسانك يخبط في سقف الحلق زي الراء العربي", ok: false }
-    ]
+    quiz: [{ text: "لسانك يلف لورا من غير ما يلمس سقف الحلق", ok: true }, { text: "لسانك يخبط في سقف الحلق زي الراء العربي", ok: false }]
   },
   {
     id: 5, cat: "link", badge: "🔗 الربط والاختصارات", badgeClass: "b-link",
-    title: "5. ربط الكلمات ببعض (Word Linking)",
+    title: "5. ربط الساكن بالمتحرك (Consonant + Vowel)",
     how: "الأمريكان مش بيقفوا بين كل كلمة والتانية؛ لما كلمة تنتهي بحرف ساكن واللي بعدها تبدأ بحرف متحرك، بيلزقوا في بعض كأنهم كلمة واحدة.",
-    examples: [
-      ["check it out", "che-ki-dout"],
-      ["turn it off", "tur-ni-doff"],
-      ["pick it up", "pi-ki-dup"],
-      ["an apple", "a-napple"]
-    ],
+    examples: [["check it out", "che-ki-dout"], ["turn it off", "tur-ni-doff"], ["pick it up", "pi-ki-dup"], ["an apple", "a-napple"]],
     book: "Check it out and turn it off.",
     street: "Che-ki-dout an' tur-ni-doff.",
     quizQ: "🎯 لما تربط جملة 'pick it up' بسرعة الشارع بتتسمع إزاي؟",
-    quiz: [
-      { text: "بيك ... إت ... أب (متقطعة)", ok: false },
-      { text: "بي-كي-داب (كلمة واحدة متصلة)", ok: true }
-    ]
+    quiz: [{ text: "بيك ... إت ... أب (متقطعة)", ok: false }, { text: "بي-كي-داب (كلمة واحدة متصلة)", ok: true }]
   },
   {
     id: 6, cat: "link", badge: "🔗 الربط والاختصارات", badgeClass: "b-link",
     title: "6. اختصارات الشارع الأساسية (Reductions)",
     how: "دي الكلمات اللي بتسمعها في كل فيلم ومكالمة أمريكية: going to ← gonna، want to ← wanna، let me ← lemme، kind of ← kinda، should have ← shoulda.",
-    examples: [
-      ["let me", "lemme"],
-      ["kind of", "kinda"],
-      ["should have", "shoulda"],
-      ["out of", "outta"]
-    ],
+    examples: [["let me", "lemme"], ["kind of", "kinda"], ["should have", "shoulda"], ["out of", "outta"]],
     book: "Let me tell you, I should have left earlier.",
     street: "Lemme tell ya, I shoulda left earlier.",
     quizQ: "🎯 كلمة 'lemme' في الكلام الأمريكي السريع هي اختصار لإيه؟",
-    quiz: [
-      { text: "Let me", ok: true },
-      { text: "Leave me", ok: false }
-    ]
+    quiz: [{ text: "Let me", ok: true }, { text: "Leave me", ok: false }]
   },
   {
-    id: 7, cat: "sound", badge: "🎙️ أصوات أمريكية", badgeClass: "b-sound",
+    id: 7, cat: "rhythm", badge: "🎵 الإيقاع والنغمة", badgeClass: "b-rhythm",
     title: "7. الصوت الكسلان (The Schwa /ə/)",
     how: "أكتر صوت متكرر في الإنجليزي! الحروف المتحركة اللي مش عليها ضغط بتتحول لصوت 'أه' خفيفة وسريعة جداً (uh) عشان الكلام يمشي بإيقاع سريع.",
-    examples: [
-      ["about", "uh-bout"],
-      ["today", "tuh-day"],
-      ["for you", "fer ya"],
-      ["to work", "tuh work"]
-    ],
+    examples: [["about", "uh-bout"], ["today", "tuh-day"], ["for you", "fer ya"], ["to work", "tuh work"]],
     book: "I have to go to work today for a meeting.",
     street: "I hafta go tuh work tuh-day fer a meeding.",
     quizQ: "🎯 ليه الأمريكان بيستخدموا صوت الـ Schwa (uh) في كلمات زي to و for؟",
-    quiz: [
-      { text: "عشان يخطفوا الكلمات غير المهمة ويسرّعوا إيقاع الجملة", ok: true },
-      { text: "عشان الكلمات دي غلط في الجرامر", ok: false }
-    ]
+    quiz: [{ text: "عشان يخطفوا الكلمات غير المهمة ويسرّعوا إيقاع الجملة", ok: true }, { text: "عشان الكلمات دي غلط في الجرامر", ok: false }]
   },
   {
-    id: 8, cat: "sound", badge: "🎙️ أصوات أمريكية", badgeClass: "b-sound",
+    id: 8, cat: "link", badge: "🔗 الربط والاختصارات", badgeClass: "b-link",
     title: "8. إسقاط الـ G في آخر ing (-in')",
     how: "في المحادثات اليومية غير الرسمية، الأمريكان غالباً بيوقعوا حرف الـ G من آخر الأفعال اللي فيها ing فبتتنطق 'إن' خفيفة بدل 'إنج'.",
-    examples: [
-      ["going", "goin'"],
-      ["talking", "talkin'"],
-      ["working", "workin'"],
-      ["nothing", "nothin'"]
-    ],
+    examples: [["going", "goin'"], ["talking", "talkin'"], ["working", "workin'"], ["nothing", "nothin'"]],
     book: "What are you doing? Nothing much, just working.",
     street: "Whatcha doin'? Nothin' much, just workin'.",
     quizQ: "🎯 جملة 'What are you doing?' بتتسمع إزاي في الشارع الأمريكي؟",
-    quiz: [
-      { text: "وات آر يو دوينج", ok: false },
-      { text: "واتشا دوين؟ (Whatcha doin'?)", ok: true }
-    ]
+    quiz: [{ text: "وات آر يو دوينج", ok: false }, { text: "واتشا دوين؟ (Whatcha doin'?)", ok: true }]
   },
   {
     id: 9, cat: "link", badge: "🔗 الربط والاختصارات", badgeClass: "b-link",
     title: "9. إدغام الـ T/D مع كلمة You (جا / تشا)",
     how: "لما كلمة تنتهي بـ D ويجي بعدها You بتقلب 'جا' (Did you ← Didja)، ولما تنتهي بـ T ويجي بعدها You بتقلب 'تشا' (Don't you ← Doncha).",
-    examples: [
-      ["Did you", "Didja"],
-      ["Could you", "Couldja"],
-      ["Don't you", "Doncha"],
-      ["Got you", "Gotcha"]
-    ],
+    examples: [["Did you", "Didja"], ["Could you", "Couldja"], ["Don't you", "Doncha"], ["Got you", "Gotcha"]],
     book: "Did you see him? Could you call me later?",
     street: "Didja see 'im? Couldja call me lader?",
     quizQ: "🎯 لما تسمع أمريكي بيقول 'Gotcha!' قصده إيه؟",
-    quiz: [
-      { text: "Got you (فهمتك / مسكتك)", ok: true },
-      { text: "Go there (روح هناك)", ok: false }
-    ]
+    quiz: [{ text: "Got you (فهمتك / مسكتك)", ok: true }, { text: "Go there (روح هناك)", ok: false }]
   },
   {
     id: 10, cat: "link", badge: "🔗 الربط والاختصارات", badgeClass: "b-link",
     title: "10. اختفاء الـ H في الضمائر السريعة",
-    how: "في نص الجملة السريعة، حرف الـ H بيختفي من ضمائر زي him / her / his / them (وتُدمج في الفعل اللي قبلها مباشرة).",
-    examples: [
-      ["tell him", "tell 'im"],
-      ["give her", "give 'er"],
-      ["ask them", "ask 'em"],
-      ["saw his", "saw 'iz"]
-    ],
+    how: "في نص الجملة السريعة، حرف الـ H بيختفي من ضمائر زي him / her / his / them وتُدمج في الفعل اللي قبلها مباشرة.",
+    examples: [["tell him", "tell 'im"], ["give her", "give 'er"], ["ask them", "ask 'em"], ["saw his", "saw 'iz"]],
     book: "Tell him I will give her the keys.",
     street: "Tell 'im I'll give 'er the keys.",
     quizQ: "🎯 في جملة 'Ask them to wait'، إزاي بتتنطق 'Ask them' بسرعة؟",
-    quiz: [
-      { text: "آسك-إم (Ask 'em)", ok: true },
-      { text: "آسك ذيم ببطء شديد", ok: false }
-    ]
+    quiz: [{ text: "آسك-إم (Ask 'em)", ok: true }, { text: "آسك ذيم ببطء شديد", ok: false }]
+  },
+  {
+    id: 11, cat: "rhythm", badge: "🎵 الإيقاع والنغمة", badgeClass: "b-rhythm",
+    title: "11. الفرق بين Can و Can't في الشارع",
+    how: "الأمريكان نادراً ما بينطقوا الـ T في can't! الفرق الحقيقي: can بتتخطف بسرعة جداً (k'n) من غير ضغط، أما can't بتتقل عليها وتمدّها وتوقف الهوا في آخرها (KÆNT').",
+    examples: [["I can go", "I k'n GO"], ["I can't go", "I KÆNT' go"], ["You can do it", "Ya k'n DO it"], ["I can't wait", "I KÆNT' wait"]],
+    book: "I can help today, but I can't stay late.",
+    street: "I k'n HELP today, but I KÆNT' stay late.",
+    quizQ: "🎯 إزاي تفرّق بين can و can't لما تسمع أمريكي بيتكلم بسرعة؟",
+    quiz: [{ text: "can بتتخطف بسرعة (k'n)، أما can't بتبقى طويلة وعليها ضغط قوي", ok: true }, { text: "الأمريكي بيقول الـ T في can't بصوت عالي جداً دايماً", ok: false }]
+  },
+  {
+    id: 12, cat: "sound", badge: "🎙️ أصوات أمريكية", badgeClass: "b-sound",
+    title: "12. الـ L التقيلة (Dark L)",
+    how: "لما حرف L ييجي في آخر الكلمة أو قبل حرف ساكن (زي feel / milk / people)، ارفع ضهر لسانك لورا ناحية الحلق فتطلع تقيلة ومقفولة (أول) مش خفيفة زي اللام العربي.",
+    examples: [["feel", "fee-uhl"], ["milk", "mi-uhlk"], ["people", "pee-puhl"], ["call", "caw-uhl"]],
+    book: "I feel like people really love cold milk.",
+    street: "I fee-uhl like pee-puhl really love co-uhld mi-uhlk.",
+    quizQ: "🎯 إمتى حرف الـ L بيتنطق تقيل ومقفول (Dark L) في الأمريكي؟",
+    quiz: [{ text: "في آخر الكلمة أو قبل حرف ساكن زي feel و milk", ok: true }, { text: "في أول الكلمة بس زي love", ok: false }]
+  },
+  {
+    id: 13, cat: "sound", badge: "🎙️ أصوات أمريكية", badgeClass: "b-sound",
+    title: "13. دمج TR و DR (تش / ج)",
+    how: "لما T تيجي قبل R بتتقلب لصوت 'تش' خفيفة (tree ← chree)، ولما D تيجي قبل R بتتقلب لصوت 'ج' خفيفة (drive ← jrive).",
+    examples: [["tree", "chree"], ["try", "chry"], ["drive", "jrive"], ["drink", "jrink"]],
+    book: "Try to drive carefully near that big tree.",
+    street: "Chry to jrive carefully near tha' big chree.",
+    quizQ: "🎯 كلمة 'drive' بتتسمع إزاي في اللهجة الأمريكية الطبيعية؟",
+    quiz: [{ text: "درايف بدال حادة", ok: false }, { text: "جرايف (jrive) بدمج D مع R", ok: true }]
+  },
+  {
+    id: 14, cat: "sound", badge: "🎙️ أصوات أمريكية", badgeClass: "b-sound",
+    title: "14. نفخة الهوا في P / T / K (Aspiration)",
+    how: "في بداية الكلمات أو المقاطع المشددة، حروف P و T و K لازم يطلع معاهم نفخة هوا واضحة! حط ورقة قدام بقّك وقول Paper—لو الورقة ماتحركتش يبقى نطقتها B مش P.",
+    examples: [["paper", "P-h-aper"], ["time", "T-h-ime"], ["coffee", "K-h-offee"], ["park", "P-h-ark"]],
+    book: "Please put the paper on the table near the coffee.",
+    street: "P-h-lease put the p-h-aper on the t-h-able near the k-h-offee.",
+    quizQ: "🎯 إزاي تتأكد إنك بتنطق حرف P صح مش B؟",
+    quiz: [{ text: "لازم يطلع معاه نفخة هوا واضحة تحرك ورقة قدام بقك", ok: true }, { text: "تضم شفايفك من غير أي هوا", ok: false }]
+  },
+  {
+    id: 15, cat: "sound", badge: "🎙️ أصوات أمريكية", badgeClass: "b-sound",
+    title: "15. صوت الـ TH الحقيقي (طرف اللسان)",
+    how: "الفخ المصري الأشهر! عشان تنطق TH صح، طلّع طرف لسانك سنة صغيرة جداً بين أسنانك وانفخ هوا. ليها صوتين: خفيف (ث: think) وتقيل بهزة في الحلق (ذ: this).",
+    examples: [["think", "θink (مش sink)"], ["three", "θree (مش sree)"], ["this", "ðis (مش zis)"], ["brother", "broðer"]],
+    book: "I think my brother bought three things this week.",
+    street: "I θink my broðer bought θree θings ðis week.",
+    quizQ: "🎯 إيه الغلطة اللي بتخلي كلمة 'think' تتسمع 'sink'؟",
+    quiz: [{ text: "إنك بتسيب لسانك جوه أسنانك ومش بتطلّع طرفه", ok: true }, { text: "إنك بتنطقها بسرعة", ok: false }]
+  },
+  {
+    id: 16, cat: "rhythm", badge: "🎵 الإيقاع والنغمة", badgeClass: "b-rhythm",
+    title: "16. إيقاع الجملة (Stress & Rhythm)",
+    how: "الإنجليزي لغة إيقاع مش نبرة واحدة! تقّل صوتك وطوّل الكلمات المهمة (الأسماء والأفعال والصفات)، واخطف الكلمات الوظيفية بسرعة (a, the, to, of, in, and).",
+    examples: [["I WANT a CUP of COFFEE", "الضغط على 3 كلمات بس"], ["He WENT to the STORE", "to the بتتخطف بسرعة"]],
+    book: "I want to buy a cup of coffee.",
+    street: "I wanna BUY a CUPPA COFFEE.",
+    quizQ: "🎯 إيه الكلمات اللي لازم تتقل عليها وتوضحها في أي جملة إنجليزي؟",
+    quiz: [{ text: "حروف الجر زي to و of و the", ok: false }, { text: "الكلمات اللي شايلة المعنى (الأسماء والأفعال والصفات)", ok: true }]
+  },
+  {
+    id: 17, cat: "sound", badge: "🎙️ أصوات أمريكية", badgeClass: "b-sound",
+    title: "17. الفرق بين Short I و Long E (فخ مصري)",
+    how: "كلمة live (يعيش) غير leave (يمشي)! في Long E (sheep) ابتسم جامد ومدّ الصوت، أما في Short I (ship) ارخي شفايفك تماماً وانطقها قصيرة جداً شبه 'إه'.",
+    examples: [["sheep / ship", "ابتسامة طويلة vs قصيرة"], ["leave / live", "يمشي vs يعيش"], ["seat / sit", "مقعد vs يجلس"], ["beach / bitch", "انتبه للمد!"]],
+    book: "I live near the beach and leave for work early.",
+    street: "I lɪv near the beeeach and leeeave for work early.",
+    quizQ: "🎯 إيه الفرق في شكل الشفايف بين كلمة 'leave' و 'live'؟",
+    quiz: [{ text: "leave فيها ابتسامة ومد طويل، أما live شفايفك مرتاحة وصوتها قصير", ok: true }, { text: "الاتنين بيتنطقوا بنفس الطريقة بالظبط", ok: false }]
+  },
+  {
+    id: 18, cat: "rhythm", badge: "🎵 الإيقاع والنغمة", badgeClass: "b-rhythm",
+    title: "18. نغمة الصوت (Intonation: طلوع ونزول)",
+    how: "نغمة صوتك بتوصل المعنى! لو بتسأل سؤال إجابته Yes/No، صوتك بيطلع لفوق في الآخر (↗). لو جملة عادية أو سؤال بـ What/Where، صوتك بينزل لتحت في الآخر (↘).",
+    examples: [["Are you ready? ↗", "صوتك يطلع لفوق"], ["Where are you going? ↘", "صوتك ينزل لتحت"], ["Really? ↗", "استغراب/سؤال"], ["Really. ↘", "تأكيد"]],
+    book: "Are you coming tonight? Where are we meeting?",
+    street: "Are ya comin' tonight? ↗ Where are we meeding? ↘",
+    quizQ: "🎯 في سؤال إجابته Yes أو No (زي Are you ready?) نغمة صوتك في الآخر بتعمل إيه؟",
+    quiz: [{ text: "بتطلع لفوق (Rising Intonation)", ok: true }, { text: "بتنزل لتحت", ok: false }]
+  },
+  {
+    id: 19, cat: "link", badge: "🔗 الربط والاختصارات", badgeClass: "b-link",
+    title: "19. ربط المتحرك بالمتحرك (W & Y Glides)",
+    how: "لو كلمة انتهت بصوت متحرك واللي بعدها بدأت بمتحرك، الأمريكان بيحطوا بينهم حرف ربط خفي (W أو Y) عشان الصوت ما يقطعش: go out ← go-w-out، see it ← see-y-it.",
+    examples: [["go out", "go-w-out"], ["do it", "do-w-it"], ["see it", "see-y-it"], ["I am", "I-y-am"]],
+    book: "Do it now and go out to see it.",
+    street: "Do-w-it now an' go-w-out tuh see-y-it.",
+    quizQ: "🎯 إيه الصوت الخفي اللي بيظهر تلقائياً لما تربط 'go out' بسرعة؟",
+    quiz: [{ text: "صوت W خفيف (go-w-out)", ok: true }, { text: "صوت T", ok: false }]
+  },
+  {
+    id: 20, cat: "link", badge: "🔗 الربط والاختصارات", badgeClass: "b-link",
+    title: "20. تخفيف تجمّع السواكن (Cluster Reduction)",
+    how: "لما ييجي 3 حروف ساكنة ورا بعض (زي next day أو old friend)، الأمريكان بيشيلوا الحرف اللي في النص (غالباً T أو D) عشان اللسان ما يتلخبطش.",
+    examples: [["next day", "nex' day"], ["old friend", "ol' friend"], ["last night", "las' night"], ["facts", "facs"]],
+    book: "My old friend called me last night and the next day.",
+    street: "My ol' friend called me las' night an' the nex' day.",
+    quizQ: "🎯 لما الأمريكي يقول 'next day' بسرعة، إيه الحرف اللي بيختفي؟",
+    quiz: [{ text: "حرف الـ T في كلمة next (بتتسمع nex' day)", ok: true }, { text: "حرف الـ D في كلمة day", ok: false }]
   }
 ];
 
@@ -406,7 +428,7 @@ function render() {
       </div>
 
       <div class="drill-box">
-        <span class="drill-lbl">🔥 جملة التدريب (اضغط السماعة وركز في الربط):</span>
+        <span class="drill-lbl">🔥 جملة التدريب (اضغط السماعة وركز في الإيقاع):</span>
         <div class="drill-row">
           <div>
             <p class="drill-book">📖 ${s.book}</p>
