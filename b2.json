@@ -1,0 +1,362 @@
+[
+  {
+    "id": 401,
+    "level": "B2",
+    "title": "1. The Hidden Cost of Remote Work",
+    "text": "While remote work eliminates exhausting daily commutes and offers unprecedented flexibility, it also introduces subtle psychological hurdles that many employees fail to anticipate. Without physical boundaries separating the office from the living room, workers frequently struggle to disconnect once their official shift ends. A quick glance at a Slack notification during dinner can easily pull your brain back into work mode, blurring the line between professional obligations and personal rest. Over time, this 'always-on' mentality quietly erodes both creativity and long-term productivity, often leading to severe burnout. Furthermore, the absence of casual hallway conversations can create a lingering sense of isolation, making it harder for newer team members to build genuine trust with their colleagues. Ultimately, thriving in a remote environment requires far more than a fast internet connection; it demands strict personal discipline, deliberate shut-down rituals, and the courage to protect your offline hours.",
+    "vocab": [
+      ["eliminates", "يزيل / يلغي"],
+      ["unprecedented", "غير مسبوق"],
+      ["hurdles", "عقبات / تحديات"],
+      ["anticipate", "يتوقع"],
+      ["erodes", "يُضعف / يتآكل تدريجياً"],
+      ["burnout", "احتراق وظيفي"],
+      ["lingering", "مستمر / عالق"]
+    ],
+    "sentences": [
+      ["Without physical boundaries, workers frequently struggle to disconnect.", "من غير حدود مكانية، الموظفين غالباً بيعانوا عشان يفصلوا عن الشغل."],
+      ["This 'always-on' mentality quietly erodes both creativity and productivity.", "عقلية 'المتاح دايماً' دي بتآكل الإبداع والإنتاجية بهدوء."],
+      ["Thriving in a remote environment demands strict personal discipline.", "النجاح في الشغل عن بُعد بيتطلب انضباط شخصي صارم."]
+    ],
+    "expressions": [
+      ["Blur the line between", "يمحي الخط الفاصل بين"],
+      ["Always-on mentality", "عقلية التواجد الدائم للرد"],
+      ["Shut-down rituals", "طقوس إنهاء يوم العمل"]
+    ],
+    "grammar": [
+      ["While for Contrast (While remote work eliminates..., it also introduces...)", "استخدام while في بداية الجملة للمقارنة بين المميزات والعيوب."],
+      ["Participle Clause (..., blurring the line / ..., making it harder)", "استخدام الفعل بـ ing بعد الفاصلة لتوضيح النتيجة المباشرة."]
+    ],
+    "questions": [
+      { "q": "What is a major psychological hurdle of remote work mentioned in the text?", "opts": ["Longer commutes", "Difficulty disconnecting after work hours", "Too many office meetings"], "ans": 1 },
+      { "q": "What can a quick glance at a work notification during dinner do?", "opts": ["Improve your focus", "Pull your brain back into work mode", "Help you sleep better"], "ans": 1 },
+      { "q": "What does the 'always-on' mentality often lead to?", "opts": ["Higher salaries", "Severe burnout", "Faster promotions"], "ans": 1 },
+      { "q": "Why might newer remote employees feel isolated?", "opts": ["Because of the absence of casual hallway conversations", "Because they don't have laptops", "Because they work fewer hours"], "ans": 0 },
+      { "q": "What does thriving in remote work require according to the author?", "opts": ["Working weekends", "Strict personal discipline and shut-down rituals", "Answering emails at midnight"], "ans": 1 }
+    ]
+  },
+  {
+    "id": 402,
+    "level": "B2",
+    "title": "2. Breaking Through the Intermediate Plateau",
+    "text": "Countless language learners make rapid, exhilarating progress during their first year of study, only to hit an invisible wall once they reach an intermediate level. They can follow the gist of an American podcast and hold basic conversations, yet they still hesitate, search for words, and revert to simple structures whenever a topic gets nuanced. Linguists refer to this frustrating stage as the 'intermediate plateau.' The primary reason people get stuck here is that the habits that got them to B1—such as memorizing isolated vocabulary lists and passively watching subtitled shows—are no longer enough to push them to fluency. Breaking through requires a deliberate shift from passive consumption to active production. Instead of merely recognizing expressions, you must force yourself to shadow native speakers at natural speed, summarize complex ideas out loud, and embrace the discomfort of making mistakes in real-time conversations.",
+    "vocab": [
+      ["exhilarating", "مُحفّز / مُبهج"],
+      ["gist", "المعنى العام / الخلاصة"],
+      ["revert to", "يرجع تاني لـ"],
+      ["nuanced", "دقيق / فيه تفاصيل"],
+      ["plateau", "مرحلة ثبات / جمود"],
+      ["deliberate", "مقصود / متعمّد"],
+      ["merely", "مجرد"]
+    ],
+    "sentences": [
+      ["They can follow the gist of a podcast, yet they still hesitate.", "بيقدروا يفهموا المعنى العام للبودكاست، ومع ذلك لسه بيترددوا."],
+      ["The habits that got them to B1 are no longer enough to push them to fluency.", "العادات اللي وصلتهم لـ B1 ما بقتش كفاية توصلهم للطلاقة."],
+      ["Breaking through requires a shift from passive consumption to active production.", "كسر المرحلة دي بيتطلب تحول من الاستهلاك السلبي للإنتاج الفعلي."]
+    ],
+    "expressions": [
+      ["Hit an invisible wall", "تخبط في حيطة وهمية (تقف عند حد معين)"],
+      ["Break through", "يخترق / يتجاوز عقبة"],
+      ["Embrace the discomfort", "تتقبّل عدم الارتياح كجزء من التطور"]
+    ],
+    "grammar": [
+      ["Only to + V1 (make rapid progress, only to hit a wall)", "تركيب متقدم يوضح نتيجة مفاجئة أو محبطة بعد مجهود."],
+      ["No longer (are no longer enough)", "بمعنى (لم تعد) وتوضع قبل الصفة أو الفعل الأساسي."]
+    ],
+    "questions": [
+      { "q": "What characterizes the 'intermediate plateau'?", "opts": ["Not knowing basic words", "Understanding the gist but hesitating on nuanced topics", "Speaking too fast"], "ans": 1 },
+      { "q": "Why do learners get stuck at this stage?", "opts": ["Old passive habits are no longer enough for fluency", "English grammar changes", "They study too much"], "ans": 0 },
+      { "q": "Which habit is described as passive consumption?", "opts": ["Shadowing native speakers", "Passively watching subtitled shows", "Summarizing ideas out loud"], "ans": 1 },
+      { "q": "What shift is needed to break through the plateau?", "opts": ["From passive consumption to active production", "From speaking to reading only", "From American to British English"], "ans": 0 },
+      { "q": "What should learners embrace according to the final sentence?", "opts": ["Perfect grammar before speaking", "The discomfort of making mistakes in real-time", "Memorizing dictionaries"], "ans": 1 }
+    ]
+  },
+  {
+    "id": 403,
+    "level": "B2",
+    "title": "3. The Psychology of Decision Fatigue",
+    "text": "Have you ever wondered why you can make sharp, rational choices at nine in the morning, yet end up ordering junk food and scrolling aimlessly by nine at night? Psychologists explain this phenomenon through 'decision fatigue'—the idea that your brain's capacity for making quality choices is a finite daily resource. Every minor decision you make throughout the day, from what to wear and which email to answer first to what to eat for lunch, quietly drains your mental battery. Once that reserve runs low, your brain looks for the easiest shortcut: either making impulsive choices or avoiding decisions altogether. That is precisely why many high-performing leaders simplify their mornings by automating trivial routines, like wearing similar outfits or eating the same breakfast. By eliminating dozens of unimportant choices early on, you preserve your sharpest mental energy for the strategic decisions that genuinely move your life forward.",
+    "vocab": [
+      ["rational", "عقلاني / منطقي"],
+      ["aimlessly", "بلا هدف"],
+      ["finite", "محدود"],
+      ["impulsive", "متهور / اندفاعي"],
+      ["trivial", "تافه / بسيط"],
+      ["preserve", "يحافظ على"],
+      ["strategic", "استراتيجي / مصيري"]
+    ],
+    "sentences": [
+      ["Your brain's capacity for making quality choices is a finite daily resource.", "قدرة مخك على اتخاذ قرارات صح هي مورد يومي محدود."],
+      ["Once that reserve runs low, your brain looks for the easiest shortcut.", "بمجرد ما الرصيد ده يقل، مخك بيدور على أسهل طريق مختصر."],
+      ["Preserve your sharpest mental energy for the decisions that move your life forward.", "حافظ على أقوى طاقتك الذهنية للقرارات اللي بتحرّك حياتك لقدام."]
+    ],
+    "expressions": [
+      ["Run low", "يوشك على النفاد / يقل"],
+      ["Move your life forward", "تحرّك حياتك للأمام"],
+      ["Early on", "من بدري / في البداية"]
+    ],
+    "grammar": [
+      ["Either ... or (either making impulsive choices or avoiding decisions)", "لربط بديلين أو احتمالين بنفس الصيغة النحوية."],
+      ["By + Verb-ing (By eliminating dozens of choices)", "لتوضيح الطريقة التي تحقق بها النتيجة."]
+    ],
+    "questions": [
+      { "q": "What is 'decision fatigue'?", "opts": ["Being tired of your job", "The decline in decision quality because mental capacity is finite", "Sleeping too little"], "ans": 1 },
+      { "q": "What happens when your mental reserve runs low?", "opts": ["You make impulsive choices or avoid decisions altogether", "You become more creative", "You work faster"], "ans": 0 },
+      { "q": "Why do many high-performing leaders automate trivial morning routines?", "opts": ["Because they are lazy", "To save mental energy for important strategic decisions", "To save money on clothes"], "ans": 1 },
+      { "q": "Which of the following is an example of a trivial routine mentioned?", "opts": ["Choosing a career", "Eating the same breakfast", "Negotiating a salary"], "ans": 1 },
+      { "q": "What is the main advice of the passage?", "opts": ["Make as many choices as possible", "Eliminate unimportant choices early to protect your mental energy", "Never make decisions in the morning"], "ans": 1 }
+    ]
+  },
+  {
+    "id": 404,
+    "level": "B2",
+    "title": "4. Navigating Imposter Syndrome at Work",
+    "text": "Even accomplished professionals sometimes sit in a meeting and secretly worry that they don't truly belong there. This persistent internal doubt—known as 'imposter syndrome'—convinces capable people that their achievements are merely the result of luck rather than skill, and that it is only a matter of time before someone exposes them as a fraud. Ironically, imposter syndrome rarely affects people who are actually incompetent; it most often strikes ambitious individuals who set exceptionally high standards for themselves and step outside their comfort zones. The key to managing it isn't waiting until self-doubt vanishes completely, because it almost never does. Instead, separate feelings from facts. Keep a written record of positive feedback, solved problems, and milestones you have achieved. Whenever that inner critic whispers that you aren't qualified enough, review your evidence and remind yourself that feeling uncertain is simply a sign that you are growing.",
+    "vocab": [
+      ["accomplished", "ناجح / متمكّن"],
+      ["persistent", "مستمر / مُلحّ"],
+      ["fraud", "مُحتال / مُزيّف"],
+      ["ironically", "ومن المفارقات"],
+      ["incompetent", "غير كفء"],
+      ["vanishes", "يتلاشى / يختفي"],
+      ["milestones", "إنجازات ومحطات مهمة"]
+    ],
+    "sentences": [
+      ["It is only a matter of time before someone exposes them as a fraud.", "هي مجرد مسألة وقت قبل ما حد يكشفهم إنهم مش قد المكان."],
+      ["The key to managing it isn't waiting until self-doubt vanishes completely.", "المفتاح للتعامل معاه مش إنك تستنى الشك يختفي تماماً."],
+      ["Feeling uncertain is simply a sign that you are growing.", "إحساسك بعدم اليقين هو ببساطة علامة إنك بتتطور."]
+    ],
+    "expressions": [
+      ["A matter of time", "مسألة وقت"],
+      ["Step outside your comfort zone", "تخرج بره منطقة الراحة بتاعتك"],
+      ["Inner critic", "الناقد الداخلي (الصوت اللي بيأنبك جواك)"]
+    ],
+    "grammar": [
+      ["Rather than (the result of luck rather than skill)", "بمعنى (بدلاً من) للمقارنة الدقيقة بين فكرتين."],
+      ["Whenever (Whenever that inner critic whispers...)", "بمعنى (في أي وقت / كلما) للربط بين شرط متكرر ونتيجة."]
+    ],
+    "questions": [
+      { "q": "What does imposter syndrome convince capable people of?", "opts": ["That they deserve a raise", "That their achievements are just luck, not skill", "That their coworkers are lazy"], "ans": 1 },
+      { "q": "Who does imposter syndrome most often affect?", "opts": ["Incompetent workers", "Ambitious individuals with high standards who challenge themselves", "People who never work"], "ans": 1 },
+      { "q": "Why shouldn't you wait for self-doubt to vanish completely?", "opts": ["Because it almost never does", "Because it takes only one day", "Because it means you are failing"], "ans": 0 },
+      { "q": "What practical tool does the author suggest keeping?", "opts": ["A list of your mistakes", "A written record of positive feedback and milestones", "A new resume"], "ans": 1 },
+      { "q": "What is feeling uncertain actually a sign of?", "opts": ["That you should quit", "That you are growing", "That you are unqualified"], "ans": 1 }
+    ]
+  },
+  {
+    "id": 405,
+    "level": "B2",
+    "title": "5. How the Attention Economy Shapes Our Habits",
+    "text": "If you have ever opened a social media app to check one message and suddenly realized forty minutes had vanished, don't assume it was simply a lack of willpower. You were competing against some of the most sophisticated algorithms ever engineered. In what economists call the 'attention economy,' free platforms do not make money by selling you a product; they make money by keeping your eyes glued to the screen for as long as possible so they can sell your attention to advertisers. Features like infinite scroll, autoplay videos, and unpredictable notification badges are deliberately crafted to trigger tiny bursts of dopamine in your brain. Reclaiming your focus requires treating your attention like a valuable currency. Turning off non-essential notifications, setting strict daily app limits, and keeping your home screen minimalist are small defensive steps that put you back in the driver's seat.",
+    "vocab": [
+      ["willpower", "قوة الإرادة"],
+      ["sophisticated", "معقّد ومتطور جداً"],
+      ["infinite", "لا نهائي"],
+      ["unpredictable", "غير متوقع"],
+      ["trigger", "يُحفّز / يُطلق"],
+      ["reclaiming", "استعادة"],
+      ["minimalist", "بسيط ومختصر"]
+    ],
+    "sentences": [
+      ["Free platforms make money by keeping your eyes glued to the screen.", "المنصات المجانية بتكسب فلوس عن طريق إنها تخلي عينك لازقة في الشاشة."],
+      ["Reclaiming your focus requires treating your attention like a valuable currency.", "استعادة تركيزك بتتطلب إنك تعامل انتباهك كعملة غالية."],
+      ["Small defensive steps put you back in the driver's seat.", "خطوات دفاعية صغيرة بترجعك تاني متحكم في دفة القيادة."]
+    ],
+    "expressions": [
+      ["Glued to the screen", "لازق في الشاشة"],
+      ["In the driver's seat", "في مقعد القيادة / صاحب القرار"],
+      ["Lack of willpower", "ضعف الإرادة"]
+    ],
+    "grammar": [
+      ["Passive Voice with Adverbs (are deliberately crafted to trigger)", "مبني للمجهول متقدم مع ظرف لتوضيح القصد."],
+      ["As + Adj + as possible (for as long as possible)", "للتعبير عن أقصى حد ممكن."]
+    ],
+    "questions": [
+      { "q": "How do free social media platforms primarily make money?", "opts": ["By charging monthly fees", "By keeping you on the screen and selling your attention to advertisers", "By selling phones"], "ans": 1 },
+      { "q": "Why are infinite scroll and autoplay videos designed that way?", "opts": ["To save battery", "To trigger bursts of dopamine and keep you watching", "To help you study"], "ans": 1 },
+      { "q": "What does the author compare your attention to?", "opts": ["A valuable currency", "A free gift", "A video game"], "ans": 0 },
+      { "q": "Which of these is suggested as a defensive step?", "opts": ["Buying a second phone", "Turning off non-essential notifications", "Leaving autoplay on"], "ans": 1 },
+      { "q": "What does 'put you back in the driver's seat' mean?", "opts": ["Learn how to drive", "Regain control over your own time and habits", "Delete the internet"], "ans": 1 }
+    ]
+  },
+  {
+    "id": 406,
+    "level": "B2",
+    "title": "6. Why Real Networking Isn't About Collecting Contacts",
+    "text": "Mention the word 'networking,' and many people immediately picture awkward corporate events where strangers hand out business cards while desperately trying to pitch themselves. That transactional approach almost never works, because people can instantly sense when you only care about what you can get from them. Authentic networking is actually the exact opposite: it is about building genuine, long-term relationships based on curiosity and generosity. Instead of asking, 'Who can help me land a job right now?' start by asking, 'How can I offer value to people in my field?' You might share a helpful resource, leave a thoughtful comment on someone's post, or introduce two professionals who could benefit from knowing each other. When you consistently show up as a reliable, helpful peer, opportunities rarely need to be chased—they naturally find their way to you.",
+    "vocab": [
+      ["pitch themselves", "يسوّق لنفسه بسرعة"],
+      ["transactional", "نفعي / مصلحجي"],
+      ["authentic", "حقيقي / أصيل"],
+      ["generosity", "كرم / عطاء"],
+      ["consistently", "باستمرار"],
+      ["reliable", "يُعتمد عليه"],
+      ["peer", "زميل / نظير"]
+    ],
+    "sentences": [
+      ["People can instantly sense when you only care about what you can get.", "الناس بتحس فوراً لما تكون مهتم بس باللي هتستفيده منهم."],
+      ["Authentic networking is about building relationships based on curiosity and generosity.", "بناء العلاقات الحقيقي قائم على الفضول والعطاء."],
+      ["Opportunities rarely need to be chased—they naturally find their way to you.", "الفرص نادراً ما بتحتاج تجري وراها—هي بتلاقي طريقها ليك لوحدها."]
+    ],
+    "expressions": [
+      ["Hand out", "يوزّع"],
+      ["Land a job", "يحصل على وظيفة"],
+      ["Show up as", "تظهر وتلتزم بصفتك..."]
+    ],
+    "grammar": [
+      ["Imperative + and (Mention networking, and many people picture...)", "صيغة شرطية أنيقة: لو ذكرت كذا، الناس بتتخيل كذا."],
+      ["Passive Infinitive (rarely need to be chased)", "مبني للمجهول (نادراً ما تحتاج أن تتم مطاردتها)."]
+    ],
+    "questions": [
+      { "q": "Why does transactional networking rarely work?", "opts": ["Business cards are expensive", "People can instantly sense when you only want something from them", "Events are too short"], "ans": 1 },
+      { "q": "What is authentic networking based on?", "opts": ["Curiosity and generosity", "Collecting 500 LinkedIn contacts", "Asking for favors immediately"], "ans": 0 },
+      { "q": "What question should you ask instead of 'Who can help me?'", "opts": ["Who is the richest person here?", "How can I offer value to people in my field?", "Where is the free food?"], "ans": 1 },
+      { "q": "What is one way to offer value mentioned in the passage?", "opts": ["Sharing a helpful resource or introducing two professionals", "Sending spam messages", "Bragging about your resume"], "ans": 0 },
+      { "q": "What happens when you consistently show up as a reliable peer?", "opts": ["Opportunities naturally find their way to you", "People ignore you", "You have to work twice as hard"], "ans": 0 }
+    ]
+  },
+  {
+    "id": 407,
+    "level": "B2",
+    "title": "7. AI Tools and the Rising Value of Human Judgment",
+    "text": "As artificial intelligence becomes capable of drafting emails, summarizing reports, and generating code in seconds, a common fear is that human workers will soon become obsolete. Yet history suggests a more nuanced reality: whenever a technology automates routine execution, the value of human judgment, taste, and critical thinking actually rises. AI can produce ten polished paragraphs in an instant, but it cannot truly understand your local culture, read the emotional tension in a client's voice, or take ethical responsibility when a high-stakes decision goes wrong. The professionals who will thrive over the next decade are not the ones who ignore AI, nor the ones who blindly copy-paste its output. They are the 'editors-in-chief'—people who use AI as a tireless assistant to speed up the heavy lifting, while applying their own creativity, context, and empathy to deliver work that genuinely resonates.",
+    "vocab": [
+      ["obsolete", "عفا عليه الزمن / ما لوش لازمة"],
+      ["execution", "التنفيذ"],
+      ["ethical", "أخلاقي"],
+      ["high-stakes", "عالي المخاطر / مصيري"],
+      ["blindly", "بشكل أعمى"],
+      ["tireless", "لا يكلّ ولا يتعب"],
+      ["resonates", "يلمس الناس / يلقى صدى"]
+    ],
+    "sentences": [
+      ["Whenever a technology automates routine execution, human judgment rises in value.", "كلما أتمتت التكنولوجيا التنفيذ الروتيني، بتزيد قيمة التقدير البشري."],
+      ["AI cannot read the emotional tension in a client's voice.", "الذكاء الاصطناعي ما يقدرش يقرأ التوتر العاطفي في صوت عميل."],
+      ["Use AI to speed up the heavy lifting while applying your own empathy.", "استخدم الذكاء الاصطناعي لتسريع الشغل التقيل مع إضافة تعاطفك الخاص."]
+    ],
+    "expressions": [
+      ["Go wrong", "يبوظ / يمشي غلط"],
+      ["Heavy lifting", "الشغل التقيل / المجهود الأساسي"],
+      ["In an instant", "في لمح البصر"]
+    ],
+    "grammar": [
+      ["Not ... nor (not the ones who ignore AI, nor the ones who blindly copy-paste)", "ربط نفي مزدوج بأسلوب احترافي متقدم."],
+      ["As for Cause/Time (As artificial intelligence becomes capable...)", "بمعنى (مع تطور / بينما يصبح...)."]
+    ],
+    "questions": [
+      { "q": "What happens to the value of human judgment when routine tasks are automated?", "opts": ["It disappears", "It actually rises", "It stays the same"], "ans": 1 },
+      { "q": "What is one thing AI cannot do according to the passage?", "opts": ["Draft emails quickly", "Read the emotional tension in a client's voice", "Summarize reports"], "ans": 1 },
+      { "q": "Who will thrive over the next decade?", "opts": ["People who ignore AI completely", "People who blindly copy-paste AI output", "People who use AI as an assistant while applying human judgment"], "ans": 2 },
+      { "q": "What does the author call these thriving professionals?", "opts": ["Editors-in-chief", "Robots", "Programmers"], "ans": 0 },
+      { "q": "What does 'heavy lifting' refer to in this context?", "opts": ["Going to the gym", "The time-consuming routine work", "Carrying computers"], "ans": 1 }
+    ]
+  },
+  {
+    "id": 408,
+    "level": "B2",
+    "title": "8. Financial Literacy: Beyond Just Saving Money",
+    "text": "Growing up, most of us are taught a single financial rule: work hard and put your leftover money in a savings account. While building an emergency fund is undeniably essential, relying solely on cash savings in an era of rising inflation can quietly shrink your purchasing power year after year. True financial literacy begins with understanding the difference between liabilities—things that take money out of your pocket—and assets, which generate value or income over time. For young adults without huge capital, the highest-return investment rarely starts in the stock market; it starts with investing in high-income skills, digital products, and tools that multiply your earning potential. Tracking every expense for just thirty days can also be an eye-opening exercise, revealing invisible 'money leaks' like unused subscriptions. Financial freedom isn't about earning millions overnight; it's about making intentional choices today so your future self has options.",
+    "vocab": [
+      ["undeniably", "بلا شك"],
+      ["inflation", "التضخم (غلاء الأسعار)"],
+      ["purchasing power", "القوة الشرائية"],
+      ["liabilities", "التزامات / مصاريف مستمرة"],
+      ["capital", "رأس مال"],
+      ["eye-opening", "كاشف / بيفتح عينك على الحقيقة"],
+      ["intentional", "مقصود / واعي"]
+    ],
+    "sentences": [
+      ["Relying solely on cash savings can quietly shrink your purchasing power.", "الاعتماد بس على تحويش الكاش ممكن يقلل قوتك الشرائية بهدوء."],
+      ["The highest-return investment starts with investing in high-income skills.", "أعلى استثمار في العائد بيبدأ بالاستثمار في مهارات دخلها عالي."],
+      ["Make intentional choices today so your future self has options.", "خد قرارات واعية النهاردة عشان نفسك في المستقبل يكون عندها اختيارات."]
+    ],
+    "expressions": [
+      ["Money leaks", "تسريبات الفلوس (مصاريف صغيرة مش واخد بالك منها)"],
+      ["Earning potential", "قدرتك على الكسب"],
+      ["Overnight", "بين يوم وليلة"]
+    ],
+    "grammar": [
+      ["Gerund Phrase as Subject (Tracking every expense for thirty days can be...)", "استخدام جملة فعلية بـ ing كفاعل للجملة."],
+      ["So + Clause (so your future self has options)", "لبيان الغاية والنتيجة المرجوة."]
+    ],
+    "questions": [
+      { "q": "Why can relying solely on cash savings be risky today?", "opts": ["Banks might close", "Rising inflation can shrink your purchasing power", "Cash is too heavy"], "ans": 1 },
+      { "q": "What is the difference between assets and liabilities?", "opts": ["Assets generate value/income, while liabilities take money out of your pocket", "They are the exact same thing", "Liabilities make you rich"], "ans": 0 },
+      { "q": "What is the highest-return investment for young adults without huge capital?", "opts": ["Luxury cars", "Investing in high-income skills and digital products", "Buying lottery tickets"], "ans": 1 },
+      { "q": "What can tracking expenses for 30 days reveal?", "opts": ["Invisible money leaks like unused subscriptions", "How to win the stock market", "Your boss's salary"], "ans": 0 },
+      { "q": "What is financial freedom really about according to the author?", "opts": ["Earning millions overnight", "Making intentional choices so your future self has options", "Never spending money"], "ans": 1 }
+    ]
+  },
+  {
+    "id": 409,
+    "level": "B2",
+    "title": "9. The Art of Giving Constructive Feedback",
+    "text": "Giving honest feedback is one of the most delicate skills in any workplace. If you are overly blunt, you risk humiliating a teammate and triggering defensiveness; if you are too vague just to stay polite, the underlying problem never gets solved. Great communicators strike a balance by focusing on specific behaviors rather than attacking someone's personality. For instance, saying 'You are always disorganized' immediately puts people on the defensive. In contrast, saying 'When the slides were sent ten minutes before the meeting, we didn't have time to review the numbers' is objective, calm, and actionable. Timing matters just as much as phrasing: praise people publicly, but deliver constructive criticism privately. Finally, always end the conversation by inviting their perspective—asking 'How can we prevent this next time?' turns a tense lecture into collaborative problem-solving.",
+    "vocab": [
+      ["delicate", "حساس / دقيق"],
+      ["blunt", "فظ / صريح بزيادة"],
+      ["humiliating", "إهانة / إحراج شديد"],
+      ["vague", "غامض / غير واضح"],
+      ["objective", "موضوعي / محايد"],
+      ["actionable", "قابل للتنفيذ"],
+      ["collaborative", "تعاوني"]
+    ],
+    "sentences": [
+      ["Great communicators focus on specific behaviors rather than attacking personality.", "المتواصلون الشاطرين بيركزوا على سلوكيات محددة بدل مهاجمة الشخصية."],
+      ["Praise people publicly, but deliver constructive criticism privately.", "امدح الناس قدام الكل، لكن قدّم النقد البنّاء على انفراد."],
+      ["Inviting their perspective turns a tense lecture into collaborative problem-solving.", "سماع وجهة نظرهم بيحوّل المحاضرة المتوترة لحل مشكلات تعاوني."]
+    ],
+    "expressions": [
+      ["Strike a balance", "تحقق توازن"],
+      ["Put someone on the defensive", "تخلي حد ياخد وضع الدفاع"],
+      ["In contrast", "وعلى النقيض من ذلك"]
+    ],
+    "grammar": [
+      ["Zero/First Conditional (If you are overly blunt, you risk humiliating...)", "استخدام if لتوضيح النتائج الطبيعية المباشرة."],
+      ["Risk + Verb-ing (you risk humiliating)", "فعل risk بيجي بعده الفعل آخره ing."]
+    ],
+    "questions": [
+      { "q": "What happens if your feedback is too vague?", "opts": ["The teammate gets angry", "The underlying problem never gets solved", "Everyone gets promoted"], "ans": 1 },
+      { "q": "What should great communicators focus on instead of personality?", "opts": ["Specific behaviors", "Past mistakes from years ago", "Other people's opinions"], "ans": 0 },
+      { "q": "What is the golden rule about timing and privacy mentioned in the text?", "opts": ["Criticize publicly and praise privately", "Praise publicly and deliver criticism privately", "Never give praise"], "ans": 1 },
+      { "q": "Why is 'When the slides were sent late...' better than 'You are disorganized'?", "opts": ["It is objective, calm, and actionable", "It is shorter", "It is funnier"], "ans": 0 },
+      { "q": "How should you end a feedback conversation?", "opts": ["Walk away immediately", "Invite their perspective on how to prevent it next time", "Repeat the criticism three times"], "ans": 1 }
+    ]
+  },
+  {
+    "id": 410,
+    "level": "B2",
+    "title": "10. Building Resilience Through Controlled Discomfort",
+    "text": "Modern life is engineered for maximum convenience: food arrives at our doorstep in twenty minutes, rooms stay at a perfect temperature year-round, and entertainment is always one tap away. While comfort is wonderful in moderation, living in a constant bubble of ease can quietly weaken our mental resilience. Just as muscles only grow stronger when placed under physical resistance, confidence and emotional toughness are built through 'controlled discomfort'—deliberately choosing small, manageable challenges every day. That might mean initiating a conversation in English even when you feel shy, finishing a tough workout when you'd rather stay on the couch, or having an honest talk you have been putting off. Each time you follow through despite mild anxiety, you send an unmistakable signal to your brain: 'I can handle hard things.' Over months, those tiny daily victories compound into unshakable self-trust.",
+    "vocab": [
+      ["in moderation", "باعتدال"],
+      ["resilience", "المرونة النفسية / القدرة على التحمّل"],
+      ["resistance", "مقاومة"],
+      ["initiating", "المبادرة بـ / بدء"],
+      ["putting off", "يؤجّل"],
+      ["unmistakable", "لا يقبل الشك / واضح تماماً"],
+      ["compound", "يتراكم ويتضاعف"]
+    ],
+    "sentences": [
+      ["Living in a constant bubble of ease can quietly weaken our mental resilience.", "العيش في فقاعة راحة مستمرة ممكن يضعف مرونتنا النفسية بهدوء."],
+      ["Each time you follow through, you send a signal: 'I can handle hard things.'", "كل مرة بتلتزم وتكمّل، بتبعت إشارة لمخك: 'أنا أقدر أتعامل مع الصعب'."],
+      ["Tiny daily victories compound into unshakable self-trust.", "الانتصارات اليومية الصغيرة بتتراكم وتعمل ثقة في النفس لا تهتز."]
+    ],
+    "expressions": [
+      ["Put off", "يؤجّل"],
+      ["Follow through", "يكمّل اللي بدأه للنهاية"],
+      ["Unshakable self-trust", "ثقة بالنفس لا تهتز"]
+    ],
+    "grammar": [
+      ["Just as (Just as muscles only grow stronger..., confidence is built...)", "بمعنى (تماماً كما) لعقد تشبيه قوي بين فكرتين."],
+      ["Would rather + V1 (when you'd rather stay on the couch)", "للتعبير عن التفضيل (تفضّل تقعد على الكنبة)."]
+    ],
+    "questions": [
+      { "q": "What can living in a constant bubble of ease do to us?", "opts": ["Make us richer", "Quietly weaken our mental resilience", "Make us healthier"], "ans": 1 },
+      { "q": "What does the author compare building emotional toughness to?", "opts": ["Muscles growing stronger under physical resistance", "Reading a long book", "Sleeping eight hours"], "ans": 0 },
+      { "q": "What is an example of 'controlled discomfort' mentioned in the text?", "opts": ["Ordering food delivery", "Initiating a conversation in English even when shy", "Watching TV all day"], "ans": 1 },
+      { "q": "What signal do you send your brain when you follow through despite anxiety?", "opts": ["I should give up", "I can handle hard things", "I need more rest"], "ans": 1 },
+      { "q": "What do tiny daily victories compound into over months?", "opts": ["Unshakable self-trust", "Burnout", "More stress"], "ans": 0 }
+    ]
+  }
+]
