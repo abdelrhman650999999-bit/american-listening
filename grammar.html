@@ -485,6 +485,19 @@ let currentFilter = 'all';
 let speechRate = 0.95;
 let activeRecorder = null;
 let audioBlobs = {};
+let bestVoice = null;
+
+function loadBestVoice() {
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices.length) return;
+  bestVoice =
+    voices.find(v => v.lang === 'en-US' && /Google US English|Natural|Neural|Andrew|Aria|Ava|Samantha|Guy|Jenny/i.test(v.name)) ||
+    voices.find(v => v.lang === 'en-US' && !v.localService) ||
+    voices.find(v => v.lang === 'en-US') ||
+    voices.find(v => v.lang.startsWith('en'));
+}
+window.speechSynthesis.onvoiceschanged = loadBestVoice;
+loadBestVoice();
 
 function updateProgress() {
   const count = mastered.length;
@@ -506,9 +519,12 @@ function setFilter(f, btn) {
 
 function speak(text, onEnd) {
   window.speechSynthesis.cancel();
+  if (!bestVoice) loadBestVoice();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'en-US';
+  if (bestVoice) u.voice = bestVoice;
   u.rate = speechRate;
+  u.pitch = 1.0;
   if (onEnd) u.onend = onEnd;
   window.speechSynthesis.speak(u);
 }
