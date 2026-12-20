@@ -153,8 +153,9 @@
       text-decoration: none; color: var(--text);
       background: linear-gradient(145deg, rgba(30, 41, 59, 0.72), rgba(15, 23, 42, 0.92));
       border: 1px solid var(--border); border-radius: 18px; padding: 16px;
-      display: flex; align-items: center; gap: 13px;
+      display: flex; align-items: center; gap: 13px; transition: opacity 0.2s, border-color 0.2s;
     }
+    .tool-card.locked-tool { border-color: rgba(245, 158, 11, 0.35); opacity: 0.92; }
     .tool-ico {
       width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center; font-size: 22px;
@@ -272,8 +273,8 @@
         <div class="sample-row">
           <button class="sample-play" id="samplePlayBtn" aria-label="تشغيل العينة">▶</button>
           <div class="sample-info">
-            <div class="sample-title" id="sampleTitle">الدرس 1 — مستوى A1 (تأسيس ووضوح)</div>
-            <div class="sample-desc" id="sampleDesc">اضغط تشغيل واسمع الفرق في جودة الصوت والتدرج</div>
+            <div class="sample-title" id="sampleTitle">الدرس 1 — مستوى A1 (مجاني)</div>
+            <div class="sample-desc" id="sampleDesc">تأسيس ووضوح لتدريب الأذن</div>
           </div>
           <div class="sample-waves">
             <span style="animation-delay:0s"></span>
@@ -312,24 +313,24 @@
     </section>
 
     <section class="tools-grid">
-      <a href="grammar.html" class="tool-card" style="border-color: rgba(245, 158, 11, 0.45);">
+      <a href="grammar.html" class="tool-card" data-pro-tool="grammar" style="border-color: rgba(245, 158, 11, 0.45);">
         <div class="tool-ico gold">⚡</div>
         <div>
-          <div class="tool-title">قواعد الشارع الأمريكي PRO</div>
+          <div class="tool-title">قواعد الشارع الأمريكي PRO 🔒</div>
           <div class="tool-sub">25 قاعدة + صوت استوديو • <strong id="gramProg" style="color:#fbbf24;">0 / 25 قاعدة</strong></div>
         </div>
       </a>
-      <a href="reading.html" class="tool-card" style="border-color: rgba(16, 185, 129, 0.45);">
+      <a href="reading.html" class="tool-card" data-pro-tool="reading" style="border-color: rgba(16, 185, 129, 0.45);">
         <div class="tool-ico" style="background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4);">📖</div>
         <div>
-          <div class="tool-title">مختبر القراءة PRO (A1–B2)</div>
+          <div class="tool-title">مختبر القراءة PRO (A1–B2) 🔒</div>
           <div class="tool-sub">40 قطعة + صوت استوديو • <strong id="readProg" style="color:#34d399;">0 / 40 قطعة</strong></div>
         </div>
       </a>
-      <a href="accent.html" class="tool-card" style="grid-column: 1 / -1; border-color: rgba(56, 189, 248, 0.45);">
+      <a href="accent.html" class="tool-card" data-pro-tool="accent" style="grid-column: 1 / -1; border-color: rgba(56, 189, 248, 0.45);">
         <div class="tool-ico" style="background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.45);">🇺🇸</div>
         <div>
-          <div class="tool-title">معمل اللهجة الأمريكية PRO (Accent Lab)</div>
+          <div class="tool-title">معمل اللهجة الأمريكية PRO (Accent Lab) 🔒</div>
           <div class="tool-sub">20 سر للـ Flap T والـ R والربط • <strong id="accentProg" style="color:#38bdf8;">0 / 20 سر</strong></div>
         </div>
       </a>
@@ -459,8 +460,8 @@
       }
       if (cfg.brandEn) document.getElementById("brandEn").textContent = cfg.brandEn;
 
-      const waNumber = "201098872363";
-      const waText = "السلام عليكم، أنا عايز أفعّل باقة PRO في American Listening بـ 100 ج.م ومحتاج تفاصيل فودافون كاش (01098872363).";
+      const waNumber = cfg.whatsappNumber || "201098872363";
+      const waText = cfg.supportMessage || "السلام عليكم، أنا عايز أفعّل باقة PRO في American Listening بـ 100 ج.م ومحتاج تفاصيل فودافون كاش (01098872363).";
       const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`;
       document.getElementById("waDirectBtn").href = waUrl;
       document.getElementById("waModalBtn").href = waUrl;
@@ -492,11 +493,9 @@
         const code = (raw || "").trim().toUpperCase();
         if (!code) return false;
 
-        // دعم أكواد PRO-XXXX-1234 و FULL-XXXX-1234 المتوافقة مع المولد
         const m = code.match(/^(PRO|FULL)-([A-Z0-9]{4})-(\d{4})$/);
         if (m && computeCheck(`${m[1]}-${m[2]}`) === m[3]) return true;
 
-        // دعم أكواد config.js إن وجدت
         const list = (cfg.validCodes || []).map(c => String(c).trim().toUpperCase());
         return list.includes(code);
       }
@@ -507,6 +506,24 @@
         b1: "دخول المستوى الثالث ⬅",
         b2: "دخول المستوى الرابع ⬅"
       };
+
+      const proToolLabels = {
+        grammar: "⚡ قواعد الشارع الأمريكي PRO",
+        reading: "📖 مختبر القراءة PRO (A1–B2)",
+        accent: "🇺🇸 معمل اللهجة الأمريكية PRO (Accent Lab)"
+      };
+
+      function refreshProToolsUI() {
+        const full = isFullPro();
+        document.querySelectorAll("[data-pro-tool]").forEach(card => {
+          const key = card.dataset.proTool;
+          const titleEl = card.querySelector(".tool-title");
+          card.classList.toggle("locked-tool", !full);
+          if (titleEl && proToolLabels[key]) {
+            titleEl.textContent = full ? `${proToolLabels[key]} 👑` : `${proToolLabels[key]} 🔒`;
+          }
+        });
+      }
 
       function refreshVipUI() {
         const full = isFullPro();
@@ -547,14 +564,16 @@
             btn.textContent = "🔒 فتح مع باقة PRO (100 ج.م)";
           }
         });
+
+        refreshProToolsUI();
       }
       refreshVipUI();
 
       const vipModal = document.getElementById("vipModal");
-      const openModal = (targetLvl) => {
+      const openModal = (targetName) => {
         if (isFullPro()) return;
-        document.getElementById("vipModalTitle").textContent = targetLvl
-          ? `🔒 مستوى ${targetLvl.toUpperCase()} ضمن باقة PRO (100 ج.م)`
+        document.getElementById("vipModalTitle").textContent = targetName
+          ? `🔒 ${targetName} ضمن باقة PRO (100 ج.م)`
           : "👑 ترقية إلى باقة PRO (100 ج.م)";
         document.getElementById("vipErr").textContent = "";
         document.getElementById("vipCodeInput").value = "";
@@ -566,7 +585,16 @@
           const lvl = card.dataset.lvl;
           if (!isLevelUnlocked(lvl)) {
             e.preventDefault();
-            openModal(lvl);
+            openModal(`مستوى ${lvl.toUpperCase()}`);
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-pro-tool]").forEach(card => {
+        card.addEventListener("click", (e) => {
+          if (!isFullPro()) {
+            e.preventDefault();
+            openModal("أدوات PRO");
           }
         });
       });
