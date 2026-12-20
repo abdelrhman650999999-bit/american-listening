@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قواعد الشارع الأمريكي — American Listening Pro</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --card: #151e32;
+    --border: #26334d;
+    --gold: #f59e0b;
+    --blue: #38bdf8;
+    --green: #10b981;
+    --red: #f43f5e;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); margin: 0; padding: 16px; padding-bottom: 50px; }
+  header { text-align: center; margin-bottom: 20px; }
+  header h1 { margin: 0; font-size: 1.4rem; color: var(--gold); }
+  header p { margin: 6px 0 0; font-size: 0.85rem; color: var(--muted); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  }
+  .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+  .card-title { font-size: 1.05rem; font-weight: 700; margin: 0; }
+  .badge { font-size: 0.72rem; padding: 4px 10px; border-radius: 20px; font-weight: 600; white-space: nowrap; }
+  .badge-fire { background: rgba(245, 158, 11, 0.15); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.3); }
+  .badge-work { background: rgba(56, 189, 248, 0.15); color: var(--blue); border: 1px solid rgba(56, 189, 248, 0.3); }
+
+  .when { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; line-height: 1.5; }
+  .when strong { color: var(--text); }
+
+  /* Toggle Box */
+  .toggle-box { background: #0f172a; border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 14px; }
+  .toggle-btns { display: flex; gap: 6px; margin-bottom: 10px; }
+  .t-btn {
+    flex: 1; padding: 8px; border: none; border-radius: 8px; font-size: 0.82rem; font-weight: 700;
+    cursor: pointer; background: #1e293b; color: var(--muted); transition: 0.2s;
+  }
+  .t-btn.active-book { background: var(--blue); color: #0b1120; }
+  .t-btn.active-street { background: var(--gold); color: #0b1120; }
+
+  .sentence-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; direction: ltr; }
+  .en-text { font-size: 1.05rem; font-weight: 700; color: #fff; margin: 0; }
+  .note-text { font-size: 0.8rem; color: var(--gold); margin-top: 6px; direction: rtl; }
+  .play-btn {
+    background: rgba(245, 158, 11, 0.18); color: var(--gold); border: 1px solid var(--gold);
+    border-radius: 50%; width: 38px; height: 38px; font-size: 1rem; cursor: pointer; flex-shrink: 0;
+  }
+
+  /* Trap Box */
+  .trap-box {
+    background: rgba(244, 63, 94, 0.08); border-right: 3px solid var(--red);
+    border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; font-size: 0.85rem; line-height: 1.6;
+  }
+  .trap-title { color: var(--red); font-weight: 700; margin-bottom: 4px; display: block; }
+  .en-inline { direction: ltr; display: inline-block; font-weight: 600; }
+
+  /* Quiz Box */
+  .quiz-box { border-top: 1px dashed var(--border); padding-top: 12px; }
+  .quiz-title { font-size: 0.85rem; font-weight: 700; color: var(--blue); margin-bottom: 8px; display: block; }
+  .q-opt {
+    width: 100%; text-align: left; direction: ltr; padding: 10px 12px; margin-bottom: 8px;
+    border-radius: 10px; border: 1px solid var(--border); background: #0f172a; color: var(--text);
+    font-size: 0.92rem; font-weight: 600; cursor: pointer; transition: 0.2s;
+  }
+  .q-opt.correct { background: rgba(16, 185, 129, 0.2); border-color: var(--green); color: #6ee7b7; }
+  .q-opt.wrong { background: rgba(244, 63, 94, 0.2); border-color: var(--red); color: #fda4af; }
+  .shadow-tip { display: none; font-size: 0.82rem; color: var(--green); margin-top: 6px; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>⚡ قواعد الشارع الأمريكي</h1>
+  <p>افهم القاعدة في 30 ثانية + اسمعها بنطق الشارع الحقيقي</p>
+</header>
+
+<div id="cards-container"></div>
+
+<script>
+const rules = [
+  {
+    title: "1. المضارع البسيط (Present Simple)",
+    badge: "🔥 أساسي يومياً",
+    badgeClass: "badge-fire",
+    when: "للعادات اليومية، الحقائق، وشغلك أو روتينك.",
+    book: "What do you do for a living?",
+    street: "Whaddaya do for a living?",
+    streetNote: "🎧 إدغام سريع لـ What do you ← Whaddaya",
+    trapWrong: "I am work in a bank.",
+    trapRight: "I work in a bank.",
+    trapNote: "متحطش am قبل الفعل الأساسي.",
+    quiz: [
+      { text: "He don't like coffee.", isCorrect: false },
+      { text: "He doesn't like coffee.", isCorrect: true }
+    ]
+  },
+  {
+    title: "2. المضارع المستمر (Present Continuous)",
+    badge: "🔥 أساسي يومياً",
+    badgeClass: "badge-fire",
+    when: "لحاجة بتحصل دلوقتي، أو ميعاد إنت خلاص رتّبتله قريب.",
+    book: "I am waiting for you.",
+    street: "I'm waiding for ya.",
+    streetNote: "🎧 الـ t في waiting بتتقلب دال خفيفة (Flap T) و you بتتخطف ya",
+    trapWrong: "I am knowing him.",
+    trapRight: "I know him.",
+    trapNote: "أفعال المعرفة والمشاعر (know / want / need) مش بتاخد ing.",
+    quiz: [
+      { text: "Are you coming tonight?", isCorrect: true },
+      { text: "Do you coming tonight?", isCorrect: false }
+    ]
+  },
+  {
+    title: "3. الماضي البسيط (Past Simple)",
+    badge: "🔥 أساسي يومياً",
+    badgeClass: "badge-fire",
+    when: "لأي حاجة حصلت وخلصت في وقت محدد في الماضي.",
+    book: "Did you eat yet?",
+    street: "Didja eat yet?",
+    streetNote: "🎧 إدغام سريع لـ Did + you ← Didja (أو Jeet yet?)",
+    trapWrong: "I didn't went there.",
+    trapRight: "I didn't go there.",
+    trapNote: "بعد didn't الفعل بيرجع لأصله.",
+    quiz: [
+      { text: "Did you saw him?", isCorrect: false },
+      { text: "Did you see him?", isCorrect: true }
+    ]
+  },
+  {
+    title: "4. المستقبل (Will vs. Going to)",
+    badge: "🔥 أساسي يومياً",
+    badgeClass: "badge-fire",
+    when: "Will للقرارات السريعة وقت الكلام، و Going to للخطط اللي مقررها من بدري.",
+    book: "I am going to call you later.",
+    street: "I'm gonna call ya lader.",
+    streetNote: "🎧 going to ← gonna ، و later فيها Flap T",
+    trapWrong: "I will going to travel.",
+    trapRight: "I'm going to travel.",
+    trapNote: "متجمعش will مع going to أبداً.",
+    quiz: [
+      { text: "I'm gonna buy it.", isCorrect: true },
+      { text: "I gonna buy it.", isCorrect: false }
+    ]
+  },
+  {
+    title: "5. المضارع التام (Present Perfect)",
+    badge: "💼 مهم للإنترفيو",
+    badgeClass: "badge-work",
+    when: "لخبراتك في الحياة (من غير وقت محدد)، أو حاجة بدأت زمان ولسه مكملة.",
+    book: "I have worked here for two years.",
+    street: "I've worked here fer two years.",
+    streetNote: "🎧 have بتختصر لـ ve سريعة جداً و for بتتخطف fer",
+    trapWrong: "I am working here since 2023.",
+    trapRight: "I've worked here since 2023.",
+    trapNote: "مع since و for لشيء مستمر بنستخدم have/has + التصريف التالت.",
+    quiz: [
+      { text: "Have you ever been to Cairo?", isCorrect: true },
+      { text: "Did you ever been to Cairo?", isCorrect: false }
+    ]
+  }
+];
+
+function speak(text) {
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+const container = document.getElementById('cards-container');
+
+rules.forEach((r, idx) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="card-header">
+      <h2 class="card-title">${r.title}</h2>
+      <span class="badge ${r.badgeClass}">${r.badge}</span>
+    </div>
+    <div class="when"><strong>إمتى تستخدمها؟</strong> ${r.when}</div>
+
+    <div class="toggle-box">
+      <div class="toggle-btns">
+        <button class="t-btn active-street" id="btn-st-${idx}" onclick="setMode(${idx}, 'street')">🎧 الشارع الأمريكي</button>
+        <button class="t-btn" id="btn-bk-${idx}" onclick="setMode(${idx}, 'book')">📖 الكتاب</button>
+      </div>
+      <div class="sentence-row">
+        <p class="en-text" id="sent-${idx}">${r.street}</p>
+        <button class="play-btn" onclick="playCurrent(${idx})">🔊</button>
+      </div>
+      <div class="note-text" id="note-${idx}">${r.streetNote}</div>
+    </div>
+
+    <div class="trap-box">
+      <span class="trap-title">🚨 الفخ المصري:</span>
+      ❌ <span class="en-inline">${r.trapWrong}</span><br>
+      ✅ <span class="en-inline">${r.trapRight}</span><br>
+      <small style="color:#cbd5e1">${r.trapNote}</small>
+    </div>
+
+    <div class="quiz-box">
+      <span class="quiz-title">🎯 صيّاد الغلط (اختار الجملة الصح):</span>
+      ${r.quiz.map((q, qIdx) => `
+        <button class="q-opt" onclick="checkQuiz(this, ${q.isCorrect}, ${idx}, '${q.text.replace(/'/g, "\\'")}')">${q.text}</button>
+      `).join('')}
+      <div class="shadow-tip" id="tip-${idx}">✅ ممتاز! اسمعها تاني ورددها بصوتك دلوقتي (Shadowing) 🎙️</div>
+    </div>
+  `;
+  container.appendChild(card);
+});
+
+const currentMode = rules.map(() => 'street');
+
+function setMode(idx, mode) {
+  currentMode[idx] = mode;
+  const r = rules[idx];
+  document.getElementById(`sent-${idx}`).innerText = mode === 'street' ? r.street : r.book;
+  document.getElementById(`note-${idx}`).innerText = mode === 'street' ? r.streetNote : "📖 ده النطق الرسمي اللي في الكتب والامتحانات";
+  document.getElementById(`btn-st-${idx}`).className = mode === 'street' ? 't-btn active-street' : 't-btn';
+  document.getElementById(`btn-bk-${idx}`).className = mode === 'book' ? 't-btn active-book' : 't-btn';
+}
+
+function playCurrent(idx) {
+  const r = rules[idx];
+  // ننطق النص السليم بالإنجليزي الأمريكي عشان محرك الصوت ينطقه طبيعي
+  speak(r.book);
+}
+
+function checkQuiz(btn, isCorrect, idx, text) {
+  const parent = btn.parentElement;
+  parent.querySelectorAll('.q-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+  if (isCorrect) {
+    btn.classList.add('correct');
+    document.getElementById(`tip-${idx}`).style.display = 'block';
+    speak(text);
+  } else {
+    btn.classList.add('wrong');
+  }
+}
+</script>
+</body>
+</html>
