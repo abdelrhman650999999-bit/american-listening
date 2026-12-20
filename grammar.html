@@ -2,253 +2,688 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>قواعد الشارع الأمريكي — American Listening Pro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>موسوعة قواعد الشارع الأمريكي PRO</title>
 <style>
   :root {
-    --bg: #0b1120;
-    --card: #151e32;
-    --border: #26334d;
+    --bg: #070b14;
+    --card: #111827;
+    --card-inner: #0b1120;
+    --border: #1f2937;
     --gold: #f59e0b;
     --blue: #38bdf8;
     --green: #10b981;
     --red: #f43f5e;
+    --purple: #a855f7;
     --text: #f8fafc;
     --muted: #94a3b8;
   }
-  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-  body { background: var(--bg); color: var(--text); margin: 0; padding: 16px; padding-bottom: 50px; }
-  header { text-align: center; margin-bottom: 20px; }
-  header h1 { margin: 0; font-size: 1.4rem; color: var(--gold); }
-  header p { margin: 6px 0 0; font-size: 0.85rem; color: var(--muted); }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: var(--bg); color: var(--text); margin: 0; padding: 0 14px 60px; }
+
+  .top-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(7, 11, 20, 0.94); backdrop-filter: blur(10px);
+    padding: 14px 0 10px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+  }
+  .brand-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .brand-row h1 { margin: 0; font-size: 1.2rem; color: var(--gold); display: flex; align-items: center; gap: 6px; }
+  .speed-btn {
+    background: #1e293b; color: var(--blue); border: 1px solid rgba(56,189,248,0.4);
+    border-radius: 20px; padding: 5px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+  }
+
+  .prog-wrap { margin-bottom: 10px; }
+  .prog-meta { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); margin-bottom: 5px; }
+  .prog-track { height: 7px; background: #1e293b; border-radius: 10px; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--green)); transition: width 0.35s ease; }
+
+  .search-input {
+    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 0.86rem; margin-bottom: 8px; outline: none;
+  }
+  .search-input:focus { border-color: var(--gold); }
+  .filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  .f-chip {
+    background: var(--card); color: var(--muted); border: 1px solid var(--border);
+    border-radius: 20px; padding: 5px 12px; font-size: 0.76rem; font-weight: 600; white-space: nowrap; cursor: pointer;
+  }
+  .f-chip.active { background: var(--gold); color: #070b14; border-color: var(--gold); }
 
   .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 16px;
-    margin-bottom: 18px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 15px; margin-bottom: 16px; transition: border-color 0.25s;
   }
-  .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
-  .card-title { font-size: 1.05rem; font-weight: 700; margin: 0; }
-  .badge { font-size: 0.72rem; padding: 4px 10px; border-radius: 20px; font-weight: 600; white-space: nowrap; }
-  .badge-fire { background: rgba(245, 158, 11, 0.15); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.3); }
-  .badge-work { background: rgba(56, 189, 248, 0.15); color: var(--blue); border: 1px solid rgba(56, 189, 248, 0.3); }
+  .card.mastered { border-color: rgba(16, 185, 129, 0.55); }
+  .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+  .card-title { font-size: 1rem; font-weight: 700; margin: 0; line-height: 1.4; }
+  .done-mark { color: var(--green); font-size: 0.9rem; display: none; }
+  .card.mastered .done-mark { display: inline; }
 
-  .when { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; line-height: 1.5; }
+  .badge { font-size: 0.7rem; padding: 4px 9px; border-radius: 20px; font-weight: 700; white-space: nowrap; }
+  .badge-fire { background: rgba(245,158,11,0.14); color: var(--gold); border: 1px solid rgba(245,158,11,0.3); }
+  .badge-work { background: rgba(56,189,248,0.14); color: var(--blue); border: 1px solid rgba(56,189,248,0.3); }
+
+  .when { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; line-height: 1.5; }
   .when strong { color: var(--text); }
 
-  /* Toggle Box */
-  .toggle-box { background: #0f172a; border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 14px; }
+  .formula {
+    background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.3);
+    color: #e9d5ff; border-radius: 9px; padding: 7px 10px; font-size: 0.82rem;
+    font-weight: 700; direction: ltr; text-align: center; margin-bottom: 12px; font-family: monospace;
+  }
+
+  .toggle-box { background: var(--card-inner); border: 1px solid var(--border); border-radius: 12px; padding: 11px; margin-bottom: 12px; }
   .toggle-btns { display: flex; gap: 6px; margin-bottom: 10px; }
   .t-btn {
-    flex: 1; padding: 8px; border: none; border-radius: 8px; font-size: 0.82rem; font-weight: 700;
-    cursor: pointer; background: #1e293b; color: var(--muted); transition: 0.2s;
+    flex: 1; padding: 7px; border: none; border-radius: 8px; font-size: 0.8rem; font-weight: 700;
+    cursor: pointer; background: #1e293b; color: var(--muted);
   }
-  .t-btn.active-book { background: var(--blue); color: #0b1120; }
-  .t-btn.active-street { background: var(--gold); color: #0b1120; }
+  .t-btn.active-book { background: var(--blue); color: #070b14; }
+  .t-btn.active-street { background: var(--gold); color: #070b14; }
 
   .sentence-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; direction: ltr; }
-  .en-text { font-size: 1.05rem; font-weight: 700; color: #fff; margin: 0; }
-  .note-text { font-size: 0.8rem; color: var(--gold); margin-top: 6px; direction: rtl; }
+  .en-text { font-size: 1.02rem; font-weight: 700; color: #fff; margin: 0; line-height: 1.35; }
+  .note-text { font-size: 0.78rem; color: var(--gold); margin-top: 7px; direction: rtl; line-height: 1.45; }
   .play-btn {
-    background: rgba(245, 158, 11, 0.18); color: var(--gold); border: 1px solid var(--gold);
+    background: rgba(245,158,11,0.16); color: var(--gold); border: 1px solid var(--gold);
     border-radius: 50%; width: 38px; height: 38px; font-size: 1rem; cursor: pointer; flex-shrink: 0;
   }
 
-  /* Trap Box */
-  .trap-box {
-    background: rgba(244, 63, 94, 0.08); border-right: 3px solid var(--red);
-    border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; font-size: 0.85rem; line-height: 1.6;
+  .shadow-box {
+    background: rgba(16, 185, 129, 0.06); border: 1px solid rgba(16, 185, 129, 0.25);
+    border-radius: 11px; padding: 10px; margin-bottom: 12px;
   }
-  .trap-title { color: var(--red); font-weight: 700; margin-bottom: 4px; display: block; }
+  .shadow-head { font-size: 0.78rem; font-weight: 700; color: var(--green); margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .shadow-controls { display: flex; gap: 8px; }
+  .s-btn {
+    flex: 1; padding: 8px 10px; border-radius: 9px; border: none; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  }
+  .btn-rec { background: #1e293b; color: #fff; border: 1px solid #334155; }
+  .btn-rec.recording { background: var(--red); color: #fff; border-color: var(--red); animation: pulse 1s infinite; }
+  .btn-cmp { background: var(--green); color: #070b14; display: none; }
+  .shadow-status { font-size: 0.75rem; color: var(--muted); margin-top: 6px; display: none; }
+  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.65; } 100% { opacity: 1; } }
+
+  .trap-box {
+    background: rgba(244,63,94,0.08); border-right: 3px solid var(--red);
+    border-radius: 8px; padding: 9px 11px; margin-bottom: 12px; font-size: 0.83rem; line-height: 1.6;
+  }
+  .trap-title { color: var(--red); font-weight: 700; margin-bottom: 3px; display: block; }
   .en-inline { direction: ltr; display: inline-block; font-weight: 600; }
 
-  /* Quiz Box */
-  .quiz-box { border-top: 1px dashed var(--border); padding-top: 12px; }
-  .quiz-title { font-size: 0.85rem; font-weight: 700; color: var(--blue); margin-bottom: 8px; display: block; }
+  .quiz-box { border-top: 1px dashed var(--border); padding-top: 10px; }
+  .quiz-title { font-size: 0.82rem; font-weight: 700; color: var(--blue); margin-bottom: 8px; display: block; }
   .q-opt {
-    width: 100%; text-align: left; direction: ltr; padding: 10px 12px; margin-bottom: 8px;
-    border-radius: 10px; border: 1px solid var(--border); background: #0f172a; color: var(--text);
-    font-size: 0.92rem; font-weight: 600; cursor: pointer; transition: 0.2s;
+    width: 100%; text-align: left; direction: ltr; padding: 9px 11px; margin-bottom: 7px;
+    border-radius: 9px; border: 1px solid var(--border); background: var(--card-inner); color: var(--text);
+    font-size: 0.9rem; font-weight: 600; cursor: pointer;
   }
-  .q-opt.correct { background: rgba(16, 185, 129, 0.2); border-color: var(--green); color: #6ee7b7; }
-  .q-opt.wrong { background: rgba(244, 63, 94, 0.2); border-color: var(--red); color: #fda4af; }
-  .shadow-tip { display: none; font-size: 0.82rem; color: var(--green); margin-top: 6px; font-weight: 600; }
+  .q-opt.correct { background: rgba(16,185,129,0.2); border-color: var(--green); color: #6ee7b7; }
+  .q-opt.wrong { background: rgba(244,63,94,0.2); border-color: var(--red); color: #fda4af; }
+  .empty-state { text-align: center; color: var(--muted); padding: 40px 10px; font-size: 0.9rem; }
 </style>
 </head>
 <body>
 
-<header>
-  <h1>⚡ قواعد الشارع الأمريكي</h1>
-  <p>افهم القاعدة في 30 ثانية + اسمعها بنطق الشارع الحقيقي</p>
-</header>
+<div class="top-bar">
+  <div class="brand-row">
+    <h1>⚡ قواعد الشارع PRO</h1>
+    <button class="speed-btn" id="speedBtn" onclick="toggleSpeed()">السرعة: 1.0x</button>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-meta">
+      <span>تقدمك في الموسوعة</span>
+      <span id="progText">0 / 25 متقنة</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  </div>
+  <input type="text" id="searchInput" class="search-input" placeholder="🔍 ابحث عن قاعدة (مثلاً: الماضي، If، a/an، wish...)" oninput="renderCards()">
+  <div class="filters">
+    <button class="f-chip active" onclick="setFilter('all', this)">الكل (25)</button>
+    <button class="f-chip" onclick="setFilter('fire', this)">🔥 أساسي يومياً</button>
+    <button class="f-chip" onclick="setFilter('work', this)">💼 إنترفيو وشغل</button>
+    <button class="f-chip" onclick="setFilter('todo', this)">🎯 لم تُحل</button>
+    <button class="f-chip" onclick="setFilter('done', this)">✅ متقنة</button>
+  </div>
+</div>
 
 <div id="cards-container"></div>
 
 <script>
 const rules = [
   {
+    id: 1, tag: "fire",
     title: "1. المضارع البسيط (Present Simple)",
-    badge: "🔥 أساسي يومياً",
-    badgeClass: "badge-fire",
+    badge: "🔥 أساسي يومياً", badgeClass: "badge-fire",
     when: "للعادات اليومية، الحقائق، وشغلك أو روتينك.",
+    formula: "I/You/We/They + V1  |  He/She/It + V1(s)",
     book: "What do you do for a living?",
     street: "Whaddaya do for a living?",
     streetNote: "🎧 إدغام سريع لـ What do you ← Whaddaya",
-    trapWrong: "I am work in a bank.",
-    trapRight: "I work in a bank.",
+    trapWrong: "I am work in a bank.", trapRight: "I work in a bank.",
     trapNote: "متحطش am قبل الفعل الأساسي.",
-    quiz: [
-      { text: "He don't like coffee.", isCorrect: false },
-      { text: "He doesn't like coffee.", isCorrect: true }
-    ]
+    quiz: [{ text: "He don't like coffee.", isCorrect: false }, { text: "He doesn't like coffee.", isCorrect: true }]
   },
   {
+    id: 2, tag: "fire",
     title: "2. المضارع المستمر (Present Continuous)",
-    badge: "🔥 أساسي يومياً",
-    badgeClass: "badge-fire",
+    badge: "🔥 أساسي يومياً", badgeClass: "badge-fire",
     when: "لحاجة بتحصل دلوقتي، أو ميعاد إنت خلاص رتّبتله قريب.",
+    formula: "am / is / are + Verb-ing",
     book: "I am waiting for you.",
     street: "I'm waiding for ya.",
     streetNote: "🎧 الـ t في waiting بتتقلب دال خفيفة (Flap T) و you بتتخطف ya",
-    trapWrong: "I am knowing him.",
-    trapRight: "I know him.",
+    trapWrong: "I am knowing him.", trapRight: "I know him.",
     trapNote: "أفعال المعرفة والمشاعر (know / want / need) مش بتاخد ing.",
-    quiz: [
-      { text: "Are you coming tonight?", isCorrect: true },
-      { text: "Do you coming tonight?", isCorrect: false }
-    ]
+    quiz: [{ text: "Are you coming tonight?", isCorrect: true }, { text: "Do you coming tonight?", isCorrect: false }]
   },
   {
+    id: 3, tag: "fire",
     title: "3. الماضي البسيط (Past Simple)",
-    badge: "🔥 أساسي يومياً",
-    badgeClass: "badge-fire",
+    badge: "🔥 أساسي يومياً", badgeClass: "badge-fire",
     when: "لأي حاجة حصلت وخلصت في وقت محدد في الماضي.",
+    formula: "Subject + V2  |  didn't + V1",
     book: "Did you eat yet?",
     street: "Didja eat yet?",
     streetNote: "🎧 إدغام سريع لـ Did + you ← Didja (أو Jeet yet?)",
-    trapWrong: "I didn't went there.",
-    trapRight: "I didn't go there.",
+    trapWrong: "I didn't went there.", trapRight: "I didn't go there.",
     trapNote: "بعد didn't الفعل بيرجع لأصله.",
-    quiz: [
-      { text: "Did you saw him?", isCorrect: false },
-      { text: "Did you see him?", isCorrect: true }
-    ]
+    quiz: [{ text: "Did you saw him?", isCorrect: false }, { text: "Did you see him?", isCorrect: true }]
   },
   {
+    id: 4, tag: "fire",
     title: "4. المستقبل (Will vs. Going to)",
-    badge: "🔥 أساسي يومياً",
-    badgeClass: "badge-fire",
+    badge: "🔥 أساسي يومياً", badgeClass: "badge-fire",
     when: "Will للقرارات السريعة وقت الكلام، و Going to للخطط اللي مقررها من بدري.",
+    formula: "will + V1  |  am/is/are + going to + V1",
     book: "I am going to call you later.",
     street: "I'm gonna call ya lader.",
     streetNote: "🎧 going to ← gonna ، و later فيها Flap T",
-    trapWrong: "I will going to travel.",
-    trapRight: "I'm going to travel.",
+    trapWrong: "I will going to travel.", trapRight: "I'm going to travel.",
     trapNote: "متجمعش will مع going to أبداً.",
-    quiz: [
-      { text: "I'm gonna buy it.", isCorrect: true },
-      { text: "I gonna buy it.", isCorrect: false }
-    ]
+    quiz: [{ text: "I'm gonna buy it.", isCorrect: true }, { text: "I gonna buy it.", isCorrect: false }]
   },
   {
+    id: 5, tag: "work",
     title: "5. المضارع التام (Present Perfect)",
-    badge: "💼 مهم للإنترفيو",
-    badgeClass: "badge-work",
+    badge: "💼 مهم للإنترفيو", badgeClass: "badge-work",
     when: "لخبراتك في الحياة (من غير وقت محدد)، أو حاجة بدأت زمان ولسه مكملة.",
+    formula: "have / has + V3 (Past Participle)",
     book: "I have worked here for two years.",
     street: "I've worked here fer two years.",
     streetNote: "🎧 have بتختصر لـ ve سريعة جداً و for بتتخطف fer",
-    trapWrong: "I am working here since 2023.",
-    trapRight: "I've worked here since 2023.",
+    trapWrong: "I am working here since 2023.", trapRight: "I've worked here since 2023.",
     trapNote: "مع since و for لشيء مستمر بنستخدم have/has + التصريف التالت.",
-    quiz: [
-      { text: "Have you ever been to Cairo?", isCorrect: true },
-      { text: "Did you ever been to Cairo?", isCorrect: false }
-    ]
+    quiz: [{ text: "Have you ever been to Cairo?", isCorrect: true }, { text: "Did you ever been to Cairo?", isCorrect: false }]
+  },
+  {
+    id: 6, tag: "fire",
+    title: "6. العادات القديمة (Used to)",
+    badge: "🔥 أساسي يومياً", badgeClass: "badge-fire",
+    when: "لعادة كنت بتعملها زمان وبطلتها دلوقتي.",
+    formula: "Subject + used to + V1",
+    book: "I used to play football every day.",
+    street: "I usta play football every day.",
+    streetNote: "🎧 الـ d بتختفي تماماً والـ s بتتنطق س ← usta",
+    trapWrong: "I used to playing football.", trapRight: "I used to play football.",
+    trapNote: "بعد used to الفعل بيجي في المصدر (بدون ing).",
+    quiz: [{ text: "Did you used to live here?", isCorrect: false }, { text: "Did you use to live here?", isCorrect: true }]
+  },
+  {
+    id: 7, tag: "fire",
+    title: "7. اختصارات الضرورة (Gotta / Wanna)",
+    badge: "🔥 أساسي يومياً", badgeClass: "badge-fire",
+    when: "عشان تعبّر عن حاجة لازم تعملها أو نفسك تعملها بسرعة الشارع.",
+    formula: "gotta / wanna + V1 (NO 'to')",
+    book: "I have got to go right now.",
+    street: "I gotta go right now.",
+    streetNote: "🎧 got to بتندمج وتبقى gotta مع Flap T سريعة (godda)",
+    trapWrong: "I gotta to go now.", trapRight: "I gotta go now.",
+    trapNote: "كلمة gotta أصلاً جواها to، فمتحطش to تاني بعدها.",
+    quiz: [{ text: "I wanna to eat.", isCorrect: false }, { text: "I wanna eat.", isCorrect: true }]
+  },
+  {
+    id: 8, tag: "work",
+    title: "8. الأفعال الناقصة (Should / Would / Could)",
+    badge: "💼 مهم للإنترفيو", badgeClass: "badge-work",
+    when: "للنصيحة (Should)، والطلب بأدب في الشغل والمكالمات (Would / Could).",
+    formula: "should / would / could + V1",
+    book: "Could you help me with this?",
+    street: "Couldja help me with this?",
+    streetNote: "🎧 الـ l صامتة تماماً، و Could + you بتندمج وتبقى Couldja",
+    trapWrong: "You should to call him.", trapRight: "You should call him.",
+    trapNote: "بعد should / would / could الفعل بيجي في المصدر مباشرة من غير to.",
+    quiz: [{ text: "Would you like some coffee?", isCorrect: true }, { text: "Would you liking some coffee?", isCorrect: false }]
+  },
+  {
+    id: 9, tag: "fire",
+    title: "9. المقارنة والتفضيل (Comparatives)",
+    badge: "🔥 أساسي يومياً", badgeClass: "badge-fire",
+    when: "لما تقارن بين حاجتين (أسرع، أحسن، أرخص) في الكلام اليومي.",
+    formula: "Adj-er + than  |  more + Long Adj + than",
+    book: "This one is better than that one.",
+    street: "This one's bedder 'n that one.",
+    streetNote: "🎧 better فيها Flap T (bedder) و than بتتخطف 'n سريعة",
+    trapWrong: "He is more taller than me.", trapRight: "He is taller than me.",
+    trapNote: "متجمعش more مع صفة قصيرة آخرها er أبداً.",
+    quiz: [{ text: "This phone is more better.", isCorrect: false }, { text: "This phone is much better.", isCorrect: true }]
+  },
+  {
+    id: 10, tag: "fire",
+    title: "10. أدوات الاستفهام السريعة (Quick Questions)",
+    badge: "🔥 أساسي يومياً", badgeClass: "badge-fire",
+    when: "للسؤال السريع في المحادثات اليومية من غير تطويل.",
+    formula: "Wh-Word + Aux (do/are/did) + Subject + V",
+    book: "What are you talking about?",
+    street: "Whatcha talkin' about?",
+    streetNote: "🎧 What are you بتندمج في كلمة واحدة: Whatcha، والـ g في talking بتقع",
+    trapWrong: "Where you are going?", trapRight: "Where are you going?",
+    trapNote: "في السؤال بنعكس: الفعل المساعد (are) بيجي قبل الفاعل (you).",
+    quiz: [{ text: "What time does it start?", isCorrect: true }, { text: "What time it starts?", isCorrect: false }]
+  },
+  {
+    id: 11, tag: "work",
+    title: "11. قاعدة الشرط (If - Conditionals)",
+    badge: "💼 مهم للإنترفيو", badgeClass: "badge-work",
+    when: "لما تتكلم عن احتمالات، شروط، أو خطط بديلة في الشغل والحياة.",
+    formula: "If + Present, will + V1  |  If + Past, would + V1",
+    book: "If I were you, I would take the job.",
+    street: "If I were you, I'd take the job.",
+    streetNote: "🎧 I would بتختصر لـ I'd سريعة جداً، و were بتتنطق خفيفة",
+    trapWrong: "If I will see him, I will tell him.", trapRight: "If I see him, I will tell him.",
+    trapNote: "متحطش will في جملة if أبداً، استخدم مضارع بسيط.",
+    quiz: [{ text: "If it rains, we'll stay home.", isCorrect: true }, { text: "If it will rain, we'll stay home.", isCorrect: false }]
+  },
+  {
+    id: 12, tag: "work",
+    title: "12. المبني للمجهول (Passive Voice)",
+    badge: "💼 مهم للإنترفيو", badgeClass: "badge-work",
+    when: "لما يكون الحدث أهم من الشخص اللي عمله (زي التقارير والإيميلات).",
+    formula: "Object + is / was / were + V3",
+    book: "The report was sent yesterday.",
+    street: "The report wuz sent yesterday.",
+    streetNote: "🎧 was بتتخطف wuz خفيفة جداً، والضغط كله بيكون على sent",
+    trapWrong: "The email sent yesterday.", trapRight: "The email was sent yesterday.",
+    trapNote: "الإيميل مابعتش نفسه؛ لازم تحط was/were + التصريف التالت.",
+    quiz: [{ text: "The problem fixed.", isCorrect: false }, { text: "The problem was fixed.", isCorrect: true }]
+  },
+  {
+    id: 13, tag: "work",
+    title: "13. الكلام المنقول (Reported Speech)",
+    badge: "💼 مهم للإنترفيو", badgeClass: "badge-work",
+    when: "لما تحكي لحد مديرك أو عميل قالك إيه في مكالمة أو اجتماع.",
+    formula: "told + Person  |  said + (to Person)",
+    book: "He told me that he was busy.",
+    street: "He tol' me he wuz busy.",
+    streetNote: "🎧 الـ d في told بتختفي، وكلمة that غالباً بتتشال خالص في الكلام السريع",
+    trapWrong: "He said me to wait.", trapRight: "He told me to wait.",
+    trapNote: "told بيجي بعدها الشخص مباشرة (told me)، أما said بتحتاج to.",
+    quiz: [{ text: "She told me she was ready.", isCorrect: true }, { text: "She said me she was ready.", isCorrect: false }]
+  },
+  {
+    id: 14, tag: "fire",
+    title: "14. حروف الجر (In / On / At)",
+    badge: "🔥 أساسي يومياً", badgeClass: "badge-fire",
+    when: "للمواعيد: In للشهور والسنين، On للأيام، At للساعات بالظبط.",
+    formula: "IN (Months/Years) | ON (Days) | AT (Time)",
+    book: "Let's meet at ten on Monday.",
+    street: "Let's meed at ten on Monday.",
+    streetNote: "🎧 الربط بين meet + at بيقلب الـ t لدال خفيفة (Flap T ← meed-at)",
+    trapWrong: "The meeting is in Monday.", trapRight: "The meeting is on Monday.",
+    trapNote: "الأيام دايماً بتاخد on مش in.",
+    quiz: [{ text: "I'll call you in 5 PM.", isCorrect: false }, { text: "I'll call you at 5 PM.", isCorrect: true }]
+  },
+  {
+    id: 15, tag: "fire",
+    title: "15. أفعال الوصل (Phrasal Verbs)",
+    badge: "🔥 أساسي يومياً", badgeClass: "badge-fire",
+    when: "الأمريكان بيستخدموها بدل الأفعال الرسمية الطويلة في الكلام اليومي والشغل.",
+    formula: "Verb + Pronoun (it/you/him) + Particle",
+    book: "We need to figure out the problem.",
+    street: "We needda figger out the problem.",
+    streetNote: "🎧 need to ← needda، و figure out بتندمج كأنها كلمة واحدة",
+    trapWrong: "I will call back you.", trapRight: "I will call you back.",
+    trapNote: "مع الضماير (you / him / it) الضمير بيتحط في النص بين الفعل وحرف الجر.",
+    quiz: [{ text: "Turn it off, please.", isCorrect: true }, { text: "Turn off it, please.", isCorrect: false }]
+  },
+  {
+    id: 16, tag: "fire",
+    title: "16. أدوات النكرة والمعرفة (A / An / The)",
+    badge: "🔥 أساسي يومياً", badgeClass: "badge-fire",
+    when: "A/An لأي شيء مفرد غير محدد (لأول مرة)، و The لشيء محدد ومعروف للطرفين.",
+    formula: "a (consonant) | an (vowel sound) | the (specific)",
+    book: "I have an idea about the project.",
+    street: "I have an idea aboud-the project.",
+    streetNote: "🎧 an بتندمج مع idea، و the قبل الحرف الساكن بتتنطق خفيفة (thuh)",
+    trapWrong: "I am teacher.", trapRight: "I am a teacher.",
+    trapNote: "في الإنجليزي لازم تحط a/an قبل الوظيفة أو الاسم المفرد المعدود.",
+    quiz: [{ text: "He is an honest man.", isCorrect: true }, { text: "He is a honest man.", isCorrect: false }]
+  },
+  {
+    id: 17, tag: "fire",
+    title: "17. المعدود وغير المعدود (Much / Many)",
+    badge: "🔥 أساسي يومياً", badgeClass: "badge-fire",
+    when: "Many للحاجات اللي بتتعد (كتب، أيام)، و Much لغير المعدود (فلوس، وقت، مية).",
+    formula: "How many + Plural  |  How much + Uncountable",
+    book: "I don't have much time left.",
+    street: "I don' have much time left.",
+    streetNote: "🎧 الـ t في don't بتتخطف بسرعة قبل have",
+    trapWrong: "I have many informations.", trapRight: "I have a lot of information.",
+    trapNote: "كلمات زي information / advice / money غير معدودة ومش بتاخد s.",
+    quiz: [{ text: "How much money do you need?", isCorrect: true }, { text: "How many money do you need?", isCorrect: false }]
+  },
+  {
+    id: 18, tag: "fire",
+    title: "18. الضمائر الملكية والمنعكسة (My / Mine / Myself)",
+    badge: "🔥 أساسي يومياً", badgeClass: "badge-fire",
+    when: "My بيجي بعدها اسم، Mine بتيجي لوحدها، و Myself يعني بنفسي.",
+    formula: "My + Noun  |  Mine (alone)  |  by myself",
+    book: "I fixed the phone by myself.",
+    street: "I fixed the phone by m'self.",
+    streetNote: "🎧 myself في الكلام السريع بتتخطف m'self",
+    trapWrong: "This car is my.", trapRight: "This car is mine.",
+    trapNote: "لو مفيش اسم بعد الضمير، استخدم mine / yours / hers مش my.",
+    quiz: [{ text: "She did it by herself.", isCorrect: true }, { text: "She did it by hisself.", isCorrect: false }]
+  },
+  {
+    id: 19, tag: "fire",
+    title: "19. حروف جر المكان والحركة (To / Into / Through)",
+    badge: "🔥 أساسي يومياً", badgeClass: "badge-fire",
+    when: "لوصف الاتجاه والحركة: To (إلى)، Into (إلى داخل)، Through (من خلال).",
+    formula: "go TO | walk INTO | go THROUGH",
+    book: "He walked into the room quickly.",
+    street: "He walked inna the room quickly.",
+    streetNote: "🎧 into في الشارع الأمريكي السريع أحياناً بتتخطف inna أو inta",
+    trapWrong: "I am going to home.", trapRight: "I am going home.",
+    trapNote: "كلمة home مش بتاخد to قبلها مع go / come / get.",
+    quiz: [{ text: "Let's go home now.", isCorrect: true }, { text: "Let's go to home now.", isCorrect: false }]
+  },
+  {
+    id: 20, tag: "fire",
+    title: "20. الماضي المستمر (Past Continuous)",
+    badge: "🔥 أساسي يومياً", badgeClass: "badge-fire",
+    when: "لما تحكي عن حاجة كنت شغال فيها في الماضي وحاجة تانية قطعتها.",
+    formula: "was / were + Verb-ing",
+    book: "I was sleeping when you called.",
+    street: "I wuz sleepin' when ya called.",
+    streetNote: "🎧 was ← wuz، والـ g في sleeping بتقع (sleepin')",
+    trapWrong: "I was sleep when he arrived.", trapRight: "I was sleeping when he arrived.",
+    trapNote: "بعد was/were في الزمن ده لازم تحط ing للفعل.",
+    quiz: [{ text: "They were watching TV.", isCorrect: true }, { text: "They was watching TV.", isCorrect: false }]
+  },
+  {
+    id: 21, tag: "work",
+    title: "21. الماضي التام (Past Perfect)",
+    badge: "💼 مهم للإنترفيو", badgeClass: "badge-work",
+    when: "لما يكون فيه حدثين في الماضي وعايز توضح إن واحد حصل قبل التاني.",
+    formula: "Subject + had + V3",
+    book: "The train had left before I arrived.",
+    street: "The train'd left before I arrived.",
+    streetNote: "🎧 had بتختصر لـ 'd خفيفة جداً لازقة في الكلمة اللي قبلها",
+    trapWrong: "Before I came, he has left.", trapRight: "Before I came, he had left.",
+    trapNote: "في الماضي بنستخدم had مش has.",
+    quiz: [{ text: "I had finished before he called.", isCorrect: true }, { text: "I had finish before he called.", isCorrect: false }]
+  },
+  {
+    id: 22, tag: "work",
+    title: "22. المصدر أم الـ ing؟ (Gerunds vs. Infinitives)",
+    badge: "💼 مهم للإنترفيو", badgeClass: "badge-work",
+    when: "بعض الأفعال بتحب بعدها to + فعل (want / decide)، وبعضها بيحب ing (enjoy / avoid).",
+    formula: "want/need/hope + TO V1  |  enjoy/finish/mind + V-ing",
+    book: "I enjoy working with this team.",
+    street: "I enjoy workin' with this team.",
+    streetNote: "🎧 في الكلام السريع working ← workin'، مع ربط خفيف مع with",
+    trapWrong: "I enjoy to play football.", trapRight: "I enjoy playing football.",
+    trapNote: "فعل enjoy و finish و mind دايماً بيجي بعدهم verb-ing.",
+    quiz: [{ text: "Do you mind waiting a minute?", isCorrect: true }, { text: "Do you mind to wait a minute?", isCorrect: false }]
+  },
+  {
+    id: 23, tag: "work",
+    title: "23. ضمائر الوصل (Who / Which / That / Where)",
+    badge: "💼 مهم للإنترفيو", badgeClass: "badge-work",
+    when: "عشان تربط جملتين وتوصف شخص (Who) أو شيء (Which/That) أو مكان (Where).",
+    formula: "Person → who/that | Thing → which/that | Place → where",
+    book: "That is the guy who helped me.",
+    street: "That's the guy who helped me.",
+    streetNote: "🎧 That is بتندمج في That's، والضغط بيكون على guy و helped",
+    trapWrong: "The man which called me.", trapRight: "The man who called me.",
+    trapNote: "للأشخاص بنستخدم who أو that، مش which.",
+    quiz: [{ text: "This is the place where I work.", isCorrect: true }, { text: "This is the place who I work.", isCorrect: false }]
+  },
+  {
+    id: 24, tag: "fire",
+    title: "24. السؤال المذيّل (Question Tags)",
+    badge: "🔥 أساسي يومياً", badgeClass: "badge-fire",
+    when: "سؤال قصير في آخر الجملة عشان تأكد كلامك (معناه: مش كده؟).",
+    formula: "Positive, negative tag?  |  Negative, positive tag?",
+    book: "It is a great day, isn't it?",
+    street: "It's a great day, izn't it?",
+    streetNote: "🎧 isn't it بتندمج بسرعة وتبقى izn-it (أو الأمريكان بيختصروا بـ right?)",
+    trapWrong: "You like coffee, isn't it?", trapRight: "You like coffee, don't you?",
+    trapNote: "السؤال المذيّل لازم يستخدم نفس الفعل المساعد بتاع الجملة.",
+    quiz: [{ text: "She is ready, isn't she?", isCorrect: true }, { text: "She is ready, doesn't she?", isCorrect: false }]
+  },
+  {
+    id: 25, tag: "work",
+    title: "25. التمني والندم (Wish / If only)",
+    badge: "💼 مهم للإنترفيو", badgeClass: "badge-work",
+    when: "عشان تتمنى حاجة مختلفة عن الواقع دلوقتي (بنستخدم معاها زمن الماضي).",
+    formula: "I wish + Subject + Past Simple (V2 / were)",
+    book: "I wish I had more free time.",
+    street: "I wish I had more free time.",
+    streetNote: "🎧 الضغط الصوتي بيكون على wish و more عشان تبيّن إحساس التمني",
+    trapWrong: "I wish I have a car.", trapRight: "I wish I had a car.",
+    trapNote: "بعد I wish بنرجع الزمن خطوة لورا (have ← had).",
+    quiz: [{ text: "I wish I knew the answer.", isCorrect: true }, { text: "I wish I know the answer.", isCorrect: false }]
   }
 ];
 
-function speak(text) {
+let mastered = JSON.parse(localStorage.getItem('alp_grammar_done') || '[]');
+let currentFilter = 'all';
+let speechRate = 0.95;
+let activeRecorder = null;
+let audioBlobs = {};
+
+function updateProgress() {
+  const count = mastered.length;
+  document.getElementById('progText').innerText = `${count} / ${rules.length} متقنة`;
+  document.getElementById('progFill').style.width = `${(count / rules.length) * 100}%`;
+}
+
+function toggleSpeed() {
+  speechRate = speechRate === 0.95 ? 0.7 : 0.95;
+  document.getElementById('speedBtn').innerText = speechRate === 0.95 ? 'السرعة: 1.0x' : 'السرعة: 0.7x 🐢';
+}
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.f-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards();
+}
+
+function speak(text, onEnd) {
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'en-US';
-  u.rate = 0.92;
+  u.rate = speechRate;
+  if (onEnd) u.onend = onEnd;
   window.speechSynthesis.speak(u);
 }
 
-const container = document.getElementById('cards-container');
+function renderCards() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const container = document.getElementById('cards-container');
+  container.innerHTML = '';
 
-rules.forEach((r, idx) => {
-  const card = document.createElement('div');
-  card.className = 'card';
-  card.innerHTML = `
-    <div class="card-header">
-      <h2 class="card-title">${r.title}</h2>
-      <span class="badge ${r.badgeClass}">${r.badge}</span>
-    </div>
-    <div class="when"><strong>إمتى تستخدمها؟</strong> ${r.when}</div>
+  const filtered = rules.filter(r => {
+    const isDone = mastered.includes(r.id);
+    if (currentFilter === 'fire' && r.tag !== 'fire') return false;
+    if (currentFilter === 'work' && r.tag !== 'work') return false;
+    if (currentFilter === 'done' && !isDone) return false;
+    if (currentFilter === 'todo' && isDone) return false;
+    if (q) {
+      const blob = `${r.title} ${r.when} ${r.book} ${r.street} ${r.formula}`.toLowerCase();
+      if (!blob.includes(q)) return false;
+    }
+    return true;
+  });
 
-    <div class="toggle-box">
-      <div class="toggle-btns">
-        <button class="t-btn active-street" id="btn-st-${idx}" onclick="setMode(${idx}, 'street')">🎧 الشارع الأمريكي</button>
-        <button class="t-btn" id="btn-bk-${idx}" onclick="setMode(${idx}, 'book')">📖 الكتاب</button>
+  if (!filtered.length) {
+    container.innerHTML = '<div class="empty-state">مفيش قواعد مطابقة للبحث أو الفلتر ده حالياً.</div>';
+    return;
+  }
+
+  filtered.forEach(r => {
+    const isDone = mastered.includes(r.id);
+    const hasRec = !!audioBlobs[r.id];
+    const card = document.createElement('div');
+    card.className = `card ${isDone ? 'mastered' : ''}`;
+    card.id = `card-${r.id}`;
+    card.innerHTML = `
+      <div class="card-header">
+        <h2 class="card-title"><span class="done-mark">✅ </span>${r.title}</h2>
+        <span class="badge ${r.badgeClass}">${r.badge}</span>
       </div>
-      <div class="sentence-row">
-        <p class="en-text" id="sent-${idx}">${r.street}</p>
-        <button class="play-btn" onclick="playCurrent(${idx})">🔊</button>
+      <div class="when"><strong>إمتى تستخدمها؟</strong> ${r.when}</div>
+      <div class="formula">${r.formula}</div>
+
+      <div class="toggle-box">
+        <div class="toggle-btns">
+          <button class="t-btn active-street" id="btn-st-${r.id}" onclick="setMode(${r.id}, 'street')">🎧 الشارع الأمريكي</button>
+          <button class="t-btn" id="btn-bk-${r.id}" onclick="setMode(${r.id}, 'book')">📖 الكتاب</button>
+        </div>
+        <div class="sentence-row">
+          <p class="en-text" id="sent-${r.id}">${r.street}</p>
+          <button class="play-btn" onclick="playRule(${r.id})">🔊</button>
+        </div>
+        <div class="note-text" id="note-${r.id}">${r.streetNote}</div>
       </div>
-      <div class="note-text" id="note-${idx}">${r.streetNote}</div>
-    </div>
 
-    <div class="trap-box">
-      <span class="trap-title">🚨 الفخ المصري:</span>
-      ❌ <span class="en-inline">${r.trapWrong}</span><br>
-      ✅ <span class="en-inline">${r.trapRight}</span><br>
-      <small style="color:#cbd5e1">${r.trapNote}</small>
-    </div>
+      <div class="shadow-box">
+        <div class="shadow-head">
+          <span>🎙️ استوديو الشادونج (قارن نطقك)</span>
+        </div>
+        <div class="shadow-controls">
+          <button class="s-btn btn-rec" id="rec-${r.id}" onclick="toggleRecord(${r.id})">🎙️ سجّل صوتك</button>
+          <button class="s-btn btn-cmp" id="cmp-${r.id}" style="display:${hasRec ? 'block' : 'none'}" onclick="compareVoice(${r.id})">🔁 قارن بالأمريكي</button>
+        </div>
+        <div class="shadow-status" id="st-${r.id}"></div>
+      </div>
 
-    <div class="quiz-box">
-      <span class="quiz-title">🎯 صيّاد الغلط (اختار الجملة الصح):</span>
-      ${r.quiz.map((q, qIdx) => `
-        <button class="q-opt" onclick="checkQuiz(this, ${q.isCorrect}, ${idx}, '${q.text.replace(/'/g, "\\'")}')">${q.text}</button>
-      `).join('')}
-      <div class="shadow-tip" id="tip-${idx}">✅ ممتاز! اسمعها تاني ورددها بصوتك دلوقتي (Shadowing) 🎙️</div>
-    </div>
-  `;
-  container.appendChild(card);
-});
+      <div class="trap-box">
+        <span class="trap-title">🚨 الفخ المصري:</span>
+        ❌ <span class="en-inline">${r.trapWrong}</span><br>
+        ✅ <span class="en-inline">${r.trapRight}</span><br>
+        <small style="color:#cbd5e1">${r.trapNote}</small>
+      </div>
 
-const currentMode = rules.map(() => 'street');
-
-function setMode(idx, mode) {
-  currentMode[idx] = mode;
-  const r = rules[idx];
-  document.getElementById(`sent-${idx}`).innerText = mode === 'street' ? r.street : r.book;
-  document.getElementById(`note-${idx}`).innerText = mode === 'street' ? r.streetNote : "📖 ده النطق الرسمي اللي في الكتب والامتحانات";
-  document.getElementById(`btn-st-${idx}`).className = mode === 'street' ? 't-btn active-street' : 't-btn';
-  document.getElementById(`btn-bk-${idx}`).className = mode === 'book' ? 't-btn active-book' : 't-btn';
+      <div class="quiz-box">
+        <span class="quiz-title">🎯 صيّاد الغلط (اختار الصح لتثبيت القاعدة):</span>
+        ${r.quiz.map(opt => `
+          <button class="q-opt" onclick="checkQuiz(this, ${opt.isCorrect}, ${r.id}, '${opt.text.replace(/'/g, "\\'")}')">${opt.text}</button>
+        `).join('')}
+      </div>
+    `;
+    container.appendChild(card);
+  });
 }
 
-function playCurrent(idx) {
-  const r = rules[idx];
-  // ننطق النص السليم بالإنجليزي الأمريكي عشان محرك الصوت ينطقه طبيعي
+function setMode(id, mode) {
+  const r = rules.find(x => x.id === id);
+  document.getElementById(`sent-${id}`).innerText = mode === 'street' ? r.street : r.book;
+  document.getElementById(`note-${id}`).innerText = mode === 'street' ? r.streetNote : "📖 ده النطق الرسمي اللي في الكتب والامتحانات";
+  document.getElementById(`btn-st-${id}`).className = mode === 'street' ? 't-btn active-street' : 't-btn';
+  document.getElementById(`btn-bk-${id}`).className = mode === 'book' ? 't-btn active-book' : 't-btn';
+}
+
+function playRule(id) {
+  const r = rules.find(x => x.id === id);
   speak(r.book);
 }
 
-function checkQuiz(btn, isCorrect, idx, text) {
+async function toggleRecord(id) {
+  const btn = document.getElementById(`rec-${id}`);
+  const st = document.getElementById(`st-${id}`);
+  const cmpBtn = document.getElementById(`cmp-${id}`);
+
+  if (activeRecorder && activeRecorder.state === 'recording') {
+    activeRecorder.stop();
+    return;
+  }
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    st.style.display = 'block';
+    st.innerText = '⚠️ المايك غير مدعوم في المتصفح ده، افتح الصفحة في Chrome.';
+    return;
+  }
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const chunks = [];
+    activeRecorder = new MediaRecorder(stream);
+
+    activeRecorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+    activeRecorder.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      const blob = new Blob(chunks, { type: 'audio/webm' });
+      if (audioBlobs[id]) URL.revokeObjectURL(audioBlobs[id]);
+      audioBlobs[id] = URL.createObjectURL(blob);
+
+      btn.classList.remove('recording');
+      btn.innerText = '🎙️ أعد التسجيل';
+      cmpBtn.style.display = 'block';
+      st.style.display = 'block';
+      st.innerText = '✅ تم التسجيل! اضغط "قارن بالأمريكي" لسماع الفرق فوراً.';
+    };
+
+    activeRecorder.start();
+    btn.classList.add('recording');
+    btn.innerText = '⏹️ إيقاف التسجيل';
+    st.style.display = 'block';
+    st.innerText = '🔴 جاري التسجيل... انطق الجملة الآن';
+  } catch (err) {
+    st.style.display = 'block';
+    st.innerText = '⚠️ اسمح بإذن الميكروفون عشان ميزة الشادونج تشتغل.';
+  }
+}
+
+function compareVoice(id) {
+  const r = rules.find(x => x.id === id);
+  const st = document.getElementById(`st-${id}`);
+  if (!audioBlobs[id]) return;
+
+  st.style.display = 'block';
+  st.innerText = '🔊 1/2: اسمع النطق الأمريكي الأصلي...';
+  speak(r.book, () => {
+    st.innerText = '🗣️ 2/2: اسمع صوتك دلوقتي وقارن...';
+    const audio = new Audio(audioBlobs[id]);
+    audio.onended = () => { st.innerText = '✨ ها، إيه رأيك؟ تقدر تعيد التسجيل لحد ما تظبطها 100%.'; };
+    audio.play();
+  });
+}
+
+function checkQuiz(btn, isCorrect, id, text) {
   const parent = btn.parentElement;
   parent.querySelectorAll('.q-opt').forEach(b => b.classList.remove('correct', 'wrong'));
   if (isCorrect) {
     btn.classList.add('correct');
-    document.getElementById(`tip-${idx}`).style.display = 'block';
     speak(text);
+    if (!mastered.includes(id)) {
+      mastered.push(id);
+      localStorage.setItem('alp_grammar_done', JSON.stringify(mastered));
+      document.getElementById(`card-${id}`).classList.add('mastered');
+      updateProgress();
+    }
   } else {
     btn.classList.add('wrong');
   }
 }
+
+updateProgress();
+renderCards();
 </script>
 </body>
 </html>
