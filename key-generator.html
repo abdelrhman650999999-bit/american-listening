@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مولّد أكواد العملاء — لوحة التحكم الخاصة</title>
+  <title>مولّد أكواد العملاء — باقة PRO (100 ج.م)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
     body {
@@ -44,7 +44,7 @@
     textarea.msg-box {
       width: 100%; margin-top: 10px; background: #111827; color: #e2e8f0;
       border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 10px;
-      font-size: 12px; line-height: 1.5; resize: none; height: 125px;
+      font-size: 12px; line-height: 1.5; resize: none; height: 135px;
     }
     .history-box {
       margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.08);
@@ -67,21 +67,18 @@
 </head>
 <body>
   <div class="card">
-    <h1>🔑 مولّد أكواد العملاء الخاص</h1>
-    <p class="sub">اختار نوع الباقة عشان يطلعلك كود فريد وموقّع للعميل ده بس (مربوط بنفس <code>SECRET_SALT</code> اللي في <code>index.html</code>).</p>
+    <h1>🔑 مولّد أكواد PRO الخاص</h1>
+    <p class="sub">يولّد كود فريد وموقّع لباقة <strong>PRO الكاملة (100 ج.م)</strong> متوافق مع <code>index.html</code>.</p>
 
-    <label>نوع الباقة:</label>
+    <label>الباقة:</label>
     <select id="planSelect">
-      <option value="FULL">👑 كل المستويات + PRO (99 ج.م)</option>
-      <option value="A2">🔓 مستوى A2 فقط (50 ج.م)</option>
-      <option value="B1">🔓 مستوى B1 فقط (50 ج.م)</option>
-      <option value="B2">🔓 مستوى B2 فقط (50 ج.م)</option>
+      <option value="PRO">👑 باقة PRO الكاملة (100 ج.م — سعر إطلاق)</option>
     </select>
 
     <label>اسم العميل أو ملاحظة (اختياري ليك إنت):</label>
-    <input type="text" id="buyerNote" placeholder="مثلاً: محمود - تحويل فودافون كاش" />
+    <input type="text" id="buyerNote" placeholder="مثلاً: محمود - تحويل فودافون كاش 100 ج.م" />
 
-    <button class="gen-btn" onclick="generateCode()">⚡ توليد كود جديد للعميل</button>
+    <button class="gen-btn" onclick="generateCode()">⚡ توليد كود PRO جديد للعميل</button>
 
     <div class="out-box" id="outBox">
       <div class="code-display" id="codeOut"></div>
@@ -168,19 +165,15 @@
       const check = computeCheck(`${plan}-${token}`);
       const code = `${plan}-${token}-${check}`;
 
-      const planLabel = plan === "FULL"
-        ? "كل المستويات (A2 + B1 + B2) + ميزات PRO مدى الحياة (99 ج.م)"
-        : `مستوى ${plan} فقط مدى الحياة (50 ج.م)`;
-
       document.getElementById("codeOut").textContent = code;
       document.getElementById("msgOut").value =
-`تم استلام التحويل بنجاح، تسلم يا بطل! 👑
-ده كود التفعيل الخاص بيك لفتح ${planLabel}:
+`تم استلام التحويل (100 ج.م) بنجاح، تسلم يا بطل! 👑
+ده كود التفعيل الخاص بيك لفتح باقة PRO الكاملة مدى الحياة (A2 + B1 + B2 + قواعد الشارع + مختبر القراءة + معمل اللهجة):
 ${code}
 
 طريقة التفعيل:
-1. افتح التطبيق واضغط على المستوى أو زر التفعيل.
-2. الصق الكود واضغط تفعيل الكود الآن.
+1. افتح التطبيق واضغط على زر الترقية أو أي مستوى مقفول.
+2. الصق الكود واضغط تفعيل PRO الآن.
 3. هيفتح معاك فوراً على جهازك.`;
 
       document.getElementById("outBox").classList.add("show");
