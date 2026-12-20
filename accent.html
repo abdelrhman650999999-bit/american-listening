@@ -349,6 +349,7 @@ let speechRate = 0.95;
 let activeRecorder = null;
 let audioBlobs = {};
 let bestVoice = null;
+let currentAccentAudio = null;
 
 function loadBestVoice() {
   const voices = window.speechSynthesis.getVoices();
@@ -379,16 +380,40 @@ function setFilter(f, btn) {
   render();
 }
 
-function speak(text, onEnd) {
+function stopAccentAudio() {
   window.speechSynthesis.cancel();
-  if (!bestVoice) loadBestVoice();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'en-US';
-  if (bestVoice) u.voice = bestVoice;
-  u.rate = speechRate;
-  u.pitch = 1.0;
-  if (onEnd) u.onend = onEnd;
-  window.speechSynthesis.speak(u);
+  if (currentAccentAudio) {
+    currentAccentAudio.pause();
+    currentAccentAudio.currentTime = 0;
+    currentAccentAudio = null;
+  }
+}
+
+function speak(text, onEnd, audioSrc) {
+  stopAccentAudio();
+
+  const fallbackTTS = () => {
+    if (!bestVoice) loadBestVoice();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    if (bestVoice) u.voice = bestVoice;
+    u.rate = speechRate;
+    u.pitch = 1.0;
+    if (onEnd) u.onend = onEnd;
+    window.speechSynthesis.speak(u);
+  };
+
+  if (!audioSrc) {
+    fallbackTTS();
+    return;
+  }
+
+  const audio = new Audio(audioSrc);
+  audio.playbackRate = speechRate === 0.95 ? 1.0 : 0.75;
+  currentAccentAudio = audio;
+  if (onEnd) audio.onended = onEnd;
+  audio.onerror = fallbackTTS;
+  audio.play().catch(fallbackTTS);
 }
 
 function render() {
@@ -434,7 +459,7 @@ function render() {
             <p class="drill-book">📖 ${s.book}</p>
             <p class="drill-street">🎧 ${s.street}</p>
           </div>
-          <button class="play-btn" onclick="speak('${s.book.replace(/'/g, "\\'")}')">🔊</button>
+          <button class="play-btn" onclick="speak('${s.book.replace(/'/g, "\\'")}', null, 'audio/accent/a_${s.id}.mp3')">🔊</button>
         </div>
       </div>
 
@@ -516,7 +541,7 @@ function compareVoice(id) {
     const audio = new Audio(audioBlobs[id]);
     audio.onended = () => { st.innerText = '✨ عاش! كررها لحد ما تظبط الإيقاع 100%.'; };
     audio.play();
-  });
+  }, `audio/accent/a_${id}.mp3`);
 }
 
 function checkQuiz(btn, isCorrect, id) {
