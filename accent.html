@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>معمل اللهجة الأمريكية PRO</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --card: #111827;
+    --inner: #0b1120;
+    --border: #1f2937;
+    --gold: #f59e0b;
+    --blue: #38bdf8;
+    --green: #10b981;
+    --red: #f43f5e;
+    --purple: #a855f7;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: var(--bg); color: var(--text); margin: 0; padding: 0 14px 60px; }
+
+  .top-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(7, 11, 20, 0.95); backdrop-filter: blur(10px);
+    padding: 14px 0 10px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+  }
+  .brand-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .brand-row h1 { margin: 0; font-size: 1.15rem; color: var(--gold); }
+  .speed-btn {
+    background: #1e293b; color: var(--blue); border: 1px solid rgba(56,189,248,0.4);
+    border-radius: 20px; padding: 5px 12px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+  }
+
+  .prog-wrap { margin-bottom: 10px; }
+  .prog-meta { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); margin-bottom: 5px; }
+  .prog-track { height: 7px; background: #1e293b; border-radius: 10px; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--purple), var(--gold), var(--green)); transition: width 0.35s ease; }
+
+  .filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  .f-chip {
+    background: var(--card); color: var(--muted); border: 1px solid var(--border);
+    border-radius: 20px; padding: 6px 13px; font-size: 0.76rem; font-weight: 700; white-space: nowrap; cursor: pointer;
+  }
+  .f-chip.active { background: var(--gold); color: #070b14; border-color: var(--gold); }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 16px; margin-bottom: 18px; transition: border-color 0.25s;
+  }
+  .card.done { border-color: rgba(16, 185, 129, 0.55); }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+  .c-title { margin: 0; font-size: 1.02rem; font-weight: 800; line-height: 1.4; }
+  .badge { font-size: 0.7rem; padding: 4px 10px; border-radius: 20px; font-weight: 700; white-space: nowrap; }
+  .b-t { background: rgba(245,158,11,0.15); color: var(--gold); border: 1px solid rgba(245,158,11,0.35); }
+  .b-link { background: rgba(168,85,247,0.15); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.35); }
+  .b-sound { background: rgba(56,189,248,0.15); color: var(--blue); border: 1px solid rgba(56,189,248,0.35); }
+
+  .secret-box {
+    background: rgba(56, 189, 248, 0.08); border-right: 3px solid var(--blue);
+    border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; font-size: 0.85rem; line-height: 1.6; color: #e2e8f0;
+  }
+  .secret-box strong { color: var(--blue); display: block; margin-bottom: 3px; }
+
+  .examples-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; direction: ltr; }
+  .ex-chip {
+    background: var(--inner); border: 1px solid var(--border); border-radius: 10px;
+    padding: 7px 11px; color: #fff; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px; transition: 0.15s;
+  }
+  .ex-chip:active { transform: scale(0.96); border-color: var(--gold); }
+  .ex-chip span { color: var(--gold); font-weight: 800; }
+
+  .drill-box {
+    background: var(--inner); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px; margin-bottom: 12px;
+  }
+  .drill-lbl { font-size: 0.76rem; font-weight: 700; color: var(--gold); margin-bottom: 6px; display: block; }
+  .drill-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; direction: ltr; }
+  .drill-book { font-size: 0.82rem; color: var(--muted); margin: 0 0 4px; }
+  .drill-street { font-size: 1.02rem; font-weight: 800; color: #fff; margin: 0; }
+  .play-btn {
+    background: rgba(245,158,11,0.16); color: var(--gold); border: 1px solid var(--gold);
+    border-radius: 50%; width: 40px; height: 40px; font-size: 1rem; cursor: pointer; flex-shrink: 0;
+  }
+
+  .shadow-box {
+    background: rgba(16, 185, 129, 0.06); border: 1px solid rgba(16, 185, 129, 0.25);
+    border-radius: 11px; padding: 10px; margin-bottom: 12px;
+  }
+  .shadow-head { font-size: 0.78rem; font-weight: 700; color: var(--green); margin-bottom: 8px; }
+  .shadow-controls { display: flex; gap: 8px; }
+  .s-btn {
+    flex: 1; padding: 8px 10px; border-radius: 9px; border: none; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  }
+  .btn-rec { background: #1e293b; color: #fff; border: 1px solid #334155; }
+  .btn-rec.recording { background: var(--red); border-color: var(--red); animation: pulse 1s infinite; }
+  .btn-cmp { background: var(--green); color: #070b14; display: none; }
+  .shadow-status { font-size: 0.75rem; color: var(--muted); margin-top: 6px; display: none; }
+  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.65; } 100% { opacity: 1; } }
+
+  .quiz-box { border-top: 1px dashed var(--border); padding-top: 10px; }
+  .quiz-q { font-size: 0.84rem; font-weight: 700; color: var(--blue); margin-bottom: 8px; }
+  .q-opt {
+    width: 100%; text-align: right; padding: 9px 12px; margin-bottom: 6px;
+    border-radius: 9px; border: 1px solid var(--border); background: var(--inner); color: var(--text);
+    font-size: 0.86rem; font-weight: 600; cursor: pointer;
+  }
+  .q-opt.correct { background: rgba(16,185,129,0.2); border-color: var(--green); color: #6ee7b7; }
+  .q-opt.wrong { background: rgba(244,63,94,0.2); border-color: var(--red); color: #fda4af; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="brand-row">
+    <h1>🇺🇸 معمل اللهجة الأمريكية PRO</h1>
+    <button class="speed-btn" id="speedBtn" onclick="toggleSpeed()">السرعة: 1.0x</button>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-meta">
+      <span>أسرار اللهجة المتقنة</span>
+      <span id="progText">0 / 10 متقنة</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  </div>
+  <div class="filters">
+    <button class="f-chip active" onclick="setFilter('all', this)">الكل (10)</button>
+    <button class="f-chip" onclick="setFilter('t', this)">🔥 أسرار حرف T</button>
+    <button class="f-chip" onclick="setFilter('link', this)">🔗 الربط والاختصارات</button>
+    <button class="f-chip" onclick="setFilter('sound', this)">🎙️ أصوات أمريكية</button>
+    <button class="f-chip" onclick="setFilter('done', this)">✅ متقنة</button>
+  </div>
+</div>
+
+<div id="lab-container"></div>
+
+<script>
+const secrets = [
+  {
+    id: 1, cat: "t", badge: "🔥 أسرار حرف T", badgeClass: "b-t",
+    title: "1. الـ T الخفيفة السريعة (Flap T)",
+    how: "لما حرف T أو TT ييجي بين صوتين متحركين (Vowels)، الأمريكان مش بينطقوه 'ت' تقيلة—بيلمسوا سقف الحلق لمسة سريعة بطرف اللسان فتطلع شبه 'د' خفيفة جداً.",
+    examples: [
+      ["water", "wader"],
+      ["better", "bedder"],
+      ["city", "cidy"],
+      ["computer", "compuder"]
+    ],
+    book: "I need a bottle of water later.",
+    street: "I need a boddle of wader lader.",
+    quizQ: "🎯 إزاي الأمريكي بينطق كلمة 'better' في الكلام السريع؟",
+    quiz: [
+      { text: "بي-تِر (بتاء واضحة وتقيلة)", ok: false },
+      { text: "بي-دِر (بدال خفيفة وسريعة)", ok: true }
+    ]
+  },
+  {
+    id: 2, cat: "t", badge: "🔥 أسرار حرف T", badgeClass: "b-t",
+    title: "2. الـ T الموقوفة (Stop T / Glottal T)",
+    how: "لما الـ T تيجي في آخر الكلمة أو قبل حرف N (زي important / button)، وقف الهوا في حلقك فجأة من غير ما تطلّع صوت 'ت' خالص.",
+    examples: [
+      ["important", "impor'ant"],
+      ["button", "bu'n"],
+      ["mountain", "moun'n"],
+      ["that", "tha'"]
+    ],
+    book: "That is a very important button.",
+    street: "Tha' iz a very impor'ant bu'n.",
+    quizQ: "🎯 في كلمة 'mountain'، إيه اللي بيحصل لحرف الـ T في اللهجة الأمريكية؟",
+    quiz: [
+      { text: "بيتوقف الهوا في الحلق ومش بيطلع صوت T واضح", ok: true },
+      { text: "بتتنطق T تقيلة جداً زي ماونتين", ok: false }
+    ]
+  },
+  {
+    id: 3, cat: "t", badge: "🔥 أسرار حرف T", badgeClass: "b-t",
+    title: "3. اختفاء الـ T بعد حرف N (Silent T)",
+    how: "في الكلام الأمريكي الطبيعي، لو جت T بعد حرف N (زي internet أو twenty)، غالباً بتتشال تماماً عشان الكلام يبقى أسرع وأسلس.",
+    examples: [
+      ["internet", "innernet"],
+      ["interview", "innerview"],
+      ["twenty", "twenny"],
+      ["center", "cenner"]
+    ],
+    book: "I have a job interview at twenty past ten.",
+    street: "I have a job innerview at twenny past ten.",
+    quizQ: "🎯 أنطق كلمة 'internet' بالأمريكي السريع إزاي؟",
+    quiz: [
+      { text: "إن-تِر-نِت", ok: false },
+      { text: "إن-نِر-نِت (من غير T)", ok: true }
+    ]
+  },
+  {
+    id: 4, cat: "sound", badge: "🎙️ أصوات أمريكية", badgeClass: "b-sound",
+    title: "4. حرف الـ R الأمريكي (The American R)",
+    how: "السر رقم 1 في اللهجة الأمريكية: ارجع بلسانك لورا شوية ولفّه لفوق من غير ما يلمس سقف بقّك أبداً، وضم شفايفك سنة بسيطة (عكس الـ 'ر' العربي اللي بترعش).",
+    examples: [
+      ["really", "rrr-eally"],
+      ["car", "caaar"],
+      ["world", "wrrrld"],
+      ["work", "wrrrk"]
+    ],
+    book: "Her red car works really well.",
+    street: "Herrr rrred carrr wrrrks rrreally well.",
+    quizQ: "🎯 إيه القاعدة الذهبية لنطق الـ R الأمريكي صح؟",
+    quiz: [
+      { text: "لسانك يلف لورا من غير ما يلمس سقف الحلق", ok: true },
+      { text: "لسانك يخبط في سقف الحلق زي الراء العربي", ok: false }
+    ]
+  },
+  {
+    id: 5, cat: "link", badge: "🔗 الربط والاختصارات", badgeClass: "b-link",
+    title: "5. ربط الكلمات ببعض (Word Linking)",
+    how: "الأمريكان مش بيقفوا بين كل كلمة والتانية؛ لما كلمة تنتهي بحرف ساكن واللي بعدها تبدأ بحرف متحرك، بيلزقوا في بعض كأنهم كلمة واحدة.",
+    examples: [
+      ["check it out", "che-ki-dout"],
+      ["turn it off", "tur-ni-doff"],
+      ["pick it up", "pi-ki-dup"],
+      ["an apple", "a-napple"]
+    ],
+    book: "Check it out and turn it off.",
+    street: "Che-ki-dout an' tur-ni-doff.",
+    quizQ: "🎯 لما تربط جملة 'pick it up' بسرعة الشارع بتتسمع إزاي؟",
+    quiz: [
+      { text: "بيك ... إت ... أب (متقطعة)", ok: false },
+      { text: "بي-كي-داب (كلمة واحدة متصلة)", ok: true }
+    ]
+  },
+  {
+    id: 6, cat: "link", badge: "🔗 الربط والاختصارات", badgeClass: "b-link",
+    title: "6. اختصارات الشارع الأساسية (Reductions)",
+    how: "دي الكلمات اللي بتسمعها في كل فيلم ومكالمة أمريكية: going to ← gonna، want to ← wanna، let me ← lemme، kind of ← kinda، should have ← shoulda.",
+    examples: [
+      ["let me", "lemme"],
+      ["kind of", "kinda"],
+      ["should have", "shoulda"],
+      ["out of", "outta"]
+    ],
+    book: "Let me tell you, I should have left earlier.",
+    street: "Lemme tell ya, I shoulda left earlier.",
+    quizQ: "🎯 كلمة 'lemme' في الكلام الأمريكي السريع هي اختصار لإيه؟",
+    quiz: [
+      { text: "Let me", ok: true },
+      { text: "Leave me", ok: false }
+    ]
+  },
+  {
+    id: 7, cat: "sound", badge: "🎙️ أصوات أمريكية", badgeClass: "b-sound",
+    title: "7. الصوت الكسلان (The Schwa /ə/)",
+    how: "أكتر صوت متكرر في الإنجليزي! الحروف المتحركة اللي مش عليها ضغط بتتحول لصوت 'أه' خفيفة وسريعة جداً (uh) عشان الكلام يمشي بإيقاع سريع.",
+    examples: [
+      ["about", "uh-bout"],
+      ["today", "tuh-day"],
+      ["for you", "fer ya"],
+      ["to work", "tuh work"]
+    ],
+    book: "I have to go to work today for a meeting.",
+    street: "I hafta go tuh work tuh-day fer a meeding.",
+    quizQ: "🎯 ليه الأمريكان بيستخدموا صوت الـ Schwa (uh) في كلمات زي to و for؟",
+    quiz: [
+      { text: "عشان يخطفوا الكلمات غير المهمة ويسرّعوا إيقاع الجملة", ok: true },
+      { text: "عشان الكلمات دي غلط في الجرامر", ok: false }
+    ]
+  },
+  {
+    id: 8, cat: "sound", badge: "🎙️ أصوات أمريكية", badgeClass: "b-sound",
+    title: "8. إسقاط الـ G في آخر ing (-in')",
+    how: "في المحادثات اليومية غير الرسمية، الأمريكان غالباً بيوقعوا حرف الـ G من آخر الأفعال اللي فيها ing فبتتنطق 'إن' خفيفة بدل 'إنج'.",
+    examples: [
+      ["going", "goin'"],
+      ["talking", "talkin'"],
+      ["working", "workin'"],
+      ["nothing", "nothin'"]
+    ],
+    book: "What are you doing? Nothing much, just working.",
+    street: "Whatcha doin'? Nothin' much, just workin'.",
+    quizQ: "🎯 جملة 'What are you doing?' بتتسمع إزاي في الشارع الأمريكي؟",
+    quiz: [
+      { text: "وات آر يو دوينج", ok: false },
+      { text: "واتشا دوين؟ (Whatcha doin'?)", ok: true }
+    ]
+  },
+  {
+    id: 9, cat: "link", badge: "🔗 الربط والاختصارات", badgeClass: "b-link",
+    title: "9. إدغام الـ T/D مع كلمة You (جا / تشا)",
+    how: "لما كلمة تنتهي بـ D ويجي بعدها You بتقلب 'جا' (Did you ← Didja)، ولما تنتهي بـ T ويجي بعدها You بتقلب 'تشا' (Don't you ← Doncha).",
+    examples: [
+      ["Did you", "Didja"],
+      ["Could you", "Couldja"],
+      ["Don't you", "Doncha"],
+      ["Got you", "Gotcha"]
+    ],
+    book: "Did you see him? Could you call me later?",
+    street: "Didja see 'im? Couldja call me lader?",
+    quizQ: "🎯 لما تسمع أمريكي بيقول 'Gotcha!' قصده إيه؟",
+    quiz: [
+      { text: "Got you (فهمتك / مسكتك)", ok: true },
+      { text: "Go there (روح هناك)", ok: false }
+    ]
+  },
+  {
+    id: 10, cat: "link", badge: "🔗 الربط والاختصارات", badgeClass: "b-link",
+    title: "10. اختفاء الـ H في الضمائر السريعة",
+    how: "في نص الجملة السريعة، حرف الـ H بيختفي من ضمائر زي him / her / his / them (وتُدمج في الفعل اللي قبلها مباشرة).",
+    examples: [
+      ["tell him", "tell 'im"],
+      ["give her", "give 'er"],
+      ["ask them", "ask 'em"],
+      ["saw his", "saw 'iz"]
+    ],
+    book: "Tell him I will give her the keys.",
+    street: "Tell 'im I'll give 'er the keys.",
+    quizQ: "🎯 في جملة 'Ask them to wait'، إزاي بتتنطق 'Ask them' بسرعة؟",
+    quiz: [
+      { text: "آسك-إم (Ask 'em)", ok: true },
+      { text: "آسك ذيم ببطء شديد", ok: false }
+    ]
+  }
+];
+
+let doneList = JSON.parse(localStorage.getItem('alp_accent_done') || '[]');
+let currentFilter = 'all';
+let speechRate = 0.95;
+let activeRecorder = null;
+let audioBlobs = {};
+let bestVoice = null;
+
+function loadBestVoice() {
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices.length) return;
+  bestVoice =
+    voices.find(v => v.lang === 'en-US' && /Google US English|Natural|Neural|Andrew|Aria|Ava|Samantha|Guy|Jenny/i.test(v.name)) ||
+    voices.find(v => v.lang === 'en-US' && !v.localService) ||
+    voices.find(v => v.lang === 'en-US') ||
+    voices.find(v => v.lang.startsWith('en'));
+}
+window.speechSynthesis.onvoiceschanged = loadBestVoice;
+loadBestVoice();
+
+function updateProgress() {
+  document.getElementById('progText').innerText = `${doneList.length} / ${secrets.length} متقنة`;
+  document.getElementById('progFill').style.width = `${(doneList.length / secrets.length) * 100}%`;
+}
+
+function toggleSpeed() {
+  speechRate = speechRate === 0.95 ? 0.72 : 0.95;
+  document.getElementById('speedBtn').innerText = speechRate === 0.95 ? 'السرعة: 1.0x' : 'السرعة: 0.7x 🐢';
+}
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.f-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function speak(text, onEnd) {
+  window.speechSynthesis.cancel();
+  if (!bestVoice) loadBestVoice();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  if (bestVoice) u.voice = bestVoice;
+  u.rate = speechRate;
+  u.pitch = 1.0;
+  if (onEnd) u.onend = onEnd;
+  window.speechSynthesis.speak(u);
+}
+
+function render() {
+  const container = document.getElementById('lab-container');
+  container.innerHTML = '';
+
+  const list = secrets.filter(s => {
+    const isDone = doneList.includes(s.id);
+    if (currentFilter === 'done') return isDone;
+    if (currentFilter !== 'all' && s.cat !== currentFilter) return false;
+    return true;
+  });
+
+  list.forEach(s => {
+    const isDone = doneList.includes(s.id);
+    const hasRec = !!audioBlobs[s.id];
+    const card = document.createElement('div');
+    card.className = `card ${isDone ? 'done' : ''}`;
+    card.id = `card-${s.id}`;
+    card.innerHTML = `
+      <div class="card-head">
+        <h2 class="c-title">${isDone ? '✅ ' : ''}${s.title}</h2>
+        <span class="badge ${s.badgeClass}">${s.badge}</span>
+      </div>
+
+      <div class="secret-box">
+        <strong>💡 السر الصوتي (إزاي تنطقها؟):</strong>
+        ${s.how}
+      </div>
+
+      <div class="examples-grid">
+        ${s.examples.map(ex => `
+          <button class="ex-chip" onclick="speak('${ex[0].replace(/'/g, "\\'")}')">
+            🔊 ${ex[0]} → <span>${ex[1]}</span>
+          </button>
+        `).join('')}
+      </div>
+
+      <div class="drill-box">
+        <span class="drill-lbl">🔥 جملة التدريب (اضغط السماعة وركز في الربط):</span>
+        <div class="drill-row">
+          <div>
+            <p class="drill-book">📖 ${s.book}</p>
+            <p class="drill-street">🎧 ${s.street}</p>
+          </div>
+          <button class="play-btn" onclick="speak('${s.book.replace(/'/g, "\\'")}')">🔊</button>
+        </div>
+      </div>
+
+      <div class="shadow-box">
+        <div class="shadow-head">🎙️ استوديو الشادونج (سجّل صوتك وقارن)</div>
+        <div class="shadow-controls">
+          <button class="s-btn btn-rec" id="rec-${s.id}" onclick="toggleRecord(${s.id})">🎙️ سجّل صوتك</button>
+          <button class="s-btn btn-cmp" id="cmp-${s.id}" style="display:${hasRec ? 'block' : 'none'}" onclick="compareVoice(${s.id})">🔁 قارن بالأمريكي</button>
+        </div>
+        <div class="shadow-status" id="st-${s.id}"></div>
+      </div>
+
+      <div class="quiz-box">
+        <div class="quiz-q">${s.quizQ}</div>
+        ${s.quiz.map(opt => `
+          <button class="q-opt" onclick="checkQuiz(this, ${opt.ok}, ${s.id})">${opt.text}</button>
+        `).join('')}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+async function toggleRecord(id) {
+  const btn = document.getElementById(`rec-${id}`);
+  const st = document.getElementById(`st-${id}`);
+  const cmpBtn = document.getElementById(`cmp-${id}`);
+
+  if (activeRecorder && activeRecorder.state === 'recording') {
+    activeRecorder.stop();
+    return;
+  }
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    st.style.display = 'block';
+    st.innerText = '⚠️ المايك غير مدعوم هنا، افتح الصفحة في Chrome.';
+    return;
+  }
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const chunks = [];
+    activeRecorder = new MediaRecorder(stream);
+
+    activeRecorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+    activeRecorder.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      const blob = new Blob(chunks, { type: 'audio/webm' });
+      if (audioBlobs[id]) URL.revokeObjectURL(audioBlobs[id]);
+      audioBlobs[id] = URL.createObjectURL(blob);
+
+      btn.classList.remove('recording');
+      btn.innerText = '🎙️ أعد التسجيل';
+      cmpBtn.style.display = 'block';
+      st.style.display = 'block';
+      st.innerText = '✅ تم التسجيل! اضغط "قارن بالأمريكي" دلوقتي.';
+    };
+
+    activeRecorder.start();
+    btn.classList.add('recording');
+    btn.innerText = '⏹️ إيقاف التسجيل';
+    st.style.display = 'block';
+    st.innerText = '🔴 جاري التسجيل... انطق جملة التدريب الآن';
+  } catch (err) {
+    st.style.display = 'block';
+    st.innerText = '⚠️ اسمح بإذن الميكروفون عشان الشادونج يشتغل.';
+  }
+}
+
+function compareVoice(id) {
+  const s = secrets.find(x => x.id === id);
+  const st = document.getElementById(`st-${id}`);
+  if (!audioBlobs[id]) return;
+
+  st.style.display = 'block';
+  st.innerText = '🔊 1/2: اسمع الأمريكي الأول...';
+  speak(s.book, () => {
+    st.innerText = '🗣️ 2/2: اسمع صوتك دلوقتي وقارن...';
+    const audio = new Audio(audioBlobs[id]);
+    audio.onended = () => { st.innerText = '✨ عاش! كررها لحد ما تظبط الإيقاع 100%.'; };
+    audio.play();
+  });
+}
+
+function checkQuiz(btn, isCorrect, id) {
+  const parent = btn.parentElement;
+  parent.querySelectorAll('.q-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+  if (isCorrect) {
+    btn.classList.add('correct');
+    if (!doneList.includes(id)) {
+      doneList.push(id);
+      localStorage.setItem('alp_accent_done', JSON.stringify(doneList));
+      document.getElementById(`card-${id}`).classList.add('done');
+      updateProgress();
+    }
+  } else {
+    btn.classList.add('wrong');
+  }
+}
+
+updateProgress();
+render();
+</script>
+</body>
+</html>
