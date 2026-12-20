@@ -1,0 +1,354 @@
+[
+  {
+    "id": 301,
+    "level": "B1",
+    "title": "1. Rethinking the Job Interview",
+    "text": "Most job candidates get extremely nervous before an interview because they treat it like a one-sided interrogation. They spend hours memorizing robotic answers to common questions, terrified that one small mistake will ruin their chances. In reality, a good interview is a two-way conversation. While the hiring manager is trying to figure out whether you have the skills to solve their company's problems, you should also be evaluating if the workplace fits your career goals and values. Instead of reciting a script, prepare three concrete stories about real challenges you overcame in the past. Explain what the problem was, what specific action you took, and what measurable result you achieved. Also, never leave an interview without asking thoughtful questions of your own—such as asking what success looks like in the first ninety days. When you shift your mindset from 'begging for a job' to 'discussing a partnership,' your confidence naturally skyrockets.",
+    "vocab": [
+      ["candidates", "المرشحون للوظيفة"],
+      ["interrogation", "استجواب"],
+      ["evaluating", "تقييم"],
+      ["reciting", "تسميع (زي المحفوظات)"],
+      ["concrete", "ملموس / محدد"],
+      ["overcame", "تغلّبت على"],
+      ["skyrockets", "يرتفع بسرعة الصاروخ"]
+    ],
+    "sentences": [
+      ["In reality, a good interview is a two-way conversation.", "في الحقيقة، الإنترفيو الناجح هو محادثة رايحة جاية بين طرفين."],
+      ["Prepare three concrete stories about real challenges you overcame.", "جهّز 3 قصص محددة عن تحديات حقيقية اتغلبت عليها."],
+      ["Never leave an interview without asking thoughtful questions of your own.", "أوعى تسيب إنترفيو من غير ما تسأل أسئلة ذكية من عندك."]
+    ],
+    "expressions": [
+      ["Figure out", "يكتشف / يفهم"],
+      ["Two-way conversation", "محادثة متبادلة بين طرفين"],
+      ["Shift your mindset", "تغيّر طريقة تفكيرك"]
+    ],
+    "grammar": [
+      ["Whether (figure out whether you have the skills)", "بمعنى (ما إذا كان) وتُستخدم بدل if في الجمل الرسمية والعملية."],
+      ["Without + Verb-ing (without asking)", "بعد حرف الجر without الفعل لازم ييجي آخره ing."]
+    ],
+    "questions": [
+      { "q": "Why do most candidates get nervous before job interviews?", "opts": ["They don't want the job", "They treat it like a one-sided interrogation", "They arrive late"], "ans": 1 },
+      { "q": "How should you actually view a job interview?", "opts": ["As a strict exam", "As a two-way conversation", "As a waste of time"], "ans": 1 },
+      { "q": "What is better than memorizing robotic answers?", "opts": ["Preparing three concrete stories about past challenges", "Talking as fast as possible", "Not preparing at all"], "ans": 0 },
+      { "q": "What example of a thoughtful question is mentioned in the text?", "opts": ["Asking about vacation days first", "Asking what success looks like in the first 90 days", "Asking the manager's age"], "ans": 1 },
+      { "q": "What happens when you shift your mindset to discussing a partnership?", "opts": ["You get rejected", "Your confidence naturally skyrockets", "The interview ends early"], "ans": 1 }
+    ]
+  },
+  {
+    "id": 302,
+    "level": "B1",
+    "title": "2. Why Americans Love Small Talk",
+    "text": "If you ever visit the United States or work with American colleagues online, you might be surprised when someone you barely know asks, 'Hey, how's it going?' Don't panic—they aren't expecting a detailed summary of your personal life or your medical history. In American culture, small talk serves as a social lubricant designed to break awkward silence and signal friendliness and warmth. Whether you are standing in an elevator, waiting in line for coffee, or joining a Zoom meeting two minutes early, a brief chat about the weather, weekend plans, or a local sports game helps build quick rapport. A simple, upbeat reply like 'Pretty good, can't complain! How about you?' is usually the exact response people are looking for. Understanding this unwritten social rule makes it much easier to sound natural and approachable in English.",
+    "vocab": [
+      ["barely", "بالكاد / يا دوب"],
+      ["detailed", "مفصّل"],
+      ["social lubricant", "مُلطّف اجتماعي"],
+      ["awkward", "محرج"],
+      ["rapport", "ألفة / تواصل مريح"],
+      ["upbeat", "إيجابي ومتفائل"],
+      ["approachable", "ودود وسهل الكلام معاه"]
+    ],
+    "sentences": [
+      ["They aren't expecting a detailed summary of your personal life.", "هما مش مستنيين ملخص مفصّل عن حياتك الشخصية."],
+      ["Small talk is designed to break awkward silence and signal friendliness.", "الكلام الخفيف معمول عشان يكسر الصمت المحرج ويبيّن الود."],
+      ["A simple, upbeat reply is usually the exact response they are looking for.", "رد بسيط وإيجابي هو غالباً الإجابة اللي مستنيينها بالظبط."]
+    ],
+    "expressions": [
+      ["How's it going?", "الأخبار إيه؟ / عامل إيه؟"],
+      ["Can't complain", "الحمد لله تمام / مفيش شكوى"],
+      ["Unwritten rule", "قاعدة غير مكتوبة (متعارف عليها)"]
+    ],
+    "grammar": [
+      ["If + Present Simple, might + V1 (If you ever visit, you might be surprised)", "استخدام might للتعبير عن احتمال في المستقبل."],
+      ["Whether ... or (Whether you are in an elevator or joining a meeting)", "بمعنى (سواء ... أو) لذكر احتمالات مختلفة."]
+    ],
+    "questions": [
+      { "q": "What is the main purpose of small talk in American culture?", "opts": ["To learn people's secrets", "To break awkward silence and show friendliness", "To waste meeting time"], "ans": 1 },
+      { "q": "What should you NOT do when a stranger asks 'How's it going?'", "opts": ["Smile politely", "Give a detailed summary of your personal problems", "Ask 'How about you?'"], "ans": 1 },
+      { "q": "Which topics are commonly used for small talk?", "opts": ["Salary and politics", "The weather, weekend plans, or sports", "Medical history"], "ans": 1 },
+      { "q": "What is an example of a natural, upbeat reply?", "opts": ["Pretty good, can't complain! How about you?", "Why are you asking me?", "Nothing."], "ans": 0 },
+      { "q": "How does understanding small talk help English learners?", "opts": ["It helps them pass grammar exams", "It helps them sound natural and approachable", "It makes them speak faster"], "ans": 1 }
+    ]
+  },
+  {
+    "id": 303,
+    "level": "B1",
+    "title": "3. The Power of the Two-Minute Rule",
+    "text": "Procrastination is rarely about laziness; most of the time, it happens because a task feels too big and overwhelming to start. That is why productivity experts often recommend the 'Two-Minute Rule.' The concept is brilliantly simple: if a task takes less than two minutes to complete—like replying to a short email, washing a coffee mug, or putting away your jacket—do it immediately instead of adding it to a mental to-do list. Even better, you can apply this rule to huge goals like exercising or studying English. Instead of telling yourself you must study for two hours tonight, just commit to opening your app and practicing for two minutes. Once you get past the friction of starting, momentum naturally takes over, and you will almost always keep going for twenty or thirty minutes. Small starts beat perfect plans every single time.",
+    "vocab": [
+      ["procrastination", "التسويف / التأجيل"],
+      ["overwhelming", "ضخم ومُرهق للأعصاب"],
+      ["commit to", "تلتزم بـ"],
+      ["friction", "مقاومة / صعوبة البداية"],
+      ["momentum", "قوة الدفع / الاستمرارية"],
+      ["beat", "يتفوق على / يهزم"]
+    ],
+    "sentences": [
+      ["Procrastination is rarely about laziness.", "التسويف نادراً ما بيكون بسبب الكسل."],
+      ["Once you get past the friction of starting, momentum naturally takes over.", "بمجرد ما تعدّي صعوبة البداية، قوة الاستمرارية بتاخدك لوحدها."],
+      ["Small starts beat perfect plans every single time.", "البدايات الصغيرة بتكسب الخطط المثالية في كل مرة."]
+    ],
+    "expressions": [
+      ["Get past", "يتجاوز / يعدّي"],
+      ["Take over", "يتولى السيطرة / يكمّل لوحده"],
+      ["Every single time", "في كل مرة بدون استثناء"]
+    ],
+    "grammar": [
+      ["Too + Adjective + to + V1 (too big and overwhelming to start)", "للتعبير عن إن الشيء أكبر من اللازم لدرجة تمنع حدوث الفعل."],
+      ["Commit to + Verb-ing (commit to opening)", "خلي بالك: هنا to حرف جر، فبيجي بعدها verb-ing مش مصدر."]
+    ],
+    "questions": [
+      { "q": "According to the passage, why does procrastination usually happen?", "opts": ["People are lazy", "A task feels too big and overwhelming to start", "People forget their tasks"], "ans": 1 },
+      { "q": "What should you do if a task takes less than two minutes?", "opts": ["Write it on a list for tomorrow", "Do it immediately", "Ask someone else to do it"], "ans": 1 },
+      { "q": "How can you apply the Two-Minute Rule to studying English?", "opts": ["Study for two hours straight", "Commit to practicing for just two minutes", "Only study on weekends"], "ans": 1 },
+      { "q": "What happens once you get past the friction of starting?", "opts": ["You get bored immediately", "Momentum takes over and you keep going", "You fall asleep"], "ans": 1 },
+      { "q": "What is the main takeaway of the final sentence?", "opts": ["Perfect plans are everything", "Small starts beat perfect plans", "Never make plans"], "ans": 1 }
+    ]
+  },
+  {
+    "id": 304,
+    "level": "B1",
+    "title": "4. Why Multitasking Is a Myth",
+    "text": "Many people pride themselves on being great multitaskers—answering WhatsApp messages while attending an online lecture, or checking emails during a phone call. However, neuroscientists have repeatedly proven that the human brain cannot actually focus on two complex tasks at the exact same moment. What we call 'multitasking' is really just rapid task-switching. Every time your attention jumps from a spreadsheet to a notification and back again, your brain pays a hidden penalty known as 'switching cost.' It can take several minutes to regain deep concentration, which means you end up making more mistakes and feeling mentally drained twice as fast. If you want to finish your work faster and with higher quality, try single-tasking instead: put your phone in another room, set a timer for twenty-five minutes, and focus on one single priority until the timer rings.",
+    "vocab": [
+      ["pride themselves on", "بيفتخروا بـ"],
+      ["neuroscientists", "علماء الأعصاب"],
+      ["rapid", "سريع"],
+      ["penalty", "ضريبة / عقوبة"],
+      ["mentally drained", "مُستنزَف ذهنياً"],
+      ["priority", "أولوية"]
+    ],
+    "sentences": [
+      ["The human brain cannot focus on two complex tasks at the exact same moment.", "المخ البشري ما يقدرش يركز في مهمتين معقدتين في نفس اللحظة بالظبط."],
+      ["What we call 'multitasking' is really just rapid task-switching.", "اللي بنسميه تعدد المهام هو في الحقيقة مجرد تنقّل سريع بين المهام."],
+      ["You end up making more mistakes and feeling mentally drained.", "في الآخر بتعمل أخطاء أكتر وتحس إنك مستنزف ذهنياً."]
+    ],
+    "expressions": [
+      ["End up + Verb-ing", "ينتهي بيك الأمر بـ"],
+      ["Twice as fast", "أسرع مرتين (الضعف)"],
+      ["At the exact same moment", "في نفس اللحظة بالظبط"]
+    ],
+    "grammar": [
+      ["Present Perfect (have repeatedly proven)", "للتعبير عن أبحاث وحقائق تم إثباتها وما زال أثرها مستمر."],
+      ["End up + Verb-ing (end up making)", "تعبير شائع جداً في الإنجليزي الأمريكي وبيجي بعده verb-ing."]
+    ],
+    "questions": [
+      { "q": "What have neuroscientists proven about multitasking?", "opts": ["It makes you smarter", "The brain cannot focus on two complex tasks at once", "Only young people can do it"], "ans": 1 },
+      { "q": "What is multitasking really called by scientists?", "opts": ["Deep focus", "Rapid task-switching", "Brain training"], "ans": 1 },
+      { "q": "What is 'switching cost'?", "opts": ["The price of a new phone", "The hidden mental penalty of jumping between tasks", "An electricity bill"], "ans": 1 },
+      { "q": "What are two negative effects of multitasking?", "opts": ["Making more mistakes and feeling mentally drained", "Sleeping too much", "Finishing too early"], "ans": 0 },
+      { "q": "What strategy does the author recommend instead?", "opts": ["Working 12 hours straight", "Single-tasking for 25 minutes with your phone in another room", "Checking email every 5 minutes"], "ans": 1 }
+    ]
+  },
+  {
+    "id": 305,
+    "level": "B1",
+    "title": "5. Turning a Skill Into a Side Hustle",
+    "text": "In today's digital economy, relying on a single paycheck can feel risky, which is why millions of young adults are building side hustles in their spare time. A side hustle doesn't require a massive bank loan or a fancy office; most successful ones start with a practical skill you already have. Whether you are good at teaching a school subject, editing short videos, designing PDFs, or translating documents, there are people willing to pay to save their own time. The biggest mistake beginners make is waiting until everything looks perfect before launching. Instead, start small: offer your service or digital product to a tiny audience, listen carefully to their feedback, and improve it step by step. Even if your first month only brings in a modest amount of extra cash, you are building real-world experience and an asset that can grow over time.",
+    "vocab": [
+      ["paycheck", "مرتب"],
+      ["side hustle", "شغل جانبي / مشروع إضافي"],
+      ["spare time", "وقت الفراغ"],
+      ["launching", "الإطلاق / البداية"],
+      ["modest", "متواضع / بسيط"],
+      ["asset", "أصل / قيمة مملوكة"]
+    ],
+    "sentences": [
+      ["Relying on a single paycheck can feel risky.", "الاعتماد على مرتب واحد بس ممكن يكون فيه مخاطرة."],
+      ["The biggest mistake beginners make is waiting until everything looks perfect.", "أكبر غلطة المبتدئين بيعملوها هي الانتظار لحد ما كل حاجة تبقى مثالية."],
+      ["Listen carefully to their feedback, and improve it step by step.", "اسمع لرأيهم بتركيز، وحسّنه خطوة بخطوة."]
+    ],
+    "expressions": [
+      ["In your spare time", "في وقت فراغك"],
+      ["Bring in (money)", "يدخّل فلوس / يحقق دخل"],
+      ["Step by step", "خطوة بخطوة"]
+    ],
+    "grammar": [
+      ["Relative Clause with 'which' (..., which is why millions...)", "استخدام which بعد الفاصلة للإشارة للجملة اللي قبلها كلها."],
+      ["Even if (Even if your first month only brings in...)", "بمعنى (حتى لو) لتأكيد إن النتيجة تستاهل رغم الظروف."]
+    ],
+    "questions": [
+      { "q": "Why are millions of young adults starting side hustles?", "opts": ["Because relying on a single paycheck feels risky", "Because they hate free time", "Because offices are closed"], "ans": 0 },
+      { "q": "What do most successful side hustles start with?", "opts": ["A massive bank loan", "A practical skill you already have", "A fancy office"], "ans": 1 },
+      { "q": "What is the biggest mistake beginners make?", "opts": ["Charging too little", "Waiting until everything is perfect before launching", "Working too hard"], "ans": 1 },
+      { "q": "What should you do after offering your product to a small audience?", "opts": ["Ignore their comments", "Listen to their feedback and improve it step by step", "Quit immediately"], "ans": 1 },
+      { "q": "Why is a modest first month still valuable?", "opts": ["You are building real-world experience and an asset", "It pays for a new car", "It means you can quit your job immediately"], "ans": 0 }
+    ]
+  },
+  {
+    "id": 306,
+    "level": "B1",
+    "title": "6. Why Shadowing Transforms Your Pronunciation",
+    "text": "Have you ever noticed that you can read an English article easily, yet your tongue feels stiff the moment you try to speak out loud? That happens because reading trains your eyes, not the muscles in your mouth. Speaking a new language is actually a physical skill, much like playing football or learning to type. This is where a technique called 'shadowing' becomes a game-changer. To shadow effectively, pick a short audio clip of a native American speaker, put on your headphones, and repeat what they say just a split second behind them. Don't just copy the words—imitate their rhythm, tone, and the way they link words together, like turning 'going to' into 'gonna.' Practicing for just ten minutes a day trains your ear and your mouth at the same time, helping you sound smoother and far more confident within a few weeks.",
+    "vocab": [
+      ["stiff", "متخشّب / تقيل"],
+      ["game-changer", "نقطة تحول رهيبة"],
+      ["split second", "جزء من الثانية"],
+      ["imitate", "تقلّد"],
+      ["rhythm", "إيقاع الكلام"],
+      ["link", "يربط الكلمات ببعض"]
+    ],
+    "sentences": [
+      ["Reading trains your eyes, not the muscles in your mouth.", "القراءة بتدرّب عينك، مش عضلات بوقك."],
+      ["Repeat what they say just a split second behind them.", "كرر اللي بيقولوه بعدهم بجزء من الثانية بس."],
+      ["Imitate their rhythm, tone, and the way they link words together.", "قلّد إيقاعهم، ونبرة صوتهم، وطريقة ربطهم للكلمات ببعض."]
+    ],
+    "expressions": [
+      ["Out loud", "بصوت عالي"],
+      ["A game-changer", "حاجة بتغيّر اللعبة تماماً"],
+      ["A split second", "جزء بسيط جداً من الثانية"]
+    ],
+    "grammar": [
+      ["Have you ever + V3 (Have you ever noticed...?)", "المضارع التام للسؤال عن تجربة في حياتك."],
+      ["Yet for Contrast (read easily, yet your tongue feels stiff)", "استخدام yet بمعنى (ومع ذلك / لكن) زي but."]
+    ],
+    "questions": [
+      { "q": "Why do many learners struggle to speak even if they read well?", "opts": ["They don't know enough grammar", "Reading trains the eyes, not the mouth muscles", "English is impossible"], "ans": 1 },
+      { "q": "What does the author compare speaking a language to?", "opts": ["A physical skill like playing football", "Solving math equations", "Watching TV"], "ans": 0 },
+      { "q": "How do you practice shadowing?", "opts": ["Translate every word into Arabic", "Repeat right behind a native speaker's audio", "Read silently"], "ans": 1 },
+      { "q": "Besides the words, what should you imitate when shadowing?", "opts": ["Their rhythm, tone, and word linking", "Only their spelling", "Their handwriting"], "ans": 0 },
+      { "q": "How many minutes a day does the author recommend?", "opts": ["Just 10 minutes a day", "Three hours a day", "One minute a week"], "ans": 0 }
+    ]
+  },
+  {
+    "id": 307,
+    "level": "B1",
+    "title": "7. The Secret to Better Sleep Isn't a Fancy Mattress",
+    "text": "When people struggle to sleep well, they often blame their mattress or buy expensive herbal teas. However, sleep researchers say the single biggest factor in deep, restorative sleep is completely free: keeping a consistent schedule. Your brain runs on an internal twenty-four-hour clock that expects you to fall asleep and wake up at roughly the same time every day. When you stay up until three in the morning on weekends and sleep until noon, you give yourself 'social jet lag,' which confuses your body just like flying across time zones. Another major sleep killer is bright phone screens right before bed, since blue light tricks your brain into thinking it is still daytime. If you dim the lights an hour before bed, keep your bedroom slightly cool, and wake up at the same hour daily, your energy levels will transform.",
+    "vocab": [
+      ["mattress", "مرتبة السرير"],
+      ["restorative", "مُجدّد للطاقة"],
+      ["consistent", "ثابت / منتظم"],
+      ["roughly", "تقريباً"],
+      ["dim", "يخفّت الإضاءة"],
+      ["transform", "يتغيّر للأحسن بشكل كبير"]
+    ],
+    "sentences": [
+      ["The single biggest factor in deep sleep is keeping a consistent schedule.", "أكبر عامل للنوم العميق هو الحفاظ على ميعاد ثابت."],
+      ["Blue light tricks your brain into thinking it is still daytime.", "الضوء الأزرق بيخدع مخك ويخليه يفتكر إننا لسه بالنهار."],
+      ["Keep your bedroom slightly cool and wake up at the same hour daily.", "خلّي أوضتك باردة سنة واصحى في نفس الساعة يومياً."]
+    ],
+    "expressions": [
+      ["Social jet lag", "اضطراب الساعة البيولوجية بسبب سهر الويك إند"],
+      ["Trick someone into", "يخدع حد ويخليه يصدق كذا"],
+      ["Stay up", "يسهر"]
+    ],
+    "grammar": [
+      ["Since for Reason (since blue light tricks your brain)", "استخدام since هنا بمعنى (لأن / بما أن) مش بمعنى (منذ)."],
+      ["First Conditional (If you dim the lights..., your energy will transform)", "جملة الشرط الأولى: If + مضارع بسيط، will + المصدر."]
+    ],
+    "questions": [
+      { "q": "What is the single biggest factor in deep sleep according to researchers?", "opts": ["Buying a fancy mattress", "Keeping a consistent sleep schedule", "Drinking herbal tea"], "ans": 1 },
+      { "q": "What causes 'social jet lag'?", "opts": ["Traveling by plane", "Staying up very late and sleeping in on weekends", "Waking up early"], "ans": 1 },
+      { "q": "How do phone screens affect sleep?", "opts": ["They make the room too hot", "Blue light tricks the brain into thinking it is daytime", "They make too much noise"], "ans": 1 },
+      { "q": "What should you do an hour before bed?", "opts": ["Dim the lights", "Drink espresso", "Watch action movies"], "ans": 0 },
+      { "q": "What room temperature is recommended for better sleep?", "opts": ["Very hot", "Slightly cool", "Freezing cold"], "ans": 1 }
+    ]
+  },
+  {
+    "id": 308,
+    "level": "B1",
+    "title": "8. Why Walking Is the Most Underrated Exercise",
+    "text": "When people decide to get in shape, they often sign up for an intense gym program, work out until they can barely walk, and quit two weeks later. Fitness coaches point out that you don't need punishing workouts to transform your health; brisk daily walking is one of the most underrated exercises on earth. Walking for just thirty to forty-five minutes a day strengthens your heart, burns steady calories, lowers stress hormones, and improves your mood—all without putting heavy strain on your knees and joints. Best of all, it is super easy to pair with other habits. You can listen to an English podcast, catch up with a friend on the phone, or simply clear your head after a stressful day. Consistency always wins over intensity, and walking is a habit you can realistically keep for life.",
+    "vocab": [
+      ["underrated", "مش واخد حقه / أقل من تقديره"],
+      ["intense", "عنيف / شديد"],
+      ["brisk", "سريع ونشيط"],
+      ["strain", "ضغط / إجهاد"],
+      ["joints", "المفاصل"],
+      ["realistically", "بشكل واقعي"]
+    ],
+    "sentences": [
+      ["Brisk daily walking is one of the most underrated exercises on earth.", "المشي السريع اليومي واحد من أكتر التمارين اللي مش واخدة حقها."],
+      ["It improves your mood without putting heavy strain on your joints.", "بيحسّن مزاجك من غير ما يضغط على مفاصلك."],
+      ["Consistency always wins over intensity.", "الاستمرارية دايماً بتكسب الشدة المبالغ فيها."]
+    ],
+    "expressions": [
+      ["Get in shape", "يظبط جسمه ولياقته"],
+      ["Point out", "يشير إلى / يوضح"],
+      ["Clear your head", "تصفي ذهنك"]
+    ],
+    "grammar": [
+      ["One of the + Superlative + Plural Noun (one of the most underrated exercises)", "بعد one of the لازم الاسم ييجي جمع (exercises)."],
+      ["Don't need + Noun (you don't need punishing workouts)", "لنفي الضرورة بنستخدم don't need."]
+    ],
+    "questions": [
+      { "q": "Why do many people quit intense gym programs after two weeks?", "opts": ["They push too hard and burn out", "Gyms are too far", "They already reached their goal"], "ans": 0 },
+      { "q": "How many minutes of daily walking does the text recommend?", "opts": ["5 to 10 minutes", "30 to 45 minutes", "Three hours"], "ans": 1 },
+      { "q": "What is one physical advantage of walking over heavy workouts?", "opts": ["It doesn't put heavy strain on your knees and joints", "It builds giant muscles in one day", "It requires expensive gear"], "ans": 0 },
+      { "q": "What can you pair walking with?", "opts": ["Watching a movie", "Listening to an English podcast or calling a friend", "Sleeping"], "ans": 1 },
+      { "q": "What always wins over intensity according to the author?", "opts": ["Expensive equipment", "Consistency", "Luck"], "ans": 1 }
+    ]
+  },
+  {
+    "id": 309,
+    "level": "B1",
+    "title": "9. How to Handle a Difficult Customer Calmly",
+    "text": "Anyone who has ever worked in customer service knows how exhausting it can be to deal with an angry caller. When someone is shouting about a slow internet connection or a delayed delivery, our natural instinct is to get defensive or interrupt them. However, experienced support advisors know a much smarter approach. First, let the customer vent without cutting them off; most people calm down significantly once they feel genuinely heard. Second, acknowledge their frustration with a calm, empathetic phrase like, 'I completely understand why you're upset, and I'm going to help you fix this right now.' Never take their anger personally—they are frustrated with the problem, not with you. By keeping your voice steady and focusing on clear next steps, you can often turn an angry customer into a loyal fan in under five minutes.",
+    "vocab": [
+      ["instinct", "غريزة / رد فعل طبيعي"],
+      ["defensive", "دفاعي / متعصب"],
+      ["vent", "يفضفض / يطلّع غضبه"],
+      ["acknowledge", "يعترف بـ / يتفهّم"],
+      ["empathetic", "متعاطف"],
+      ["loyal", "وفي / مخلص"]
+    ],
+    "sentences": [
+      ["Let the customer vent without cutting them off.", "سيب العميل يطلّع اللي جواه من غير ما تقاطعه."],
+      ["Never take their anger personally—they are frustrated with the problem.", "أوعى تاخد غضبهم بشكل شخصي—هما متضايقين من المشكلة."],
+      ["You can turn an angry customer into a loyal fan in under five minutes.", "تقدر تحوّل عميل غاضب لعميل وفي في أقل من 5 دقايق."]
+    ],
+    "expressions": [
+      ["Cut someone off", "تقاطع حد وهو بيتكلم"],
+      ["Take it personally", "تاخد الموضوع بشكل شخصي"],
+      ["Calm down", "يهدى"]
+    ],
+    "grammar": [
+      ["Imperatives for Advice (Let the customer vent / Never take...)", "استخدام صيغة الأمر في النصائح والتعليمات المباشرة."],
+      ["By + Verb-ing (By keeping your voice steady)", "لتوضيح الوسيلة أو الطريقة (عن طريق الحفاظ على هدوء صوتك)."]
+    ],
+    "questions": [
+      { "q": "What is our natural instinct when a customer shouts at us?", "opts": ["To laugh", "To get defensive or interrupt them", "To hang up"], "ans": 1 },
+      { "q": "Why should you let an angry customer vent without interrupting?", "opts": ["Most people calm down once they feel genuinely heard", "So you can take a break", "To waste time"], "ans": 0 },
+      { "q": "What should you do right after listening to them?", "opts": ["Argue back", "Acknowledge their frustration calmly", "Transfer the call immediately"], "ans": 1 },
+      { "q": "Why shouldn't you take a customer's anger personally?", "opts": ["Because they are frustrated with the problem, not with you", "Because they don't know your name", "Because it's a joke"], "ans": 0 },
+      { "q": "What can happen if you stay calm and focus on clear next steps?", "opts": ["The call lasts two hours", "You can turn an angry customer into a loyal fan", "You lose your job"], "ans": 1 }
+    ]
+  },
+  {
+    "id": 310,
+    "level": "B1",
+    "title": "10. The 24-Hour Digital Detox Challenge",
+    "text": "Last Friday, I decided to try something that sounded almost impossible: spending twenty-four full hours without social media, news feeds, or YouTube. I turned off my Wi-Fi on Thursday night and put my phone in a drawer, keeping only regular phone calls enabled in case of an emergency. The first few hours on Friday morning were honestly uncomfortable. Every time I sat down with my coffee or waited for water to boil, my hand automatically reached for a phone that wasn't there. By the afternoon, though, something surprising happened—my mind felt unusually quiet. Without constant notifications pulling my attention in ten directions, I read forty pages of a book, had a long, uninterrupted conversation with my family, and even took a relaxing walk outside. When I turned my phone back on Saturday morning, I realized I hadn't missed anything truly important, and I felt much more in control of my time.",
+    "vocab": [
+      ["detox", "تطهير / استراحة من شيء"],
+      ["drawer", "درج"],
+      ["enabled", "مُفعّل"],
+      ["unusually", "بشكل غير معتاد"],
+      ["constant", "مستمر / متواصل"],
+      ["uninterrupted", "بدون مقاطعة"]
+    ],
+    "sentences": [
+      ["My hand automatically reached for a phone that wasn't there.", "إيدي كانت بتتمد تلقائياً على موبايل مش موجود."],
+      ["Without constant notifications, my mind felt unusually quiet.", "من غير الإشعارات المستمرة، دماغي حسّت بهدوء غير معتاد."],
+      ["I realized I hadn't missed anything truly important.", "أدركت إني ما فاتنيش أي حاجة مهمة بجد."]
+    ],
+    "expressions": [
+      ["In case of", "في حالة حدوث..."],
+      ["Pull your attention", "يشتّت / يسحب انتباهك"],
+      ["In control of", "متحكم في / مسيطر على"]
+    ],
+    "grammar": [
+      ["Past Perfect Negative (I realized I hadn't missed anything)", "للإشارة إن مفيش حاجة فاتته خلال الـ 24 ساعة اللي قبل ما يفتح الموبايل."],
+      ["Keep + Object + Adjective (keeping phone calls enabled)", "استخدام keep للحفاظ على شيء في حالة معينة."]
+    ],
+    "questions": [
+      { "q": "What did the author keep enabled during the 24-hour challenge?", "opts": ["Instagram only", "Regular phone calls in case of an emergency", "YouTube"], "ans": 1 },
+      { "q": "How did the first few hours on Friday morning feel?", "opts": ["Super easy", "Uncomfortable, with his hand automatically reaching for the phone", "Boring"], "ans": 1 },
+      { "q": "What did the author do instead of scrolling on his phone?", "opts": ["Slept all day", "Read 40 pages, talked with family, and went for a walk", "Watched TV for 10 hours"], "ans": 1 },
+      { "q": "What did he realize when he turned his phone back on Saturday?", "opts": ["He missed huge news", "He hadn't missed anything truly important", "His phone was broken"], "ans": 1 },
+      { "q": "How did the challenge make him feel in the end?", "opts": ["More stressed", "Much more in control of his time", "Angry"], "ans": 1 }
+    ]
+  }
+]
