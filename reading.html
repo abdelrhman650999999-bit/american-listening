@@ -27,7 +27,7 @@
     padding: 14px 0 10px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
   }
   .brand-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  .brand-row h1 { margin: 0; font-size: 1.18rem; color: var(--gold); }
+  .brand-row h1 { margin: 0; font-size: 1.15rem; color: var(--gold); }
   .speed-btn {
     background: #1e293b; color: var(--blue); border: 1px solid rgba(56,189,248,0.4);
     border-radius: 20px; padding: 5px 12px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
@@ -71,21 +71,35 @@
 
   .passage-box {
     background: var(--inner); border: 1px solid var(--border); border-radius: 12px;
-    padding: 14px; direction: ltr; text-align: left; font-size: 0.96rem; line-height: 1.75;
-    color: #e2e8f0; margin-bottom: 12px;
+    padding: 14px; direction: ltr; text-align: left; font-size: 0.96rem; line-height: 1.8;
+    color: #e2e8f0; margin-bottom: 14px;
   }
 
-  .vocab-box {
-    background: rgba(56,189,248,0.07); border: 1px solid rgba(56,189,248,0.25);
-    border-radius: 10px; padding: 10px 12px; margin-bottom: 14px;
+  /* Study Sections */
+  details.study-sec {
+    background: var(--inner); border: 1px solid var(--border); border-radius: 11px;
+    padding: 10px 12px; margin-bottom: 9px;
   }
-  .vocab-title { font-size: 0.78rem; font-weight: 700; color: var(--blue); margin-bottom: 6px; display: block; }
+  details.study-sec summary {
+    font-size: 0.84rem; font-weight: 700; cursor: pointer; list-style: none;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  details.study-sec summary::after { content: "▼"; font-size: 0.7rem; color: var(--muted); }
+  details.study-sec[open] summary::after { content: "▲"; }
+  .sec-vocab summary { color: var(--blue); }
+  .sec-sent summary { color: var(--green); }
+  .sec-expr summary { color: var(--gold); }
+  .sec-gram summary { color: var(--purple); }
+
+  .sec-body { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); }
   .vocab-list { display: flex; flex-wrap: wrap; gap: 6px; }
-  .v-tag {
-    background: #0f172a; border: 1px solid var(--border); border-radius: 8px;
-    padding: 4px 8px; font-size: 0.78rem; color: var(--text);
-  }
+  .v-tag { background: #111827; border: 1px solid var(--border); border-radius: 8px; padding: 5px 9px; font-size: 0.8rem; }
   .v-tag b { color: var(--gold); }
+
+  .item-row { margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.84rem; line-height: 1.5; }
+  .item-row:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .en-line { direction: ltr; text-align: left; font-weight: 700; color: #fff; display: block; margin-bottom: 2px; }
+  .ar-line { color: var(--muted); display: block; }
 
   .q-block { border-top: 1px dashed var(--border); padding-top: 12px; margin-top: 12px; }
   .q-text { direction: ltr; text-align: left; font-size: 0.9rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
@@ -96,6 +110,7 @@
   }
   .q-opt.correct { background: rgba(16,185,129,0.2); border-color: var(--green); color: #6ee7b7; }
   .q-opt.wrong { background: rgba(244,63,94,0.2); border-color: var(--red); color: #fda4af; }
+  .status-msg { text-align: center; color: var(--muted); padding: 40px 15px; font-size: 0.92rem; }
 </style>
 </head>
 <body>
@@ -107,126 +122,59 @@
   </div>
   <div class="prog-wrap">
     <div class="prog-meta">
-      <span>تقدمك في القراءة</span>
-      <span id="progText">0 / 8 مكتملة</span>
+      <span id="lvlLabel">المستوى الحالي: A1</span>
+      <span id="progText">0 / 0 مكتملة</span>
     </div>
     <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
   </div>
   <div class="filters">
-    <button class="f-chip active" onclick="setLevel('ALL', this)">الكل</button>
-    <button class="f-chip" onclick="setLevel('A1', this)">A1 مبتدئ</button>
-    <button class="f-chip" onclick="setLevel('A2', this)">A2 أساسي</button>
-    <button class="f-chip" onclick="setLevel('B1', this)">B1 متوسط</button>
-    <button class="f-chip" onclick="setLevel('B2', this)">B2 فوق المتوسط</button>
+    <button class="f-chip active" onclick="loadLevel('a1', 'A1', this)">A1 مبتدئ</button>
+    <button class="f-chip" onclick="loadLevel('a2', 'A2', this)">A2 أساسي</button>
+    <button class="f-chip" onclick="loadLevel('b1', 'B1', this)">B1 متوسط</button>
+    <button class="f-chip" onclick="loadLevel('b2', 'B2', this)">B2 فوق المتوسط</button>
   </div>
 </div>
 
-<div id="passages-container"></div>
+<div id="passages-container"><div class="status-msg">⏳ جاري تحميل القطع...</div></div>
 
 <script>
-const passages = [
-  {
-    id: 1, level: "A1",
-    title: "1. Morning Coffee in New York",
-    text: "Sam wakes up at seven every morning. He takes a quick shower and walks to a small coffee shop near his apartment. He always orders a large black coffee and a bagel. The cashier knows his name and smiles. Sam drinks his coffee while reading the news on his phone, then he takes the subway to work.",
-    vocab: [["apartment", "شقة"], ["orders", "يطلب"], ["cashier", "كاشير"], ["subway", "مترو الأنفاق"]],
-    questions: [
-      { q: "What time does Sam wake up?", opts: ["At 6:00 AM", "At 7:00 AM", "At 8:00 AM"], ans: 1 },
-      { q: "How does Sam go to work?", opts: ["By car", "By bus", "By subway"], ans: 2 }
-    ]
-  },
-  {
-    id: 2, level: "A1",
-    title: "2. Buying a New Phone",
-    text: "Maya needs a new phone because her old one is very slow. She goes to an electronics store at the mall. She looks at two phones. The first one is expensive, but it has a great camera. The second one is cheaper and has a strong battery. Maya chooses the second phone because she travels a lot.",
-    vocab: [["expensive", "غالي"], ["cheaper", "أرخص"], ["battery", "بطارية"], ["chooses", "تختار"]],
-    questions: [
-      { q: "Why does Maya need a new phone?", opts: ["She lost it", "Her old one is slow", "The screen is broken"], ans: 1 },
-      { q: "Why did she pick the second phone?", opts: ["Great camera", "Strong battery", "Nice color"], ans: 1 }
-    ]
-  },
-  {
-    id: 3, level: "A2",
-    title: "3. A Busy Weekend",
-    text: "Last weekend, Omar planned to relax at home and watch movies. However, his friend Karim called him on Saturday morning and asked for help moving to a new apartment. Omar spent five hours carrying heavy boxes up the stairs. After they finished, Karim bought pizza for both of them. Even though Omar was tired, he was glad he helped his friend.",
-    vocab: [["however", "ومع ذلك"], ["carrying", "يحمل"], ["even though", "على الرغم من"], ["glad", "سعيد"]],
-    questions: [
-      { q: "What did Omar originally plan to do?", opts: ["Move apartments", "Relax and watch movies", "Go to a restaurant"], ans: 1 },
-      { q: "How did Karim thank Omar?", opts: ["He paid him money", "He bought pizza", "He drove him home"], ans: 1 }
-    ]
-  },
-  {
-    id: 4, level: "A2",
-    title: "4. Working from a Coffee Shop",
-    text: "Many freelancers prefer working from coffee shops instead of staying at home. The background noise actually helps some people focus better. Plus, getting dressed and leaving the house creates a clear line between work time and rest time. The only problem is finding a table near a power outlet when the place gets crowded.",
-    vocab: [["freelancers", "عاملون لحسابهم"], ["background noise", "ضوضاء الخلفية"], ["power outlet", "فيشة كهرباء"], ["crowded", "مزدحم"]],
-    questions: [
-      { q: "Why do some freelancers like coffee shops?", opts: ["Free food", "The background noise helps them focus", "Faster computers"], ans: 1 },
-      { q: "What is the main problem mentioned?", opts: ["Expensive coffee", "Finding a power outlet", "Rude staff"], ans: 1 }
-    ]
-  },
-  {
-    id: 5, level: "B1",
-    title: "5. Surviving a Job Interview",
-    text: "Most candidates get nervous during job interviews because they think it is an interrogation. In reality, an interview is a two-way conversation. Employers want to know if you can solve their problems, and you need to figure out if the company fits your goals. Preparing three strong stories about past challenges you overcame is much more effective than memorizing robotic answers.",
-    vocab: [["candidates", "المرشحون"], ["interrogation", "استجواب"], ["figure out", "يكتشف/يفهم"], ["overcame", "تغلّب على"]],
-    questions: [
-      { q: "How should you view a job interview?", opts: ["As a strict test", "As a two-way conversation", "As an interrogation"], ans: 1 },
-      { q: "What is better than memorizing robotic answers?", opts: ["Preparing stories about past challenges", "Talking very fast", "Asking about salary first"], ans: 0 }
-    ]
-  },
-  {
-    id: 6, level: "B1",
-    title: "6. Why Americans Love Small Talk",
-    text: "If you visit the United States, you might be surprised when a stranger in an elevator asks, 'How's it going?' Don't panic—they aren't expecting your life story. In American culture, small talk is a social lubricant used to break awkward silence and show friendliness. A simple 'Pretty good, how about you?' is usually the exact response they are looking for.",
-    vocab: [["stranger", "غريب"], ["social lubricant", "مُلطّف اجتماعي"], ["awkward silence", "صمت محرج"], ["response", "رد"]],
-    questions: [
-      { q: "What is the purpose of American small talk?", opts: ["To learn your life story", "To break awkward silence and be friendly", "To waste time"], ans: 1 },
-      { q: "What is the best reply to 'How's it going?' from a stranger?", opts: ["Ignore them", "Explain all your problems", "Say 'Pretty good, how about you?'"], ans: 2 }
-    ]
-  },
-  {
-    id: 7, level: "B2",
-    title: "7. The Hidden Cost of Remote Work",
-    text: "While remote work eliminates exhausting commutes and offers unprecedented flexibility, it also introduces subtle psychological hurdles. Without physical boundaries separating the office from the living room, employees frequently struggle to disconnect after hours. Over time, this 'always-on' mentality can erode productivity and lead to burnout, proving that autonomy requires strict personal discipline.",
-    vocab: [["eliminates", "يزيل/يلغي"], ["commutes", "مشاوير المواصلات"], ["erode", "يُضعف/يآكل"], ["burnout", "احتراق وظيفي"]],
-    questions: [
-      { q: "What is a major downside of remote work mentioned in the text?", opts: ["Longer commutes", "Difficulty disconnecting after work hours", "Lower salaries"], ans: 1 },
-      { q: "What does the author say autonomy requires?", opts: ["Strict personal discipline", "More meetings", "Bigger offices"], ans: 0 }
-    ]
-  },
-  {
-    id: 8, level: "B2",
-    title: "8. Breaking the Intermediate Plateau",
-    text: "Many English learners reach an intermediate level and suddenly feel stuck. They can understand the gist of a movie, yet they hesitate when speaking at natural speed. Linguists call this the 'intermediate plateau.' Breaking through it requires shifting from passive consumption to active production—specifically, shadowing native speakers and deliberately using newly learned expressions in real-time conversations.",
-    vocab: [["gist", "المعنى العام"], ["hesitate", "يتردد"], ["plateau", "مرحلة ثبات/جمود"], ["deliberately", "عمداً/بقصد"]],
-    questions: [
-      { q: "What characterizes the 'intermediate plateau'?", opts: ["Not knowing basic words", "Understanding the gist but hesitating while speaking", "Speaking too fast"], ans: 1 },
-      { q: "How can learners break through this stage?", opts: ["Only reading textbooks", "Shifting to active production like shadowing", "Stopping listening practice"], ans: 1 }
-    ]
-  }
-];
-
-let doneList = JSON.parse(localStorage.getItem('alp_reading_done') || '[]');
+let passages = [];
+let doneList = JSON.parse(localStorage.getItem('alp_reading_done_v2') || '[]');
 let answeredState = {};
-let currentLevel = 'ALL';
 let speechRate = 0.95;
 
+async function loadLevel(fileKey, label, btn) {
+  if (btn) {
+    document.querySelectorAll('.f-chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  document.getElementById('lvlLabel').innerText = `المستوى الحالي: ${label}`;
+  const container = document.getElementById('passages-container');
+  container.innerHTML = '<div class="status-msg">⏳ جاري تحميل قطع المستوى...</div>';
+
+  try {
+    const res = await fetch(`${fileKey}.json?v=${Date.now()}`);
+    if (!res.ok) throw new Error('Not found');
+    passages = await res.json();
+    updateProgress();
+    render();
+  } catch (e) {
+    passages = [];
+    updateProgress();
+    container.innerHTML = `<div class="status-msg">📂 ملف <b>${fileKey}.json</b> لسه ما اترفعش في المستودع.<br>ارفعه في نفس مجلد reading.html وهتظهر القطع فوراً.</div>`;
+  }
+}
+
 function updateProgress() {
-  document.getElementById('progText').innerText = `${doneList.length} / ${passages.length} مكتملة`;
-  document.getElementById('progFill').style.width = `${(doneList.length / passages.length) * 100}%`;
+  const total = passages.length;
+  const doneInLvl = passages.filter(p => doneList.includes(p.id)).length;
+  document.getElementById('progText').innerText = `${doneInLvl} / ${total} مكتملة`;
+  document.getElementById('progFill').style.width = total ? `${(doneInLvl / total) * 100}%` : '0%';
 }
 
 function toggleSpeed() {
   speechRate = speechRate === 0.95 ? 0.75 : 0.95;
   document.getElementById('speedBtn').innerText = speechRate === 0.95 ? 'السرعة: 1.0x' : 'السرعة: 0.75x 🐢';
-}
-
-function setLevel(lvl, btn) {
-  currentLevel = lvl;
-  document.querySelectorAll('.f-chip').forEach(c => c.classList.remove('active'));
-  btn.classList.add('active');
-  render();
 }
 
 function readAloud(id) {
@@ -238,16 +186,13 @@ function readAloud(id) {
   window.speechSynthesis.speak(u);
 }
 
-function stopAudio() {
-  window.speechSynthesis.cancel();
-}
+function stopAudio() { window.speechSynthesis.cancel(); }
 
 function render() {
   const container = document.getElementById('passages-container');
   container.innerHTML = '';
-  const list = currentLevel === 'ALL' ? passages : passages.filter(p => p.level === currentLevel);
 
-  list.forEach(p => {
+  passages.forEach(p => {
     const isDone = doneList.includes(p.id);
     const card = document.createElement('div');
     card.className = `card ${isDone ? 'done' : ''}`;
@@ -262,12 +207,35 @@ function render() {
         <button class="stop-btn" onclick="stopAudio()">⏹️ إيقاف</button>
       </div>
       <div class="passage-box">${p.text}</div>
-      <div class="vocab-box">
-        <span class="vocab-title">💡 قاموس القطعة السريع:</span>
-        <div class="vocab-list">
+
+      <details class="study-sec sec-vocab">
+        <summary>💡 أهم الكلمات (${p.vocab.length})</summary>
+        <div class="sec-body vocab-list">
           ${p.vocab.map(v => `<span class="v-tag"><b>${v[0]}</b>: ${v[1]}</span>`).join('')}
         </div>
-      </div>
+      </details>
+
+      <details class="study-sec sec-sent">
+        <summary>💬 أهم الجمل في القطعة (${p.sentences.length})</summary>
+        <div class="sec-body">
+          ${p.sentences.map(s => `<div class="item-row"><span class="en-line">${s[0]}</span><span class="ar-line">${s[1]}</span></div>`).join('')}
+        </div>
+      </details>
+
+      <details class="study-sec sec-expr">
+        <summary>🔥 أهم التعبيرات (${p.expressions.length})</summary>
+        <div class="sec-body">
+          ${p.expressions.map(e => `<div class="item-row"><span class="en-line">${e[0]}</span><span class="ar-line">${e[1]}</span></div>`).join('')}
+        </div>
+      </details>
+
+      <details class="study-sec sec-gram">
+        <summary>⚡ أهم القواعد في القطعة (${p.grammar.length})</summary>
+        <div class="sec-body">
+          ${p.grammar.map(g => `<div class="item-row"><span class="en-line">${g[0]}</span><span class="ar-line">${g[1]}</span></div>`).join('')}
+        </div>
+      </details>
+
       ${p.questions.map((q, qIdx) => `
         <div class="q-block">
           <div class="q-text">Q${qIdx + 1}: ${q.q}</div>
@@ -292,7 +260,7 @@ function checkAns(btn, pId, qIdx, isCorrect) {
     const p = passages.find(x => x.id === pId);
     if (answeredState[pId].size === p.questions.length && !doneList.includes(pId)) {
       doneList.push(pId);
-      localStorage.setItem('alp_reading_done', JSON.stringify(doneList));
+      localStorage.setItem('alp_reading_done_v2', JSON.stringify(doneList));
       document.getElementById(`p-card-${pId}`).classList.add('done');
       updateProgress();
     }
@@ -301,8 +269,7 @@ function checkAns(btn, pId, qIdx, isCorrect) {
   }
 }
 
-updateProgress();
-render();
+loadLevel('a1', 'A1', null);
 </script>
 </body>
 </html>
