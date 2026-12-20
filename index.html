@@ -383,6 +383,13 @@
           <div class="tool-sub">40 قطعة ضخمة بالصوت الأمريكي + 200 سؤال + قاموس • <strong id="readProg" style="color:#34d399;">0 / 40 قطعة</strong></div>
         </div>
       </a>
+      <a href="accent.html" class="tool-card" style="grid-column: 1 / -1; border-color: rgba(56, 189, 248, 0.45);">
+        <div class="tool-ico" style="background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.45);">🇺🇸</div>
+        <div>
+          <div class="tool-title">معمل اللهجة الأمريكية PRO (Accent Lab)</div>
+          <div class="tool-sub">الموسوعة الكاملة لأسرار الـ Flap T والـ R والـ Dark L والربط + شادونج • <strong id="accentProg" style="color:#38bdf8;">0 / 20 سر</strong></div>
+        </div>
+      </a>
       <a href="placement.html" class="tool-card">
         <div class="tool-ico">🎧</div>
         <div>
@@ -794,8 +801,10 @@
 
       const gramDone = JSON.parse(localStorage.getItem("alp_grammar_done") || "[]").length;
       const readDone = JSON.parse(localStorage.getItem("alp_reading_done_v2") || "[]").length;
+      const accentDone = JSON.parse(localStorage.getItem("alp_accent_done") || "[]").length;
       document.getElementById("gramProg").textContent = `${gramDone} / 25 قاعدة`;
       document.getElementById("readProg").textContent = `${readDone} / 40 قطعة`;
+      document.getElementById("accentProg").textContent = `${accentDone} / 20 سر`;
 
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
