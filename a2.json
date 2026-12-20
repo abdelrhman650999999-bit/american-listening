@@ -1,0 +1,352 @@
+[
+  {
+    "id": 201,
+    "level": "A2",
+    "title": "1. A Weekend Favor That Turned Into Fun",
+    "text": "Last weekend, Omar planned to stay home, relax on the couch, and catch up on his favorite TV series. However, his close friend Karim called him early on Saturday morning and sounded really stressed. Karim was moving into a new apartment across town, and the moving company had canceled at the last minute. Without thinking twice, Omar put on his sneakers and drove over to help. For the next five hours, they carried heavy furniture, unpacked kitchen boxes, and climbed four flights of stairs in the heat. Even though Omar's back was aching by the afternoon, they joked around the whole time and made the hard work feel much lighter. Once everything was finally in place, Karim ordered two large pepperoni pizzas and cold drinks to thank him. Omar went home exhausted, yet he felt genuinely happy that he could be there for his friend.",
+    "vocab": [
+      ["catch up on", "يعوّض اللي فاته"],
+      ["canceled", "ألغت"],
+      ["sneakers", "كوتشي / حذاء رياضي"],
+      ["furniture", "أثاث / عفش"],
+      ["aching", "بيوجعه"],
+      ["genuinely", "بصدق / فعلاً"]
+    ],
+    "sentences": [
+      ["The moving company had canceled at the last minute.", "شركة النقل ألغت في آخر لحظة."],
+      ["Without thinking twice, Omar put on his sneakers and drove over to help.", "من غير ما يفكر مرتين، عمر لبس الكوتشي وراح يساعده."],
+      ["He felt genuinely happy that he could be there for his friend.", "حس بسعادة حقيقية إنه قدر يقف جنب صاحبه."]
+    ],
+    "expressions": [
+      ["At the last minute", "في آخر لحظة"],
+      ["Without thinking twice", "من غير ما يفكر مرتين"],
+      ["Be there for someone", "تقف جنب حد وتسنده"]
+    ],
+    "grammar": [
+      ["Past Perfect (had canceled)", "استخدمنا had + V3 عشان إلغاء الشركة حصل قبل ما كريم يتصل بعمر."],
+      ["Even though (Even though Omar's back was aching)", "لربط جملتين فيهم تناقض (رغم إن ضهره كان بيوجعه، كانوا بيهزروا)."]
+    ],
+    "questions": [
+      { "q": "What did Omar originally plan to do last weekend?", "opts": ["Move to a new apartment", "Relax and watch his favorite TV series", "Visit his family"], "ans": 1 },
+      { "q": "Why was Karim stressed on Saturday morning?", "opts": ["He lost his keys", "The moving company canceled at the last minute", "His car broke down"], "ans": 1 },
+      { "q": "How long did they spend carrying furniture and boxes?", "opts": ["Two hours", "Three hours", "Five hours"], "ans": 2 },
+      { "q": "How did Karim thank Omar for his help?", "opts": ["He paid him cash", "He ordered pizza and cold drinks", "He bought him sneakers"], "ans": 1 },
+      { "q": "How did Omar feel when he went home?", "opts": ["Angry and tired", "Exhausted yet genuinely happy", "Bored"], "ans": 1 }
+    ]
+  },
+  {
+    "id": 202,
+    "level": "A2",
+    "title": "2. Why Freelancers Love Working at Coffee Shops",
+    "text": "More and more freelancers today prefer working from local coffee shops instead of staying at home all week. At first, it might seem strange to work in a noisy place, but moderate background noise actually helps many people focus better and think more creatively. In addition, getting dressed and leaving the house creates a clear boundary between work time and personal rest time. When you work from your bedroom, it is way too easy to get distracted by your bed, the TV, or household chores. At a café, seeing other people typing on their laptops gives you a subtle boost of motivation. Of course, there are a few downsides too. Sometimes the Wi-Fi connection slows down during busy hours, and finding an empty table right next to a power outlet can feel like winning the lottery. Still, for most remote workers, a good cup of coffee makes it totally worth it.",
+    "vocab": [
+      ["moderate", "معتدل / متوسط"],
+      ["boundary", "حد فاصل"],
+      ["distracted", "مشتت"],
+      ["chores", "شغل البيت"],
+      ["downsides", "عيوب / سلبيات"],
+      ["power outlet", "فيشة كهرباء"]
+    ],
+    "sentences": [
+      ["Moderate background noise actually helps many people focus better.", "الضوضاء الخلفية المعتدلة بتساعد ناس كتير تركز أحسن فعلاً."],
+      ["Getting dressed and leaving the house creates a clear boundary between work and rest.", "إنك تلبس وتخرج من البيت بيعمل فاصل واضح بين وقت الشغل والراحة."],
+      ["Finding a table next to a power outlet can feel like winning the lottery.", "إنك تلاقي ترابيزة جنب فيشة كهرباء بيحسسك كأنك كسبت اليانصيب."]
+    ],
+    "expressions": [
+      ["Way too easy", "سهل بزيادة أوي"],
+      ["Boost of motivation", "دفعة حماس"],
+      ["Totally worth it", "يستاهل تماماً"]
+    ],
+    "grammar": [
+      ["Gerund as Subject (Getting dressed / Finding a table)", "لما نبدأ الجملة بفعل كاسم، بنحطله ing."],
+      ["Comparatives (focus better / more creatively)", "للمقارنة بنستخدم better أو more + الظرف الطويل."]
+    ],
+    "questions": [
+      { "q": "How does moderate background noise affect many freelancers?", "opts": ["It gives them a headache", "It helps them focus and think creatively", "It makes them sleepy"], "ans": 1 },
+      { "q": "What is a common problem when working from your bedroom?", "opts": ["No coffee", "Getting distracted by the bed, TV, or chores", "Slow Wi-Fi"], "ans": 1 },
+      { "q": "What gives freelancers motivation at a café?", "opts": ["Loud music", "Seeing other people working on laptops", "Free snacks"], "ans": 1 },
+      { "q": "What are two downsides mentioned in the passage?", "opts": ["Expensive food and rude staff", "Slow Wi-Fi and finding a power outlet", "Cold weather and traffic"], "ans": 1 },
+      { "q": "What is the author's final opinion about working at a café?", "opts": ["It is a waste of money", "It is totally worth it for most remote workers", "Nobody should do it"], "ans": 1 }
+    ]
+  },
+  {
+    "id": 203,
+    "level": "A2",
+    "title": "3. The Morning Everything Went Wrong",
+    "text": "Yesterday morning started off like a scene from a comedy movie for Tarek. First, his phone battery died overnight, so his alarm never went off. He woke up twenty-five minutes late and jumped out of bed in a panic. He brushed his teeth in record time, threw on a wrinkled shirt, and skipped breakfast completely. When he ran outside to the bus stop, he watched the morning bus pull away just as he reached the corner. Tarek sighed, pulled out his phone—which barely had ten percent battery—and ordered a quick scooter ride through an app. Fortunately, the driver arrived in two minutes and knew all the fast shortcuts through the side streets. Tarek walked into his office with thirty seconds to spare before his morning shift began. From now on, he swears he will always plug in his charger before going to sleep.",
+    "vocab": [
+      ["overnight", "طول الليل"],
+      ["panic", "ذعر / توتر شديد"],
+      ["wrinkled", "مكرمش"],
+      ["sighed", "اتنهد"],
+      ["shortcuts", "طرق مختصرة"],
+      ["swears", "بيحلف / بيقسم"]
+    ],
+    "sentences": [
+      ["His phone battery died overnight, so his alarm never went off.", "بطارية موبايله فصلت بالليل، فالمنبه ما رنش خالص."],
+      ["He watched the morning bus pull away just as he reached the corner.", "شاف أتوبيس الصبح بيتحرك أول ما وصل للناصية."],
+      ["Tarek walked into his office with thirty seconds to spare.", "طارق دخل مكتبه وقبل ميعاده بـ 30 ثانية بالظبط."]
+    ],
+    "expressions": [
+      ["Go off (alarm)", "يرن (المنبه)"],
+      ["In record time", "في وقت قياسي"],
+      ["With seconds to spare", "على آخر ثانية / قبل الميعاد بشعرة"]
+    ],
+    "grammar": [
+      ["So for Result (battery died, so alarm never went off)", "بنستخدم so عشان نربط السبب بالنتيجة."],
+      ["Will for Promises (he swears he will always plug in)", "بنستخدم will للوعود والقرارات السريعة."]
+    ],
+    "questions": [
+      { "q": "Why didn't Tarek's alarm ring?", "opts": ["He forgot to set it", "His phone battery died overnight", "It was on silent"], "ans": 1 },
+      { "q": "How late did Tarek wake up?", "opts": ["10 minutes late", "25 minutes late", "One hour late"], "ans": 1 },
+      { "q": "What happened when Tarek reached the bus stop?", "opts": ["The bus was broken", "The bus pulled away right as he arrived", "He got on the bus"], "ans": 1 },
+      { "q": "How did Tarek finally get to his office on time?", "opts": ["He ran all the way", "He ordered a scooter ride", "His neighbor drove him"], "ans": 1 },
+      { "q": "What does Tarek promise to do from now on?", "opts": ["Buy a new alarm clock", "Always plug in his charger before sleeping", "Wake up at 5 AM"], "ans": 1 }
+    ]
+  },
+  {
+    "id": 204,
+    "level": "A2",
+    "title": "4. Cooking at Home vs. Ordering Takeout",
+    "text": "Ordering food through delivery apps is super convenient after a long, exhausting day, but those small orders can drain your wallet much faster than you think. Last month, Dina checked her bank statement and was shocked to see how much she had spent on burgers, pizza, and iced coffee. She realized she could easily save half of that money by making a simple change. She started planning her meals every Sunday and buying fresh groceries for the whole week. Now, she cooks quick, healthy dinners at home from Sunday to Thursday, like grilled chicken, pasta, or stir-fry vegetables. She didn't quit delivery completely, though—she still treats herself to her favorite takeout every Friday night. After just one month, Dina not only saved a decent amount of cash, but she also noticed she had way more energy during the day.",
+    "vocab": [
+      ["convenient", "مريح وسهل"],
+      ["drain your wallet", "يخلص فلوسك"],
+      ["bank statement", "كشف حساب البنك"],
+      ["groceries", "مشتريات السوبر ماركت"],
+      ["decent amount", "مبلغ كويس / محترم"],
+      ["noticed", "لاحظت"]
+    ],
+    "sentences": [
+      ["Those small orders can drain your wallet much faster than you think.", "الأوردرات الصغيرة دي ممكن تخلص فلوسك أسرع بكتير مما تتخيل."],
+      ["She still treats herself to her favorite takeout every Friday night.", "لسه بتدلع نفسها بأكلها المفضل دليفري كل جمعة بالليل."],
+      ["She not only saved cash, but she also had way more energy.", "هي مش بس وفرت فلوس، لكن كمان بقى عندها طاقة أكتر بكتير."]
+    ],
+    "expressions": [
+      ["Drain your wallet", "يستنزف محفظتك / يخلص فلوسك"],
+      ["Treat yourself to", "تدلع نفسك بـ"],
+      ["Not only ... but also", "مش بس ... لكن كمان"]
+    ],
+    "grammar": [
+      ["Start / Quit + Verb-ing (started planning / quit delivery)", "بعد start و quit بنستخدم الفعل آخره ing أو اسم."],
+      ["Could for Possibility (she could easily save)", "استخدام could للتعبير عن إمكانية عمل شيء."]
+    ],
+    "questions": [
+      { "q": "What shocked Dina when she checked her bank statement?", "opts": ["Her salary was late", "How much money she spent on food delivery", "A bank fee"], "ans": 1 },
+      { "q": "When does Dina plan her meals and buy groceries?", "opts": ["Every Friday", "Every Sunday", "Every Monday"], "ans": 1 },
+      { "q": "Did Dina completely stop ordering takeout?", "opts": ["Yes, forever", "No, she still orders on Friday nights", "She orders every day"], "ans": 1 },
+      { "q": "What are two benefits Dina noticed after one month?", "opts": ["She lost her job", "She saved money and had more energy", "She became a chef"], "ans": 1 },
+      { "q": "What is the main message of the passage?", "opts": ["Delivery apps are bad", "Cooking at home most days saves money and improves energy", "Never eat pizza"], "ans": 1 }
+    ]
+  },
+  {
+    "id": 205,
+    "level": "A2",
+    "title": "5. Surviving Your First Day at a New Job",
+    "text": "Walking into a new workplace for the very first time can make anyone feel a little nervous. On his first Monday at a tech company, Youssef arrived fifteen minutes early so he wouldn't feel rushed. His team leader greeted him at the reception desk with a warm smile and gave him a quick tour of the office, showing him the break room and his new desk. During the morning, Youssef met his coworkers and learned how to log into the company's software. He brought a small notebook and wrote down important names and passwords so he wouldn't forget them. At lunchtime, two friendly colleagues invited him to join them at a nearby sandwich shop. By the end of the shift, all of Youssef's anxiety had completely disappeared, and he actually felt excited to come back the next morning.",
+    "vocab": [
+      ["workplace", "مكان العمل"],
+      ["rushed", "مستعجل / متوتر"],
+      ["reception desk", "مكتب الاستقبال"],
+      ["tour", "جولة"],
+      ["colleagues", "زملاء عمل"],
+      ["anxiety", "قلق / توتر"]
+    ],
+    "sentences": [
+      ["Youssef arrived fifteen minutes early so he wouldn't feel rushed.", "يوسف وصل بدري 15 دقيقة عشان ما يحسش إنه مستعجل."],
+      ["He wrote down important names so he wouldn't forget them.", "كتب الأسماء المهمة عشان ما ينسهاش."],
+      ["By the end of the shift, all of his anxiety had completely disappeared.", "مع نهاية الشيفت، كل قلقه اختفى تماماً."]
+    ],
+    "expressions": [
+      ["For the very first time", "لأول مرة خالص"],
+      ["Write down", "يكتب / يدوّن"],
+      ["By the end of...", "مع نهاية..."]
+    ],
+    "grammar": [
+      ["So + wouldn't (so he wouldn't feel rushed)", "لتوضيح الغرض في الماضي (لكي لا يحدث كذا)."],
+      ["How to + V1 (learned how to log into)", "للتعبير عن تعلم طريقة عمل شيء."]
+    ],
+    "questions": [
+      { "q": "Why did Youssef arrive 15 minutes early?", "opts": ["To clean his desk", "So he wouldn't feel rushed", "His bus was fast"], "ans": 1 },
+      { "q": "Who gave Youssef a tour of the office?", "opts": ["The security guard", "His team leader", "The CEO"], "ans": 1 },
+      { "q": "Why did Youssef bring a small notebook?", "opts": ["To draw pictures", "To write down names and passwords", "To write a story"], "ans": 1 },
+      { "q": "What did Youssef do during lunchtime?", "opts": ["Ate alone at his desk", "Joined two colleagues at a sandwich shop", "Went home"], "ans": 1 },
+      { "q": "How did Youssef feel by the end of his first day?", "opts": ["Ready to quit", "Still very nervous", "Excited to come back the next day"], "ans": 2 }
+    ]
+  },
+  {
+    "id": 206,
+    "level": "A2",
+    "title": "6. The Day I Cracked My Phone Screen",
+    "text": "Last Tuesday evening, Hassan was walking out of the supermarket while holding two heavy grocery bags and texting his brother at the same time. Suddenly, his phone slipped right out of his hand and hit the concrete sidewalk face down. When he picked it up, his heart sank—the glass screen was covered in ugly cracks from corner to corner. Hassan was worried that he would have to spend a fortune buying a brand-new device. The next morning, he took it to a well-known repair shop downtown. Luckily, the technician checked the phone and told him the internal display was still working fine; only the outer glass needed to be replaced. In less than an hour, the phone looked brand new again for a very reasonable price. Before leaving the shop, Hassan immediately bought a thick shockproof case and a screen protector.",
+    "vocab": [
+      ["slipped", "اتزحلق / وقع"],
+      ["concrete sidewalk", "رصيف أسمنت"],
+      ["cracks", "شروخ / كسور"],
+      ["a fortune", "ثروة / مبلغ ضخم"],
+      ["technician", "فني صيانة"],
+      ["shockproof", "ضد الصدمات"]
+    ],
+    "sentences": [
+      ["His phone slipped right out of his hand and hit the sidewalk face down.", "موبايله اتزحلق من إيده ووقع على الرصيف على وشه."],
+      ["He was worried that he would have to spend a fortune buying a new device.", "كان قلقان إنه يضطر يصرف مبلغ ضخم يشتري جهاز جديد."],
+      ["In less than an hour, the phone looked brand new again.", "في أقل من ساعة، الموبايل رجع كأنه جديد تاني."]
+    ],
+    "expressions": [
+      ["Face down", "على وشه"],
+      ["My heart sank", "قلبي وقع في رجلي / اتصدمت"],
+      ["Spend a fortune", "يصرف مبلغ ضخم جداً"]
+    ],
+    "grammar": [
+      ["Past Continuous + While (was walking ... while holding)", "لوصف حدثين كانوا بيحصلوا في نفس الوقت في الماضي."],
+      ["Passive Infinitive (needed to be replaced)", "مبني للمجهول (كان محتاج يتغير)."]
+    ],
+    "questions": [
+      { "q": "What was Hassan doing when he dropped his phone?", "opts": ["Running for a bus", "Holding grocery bags and texting", "Riding a bike"], "ans": 1 },
+      { "q": "What was Hassan worried about at first?", "opts": ["Losing his photos", "Having to buy a brand-new phone", "Missing a call"], "ans": 1 },
+      { "q": "What did the technician say about the phone?", "opts": ["It could not be fixed", "Only the outer glass needed to be replaced", "The battery was dead"], "ans": 1 },
+      { "q": "How long did the repair take?", "opts": ["Less than an hour", "All day", "Two days"], "ans": 0 },
+      { "q": "What did Hassan buy before leaving the repair shop?", "opts": ["New headphones", "A shockproof case and screen protector", "A power bank"], "ans": 1 }
+    ]
+  },
+  {
+    "id": 207,
+    "level": "A2",
+    "title": "7. A Refreshing Weekend in Alexandria",
+    "text": "Every August, when the summer heat in Cairo becomes too intense, Salma and her family book train tickets to Alexandria for a quick three-day getaway. They always take the early morning train so they can arrive before noon and enjoy the cool Mediterranean breeze. Their favorite routine is walking along the Corniche right before sunset, watching the fishing boats return to the harbor, and stopping for fresh roasted corn from a street vendor. On Saturday evening, they always eat dinner at a small, crowded seafood restaurant that serves the freshest grilled fish and shrimp in town. Even though three days fly by way too fast, the sound of the ocean waves and the change of scenery always help the whole family recharge their batteries before returning to their busy weekday schedules.",
+    "vocab": [
+      ["intense", "شديد / قاسي"],
+      ["getaway", "إجازة قصيرة / فسحة"],
+      ["harbor", "ميناء"],
+      ["street vendor", "بائع متجول"],
+      ["scenery", "المنظر العام / الجو"],
+      ["schedules", "جداول / مواعيد"]
+    ],
+    "sentences": [
+      ["When the summer heat becomes too intense, they book train tickets.", "لما حر الصيف بيبقى شديد أوي، بيحجزوا تذاكر قطر."],
+      ["Even though three days fly by way too fast, it helps them recharge.", "رغم إن الـ 3 أيام بيطيروا بسرعة أوي، بتساعدهم يجددوا طاقتهم."],
+      ["They enjoy the cool Mediterranean breeze.", "بيستمتعوا بنسيم البحر المتوسط اللطيف."]
+    ],
+    "expressions": [
+      ["Fly by (time)", "الوقت بيطير / يعدي بسرعة"],
+      ["Change of scenery", "تغيير جو"],
+      ["Recharge your batteries", "تجدد طاقتك / تشحن نفسك"]
+    ],
+    "grammar": [
+      ["Superlatives (the freshest grilled fish)", "التفضيل: the + الصفة القصيرة + est."],
+      ["So that / So (so they can arrive before noon)", "لبيان الغرض (عشان يقدروا يوصلوا قبل الضهر)."]
+    ],
+    "questions": [
+      { "q": "Why do Salma and her family go to Alexandria every August?", "opts": ["For a wedding", "To escape the intense summer heat in Cairo", "For work"], "ans": 1 },
+      { "q": "Why do they take the early morning train?", "opts": ["It is cheaper", "To arrive before noon", "It is the only train"], "ans": 1 },
+      { "q": "What snack do they buy along the Corniche?", "opts": ["Ice cream", "Fresh roasted corn", "Popcorn"], "ans": 1 },
+      { "q": "What do they eat on Saturday evening?", "opts": ["Pizza", "Grilled fish and shrimp", "Burgers"], "ans": 1 },
+      { "q": "What does 'recharge their batteries' mean here?", "opts": ["Charge their phones", "Rest and get their energy back", "Buy new batteries"], "ans": 1 }
+    ]
+  },
+  {
+    "id": 208,
+    "level": "A2",
+    "title": "8. Breaking the Late-Night Scrolling Habit",
+    "text": "A few months ago, Rami realized he had a serious problem with his phone. Every single night, he would get into bed at eleven o'clock promising himself he would only watch videos for ten minutes. Somehow, ten minutes always turned into two hours of mindless scrolling, and he wouldn't fall asleep until one in the morning. As a result, he woke up feeling groggy and relied on three cups of strong coffee just to get through his workday. Determined to fix his sleep, Rami made one simple rule: no phones allowed in bed. He started charging his phone on his desk across the room and bought a cheap alarm clock instead. For the first two nights, it felt weird, and he was tempted to check his notifications. Within a week, however, he was falling asleep in fifteen minutes and waking up feeling completely refreshed.",
+    "vocab": [
+      ["mindless", "بلا تركيز / تلقائي"],
+      ["groggy", "مدروخ / مش فايق"],
+      ["relied on", "اعتمد على"],
+      ["determined", "مُصمم / عازم على"],
+      ["tempted", "عنده رغبة قوية / مُغرَى"],
+      ["refreshed", "فايق ونشيط"]
+    ],
+    "sentences": [
+      ["Ten minutes always turned into two hours of mindless scrolling.", "الـ 10 دقايق دايماً كانوا بيتحولوا لساعتين تقليب من غير تركيز."],
+      ["He relied on three cups of coffee just to get through his workday.", "كان بيعتمد على 3 كوبايات قهوة بس عشان يكمّل يوم شغله."],
+      ["Within a week, he was waking up feeling completely refreshed.", "في خلال أسبوع، بقى يصحى حاسس إنه فايق تماماً."]
+    ],
+    "expressions": [
+      ["Turn into", "يتحول إلى"],
+      ["Get through (the day)", "يعدّي / يكمّل اليوم"],
+      ["As a result", "ونتيجةً لده"]
+    ],
+    "grammar": [
+      ["Would for Past Habits (he would get into bed at 11)", "استخدام would زي used to لوصف عادة متكررة في الماضي."],
+      ["Within + Time (Within a week)", "بمعنى (في خلال أسبوع)."]
+    ],
+    "questions": [
+      { "q": "What was Rami's bad habit at night?", "opts": ["Eating junk food", "Scrolling on his phone for two hours in bed", "Working late"], "ans": 1 },
+      { "q": "How did Rami get through his workday before fixing his sleep?", "opts": ["By taking naps", "By drinking three cups of strong coffee", "By exercising"], "ans": 1 },
+      { "q": "What simple rule did Rami make?", "opts": ["Delete all apps", "No phones allowed in bed", "Sleep at 8 PM"], "ans": 1 },
+      { "q": "Where does Rami charge his phone now?", "opts": ["Under his pillow", "On his desk across the room", "In the kitchen"], "ans": 1 },
+      { "q": "How long did it take for his sleep to improve?", "opts": ["One day", "Within a week", "Two months"], "ans": 1 }
+    ]
+  },
+  {
+    "id": 209,
+    "level": "A2",
+    "title": "9. Overcoming the Fear of Driving",
+    "text": "For years, Mona avoided learning how to drive because Cairo traffic looked completely terrifying to her. However, after starting a new job far from her house, she got tired of waiting for rides in the hot sun every day and decided to face her fear. She signed up for ten driving lessons with a calm, experienced instructor named Captain Khaled. During her very first lesson in an empty parking lot, her hands were shaking on the steering wheel, and she was terrified of changing lanes. Captain Khaled stayed patient, spoke in a steady voice, and broke every skill down into tiny, easy steps. By the fifth lesson, Mona was smoothly driving on main roads and even parallel parking without panicking. Last week, she passed her official driving test on the very first try, proving that most fears disappear once you take action.",
+    "vocab": [
+      ["avoided", "تجنّبت"],
+      ["terrifying", "مرعب"],
+      ["steering wheel", "الدركسيون"],
+      ["changing lanes", "تغيير الحارة"],
+      ["smoothly", "بسلاسة"],
+      ["parallel parking", "ركن موازي للرصيف"]
+    ],
+    "sentences": [
+      ["She got tired of waiting for rides and decided to face her fear.", "زهقت من استناء المواصلات وقررت تواجه خوفها."],
+      ["He broke every skill down into tiny, easy steps.", "قسّم كل مهارة لخطوات صغيرة وسهلة."],
+      ["Most fears disappear once you take action.", "أغلب المخاوف بتختفي بمجرد ما تاخد خطوة وتبدأ."]
+    ],
+    "expressions": [
+      ["Face your fear", "تواجه خوفك"],
+      ["Sign up for", "تسجل / تشترك في"],
+      ["On the very first try", "من أول محاولة بالظبط"]
+    ],
+    "grammar": [
+      ["Avoid / Tired of + Verb-ing (avoided learning / tired of waiting)", "بعد avoid وحروف الجر زي of الفعل بياخد ing."],
+      ["Once + Present Simple (once you take action)", "بمعنى (بمجرد أن...)."]
+    ],
+    "questions": [
+      { "q": "Why did Mona avoid learning to drive for years?", "opts": ["Cars were too expensive", "Traffic looked terrifying to her", "She preferred walking"], "ans": 1 },
+      { "q": "What pushed Mona to finally take driving lessons?", "opts": ["Starting a new job far from her house", "Buying a car", "Her brother's advice"], "ans": 0 },
+      { "q": "Where was Mona's first driving lesson?", "opts": ["On a highway", "In an empty parking lot", "Downtown"], "ans": 1 },
+      { "q": "What made Captain Khaled a good instructor?", "opts": ["He was patient and broke skills into easy steps", "He drove fast", "He was cheap"], "ans": 0 },
+      { "q": "How did Mona do on her official driving test?", "opts": ["She failed twice", "She passed on the first try", "She didn't take it yet"], "ans": 1 }
+    ]
+  },
+  {
+    "id": 210,
+    "level": "A2",
+    "title": "10. Turning Old Clutter Into Extra Cash",
+    "text": "When Adel finally decided to organize his messy bedroom closet last weekend, he was amazed by how much stuff he had collected over the years. In the back corner, he found a pair of gaming headphones, two winter jackets that no longer fit, a stack of old novels, and a smartwatch he hadn't worn in two years. Instead of throwing them away or letting them gather dust, Adel had a smart idea. He wiped everything clean, took bright, clear photos near his window, and listed the items on an online marketplace at fair prices. Within forty-eight hours, his inbox was full of messages from interested buyers. By Sunday night, he had sold almost everything, met two polite buyers at a nearby metro station, and earned enough extra cash to upgrade his phone—all while freeing up half of his closet.",
+    "vocab": [
+      ["clutter", "كركبة / حاجات مالهاش لازمة"],
+      ["amazed", "مندهش"],
+      ["gather dust", "تلم تراب / مركونة"],
+      ["listed", "عرضها للبيع"],
+      ["fair prices", "أسعار عادلة"],
+      ["upgrade", "يحدّث / يطوّر"]
+    ],
+    "sentences": [
+      ["Instead of letting them gather dust, Adel had a smart idea.", "بدل ما يسيبهم يلموا تراب، عادل جتله فكرة ذكية."],
+      ["Within forty-eight hours, his inbox was full of messages.", "في خلال 48 ساعة، رسايله اتملت من مشترين مهتمين."],
+      ["He earned enough extra cash to upgrade his phone.", "كسب فلوس إضافية كفاية إنه يحدّث موبايله."]
+    ],
+    "expressions": [
+      ["No longer", "ما بقاش / لم يعد"],
+      ["Gather dust", "مركونة بتلم تراب"],
+      ["Free up space", "يفضّي مساحة"]
+    ],
+    "grammar": [
+      ["Enough + Noun + to + V1 (enough extra cash to upgrade)", "للتعبير عن وجود كمية كافية لعمل شيء."],
+      ["Past Perfect (hadn't worn / had sold)", "للتعبير عن حدث تم قبل نقطة معينة في الماضي."]
+    ],
+    "questions": [
+      { "q": "What did Adel find in the back of his closet?", "opts": ["Old money", "Headphones, jackets, novels, and a smartwatch", "Broken furniture"], "ans": 1 },
+      { "q": "What did Adel do before posting the items online?", "opts": ["He wiped them clean and took clear photos", "He painted them", "He asked his mom"], "ans": 0 },
+      { "q": "How fast did buyers message Adel?", "opts": ["After two weeks", "Within 48 hours", "Nobody messaged him"], "ans": 1 },
+      { "q": "Where did Adel meet two of the buyers?", "opts": ["At his house", "At a nearby metro station", "At a mall"], "ans": 1 },
+      { "q": "What did Adel plan to do with the extra cash?", "opts": ["Travel", "Upgrade his phone", "Buy new clothes"], "ans": 1 }
+    ]
+  }
+]
