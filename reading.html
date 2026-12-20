@@ -75,7 +75,6 @@
     color: #e2e8f0; margin-bottom: 14px;
   }
 
-  /* Study Sections */
   details.study-sec {
     background: var(--inner); border: 1px solid var(--border); border-radius: 11px;
     padding: 10px 12px; margin-bottom: 9px;
@@ -142,6 +141,19 @@ let passages = [];
 let doneList = JSON.parse(localStorage.getItem('alp_reading_done_v2') || '[]');
 let answeredState = {};
 let speechRate = 0.95;
+let bestVoice = null;
+
+function loadBestVoice() {
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices.length) return;
+  bestVoice =
+    voices.find(v => v.lang === 'en-US' && /Google US English|Natural|Neural|Andrew|Aria|Ava|Samantha|Guy|Jenny/i.test(v.name)) ||
+    voices.find(v => v.lang === 'en-US' && !v.localService) ||
+    voices.find(v => v.lang === 'en-US') ||
+    voices.find(v => v.lang.startsWith('en'));
+}
+window.speechSynthesis.onvoiceschanged = loadBestVoice;
+loadBestVoice();
 
 async function loadLevel(fileKey, label, btn) {
   if (btn) {
@@ -179,10 +191,13 @@ function toggleSpeed() {
 
 function readAloud(id) {
   window.speechSynthesis.cancel();
+  if (!bestVoice) loadBestVoice();
   const p = passages.find(x => x.id === id);
   const u = new SpeechSynthesisUtterance(p.text);
   u.lang = 'en-US';
+  if (bestVoice) u.voice = bestVoice;
   u.rate = speechRate;
+  u.pitch = 1.0;
   window.speechSynthesis.speak(u);
 }
 
