@@ -1,0 +1,353 @@
+[
+  {
+    "id": 101,
+    "level": "A1",
+    "title": "1. A Busy Morning at the Corner Coffee Shop",
+    "text": "Every weekday morning, Alex wakes up at six thirty. He stretches, washes his face, and puts on his clean jeans and a comfortable blue shirt. At seven o'clock, he grabs his backpack and leaves his small apartment. On his way to the subway station, he always stops at a cozy coffee shop on the corner. The shop smells like fresh roasted coffee and warm baked bread. Alex knows the barista, a friendly guy named Mike. They always chat for a minute about the weather or last night's sports game. Alex usually orders a medium iced coffee with a little milk and one warm cheese croissant. While he waits, he checks his text messages and listens to his favorite playlist on his headphones. After five minutes, Mike hands him his cup and says, 'Have a great day, buddy!' Alex smiles, picks up his breakfast, and walks quickly to catch his morning train to work.",
+    "vocab": [
+      ["weekday", "يوم عمل (من الإثنين للجمعة)"],
+      ["stretches", "يتمطّع"],
+      ["apartment", "شقة"],
+      ["cozy", "مريح ودافي"],
+      ["barista", "مُعد القهوة"],
+      ["usually", "عادةً"],
+      ["buddy", "يا صاحبي"]
+    ],
+    "sentences": [
+      ["On his way to the subway station, he always stops at a cozy coffee shop.", "وهو في طريقه لمحطة المترو، دايماً بيقف عند كافيه مريح."],
+      ["The shop smells like fresh roasted coffee and warm baked bread.", "المحل ريحته قهوة محمصة طازجة وعيش مخبوز دافي."],
+      ["Alex walks quickly to catch his morning train to work.", "أليكس بيمشي بسرعة عشان يلحق قطر الصبح للشغل."]
+    ],
+    "expressions": [
+      ["On his way to...", "وهو في طريقه إلى..."],
+      ["Catch the train", "يلحق القطر"],
+      ["Have a great day!", "أتمنى لك يوم سعيد!"]
+    ],
+    "grammar": [
+      ["Present Simple (wakes / leaves / stops)", "بنضيف s للفعل مع he/she/it عشان دي عادة يومية بتتكرر."],
+      ["Prepositions of Time (at 6:30 / on the corner)", "الساعات بتاخد at، والأماكن زي الناصية بتاخد on."]
+    ],
+    "questions": [
+      { "q": "What time does Alex leave his apartment?", "opts": ["At 6:30 AM", "At 7:00 AM", "At 7:30 AM"], "ans": 1 },
+      { "q": "Who is Mike?", "opts": ["Alex's boss", "Alex's neighbor", "The friendly barista"], "ans": 2 },
+      { "q": "What do Alex and Mike usually talk about?", "opts": ["Work problems", "The weather or sports", "Movies"], "ans": 1 },
+      { "q": "What does Alex order for breakfast?", "opts": ["Hot tea and cake", "Iced coffee and a cheese croissant", "Black coffee and a bagel"], "ans": 1 },
+      { "q": "What does Alex do while waiting for his order?", "opts": ["Reads a book", "Checks messages and listens to music", "Calls his family"], "ans": 1 }
+    ]
+  },
+  {
+    "id": 102,
+    "level": "A1",
+    "title": "2. Moving into a New Apartment",
+    "text": "Last Saturday, Lina moved into a new apartment near her university. Her old place was very far from campus, and she used to spend two hours on crowded buses every single day. The new apartment is small, but it is bright, modern, and very clean. It has one sunny bedroom, a cozy living room, a tiny kitchen, and a nice balcony overlooking a quiet street. On moving day, her older brother and two close friends came early to help her carry heavy cardboard boxes up three flights of stairs. Together, they set up her bed in the bedroom and placed her study desk right next to the big window for natural light. After four hours of hard work, everyone was exhausted and super hungry. Lina ordered two large pepperoni pizzas and cold soda to thank them. She is very excited to start this new chapter of her life.",
+    "vocab": [
+      ["campus", "الحرم الجامعي"],
+      ["crowded", "مزدحم"],
+      ["bright", "منوّر / مشرق"],
+      ["overlooking", "بيطل على"],
+      ["exhausted", "مرهق جداً"],
+      ["chapter", "فصل / مرحلة جديدة"]
+    ],
+    "sentences": [
+      ["She used to spend two hours on crowded buses every single day.", "كانت بتقضي ساعتين في أتوبيسات زحمة كل يوم."],
+      ["They placed her study desk right next to the big window.", "حطوا مكتب المذاكرة بتاعها جنب الشباك الكبير بالظبط."],
+      ["She is very excited to start this new chapter of her life.", "هي متحمسة جداً تبدأ المرحلة الجديدة دي في حياتها."]
+    ],
+    "expressions": [
+      ["Move into", "يعزّل / ينتقل لسكن جديد"],
+      ["Set up", "يركّب / يجهّز"],
+      ["Flights of stairs", "أدوار سلالم"]
+    ],
+    "grammar": [
+      ["Past Simple (moved / came / ordered)", "استخدمنا الماضي البسيط عشان القصة حصلت وخلصت السبت اللي فات."],
+      ["Used to + V1 (used to spend)", "للتعبير عن عادة قديمة كانت بتعملها وبطلتها دلوقتي."]
+    ],
+    "questions": [
+      { "q": "Why did Lina leave her old apartment?", "opts": ["It was too expensive", "It was very far from her university", "It had no balcony"], "ans": 1 },
+      { "q": "How many floors did they carry the boxes up?", "opts": ["Two floors", "Three floors", "Five floors"], "ans": 1 },
+      { "q": "Why did they put her desk next to the big window?", "opts": ["For natural light", "To watch TV", "Because there was no other space"], "ans": 0 },
+      { "q": "How long did moving the boxes take?", "opts": ["Two hours", "Three hours", "Four hours"], "ans": 2 },
+      { "q": "How did Lina thank her brother and friends?", "opts": ["She cooked dinner", "She gave them gifts", "She ordered pizza and cold soda"], "ans": 2 }
+    ]
+  },
+  {
+    "id": 103,
+    "level": "A1",
+    "title": "3. Friday Night Soccer with Friends",
+    "text": "Omar works hard at his office all week, so he always looks forward to Friday night. Every Friday at eight o'clock, he meets nine of his friends at an outdoor soccer field near his neighborhood. They split into two teams of five players and play a fast, exciting match for one full hour. Omar loves playing as a striker because he enjoys running fast and scoring goals. Even though the game is competitive, everyone laughs a lot, especially when someone misses an easy shot. After the final whistle blows, all the players are sweaty, out of breath, and smiling. They walk together to a local café right across the street. They sit at a big outdoor table, drink cold mint lemonade or hot coffee with sugar, and talk about their favorite football teams and funny stories until midnight.",
+    "vocab": [
+      ["neighborhood", "المنطقة / الحي"],
+      ["striker", "مهاجم"],
+      ["competitive", "تنافسي"],
+      ["whistle", "صفارة الحكم"],
+      ["sweaty", "عرقان"],
+      ["midnight", "منتصف الليل"]
+    ],
+    "sentences": [
+      ["Omar works hard all week, so he always looks forward to Friday night.", "عمر بيشتغل بجد طول الأسبوع، فعشان كده دايماً بيستنى ليلة الجمعة."],
+      ["They split into two teams of five players and play for one full hour.", "بيتقسموا فريقين كل فريق 5 لاعيبة ويلعبوا ساعة كاملة."],
+      ["After the final whistle blows, all the players are out of breath.", "بعد ما صفارة النهاية تضرب، كل اللاعيبة بيبقوا بينهجوا."]
+    ],
+    "expressions": [
+      ["Look forward to", "يتطلع إلى / يستنى بفارغ الصبر"],
+      ["Split into", "يتقسموا إلى"],
+      ["Out of breath", "بينهج / نفسه مقطوع"]
+    ],
+    "grammar": [
+      ["Enjoy / Love + Verb-ing (enjoys running)", "أفعال زي enjoy و love بيجي بعدها الفعل آخره ing."],
+      ["Even though", "بمعنى (على الرغم من) لربط فكرتين عكس بعض."]
+    ],
+    "questions": [
+      { "q": "How many players are on each team?", "opts": ["Four players", "Five players", "Nine players"], "ans": 1 },
+      { "q": "What position does Omar love playing?", "opts": ["Goalkeeper", "Defender", "Striker"], "ans": 2 },
+      { "q": "Where do the friends go after the match?", "opts": ["To a local café across the street", "To a burger restaurant", "Straight home"], "ans": 0 },
+      { "q": "What do they drink at the café?", "opts": ["Only water", "Mint lemonade or coffee", "Orange juice"], "ans": 1 },
+      { "q": "What time do they usually leave the café?", "opts": ["At 9:00 PM", "At 10:30 PM", "At midnight"], "ans": 2 }
+    ]
+  },
+  {
+    "id": 104,
+    "level": "A1",
+    "title": "4. Shopping for a Birthday Gift",
+    "text": "Tomorrow is Sara's father's birthday, and she wants to surprise him with a special gift. Right after lunch, she takes a taxi to the big shopping mall downtown. First, she walks into a men's clothing store and looks at a stylish brown leather jacket. It looks amazing, but the price tag is way too high for her monthly budget. Next, she rides the escalator up to a watch store on the second floor. Inside the glass display, she spots a classic silver watch with a dark brown strap. It is elegant, practical, and on sale for thirty percent off! Sara smiles and decides to buy it right away. The polite cashier puts the watch in a neat black gift box and adds a small birthday card. Sara walks out of the mall feeling proud and ready for tomorrow's family dinner.",
+    "vocab": [
+      ["surprise", "يفاجئ"],
+      ["budget", "ميزانية"],
+      ["escalator", "سلم كهربائي"],
+      ["spots", "تلمح / تشوف"],
+      ["practical", "عملي"],
+      ["neat", "أنيق / مرتب"]
+    ],
+    "sentences": [
+      ["The price tag is way too high for her monthly budget.", "السعر عالي جداً على ميزانيتها الشهرية."],
+      ["It is elegant, practical, and on sale for thirty percent off!", "هي أنيقة، وعملية، وعليها خصم 30%!"],
+      ["Sara smiles and decides to buy it right away.", "سارة بتبتسم وتقرر تشتريها فوراً."]
+    ],
+    "expressions": [
+      ["Way too high", "عالي بزيادة أوي"],
+      ["On sale", "عليه خصم / في الأوكازيون"],
+      ["Right away", "فوراً / في الحال"]
+    ],
+    "grammar": [
+      ["Want / Decide + to + V1 (wants to surprise / decides to buy)", "أفعال زي want و decide بيجي بعدها to + المصدر."],
+      ["Possessive 's (Sara's father's birthday)", "بنستخدم 's للملكية."]
+    ],
+    "questions": [
+      { "q": "Who is Sara buying a gift for?", "opts": ["Her brother", "Her father", "Her best friend"], "ans": 1 },
+      { "q": "Why didn't Sara buy the leather jacket?", "opts": ["It was out of stock", "The color was bad", "It was too expensive for her budget"], "ans": 2 },
+      { "q": "Where is the watch store located?", "opts": ["On the first floor", "On the second floor", "Outside the mall"], "ans": 1 },
+      { "q": "What discount did the watch have?", "opts": ["15 percent off", "30 percent off", "50 percent off"], "ans": 1 },
+      { "q": "What did the cashier put inside the gift box?", "opts": ["A small birthday card", "An extra battery", "A free bracelet"], "ans": 0 }
+    ]
+  },
+  {
+    "id": 105,
+    "level": "A1",
+    "title": "5. A Quiet Evening at Home",
+    "text": "Today was a very long and stressful day for Karim at the office. He answered dozens of customer phone calls, attended two long meetings, and finished an urgent report right before five o'clock. When he finally gets home, he locks the door, kicks off his shoes, and changes into comfortable sweatpants and a soft cotton t-shirt. He doesn't want to go out or see anyone tonight. Instead, he walks into the kitchen and cooks a quick, healthy dinner of grilled chicken, steamed rice, and fresh salad. While eating on the couch, he watches two episodes of his favorite comedy show on TV and laughs out loud. After dinner, he washes the dishes so the kitchen stays clean and makes a warm cup of green tea. At ten thirty, he puts his phone on silent, turns off the lights, and goes to sleep early.",
+    "vocab": [
+      ["stressful", "مرهق / مليان ضغط"],
+      ["dozens of", "عشرات من"],
+      ["urgent", "عاجل / مستعجل"],
+      ["sweatpants", "بنطلون بيتي مريح"],
+      ["couch", "كنبة"],
+      ["episodes", "حلقات"]
+    ],
+    "sentences": [
+      ["He doesn't want to go out or see anyone tonight.", "هو مش عايز يخرج ولا يشوف أي حد الليلة."],
+      ["Instead, he cooks a quick, healthy dinner of grilled chicken and rice.", "بدل كده، بيطبخ عشا سريع وصحي عبارة عن فراخ مشوية ورز."],
+      ["At ten thirty, he puts his phone on silent and goes to sleep early.", "الساعة 10 ونص بيحط موبايله صامت وينام بدري."]
+    ],
+    "expressions": [
+      ["Kick off your shoes", "تقلع الجزمة بسرعة وتستريح"],
+      ["Laugh out loud", "يضحك بصوت عالي"],
+      ["Put on silent", "يعمل الموبايل صامت"]
+    ],
+    "grammar": [
+      ["Doesn't + V1 (doesn't want)", "في النفي مع he/she/it بنستخدم doesn't ونرجع الفعل لأصله."],
+      ["So (washes the dishes so the kitchen stays clean)", "بمعنى (عشان / لكي) لتوضيح النتيجة أو الهدف."]
+    ],
+    "questions": [
+      { "q": "Why was Karim tired today?", "opts": ["He went to the gym", "He had a long, stressful day at work", "He traveled to another city"], "ans": 1 },
+      { "q": "What does Karim change into when he gets home?", "opts": ["A suit", "Sweatpants and a cotton t-shirt", "Jeans and a jacket"], "ans": 1 },
+      { "q": "What does he cook for dinner?", "opts": ["Pizza and fries", "Grilled chicken, rice, and salad", "Pasta and soup"], "ans": 1 },
+      { "q": "Why does he wash the dishes right after dinner?", "opts": ["So the kitchen stays clean", "Because he has guests", "He has no clean plates"], "ans": 0 },
+      { "q": "What does Karim do at 10:30 PM?", "opts": ["Calls his boss", "Plays video games", "Puts his phone on silent and sleeps"], "ans": 2 }
+    ]
+  },
+  {
+    "id": 106,
+    "level": "A1",
+    "title": "6. A Sunny Day at the Beach",
+    "text": "Last Sunday, Rami and his younger sister Mona woke up early and drove to the beach for a day trip. The sky was completely clear, and the weather was warm with a gentle sea breeze. When they arrived at nine o'clock, the beach was still quiet. They found a clean spot near the water and laid down two big towels under a large blue umbrella. Rami loves swimming, so he put on sunscreen and jumped into the cool ocean waves right away. Mona preferred to stay in the shade, wear her dark sunglasses, and read an exciting mystery novel. At noon, they ate fresh turkey sandwiches and sweet, cold watermelon that they brought in a plastic cooler. In the late afternoon, they walked barefoot along the wet sand and watched the bright orange sunset. They drove back home feeling totally relaxed.",
+    "vocab": [
+      ["breeze", "نسيم / هواء لطيف"],
+      ["sunscreen", "واقي شمس (صن بلوك)"],
+      ["shade", "الظل"],
+      ["mystery novel", "رواية غموض"],
+      ["cooler", "آيس بوكس / حافظة تبريد"],
+      ["barefoot", "حافي القدمين"]
+    ],
+    "sentences": [
+      ["The sky was completely clear, and the weather was warm.", "السما كانت صافية تماماً، والجو كان دافي."],
+      ["Mona preferred to stay in the shade and read a mystery novel.", "منى فضّلت تقعد في الظل وتقرأ رواية غموض."],
+      ["They walked barefoot along the wet sand and watched the sunset.", "مشوا حافيين على الرمل المبلول واتفرجوا على الغروب."]
+    ],
+    "expressions": [
+      ["Day trip", "رحلة اليوم الواحد"],
+      ["In the shade", "في الظل"],
+      ["Totally relaxed", "مسترخي تماماً"]
+    ],
+    "grammar": [
+      ["Past Simple Irregular Verbs (woke / drove / ate / brought)", "أفعال شاذة في الماضي البسيط بتتحفظ زي ما هي بدون ed."],
+      ["Prefer to + V1 (preferred to stay)", "للتعبير عن تفضيل فعل معين."]
+    ],
+    "questions": [
+      { "q": "What time did Rami and Mona arrive at the beach?", "opts": ["At 7:00 AM", "At 9:00 AM", "At noon"], "ans": 1 },
+      { "q": "What did Rami do before jumping into the ocean?", "opts": ["He ate watermelon", "He read a book", "He put on sunscreen"], "ans": 2 },
+      { "q": "What was Mona reading?", "opts": ["A mystery novel", "A sports magazine", "The newspaper"], "ans": 0 },
+      { "q": "What did they bring in the cooler?", "opts": ["Burgers and fries", "Turkey sandwiches and watermelon", "Pizza and juice"], "ans": 1 },
+      { "q": "What did they do in the late afternoon?", "opts": ["Drove to a mall", "Walked barefoot on the sand and watched the sunset", "Swam again"], "ans": 1 }
+    ]
+  },
+  {
+    "id": 107,
+    "level": "A1",
+    "title": "7. Cooking Pasta for the First Time",
+    "text": "Nadia usually orders food from delivery apps, but last night she decided to cook dinner all by herself. She wanted to make classic Italian tomato pasta. First, she watched a three-minute cooking video on her phone to learn the exact steps. Next, she filled a big pot with water, added a spoon of salt, and waited for it to boil before putting in the pasta. While the pasta cooked, she heated olive oil in a frying pan and added chopped garlic, fresh tomato sauce, and a pinch of black pepper. Within minutes, the whole kitchen smelled amazing. After ten minutes, she drained the water, mixed the hot pasta with the rich red sauce, and sprinkled grated cheese on top. She took her very first bite and smiled brightly. It tasted delicious, and she felt super proud of herself.",
+    "vocab": [
+      ["exact", "بالظبط / دقيق"],
+      ["pot", "حلة"],
+      ["boil", "يغلي"],
+      ["chopped garlic", "ثوم مفروم"],
+      ["drained", "صفّت المية"],
+      ["sprinkled", "رشّت"]
+    ],
+    "sentences": [
+      ["Last night she decided to cook dinner all by herself.", "إمبارح بالليل قررت تطبخ العشا بنفسها لوحدها."],
+      ["Within minutes, the whole kitchen smelled amazing.", "في خلال دقايق، المطبخ كله بقت ريحته تحفة."],
+      ["It tasted delicious, and she felt super proud of herself.", "كان طعمها لذيذ جداً، وحست إنها فخورة بنفسها أوي."]
+    ],
+    "expressions": [
+      ["All by herself", "لوحدها تماماً / من غير مساعدة"],
+      ["A pinch of", "رشة صغيرة من"],
+      ["Proud of herself", "فخورة بنفسها"]
+    ],
+    "grammar": [
+      ["Sequence Words (First / Next / After)", "كلمات الترتيب عشان تشرح خطوات أي حاجة بوضوح."],
+      ["Reflexive Pronoun (herself)", "ضمير منعكس بمعنى (بنفسها)."]
+    ],
+    "questions": [
+      { "q": "How does Nadia usually get her dinner?", "opts": ["Her mom cooks", "She orders from delivery apps", "She eats at work"], "ans": 1 },
+      { "q": "How long was the cooking video she watched?", "opts": ["Three minutes", "Ten minutes", "Thirty minutes"], "ans": 0 },
+      { "q": "What did she add to the boiling water?", "opts": ["Olive oil", "A spoon of salt", "Black pepper"], "ans": 1 },
+      { "q": "What did she sprinkle on top of the pasta?", "opts": ["Fresh herbs", "Grated cheese", "Grilled chicken"], "ans": 1 },
+      { "q": "How did Nadia feel after tasting the pasta?", "opts": ["Disappointed", "Tired", "Super proud of herself"], "ans": 2 }
+    ]
+  },
+  {
+    "id": 108,
+    "level": "A1",
+    "title": "8. Looking for Lost Keys",
+    "text": "On Tuesday morning, Tarek was completely ready to leave for work, but he could not find his house keys anywhere. He checked his jacket pockets, his leather backpack, and the small wooden table right next to the front door. The keys were nowhere to be found. Tarek started to feel really stressed because his morning bus was coming in less than ten minutes, and his manager hates it when people arrive late. He ran back to his bedroom and looked under the bed, between the pillows, and on top of his messy desk. Still nothing! Feeling frustrated, he walked into the kitchen to drink a quick glass of cold water. Suddenly, he froze and stared at the counter. His keys were sitting right next to the coffee maker! He laughed out loud at himself, grabbed the keys, locked the door, and ran down the stairs just in time.",
+    "vocab": [
+      ["pockets", "جيوب"],
+      ["stressed", "متوتر"],
+      ["messy", "مكركب"],
+      ["frustrated", "محبط / متضايق"],
+      ["stared at", "بحلق في / بص بتركيز"],
+      ["counter", "رخامة المطبخ"]
+    ],
+    "sentences": [
+      ["He could not find his house keys anywhere.", "ما قدرش يلاقي مفاتيح بيته في أي مكان."],
+      ["His morning bus was coming in less than ten minutes.", "أتوبيس الصبح كان جاي في أقل من 10 دقايق."],
+      ["He grabbed the keys and ran down the stairs just in time.", "خطف المفاتيح وجري على السلم في الوقت المناسب بالظبط."]
+    ],
+    "expressions": [
+      ["Nowhere to be found", "مش لاقيها في أي حتة"],
+      ["In less than...", "في أقل من..."],
+      ["Just in time", "في آخر لحظة / في الوقت المناسب"]
+    ],
+    "grammar": [
+      ["Could not + V1 (could not find)", "ماضي can't للتعبير عن عدم القدرة في الماضي."],
+      ["Prepositions of Place (under / between / on top of)", "حروف جر المكان لتحديد موقع الأشياء بدقة."]
+    ],
+    "questions": [
+      { "q": "What was Tarek looking for?", "opts": ["His wallet", "His phone", "His house keys"], "ans": 2 },
+      { "q": "Why did Tarek feel stressed?", "opts": ["His bus was coming in less than 10 minutes", "It was raining heavily", "He forgot his laptop"], "ans": 0 },
+      { "q": "Why did Tarek go into the kitchen?", "opts": ["To make coffee", "To drink a glass of water", "To eat breakfast"], "ans": 1 },
+      { "q": "Where did he finally find the keys?", "opts": ["Under the bed", "In his backpack", "Next to the coffee maker"], "ans": 2 },
+      { "q": "Did Tarek make it to his bus?", "opts": ["Yes, just in time", "No, he missed it", "He stayed home"], "ans": 0 }
+    ]
+  },
+  {
+    "id": 109,
+    "level": "A1",
+    "title": "9. Meeting a New Neighbor",
+    "text": "Yesterday afternoon, a new family moved into the empty apartment right next to Salma's door. Salma wanted to be a kind and welcoming neighbor, so she baked a fresh plate of warm chocolate chip cookies and walked over to knock on their door. A cheerful woman named Hana opened the door and smiled warmly. Salma introduced herself and handed her the plate of cookies. Hana was very touched and immediately invited Salma inside for a cup of mint tea. They sat on a small sofa surrounded by dozens of cardboard boxes and talked happily for half an hour. Salma learned that Hana is a freelance graphic designer and has a cute five-year-old son who loves drawing. Before Salma left, they exchanged phone numbers and promised to meet for coffee next week. Salma felt really lucky to have such a nice neighbor.",
+    "vocab": [
+      ["welcoming", "ودودة / مرحّبة"],
+      ["cheerful", "بشوشة / مبتسمة"],
+      ["touched", "متأثرة ومبسوطة"],
+      ["surrounded by", "محاطة بـ"],
+      ["freelance", "عمل حر"],
+      ["exchanged", "تبادلوا"]
+    ],
+    "sentences": [
+      ["Salma wanted to be a kind and welcoming neighbor.", "سلمى كانت عايزة تكون جارة لطيفة وودودة."],
+      ["They sat on a small sofa surrounded by dozens of cardboard boxes.", "قعدوا على كنبة صغيرة حواليهم عشرات الكراتين."],
+      ["Before Salma left, they exchanged phone numbers.", "قبل ما سلمى تمشي، تبادلوا أرقام التليفونات."]
+    ],
+    "expressions": [
+      ["Walk over", "يتمشى لحد عندهم"],
+      ["Half an hour", "نص ساعة"],
+      ["Feel lucky", "يحس إنه محظوظ"]
+    ],
+    "grammar": [
+      ["Past Simple Regular Verbs (baked / smiled / invited / promised)", "أفعال منتظمة في الماضي بتاخد d أو ed."],
+      ["Who (a son who loves drawing)", "ضمير وصل بمعنى (الذي) للأشخاص."]
+    ],
+    "questions": [
+      { "q": "What did Salma bake for her new neighbor?", "opts": ["A chocolate cake", "Chocolate chip cookies", "Apple pie"], "ans": 1 },
+      { "q": "What did Hana offer Salma?", "opts": ["Black coffee", "Orange juice", "Mint tea"], "ans": 2 },
+      { "q": "What is Hana's job?", "opts": ["A teacher", "A freelance graphic designer", "A nurse"], "ans": 1 },
+      { "q": "How long did they talk?", "opts": ["Ten minutes", "Half an hour", "Two hours"], "ans": 1 },
+      { "q": "What did they do before Salma left?", "opts": ["Exchanged phone numbers", "Unpacked the boxes", "Went to the park"], "ans": 0 }
+    ]
+  },
+  {
+    "id": 110,
+    "level": "A1",
+    "title": "10. Buying a New Bicycle",
+    "text": "Hossam lives only three kilometers away from his office, so he decided to buy a bicycle instead of taking the crowded, noisy bus every morning. On Friday afternoon, he walked to a popular bike shop right across from the city park. The store was huge and had dozens of bicycles in different colors, styles, and sizes. A helpful worker greeted him and showed him a lightweight black bicycle with strong brakes, smooth gears, and a very comfortable seat. Hossam asked if he could try it, so he took it for a quick test ride on the quiet sidewalk outside the shop. It felt super light and easy to control. Hossam bought the bike right away, along with a safety helmet and a heavy steel lock. Now he rides to work every day, saves money on transportation, and gets great exercise.",
+    "vocab": [
+      ["lightweight", "خفيف الوزن"],
+      ["brakes", "فرامل"],
+      ["gears", "سرعات العجلة"],
+      ["test ride", "تجربة قيادة"],
+      ["helmet", "خوذة أمان"],
+      ["transportation", "المواصلات"]
+    ],
+    "sentences": [
+      ["He decided to buy a bicycle instead of taking the crowded bus.", "قرر يشتري عجلة بدل ما يركب الأتوبيس الزحمة."],
+      ["He took it for a quick test ride on the quiet sidewalk.", "أخدها في تجربة قيادة سريعة على الرصيف الهادي."],
+      ["Now he saves money on transportation and gets great exercise.", "دلوقتي بيوفر فلوس المواصلات وبيعمل رياضة ممتازة."]
+    ],
+    "expressions": [
+      ["Instead of", "بدلاً من"],
+      ["Across from", "في وش / مقابل"],
+      ["Along with", "بالإضافة إلى / مع"]
+    ],
+    "grammar": [
+      ["Instead of + Verb-ing (instead of taking)", "بعد instead of الفعل بيجي آخره ing."],
+      ["Could for polite requests (asked if he could try it)", "استخدام could للطلب بأدب."]
+    ],
+    "questions": [
+      { "q": "How far is Hossam's office from his house?", "opts": ["One kilometer", "Three kilometers", "Ten kilometers"], "ans": 1 },
+      { "q": "Where is the bike shop located?", "opts": ["Inside a mall", "Across from the city park", "Next to his office"], "ans": 1 },
+      { "q": "What color bicycle did Hossam choose?", "opts": ["Red", "Blue", "Black"], "ans": 2 },
+      { "q": "What extra items did he buy with the bike?", "opts": ["A safety helmet and a steel lock", "A water bottle and a bell", "Gloves and sunglasses"], "ans": 0 },
+      { "q": "What are two benefits Hossam gets from riding to work?", "opts": ["He sleeps late and eats more", "He saves money and gets great exercise", "He meets his neighbors"], "ans": 1 }
+    ]
+  }
+]
