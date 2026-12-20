@@ -486,6 +486,7 @@ let speechRate = 0.95;
 let activeRecorder = null;
 let audioBlobs = {};
 let bestVoice = null;
+let currentGrammarAudio = null;
 
 function loadBestVoice() {
   const voices = window.speechSynthesis.getVoices();
@@ -517,16 +518,40 @@ function setFilter(f, btn) {
   renderCards();
 }
 
-function speak(text, onEnd) {
+function stopGrammarAudio() {
   window.speechSynthesis.cancel();
-  if (!bestVoice) loadBestVoice();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'en-US';
-  if (bestVoice) u.voice = bestVoice;
-  u.rate = speechRate;
-  u.pitch = 1.0;
-  if (onEnd) u.onend = onEnd;
-  window.speechSynthesis.speak(u);
+  if (currentGrammarAudio) {
+    currentGrammarAudio.pause();
+    currentGrammarAudio.currentTime = 0;
+    currentGrammarAudio = null;
+  }
+}
+
+function speak(text, onEnd, audioSrc) {
+  stopGrammarAudio();
+
+  const fallbackTTS = () => {
+    if (!bestVoice) loadBestVoice();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    if (bestVoice) u.voice = bestVoice;
+    u.rate = speechRate;
+    u.pitch = 1.0;
+    if (onEnd) u.onend = onEnd;
+    window.speechSynthesis.speak(u);
+  };
+
+  if (!audioSrc) {
+    fallbackTTS();
+    return;
+  }
+
+  const audio = new Audio(audioSrc);
+  audio.playbackRate = speechRate === 0.95 ? 1.0 : 0.75;
+  currentGrammarAudio = audio;
+  if (onEnd) audio.onended = onEnd;
+  audio.onerror = fallbackTTS;
+  audio.play().catch(fallbackTTS);
 }
 
 function renderCards() {
@@ -617,7 +642,8 @@ function setMode(id, mode) {
 
 function playRule(id) {
   const r = rules.find(x => x.id === id);
-  speak(r.book);
+  if (!r) return;
+  speak(r.book, null, `audio/grammar/g_${id}.mp3`);
 }
 
 async function toggleRecord(id) {
@@ -678,7 +704,7 @@ function compareVoice(id) {
     const audio = new Audio(audioBlobs[id]);
     audio.onended = () => { st.innerText = '✨ ها، إيه رأيك؟ تقدر تعيد التسجيل لحد ما تظبطها 100%.'; };
     audio.play();
-  });
+  }, `audio/grammar/g_${id}.mp3`);
 }
 
 function checkQuiz(btn, isCorrect, id, text) {
