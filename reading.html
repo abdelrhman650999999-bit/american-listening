@@ -142,6 +142,7 @@ let doneList = JSON.parse(localStorage.getItem('alp_reading_done_v2') || '[]');
 let answeredState = {};
 let speechRate = 0.95;
 let bestVoice = null;
+let currentAudio = null;
 
 function loadBestVoice() {
   const voices = window.speechSynthesis.getVoices();
@@ -185,23 +186,41 @@ function updateProgress() {
 }
 
 function toggleSpeed() {
-  speechRate = speechRate === 0.95 ? 0.75 : 0.95;
-  document.getElementById('speedBtn').innerText = speechRate === 0.95 ? 'السرعة: 1.0x' : 'السرعة: 0.75x 🐢';
+  speechRate = speechRate === 0.95 ? 0.78 : 0.95;
+  document.getElementById('speedBtn').innerText = speechRate === 0.95 ? 'السرعة: 1.0x' : 'السرعة: 0.78x 🐢';
 }
 
 function readAloud(id) {
-  window.speechSynthesis.cancel();
-  if (!bestVoice) loadBestVoice();
+  stopAudio();
   const p = passages.find(x => x.id === id);
-  const u = new SpeechSynthesisUtterance(p.text);
-  u.lang = 'en-US';
-  if (bestVoice) u.voice = bestVoice;
-  u.rate = speechRate;
-  u.pitch = 1.0;
-  window.speechSynthesis.speak(u);
+  if (!p) return;
+
+  const audio = new Audio(`audio/reading/r_${id}.mp3`);
+  audio.playbackRate = speechRate === 0.95 ? 1.0 : 0.78;
+  currentAudio = audio;
+
+  const fallbackTTS = () => {
+    if (!bestVoice) loadBestVoice();
+    const u = new SpeechSynthesisUtterance(p.text);
+    u.lang = 'en-US';
+    if (bestVoice) u.voice = bestVoice;
+    u.rate = speechRate;
+    u.pitch = 1.0;
+    window.speechSynthesis.speak(u);
+  };
+
+  audio.onerror = fallbackTTS;
+  audio.play().catch(fallbackTTS);
 }
 
-function stopAudio() { window.speechSynthesis.cancel(); }
+function stopAudio() {
+  window.speechSynthesis.cancel();
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+    currentAudio = null;
+  }
+}
 
 function render() {
   const container = document.getElementById('passages-container');
