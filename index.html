@@ -18,6 +18,7 @@
       --purple: #a855f7;
       --emerald: #10b981;
       --amber: #f59e0b;
+      --gold: #f5c85b;
       --text: #f8fafc;
       --muted: #94a3b8;
       --border: rgba(148, 163, 184, 0.16);
@@ -113,10 +114,19 @@
     @keyframes sWave { 0% { height: 5px; } 100% { height: 20px; } }
 
     .hero-ctas { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .btn-primary, .btn-secondary, .btn-xray { transition: transform 0.14s ease, border-color 0.2s ease; }
+    .btn-primary:active, .btn-secondary:active, .btn-xray:active { transform: scale(0.96); }
     .btn-primary {
       background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #451a03;
       border: none; padding: 12px 22px; border-radius: 14px; font-size: 14px; font-weight: 900;
       cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-xray {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(245, 200, 91, 0.16));
+      color: #fde68a; border: 1px solid rgba(245, 200, 91, 0.48);
+      padding: 12px 20px; border-radius: 14px; font-size: 14px; font-weight: 800;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.14);
     }
     .btn-secondary {
       background: var(--surface-2); color: #fff; border: 1px solid var(--border);
@@ -149,12 +159,77 @@
 
     .tools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 24px; }
     @media (max-width: 560px) { .tools-grid { grid-template-columns: 1fr; } }
+
+    /* Featured Free Sonic X-Ray Card */
+    .xray-card {
+      grid-column: 1 / -1;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--text);
+      background: linear-gradient(135deg, rgba(10, 20, 40, 0.95) 0%, rgba(12, 14, 22, 0.96) 52%, rgba(32, 23, 9, 0.94) 100%);
+      border: 1px solid rgba(245, 200, 91, 0.48);
+      border-top-color: rgba(253, 224, 141, 0.62);
+      border-radius: 20px;
+      padding: 17px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+    .xray-card:active { transform: scale(0.975); }
+    .xray-card > * { position: relative; z-index: 1; }
+    .xray-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 42%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(253, 224, 141, 0.12), transparent);
+      transform: translateX(-160%) skewX(-22deg);
+      animation: xraySheen 5.2s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes xraySheen {
+      0% { transform: translateX(-160%) skewX(-22deg); }
+      38%, 100% { transform: translateX(340%) skewX(-22deg); }
+    }
+    .xray-ico {
+      width: 48px; height: 48px; border-radius: 15px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.18), rgba(245, 200, 91, 0.16));
+      border: 1px solid rgba(245, 200, 91, 0.45);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.18);
+    }
+    .xray-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 3px; }
+    .xray-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; font-weight: 800; color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      padding: 2px 9px; border-radius: 99px;
+    }
+    .xray-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #34d399; box-shadow: 0 0 8px #34d399;
+      animation: xrayPulse 1.5s infinite;
+    }
+    @keyframes xrayPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+    .xray-arrow { color: var(--gold); flex-shrink: 0; }
+
     .tool-card {
       text-decoration: none; color: var(--text);
       background: linear-gradient(145deg, rgba(30, 41, 59, 0.72), rgba(15, 23, 42, 0.92));
       border: 1px solid var(--border); border-radius: 18px; padding: 16px;
-      display: flex; align-items: center; gap: 13px; transition: opacity 0.2s, border-color 0.2s;
+      display: flex; align-items: center; gap: 13px; transition: transform 0.15s ease, opacity 0.2s, border-color 0.2s;
     }
+    .tool-card:active { transform: scale(0.975); }
     .tool-card.locked-tool { border-color: rgba(245, 158, 11, 0.35); opacity: 0.92; }
     .tool-ico {
       width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0;
@@ -170,7 +245,9 @@
     .level-card {
       display: block; text-decoration: none; color: var(--text);
       background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px;
+      transition: transform 0.15s ease, border-color 0.2s ease;
     }
+    .level-card:active { transform: scale(0.985); }
     .level-card.locked-card { border-color: rgba(245, 158, 11, 0.28); }
     .lvl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
     .lvl-badge { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 99px; }
@@ -290,6 +367,7 @@
 
       <div class="hero-ctas">
         <a href="#levelsSection" class="btn-primary">🚀 ابدأ A1 مجاناً الآن</a>
+        <a href="sonic-xray.html" class="btn-xray">✦ جرّب عدسة النطق (مجاني)</a>
         <a href="placement.html" class="btn-secondary">🎯 حدّد مستواك في 3 دقائق</a>
       </div>
 
@@ -313,6 +391,32 @@
     </section>
 
     <section class="tools-grid">
+      <a href="sonic-xray.html" class="xray-card">
+        <div class="xray-ico" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#xrayGrad)" stroke-width="2.2" stroke-linecap="round">
+            <defs>
+              <linearGradient id="xrayGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#f5c85b"/>
+              </linearGradient>
+            </defs>
+            <path d="M4 10v4"/>
+            <path d="M8 6v12"/>
+            <path d="M12 3v18"/>
+            <path d="M16 7v10"/>
+            <path d="M20 10v4"/>
+          </svg>
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div class="xray-head">
+            <span class="tool-title">عدسة الأشعة السينية (Sonic X-Ray)</span>
+            <span class="xray-badge"><span class="xray-dot"></span>مجاني للجميع</span>
+          </div>
+          <div class="tool-sub">اسحب الشريط وشوف إنجليزي الكتب بيتحول لإنجليزي الشارع قدام عينك • 6 جمل تفاعلية</div>
+        </div>
+        <svg class="xray-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 19l-7-7 7-7"/></svg>
+      </a>
+
       <a href="grammar.html" class="tool-card" data-pro-tool="grammar" style="border-color: rgba(245, 158, 11, 0.45);">
         <div class="tool-ico gold">⚡</div>
         <div>
