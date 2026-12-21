@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#020307" />
+  <title>Sonic X-Ray | American Listening Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #020307;
+      --mix: 0;
+      --accent: #38bdf8;
+      --gold: #f5c85b;
+      --purple: #c084fc;
+      --emerald: #10b981;
+      --text: #f8fafc;
+      --muted: rgba(226, 232, 240, 0.56);
+      --glass: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', system-ui, sans-serif;
+      overflow: hidden;
+    }
+
+    .bg-aura {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(56, 189, 248, 0.16), transparent 52%),
+        radial-gradient(circle at 50% 82%, rgba(99, 102, 241, 0.1), transparent 48%);
+    }
+
+    .bg-aura-street {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: var(--mix);
+      background:
+        radial-gradient(circle at 50% 34%, rgba(245, 200, 91, 0.22), transparent 52%),
+        radial-gradient(circle at 20% 70%, rgba(192, 132, 252, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 72%, rgba(56, 189, 248, 0.12), transparent 45%);
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      height: 100dvh;
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 15px 18px 20px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      color: #f8fafc;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .back-link:active { transform: scale(0.95); }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      transition: background 0.25s, box-shadow 0.25s;
+    }
+
+    body.street-mode .live-dot {
+      background: var(--gold);
+      box-shadow: 0 0 14px var(--gold);
+      animation: pulseDot 1.4s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .brand-txt {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .free-badge {
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 0.7rem;
+      font-weight: 900;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      letter-spacing: 0.2px;
+    }
+
+    /* 3D Sonic Core Stage */
+    .orb-stage {
+      position: relative;
+      flex: 1;
+      min-height: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+
+    #coreCanvas {
+      width: 100%;
+      height: 100%;
+      max-height: 290px;
+      display: block;
+    }
+
+    .orb-hint {
+      position: absolute;
+      bottom: 4px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.34);
+      pointer-events: none;
+      transition: opacity 0.4s;
+    }
+
+    /* Kinetic Morph Stage */
+    .sentence-zone {
+      text-align: center;
+      padding: 4px 0 10px;
+      flex-shrink: 0;
+    }
+
+    .mode-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      margin-bottom: 6px;
+      border-radius: 99px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      color: var(--accent);
+      transition: all 0.25s;
+    }
+
+    body.street-mode .mode-badge {
+      color: var(--gold);
+      border-color: rgba(245, 200, 91, 0.42);
+      background: rgba(245, 200, 91, 0.08);
+    }
+
+    .morph-sentence {
+      direction: ltr;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px 10px;
+      min-height: 86px;
+      padding: 4px 6px;
+    }
+
+    .morph-token {
+      position: relative;
+      display: inline-grid;
+      place-items: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.28rem, 5.6vw, 1.7rem);
+      font-weight: 800;
+      line-height: 1.25;
+      padding: 4px 7px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    .morph-token:active { transform: scale(0.93); }
+
+    .morph-token span {
+      grid-area: 1 / 1;
+      white-space: nowrap;
+      will-change: opacity, transform, filter;
+    }
+
+    .morph-token.is-flap.hot {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.3);
+    }
+
+    .morph-token.is-drop.hot {
+      color: var(--gold);
+      background: rgba(245, 200, 91, 0.1);
+      box-shadow: inset 0 0 0 1px rgba(245, 200, 91, 0.32);
+    }
+
+    .morph-token.is-link.hot {
+      color: var(--purple);
+      background: rgba(192, 132, 252, 0.11);
+      box-shadow: inset 0 0 0 1px rgba(192, 132, 252, 0.32);
+    }
+
+    .morph-token.speaking {
+      transform: scale(1.09);
+      background: rgba(255, 255, 255, 0.14) !important;
+      color: #fff !important;
+    }
+
+    .ar-meaning {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .rule-card {
+      margin: 9px auto 0;
+      min-height: 36px;
+      max-width: 96%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .rule-card.flash {
+      transform: scale(1.04);
+      border-color: rgba(245, 200, 91, 0.55);
+      color: var(--gold);
+      background: rgba(245, 200, 91, 0.1);
+    }
+
+    .rule-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Magnetic Lens Slider */
+    .slider-panel {
+      direction: ltr;
+      background: rgba(12, 15, 24, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(22px);
+      border-radius: 22px;
+      padding: 13px 16px 14px;
+      margin-bottom: 13px;
+      flex-shrink: 0;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .lbl-book { color: var(--accent); transition: opacity 0.2s; }
+    .lbl-street { color: var(--gold); transition: opacity 0.2s; }
+    .lbl-pct {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.48);
+    }
+
+    .range-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 30px;
+    }
+
+    .range-track-bg {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .range-track-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #c084fc, #f5c85b);
+      border-radius: 99px;
+    }
+
+    input[type="range"].lens-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      position: relative;
+      width: 100%;
+      background: transparent;
+      cursor: pointer;
+      z-index: 2;
+      margin: 0;
+    }
+
+    input[type="range"].lens-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 32%, #ffffff, #e2e8f0 42%, var(--accent) 100%);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.7), 0 4px 10px rgba(0, 0, 0, 0.6);
+      transition: transform 0.14s, box-shadow 0.2s, background 0.2s;
+    }
+
+    body.street-mode input[type="range"].lens-slider::-webkit-slider-thumb {
+      background: radial-gradient(circle at 35% 32%, #fffbeb, #fde08d 45%, #d4941c 100%);
+      box-shadow: 0 0 24px rgba(245, 200, 91, 0.8), 0 4px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    input[type="range"].lens-slider:active::-webkit-slider-thumb {
+      transform: scale(1.18);
+    }
+
+    /* Playback Dock */
+    .controls {
+      direction: ltr;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      flex-shrink: 0;
+    }
+
+    .nav-orb {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s, background 0.2s;
+    }
+
+    .nav-orb:active { transform: scale(0.9); background: rgba(255, 255, 255, 0.12); }
+
+    .play-orb {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #020307;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 38px rgba(56, 189, 248, 0.45), inset 0 2px 2px rgba(255, 255, 255, 0.55);
+      transition: transform 0.16s, background 0.25s, box-shadow 0.25s;
+    }
+
+    body.street-mode .play-orb {
+      background: linear-gradient(135deg, #fde08d, #e0a429);
+      box-shadow: 0 0 42px rgba(245, 200, 91, 0.5), inset 0 2px 2px rgba(255, 255, 255, 0.65);
+    }
+
+    .play-orb:active { transform: scale(0.91); }
+    .play-orb.playing { animation: ringBeat 1.15s infinite; }
+
+    @keyframes ringBeat {
+      0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.45); }
+      70% { box-shadow: 0 0 0 22px rgba(255, 255, 255, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.2);
+      transition: all 0.25s;
+    }
+
+    .dot.active {
+      width: 22px;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-aura"></div>
+  <div class="bg-aura-street"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <a href="index.html" class="back-link" aria-label="رجوع للشاشة الرئيسية">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        رجوع
+      </a>
+      <div class="brand">
+        <span class="live-dot"></span>
+        <span class="brand-txt">SONIC X-RAY</span>
+      </div>
+      <span class="free-badge">مجاني</span>
+    </header>
+
+    <main class="orb-stage" id="orbStage">
+      <canvas id="coreCanvas"></canvas>
+      <div class="orb-hint" id="orbHint">اسحب الكرة بإيدك أو ميّل الموبايل</div>
+    </main>
+
+    <section class="sentence-zone">
+      <div class="mode-badge" id="modeBadge">وضع الكتب • بطيء</div>
+      <div class="morph-sentence" id="morphSentence"></div>
+      <div class="ar-meaning" id="arMeaning"></div>
+      <div class="rule-card" id="ruleCard">
+        <span class="rule-dot"></span>
+        <span id="ruleText">اسحب الشريط تحت وشوف الكلام بيتحول إزاي</span>
+      </div>
+    </section>
+
+    <section class="slider-panel">
+      <div class="slider-labels">
+        <span class="lbl-book" id="lblBook">الكتب</span>
+        <span class="lbl-pct" id="lblPct">STREET • 0%</span>
+        <span class="lbl-street" id="lblStreet">الشارع الأمريكي</span>
+      </div>
+      <div class="range-wrap">
+        <div class="range-track-bg">
+          <div class="range-track-fill" id="trackFill"></div>
+        </div>
+        <input type="range" min="0" max="100" value="0" class="lens-slider" id="lensSlider" aria-label="تحويل النطق من الكتب إلى الشارع" />
+      </div>
+    </section>
+
+    <footer>
+      <div class="controls">
+        <button class="nav-orb" id="prevBtn" aria-label="الجملة السابقة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+
+        <button class="play-orb" id="playOrb" aria-label="تشغيل الصوت">
+          <svg id="playIcon" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+        </button>
+
+        <button class="nav-orb" id="nextBtn" aria-label="الجملة التالية">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+      <div class="dots" id="dots"></div>
+    </footer>
+  </div>
+
+  <script>
+    const SENTENCES = [
+      {
+        ar: "إنت ناوي تعمل إيه النهاردة؟",
+        fullBook: "What are you going to do?",
+        parts: [
+          { book: "What are you", street: "Whatcha", type: "link", note: "دمج T + Y بيطلع صوت «تشا» في الشارع" },
+          { book: "going to", street: "gonna", type: "drop", note: "أشهر اختصار أمريكي في الكلام اليومي" },
+          { book: "do?", street: "do?", type: "keep", note: "الجملة الأصلية: What are you going to do?" }
+        ]
+      },
+      {
+        ar: "عايز أجيب كوباية مية.",
+        fullBook: "I want to get a cup of water.",
+        parts: [
+          { book: "I", street: "I", type: "keep", note: "كلمة ثابتة بدون تغيير" },
+          { book: "want to", street: "wanna", type: "drop", note: "الـ T بتختفي وتبقى «وانا»" },
+          { book: "get a", street: "gedda", type: "flap", note: "قاعدة Flap-T: الـ T بتنطق D خفيفة" },
+          { book: "cup of", street: "cuppa", type: "link", note: "دمج of بصوت خفيف جداً مع الكلمة" },
+          { book: "water.", street: "wader.", type: "flap", note: "الـ T بين حرفين متحركين بتتقلب D سريعة" }
+        ]
+      },
+      {
+        ar: "معرفش لو هقدر أقابلك.",
+        fullBook: "I don't know if I can meet you.",
+        parts: [
+          { book: "I", street: "I", type: "keep", note: "كلمة ثابتة" },
+          { book: "don't know", street: "dunno", type: "drop", note: "الـ T بتتبلع وبتتنطق «دانّو»" },
+          { book: "if I can", street: "if I k'n", type: "drop", note: "can في وسط الكلام بتتقصر لصوت «كِن»" },
+          { book: "meet you.", street: "meetcha.", type: "link", note: "دمج T + Y بيطلع «ميتشا»" }
+        ]
+      },
+      {
+        ar: "لحقت تكلمه ولا لأ؟",
+        fullBook: "Did you get a chance to call him?",
+        parts: [
+          { book: "Did you", street: "Didja", type: "link", note: "دمج D + Y بيطلع صوت «دجا»" },
+          { book: "get a", street: "gedda", type: "flap", note: "قاعدة Flap-T: الـ T بتنطق D خفيفة" },
+          { book: "chance to", street: "chance t'", type: "drop", note: "to في الكلام السريع بتتخطف بصوت قصير" },
+          { book: "call him?", street: "call 'im?", type: "drop", note: "الـ H في him بتختفي وسط الكلام المتصل" }
+        ]
+      },
+      {
+        ar: "اديني شوية وقت بس.",
+        fullBook: "Give me a little bit of time.",
+        parts: [
+          { book: "Give me", street: "Gimme", type: "drop", note: "دمج Give + me بيطلع «جيمي»" },
+          { book: "a", street: "a", type: "keep", note: "أداة سريعة بصوت خفيف" },
+          { book: "little", street: "liddle", type: "flap", note: "قاعدة Flap-T: الـ TT بتتقلب D سريعة" },
+          { book: "bit of", street: "bidda", type: "flap", note: "Flap-T مع تخفيف of لصوت «دا»" },
+          { book: "time.", street: "time.", type: "keep", note: "كلمة واضحة في آخر الجملة" }
+        ]
+      },
+      {
+        ar: "الموضوع أحسن بكتير على الإنترنت.",
+        fullBook: "It is way better on the internet.",
+        parts: [
+          { book: "It is", street: "It's", type: "link", note: "الدمج الطبيعي في الكلام بدل التفصيل" },
+          { book: "way", street: "way", type: "keep", note: "كلمة ثابتة للتأكيد" },
+          { book: "better", street: "bedder", type: "flap", note: "قاعدة Flap-T: الـ TT بتنطق D خفيفة" },
+          { book: "on the", street: "on the", type: "keep", note: "ربط سريع بين حرف الجر والأداة" },
+          { book: "internet.", street: "innernet.", type: "drop", note: "الـ T الأولى بعد N بتطير في الأكسنت الأمريكي" }
+        ]
+      }
+    ];
+
+    let idx = 0;
+    let morph = 0;
+    let lastSide = false;
+    let isPlaying = false;
+    let speakingTimer = null;
+    let wordTimer = null;
+    let audioCtx = null;
+    let cachedVoices = [];
+
+    if ("speechSynthesis" in window) {
+      cachedVoices = window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => {
+        cachedVoices = window.speechSynthesis.getVoices();
+      };
+    }
+
+    const slider = document.getElementById("lensSlider");
+    const trackFill = document.getElementById("trackFill");
+    const morphEl = document.getElementById("morphSentence");
+    const arEl = document.getElementById("arMeaning");
+    const ruleText = document.getElementById("ruleText");
+    const ruleCard = document.getElementById("ruleCard");
+    const modeBadge = document.getElementById("modeBadge");
+    const lblPct = document.getElementById("lblPct");
+    const lblBook = document.getElementById("lblBook");
+    const lblStreet = document.getElementById("lblStreet");
+    const dotsEl = document.getElementById("dots");
+    const playOrb = document.getElementById("playOrb");
+    const playIcon = document.getElementById("playIcon");
+    const orbHint = document.getElementById("orbHint");
+
+    function hapticTick(freq = 640, dur = 0.04) {
+      if (navigator.vibrate) {
+        try { navigator.vibrate(10); } catch (e) {}
+      }
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = "triangle";
+        o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(160, audioCtx.currentTime + dur);
+        g.gain.setValueAtTime(0.055, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start();
+        o.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function flashRule(txt) {
+      ruleText.textContent = txt;
+      ruleCard.classList.remove("flash");
+      void ruleCard.offsetWidth;
+      ruleCard.classList.add("flash");
+      setTimeout(() => ruleCard.classList.remove("flash"), 650);
+    }
+
+    function renderSentence() {
+      const s = SENTENCES[idx];
+      morphEl.innerHTML = "";
+      s.parts.forEach((part, pIdx) => {
+        const tok = document.createElement("div");
+        tok.className = "morph-token" + (part.type !== "keep" ? ` is-${part.type}` : "");
+        tok.dataset.index = pIdx;
+
+        const b = document.createElement("span");
+        b.className = "t-book";
+        b.textContent = part.book;
+
+        const st = document.createElement("span");
+        st.className = "t-street";
+        st.textContent = part.street;
+
+        tok.appendChild(b);
+        tok.appendChild(st);
+        tok.addEventListener("click", () => {
+          stopPlayback();
+          hapticTick(780, 0.035);
+          flashRule(part.note);
+          pulseBoost = 1.0;
+          speakPhrase(part.book, morph >= 0.5 ? 1.02 : 0.78);
+        });
+        morphEl.appendChild(tok);
+      });
+
+      arEl.textContent = s.ar;
+      dotsEl.innerHTML = SENTENCES.map((_, i) => `<span class="dot ${i === idx ? 'active' : ''}"></span>`).join("");
+      applyMorph(Number(slider.value) / 100, true);
+    }
+
+    function applyMorph(m, silent = false) {
+      morph = m;
+      const pct = Math.round(m * 100);
+      document.documentElement.style.setProperty("--mix", m.toFixed(3));
+      trackFill.style.width = pct + "%";
+      lblPct.textContent = `STREET • ${pct}%`;
+      lblBook.style.opacity = String(0.45 + (1 - m) * 0.55);
+      lblStreet.style.opacity = String(0.45 + m * 0.55);
+
+      const isStreet = m >= 0.5;
+      document.body.classList.toggle("street-mode", isStreet);
+      modeBadge.textContent = isStreet ? "وضع الشارع • سريع" : "وضع الكتب • بطيء";
+
+      if (!silent && isStreet !== lastSide) {
+        hapticTick(isStreet ? 820 : 480, 0.045);
+        pulseBoost = 1.15;
+        flashRule(isStreet
+          ? "اضغط على أي كلمة منورة لمعرفة سر النطق"
+          : "ده النطق الرسمي اللي بتشوفه في الكتب");
+      }
+      lastSide = isStreet;
+
+      const tokens = morphEl.querySelectorAll(".morph-token");
+      tokens.forEach((tok, i) => {
+        const part = SENTENCES[idx].parts[i];
+        const b = tok.querySelector(".t-book");
+        const st = tok.querySelector(".t-street");
+        const changed = part.book !== part.street;
+
+        if (!changed) {
+          b.style.opacity = "1";
+          st.style.opacity = "0";
+          tok.classList.remove("hot");
+          return;
+        }
+
+        const bookOp = Math.max(0, 1 - m * 2.1);
+        const streetOp = Math.max(0, (m - 0.35) * 1.55);
+        const blurBook = (m * 8).toFixed(1);
+        const blurStreet = ((1 - m) * 8).toFixed(1);
+
+        b.style.opacity = bookOp.toFixed(3);
+        b.style.transform = `translateY(${(-m * 10).toFixed(1)}px) scale(${(1 - m * 0.14).toFixed(3)})`;
+        b.style.filter = `blur(${blurBook}px)`;
+
+        st.style.opacity = streetOp.toFixed(3);
+        st.style.transform = `translateY(${((1 - m) * 10).toFixed(1)}px) scale(${(0.86 + m * 0.14).toFixed(3)})`;
+        st.style.filter = `blur(${blurStreet}px)`;
+
+        tok.classList.toggle("hot", m >= 0.48);
+      });
+    }
+
+    slider.addEventListener("input", () => {
+      applyMorph(Number(slider.value) / 100);
+    });
+
+    function stopPlayback() {
+      isPlaying = false;
+      clearTimeout(speakingTimer);
+      clearInterval(wordTimer);
+      playOrb.classList.remove("playing");
+      playIcon.innerHTML = '<polygon points="7 4 20 12 7 20 7 4"/>';
+      morphEl.querySelectorAll(".morph-token").forEach(t => t.classList.remove("speaking"));
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function speakPhrase(text, rate = 0.9, onDone = null) {
+      if (!("speechSynthesis" in window)) {
+        if (onDone) setTimeout(onDone, 1200);
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = rate;
+      const voices = cachedVoices.length ? cachedVoices : window.speechSynthesis.getVoices();
+      const best = voices.find(v => v.lang === "en-US" && /Google|Natural|Online|Samantha|Aria/i.test(v.name))
+                || voices.find(v => v.lang === "en-US");
+      if (best) u.voice = best;
+      if (onDone) {
+        u.onend = onDone;
+        u.onerror = onDone;
+      }
+      window.speechSynthesis.speak(u);
+    }
+
+    function togglePlay() {
+      hapticTick(580, 0.04);
+      if (isPlaying) {
+        stopPlayback();
+        return;
+      }
+
+      const s = SENTENCES[idx];
+      const rate = 0.72 + morph * 0.4;
+      isPlaying = true;
+      pulseBoost = 1.25;
+      playOrb.classList.add("playing");
+      playIcon.innerHTML = '<rect x="6" y="4" width="4" height="16" rx="1.2"/><rect x="14" y="4" width="4" height="16" rx="1.2"/>';
+
+      const tokens = Array.from(morphEl.querySelectorAll(".morph-token"));
+      let step = 0;
+      const stepMs = Math.round(520 / (rate + 0.1));
+      if (tokens[0]) tokens[0].classList.add("speaking");
+
+      wordTimer = setInterval(() => {
+        tokens.forEach(t => t.classList.remove("speaking"));
+        step++;
+        if (step < tokens.length) {
+          tokens[step].classList.add("speaking");
+          pulseBoost = 0.7;
+        } else {
+          clearInterval(wordTimer);
+        }
+      }, stepMs);
+
+      const estDuration = Math.max(1800, s.fullBook.length * 95 / rate);
+      speakingTimer = setTimeout(stopPlayback, estDuration + 900);
+
+      speakPhrase(s.fullBook, rate, () => {
+        stopPlayback();
+      });
+    }
+
+    playOrb.addEventListener("click", togglePlay);
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      stopPlayback();
+      hapticTick(440, 0.04);
+      idx = (idx - 1 + SENTENCES.length) % SENTENCES.length;
+      pulseBoost = 0.9;
+      renderSentence();
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      stopPlayback();
+      hapticTick(700, 0.04);
+      idx = (idx + 1) % SENTENCES.length;
+      pulseBoost = 0.9;
+      renderSentence();
+    });
+
+    // 3D Particle Core
+    const canvas = document.getElementById("coreCanvas");
+    const ctx = canvas.getContext("2d");
+    const orbStage = document.getElementById("orbStage");
+
+    const NUM_POINTS = 210;
+    const points = [];
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+
+    for (let i = 0; i < NUM_POINTS; i++) {
+      const y = 1 - (i / (NUM_POINTS - 1)) * 2;
+      const r = Math.sqrt(1 - y * y);
+      const theta = goldenAngle * i;
+      points.push({
+        x: Math.cos(theta) * r,
+        y: y,
+        z: Math.sin(theta) * r,
+        seed: Math.random() * Math.PI * 2
+      });
+    }
+
+    let rotY = 0;
+    let rotX = 0.18;
+    let targetRotX = 0.18;
+    let velY = 0.006;
+    let dragging = false;
+    let lastPX = 0, lastPY = 0;
+    let t = 0;
+    let energy = 0;
+    let pulseBoost = 0;
+
+    function resizeCore() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    orbStage.addEventListener("pointerdown", e => {
+      dragging = true;
+      lastPX = e.clientX;
+      lastPY = e.clientY;
+      orbHint.style.opacity = "0";
+      pulseBoost = 0.5;
+    });
+
+    window.addEventListener("pointermove", e => {
+      if (!dragging) return;
+      const dx = e.clientX - lastPX;
+      const dy = e.clientY - lastPY;
+      lastPX = e.clientX;
+      lastPY = e.clientY;
+      velY = dx * 0.006;
+      rotY += velY;
+      targetRotX = Math.max(-0.8, Math.min(0.8, targetRotX + dy * 0.005));
+    });
+
+    window.addEventListener("pointerup", () => { dragging = false; });
+
+    window.addEventListener("deviceorientation", e => {
+      if (dragging || e.beta === null || e.gamma === null) return;
+      targetRotX = Math.max(-0.55, Math.min(0.55, (e.beta - 45) * 0.008));
+      velY = 0.005 + Math.max(-0.02, Math.min(0.02, e.gamma * 0.0005));
+    }, true);
+
+    function lerp(a, b, f) { return a + (b - a) * f; }
+
+    function drawCore() {
+      const w = canvas.getBoundingClientRect().width;
+      const h = canvas.getBoundingClientRect().height;
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w / 2;
+      const cy = h / 2;
+      const baseR = Math.min(w, h) * 0.34;
+
+      t += 0.032 + morph * 0.025 + (isPlaying ? 0.045 : 0);
+      const targetEnergy = isPlaying ? 1.0 : 0.0;
+      energy = lerp(energy, targetEnergy, 0.08);
+      pulseBoost *= 0.92;
+
+      if (!dragging) {
+        rotY += velY;
+        velY = lerp(velY, 0.0055 + morph * 0.006, 0.03);
+      }
+      rotX = lerp(rotX, targetRotX, 0.06);
+
+      const totalE = energy + pulseBoost;
+      const rCol = Math.round(lerp(56, 245, morph));
+      const gCol = Math.round(lerp(189, 200, morph));
+      const bCol = Math.round(lerp(248, 91, morph));
+
+      const glowR = baseR * (1.28 + totalE * 0.34);
+      const grad = ctx.createRadialGradient(cx, cy, baseR * 0.08, cx, cy, glowR);
+      grad.addColorStop(0, `rgba(${rCol}, ${gCol}, ${bCol}, ${0.32 + totalE * 0.22})`);
+      grad.addColorStop(0.55, `rgba(${Math.round(lerp(99, 192, morph))}, ${Math.round(lerp(102, 132, morph))}, ${Math.round(lerp(241, 252, morph))}, ${0.12 + totalE * 0.08})`);
+      grad.addColorStop(1, "rgba(2, 3, 7, 0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, glowR, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(t * 0.14);
+      ctx.scale(1, 0.34);
+      ctx.strokeStyle = `rgba(${rCol}, ${gCol}, ${bCol}, ${0.18 + totalE * 0.22})`;
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.arc(0, 0, baseR * (1.36 + totalE * 0.12), 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+      const projected = [];
+      for (let i = 0; i < NUM_POINTS; i++) {
+        const p = points[i];
+        const wave = Math.sin(p.y * 5.2 + t * 1.8 + p.seed) * Math.cos(p.x * 4.4 - t * 1.2);
+        const rad = baseR * (1 + wave * (0.045 + totalE * 0.22) + pulseBoost * 0.09);
+
+        const x0 = p.x * rad;
+        const y0 = p.y * rad;
+        const z0 = p.z * rad;
+
+        const x1 = x0 * cosY - z0 * sinY;
+        const z1 = x0 * sinY + z0 * cosY;
+        const y2 = y0 * cosX - z1 * sinX;
+        const z2 = y0 * sinX + z1 * cosX;
+
+        const fov = 420;
+        const scale = fov / (fov + z2 + baseR * 0.4);
+        projected.push({
+          sx: cx + x1 * scale,
+          sy: cy + y2 * scale,
+          z: z2,
+          s: scale,
+          alpha: Math.max(0.14, Math.min(1, (z2 + baseR) / (2 * baseR) * 0.92 + 0.14)),
+          w: wave
+        });
+      }
+
+      projected.sort((a, b) => a.z - b.z);
+
+      for (let i = 0; i < projected.length; i++) {
+        const pr = projected[i];
+        const size = (1.6 + pr.s * 2.1 + Math.max(0, pr.w) * totalE * 1.5);
+        const peak = totalE > 0.2 && pr.w > 0.35;
+        ctx.fillStyle = peak
+          ? `rgba(255, 255, 255, ${Math.min(1, pr.alpha + 0.2)})`
+          : `rgba(${rCol}, ${gCol}, ${bCol}, ${pr.alpha})`;
+        ctx.beginPath();
+        ctx.arc(pr.sx, pr.sy, size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      requestAnimationFrame(drawCore);
+    }
+
+    window.addEventListener("resize", resizeCore);
+    resizeCore();
+    renderSentence();
+    drawCore();
+  </script>
+</body>
+</html>
