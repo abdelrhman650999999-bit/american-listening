@@ -135,7 +135,7 @@
       <div style="font-size:40px;margin-bottom:8px;">🔐</div>
       <h2 style="font-size:20px;font-weight:900;margin-bottom:6px;">بوابة الإدارة السرية</h2>
       <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">أدخل رمز المرور للتحكم في أكواد PRO وتخصيص هوية المنصة.</p>
-      <input type="password" id="pinInput" class="input" placeholder="أدخل رمز المدير (الافتراضي: 2026)" style="text-align:center;letter-spacing:3px;direction:ltr;" />
+      <input type="password" id="pinInput" class="input" placeholder="أدخل رمز المدير" style="text-align:center;letter-spacing:3px;direction:ltr;" />
       <div id="pinErr" style="color:#f87171;font-size:12px;font-weight:700;min-height:18px;margin-bottom:8px;"></div>
       <button class="btn-gold" id="loginBtn" style="width:100%;">دخول لوحة التحكم ⬅</button>
     </section>
@@ -183,7 +183,7 @@
           <div style="flex:1;min-width:150px;">
             <label class="lbl">تفعيل قفل أدوات PRO؟</label>
             <select id="wlPaywall" class="input">
-              <option value="true">نعم — أدوات PRO بكود (99 ج.م)</option>
+              <option value="true">نعم — أدوات PRO بكود (100 ج.م)</option>
               <option value="false">لا — كل الميزات مفتوحة</option>
             </select>
           </div>
@@ -242,7 +242,8 @@
   <script src="config.js"></script>
   <script>
     (function () {
-      const ADMIN_PIN = "2026";
+      const ADMIN_PIN = "73918462";
+      const SECRET_SALT = "KING_ALEX_2026_SECURE";
       const DEFAULT_CFG = window.PLATFORM_CONFIG || {};
 
       function showToast(msg) {
@@ -284,16 +285,22 @@
         };
       });
 
+      function computeCheck(payload) {
+        const str = payload + "|" + SECRET_SALT;
+        let hash = 0;
+        for (let i = 0; i < str.length; i++) {
+          hash = (hash * 31 + str.charCodeAt(i) * (i + 5)) % 10000;
+        }
+        return String(hash).padStart(4, "0");
+      }
+
       function generateValidCode() {
         const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
         let body = "";
         for (let i = 0; i < 4; i++) body += chars[Math.floor(Math.random() * chars.length)];
-        const salt = "ALP_2026_KING";
-        let sum = 0;
-        for (let i = 0; i < body.length; i++) sum += body.charCodeAt(i) * (i + 7);
-        for (let i = 0; i < salt.length; i++) sum += salt.charCodeAt(i) * (i + 3);
-        const check = String(sum % 97).padStart(2, "0");
-        return `PRO-${body}-${check}`;
+        const payload = `PRO-${body}`;
+        const check = computeCheck(payload);
+        return `${payload}-${check}`;
       }
 
       function renderGeneratedCodes(count) {
