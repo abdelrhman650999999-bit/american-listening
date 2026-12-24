@@ -1,1109 +1,967 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>American Listening Pro — شاشة الدرس المطوّرة</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            arabic: ['Cairo', 'system-ui', 'sans-serif'],
-            latin: ['Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            obsidian: '#080D16',
-            panel: '#101826',
-            elevated: '#172235',
-            accent: '#10B981',
-            gold: '#F59E0B',
-          },
-        },
-      },
-    };
-  </script>
-  <style>
-    :root {
-      color-scheme: dark;
-    }
-    body {
-      font-family: 'Cairo', system-ui, sans-serif;
-      background-color: #080D16;
-      color: #F1F5F9;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .en {
-      font-family: 'Inter', system-ui, sans-serif;
-      direction: ltr;
-      unicode-bidi: isolate;
-    }
-    /* Smooth sticky header fade mask so scrolled content never clips harshly */
-    .header-glass {
-      background: linear-gradient(180deg, rgba(8, 13, 22, 0.96) 0%, rgba(8, 13, 22, 0.88) 78%, rgba(8, 13, 22, 0) 100%);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-    /* Custom slim range slider strictly LTR */
-    input[type='range'].audio-range {
-      -webkit-appearance: none;
-      appearance: none;
-      direction: ltr;
-      background: transparent;
-      cursor: pointer;
-    }
-    input[type='range'].audio-range::-webkit-slider-runnable-track {
-      height: 6px;
-      border-radius: 999px;
-      background: #1E293B;
-    }
-    input[type='range'].audio-range::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 16px;
-      width: 16px;
-      border-radius: 999px;
-      background: #10B981;
-      border: 2px solid #080D16;
-      margin-top: -5px;
-      box-shadow: 0 0 12px rgba(16, 185, 129, 0.55);
-      transition: transform 0.15s ease;
-    }
-    input[type='range'].audio-range:hover::-webkit-slider-thumb {
-      transform: scale(1.15);
-    }
-    /* Animated audio waveform bars */
-    .wave-bar {
-      transition: height 0.18s ease, background-color 0.2s ease;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    .clickable-word {
-      border-bottom: 1px dashed rgba(16, 185, 129, 0.55);
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
-      padding: 0 2px;
-      border-radius: 4px;
-    }
-    .clickable-word:hover,
-    .clickable-word.active {
-      background-color: rgba(16, 185, 129, 0.18);
-      color: #6EE7B7;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>American Listening Pro — شاشة الدرس المطوّرة</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+fontFamily: {
+arabic: ['Cairo', 'system-ui', 'sans-serif'],
+latin: ['Inter', 'system-ui', 'sans-serif'],
+},
+colors: {
+obsidian: '#080D16',
+panel: '#101826',
+elevated: '#172235',
+accent: '#10B981',
+gold: '#F59E0B',
+},
+},
+},
+};
+</script>
+<style>
+:root {
+color-scheme: dark;
+}
+body {
+font-family: 'Cairo', system-ui, sans-serif;
+background-color: #080D16;
+color: #F1F5F9;
+-webkit-tap-highlight-color: transparent;
+}
+.en {
+font-family: 'Inter', system-ui, sans-serif;
+direction: ltr;
+unicode-bidi: isolate;
+}
+/* Smooth sticky header fade mask so scrolled content never clips harshly /
+.header-glass {
+background: linear-gradient(180deg, rgba(8, 13, 22, 0.96) 0%, rgba(8, 13, 22, 0.88) 78%, rgba(8, 13, 22, 0) 100%);
+backdrop-filter: blur(14px);
+-webkit-backdrop-filter: blur(14px);
+}
+/ Custom slim range slider strictly LTR /
+input[type='range'].audio-range {
+-webkit-appearance: none;
+appearance: none;
+direction: ltr;
+background: transparent;
+cursor: pointer;
+}
+input[type='range'].audio-range::-webkit-slider-runnable-track {
+height: 6px;
+border-radius: 999px;
+background: #1E293B;
+}
+input[type='range'].audio-range::-webkit-slider-thumb {
+-webkit-appearance: none;
+appearance: none;
+height: 16px;
+width: 16px;
+border-radius: 999px;
+background: #10B981;
+border: 2px solid #080D16;
+margin-top: -5px;
+box-shadow: 0 0 12px rgba(16, 185, 129, 0.55);
+transition: transform 0.15s ease;
+}
+input[type='range'].audio-range:hover::-webkit-slider-thumb {
+transform: scale(1.15);
+}
+/ Animated audio waveform bars */
+.wave-bar {
+transition: height 0.18s ease, background-color 0.2s ease;
+}
+.no-scrollbar::-webkit-scrollbar {
+display: none;
+}
+.no-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+.clickable-word {
+border-bottom: 1px dashed rgba(16, 185, 129, 0.55);
+cursor: pointer;
+transition: background-color 0.15s ease, color 0.15s ease;
+padding: 0 2px;
+border-radius: 4px;
+}
+.clickable-word:hover,
+.clickable-word.active {
+background-color: rgba(16, 185, 129, 0.18);
+color: #6EE7B7;
+}
+</style>
 </head>
 <body class="min-h-screen bg-obsidian text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
-
-  <!-- Sticky Glass Header -->
-  <header class="sticky top-0 z-40 header-glass pb-3 pt-3 px-4">
-    <div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <button id="btn-back" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-panel/90 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white text-sm font-semibold transition">
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          <span>الدروس</span>
-        </button>
-        <div class="hidden sm:flex items-center gap-2 text-xs text-slate-400">
-          <span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-latin font-semibold">B1</span>
-          <span class="truncate">الدرس 1 من 40</span>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2 shrink-0">
-        <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-panel border border-slate-800/90 text-xs font-semibold text-amber-400" title="أيام الالتزام المتتالية">
-          <i data-lucide="flame" class="w-3.5 h-3.5"></i>
-          <span class="en" id="stat-streak">4</span>
-        </div>
-        <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-panel border border-slate-800/90 text-xs font-semibold text-sky-400" title="نقاط الخبرة">
-          <i data-lucide="zap" class="w-3.5 h-3.5"></i>
-          <span class="en" id="stat-xp">100 XP</span>
-        </div>
-        <span class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-bold tracking-wide">
-          <i data-lucide="crown" class="w-3.5 h-3.5"></i>
-          <span class="en">PRO</span>
-        </span>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Content Container -->
-  <main class="max-w-2xl mx-auto px-4 pb-20 space-y-5">
-
-    <!-- Lesson Title & Progress -->
-    <section class="pt-1 flex items-start justify-between gap-4">
-      <div class="space-y-1">
-        <div class="flex items-center gap-2">
-          <span class="sm:hidden px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-latin text-xs font-semibold">B1</span>
-          <span class="text-xs font-medium text-emerald-400">المستوى الثالث · الطلاقة اليومية</span>
-        </div>
-        <h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-          إلغاء الرحلة والتعامل السريع في المطار
-        </h1>
-        <p class="en text-sm text-slate-400 font-medium">Lesson 01 — Handling a Flight Cancellation Smoothly</p>
-      </div>
-      <div class="shrink-0 text-left bg-panel border border-slate-800/90 rounded-2xl px-3.5 py-2">
-        <div class="text-[11px] text-slate-400">تقدمك</div>
-        <div class="en text-sm font-bold text-emerald-400 mt-0.5"><span id="steps-done-count">1</span> / 6</div>
-      </div>
-    </section>
-
-    <!-- Audio Player Card -->
-    <section class="rounded-3xl bg-panel border border-slate-800/90 p-5 shadow-2xl shadow-black/40 relative overflow-hidden">
-      <div class="pointer-events-none absolute -top-20 -left-20 w-56 h-56 rounded-full bg-emerald-500/10 blur-3xl"></div>
-
-      <div class="flex items-center justify-between gap-2 mb-4 relative z-10">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" id="live-dot"></span>
-            <span id="player-status-label">استماع طبيعي</span>
-          </span>
-          <span id="ab-badge" class="hidden inline-flex items-center gap-1 text-xs font-semibold text-sky-300 bg-sky-500/10 border border-sky-500/20 px-2.5 py-1 rounded-full">
-            <i data-lucide="repeat" class="w-3 h-3"></i>
-            <span class="en">A–B Loop</span>
-          </span>
-          <span id="sleep-badge" class="hidden inline-flex items-center gap-1 text-xs font-semibold text-violet-300 bg-violet-500/10 border border-violet-500/20 px-2.5 py-1 rounded-full">
-            <i data-lucide="moon" class="w-3 h-3"></i>
-            <span id="sleep-badge-text">15 د</span>
-          </span>
-        </div>
-
-        <button id="btn-tools-drawer" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-elevated hover:bg-slate-800 border border-slate-700/80 text-xs font-semibold text-slate-200 transition">
-          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-emerald-400"></i>
-          <span>أدوات الاستماع</span>
-        </button>
-      </div>
-
-      <!-- Waveform -->
-      <div id="waveform" class="h-12 flex items-center justify-between gap-1 px-1 mb-3 relative z-10" dir="ltr" aria-hidden="true"></div>
-
-      <!-- Progress Bar -->
-      <div class="space-y-1.5 mb-5 relative z-10" dir="ltr">
-        <input id="audio-scrubber" type="range" min="0" max="105" value="0" step="0.5" class="audio-range w-full" aria-label="شريط تقدم الصوت" />
-        <div class="flex items-center justify-between text-xs font-latin font-medium text-slate-400">
-          <span id="time-current">0:00</span>
-          <span id="time-total">1:45</span>
-        </div>
-      </div>
-
-      <!-- Primary Transport Controls -->
-      <div class="flex items-center justify-between gap-3 relative z-10" dir="ltr">
-        <button id="btn-speed" type="button" class="min-w-[58px] h-10 px-2.5 rounded-xl bg-elevated hover:bg-slate-800 border border-slate-700/80 text-xs font-latin font-bold text-slate-200 transition" title="سرعة التشغيل">
-          1.0x
-        </button>
-
-        <div class="flex items-center gap-3">
-          <button id="btn-rewind" type="button" class="w-11 h-11 rounded-2xl bg-elevated hover:bg-slate-800 border border-slate-700/70 flex flex-col items-center justify-center text-slate-200 hover:text-white transition" title="ترجيع 10 ثوانٍ">
-            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-            <span class="text-[9px] font-latin font-bold leading-none mt-0.5">-10s</span>
-          </button>
-
-          <button id="btn-play" type="button" class="w-14 h-14 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 flex items-center justify-center shadow-lg shadow-emerald-500/30 transition" aria-label="تشغيل أو إيقاف">
-            <i id="icon-play" data-lucide="play" class="w-6 h-6 fill-current ml-0.5"></i>
-          </button>
-
-          <button id="btn-forward" type="button" class="w-11 h-11 rounded-2xl bg-elevated hover:bg-slate-800 border border-slate-700/70 flex flex-col items-center justify-center text-slate-200 hover:text-white transition" title="تقديم 10 ثوانٍ">
-            <i data-lucide="rotate-cw" class="w-4 h-4"></i>
-            <span class="text-[9px] font-latin font-bold leading-none mt-0.5">+10s</span>
-          </button>
-        </div>
-
-        <button id="btn-complete" type="button" class="h-10 px-3 rounded-xl bg-elevated hover:bg-slate-800 border border-slate-700/80 text-xs font-arabic font-semibold text-slate-300 hover:text-emerald-300 inline-flex items-center gap-1.5 transition" dir="rtl" title="تحديد الدرس كمكتمل">
-          <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-          <span class="hidden sm:inline" id="complete-label">إنجاز</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- 6-Step Navigation Tabs -->
-    <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="خطوات الدرس">
-      <button type="button" data-step="1" class="step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition">
-        <span class="en w-5 h-5 rounded-lg flex items-center justify-center text-[11px]">1</span>
-        <span>الاستماع</span>
-      </button>
-      <button type="button" data-step="2" class="step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition">
-        <span class="en w-5 h-5 rounded-lg flex items-center justify-center text-[11px]">2</span>
-        <span>النص التفاعلي</span>
-      </button>
-      <button type="button" data-step="3" class="step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition">
-        <span class="en w-5 h-5 rounded-lg flex items-center justify-center text-[11px]">3</span>
-        <span>عدسة النطق</span>
-      </button>
-      <button type="button" data-step="4" class="step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition">
-        <span class="en w-5 h-5 rounded-lg flex items-center justify-center text-[11px]">4</span>
-        <span>المفردات</span>
-      </button>
-      <button type="button" data-step="5" class="step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition">
-        <span class="en w-5 h-5 rounded-lg flex items-center justify-center text-[11px]">5</span>
-        <span>التظليل</span>
-      </button>
-      <button type="button" data-step="6" class="step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition">
-        <span class="en w-5 h-5 rounded-lg flex items-center justify-center text-[11px]">6</span>
-        <span>الإملاء</span>
-      </button>
-    </nav>
-
-    <!-- Dynamic Step Content Panel -->
-    <section id="step-content" class="rounded-3xl bg-panel border border-slate-800/90 p-5 min-h-[320px]"></section>
-
-    <!-- Footer -->
-    <footer class="pt-4 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <span>أكاديمية الاستماع الأمريكي · American Listening Pro</span>
-      <div class="flex items-center gap-4">
-        <button id="btn-fix-summary" type="button" class="text-emerald-400/90 hover:text-emerald-300 font-semibold transition">
-          عرض التحسينات المطبّقة في هذا التصميم
-        </button>
-      </div>
-    </footer>
-  </main>
-
-  <!-- Secondary Tools Drawer Modal -->
-  <div id="tools-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-    <div class="w-full max-w-md rounded-3xl bg-panel border border-slate-800 p-5 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 class="text-base font-bold text-white">أدوات الاستماع الذكية</h2>
-          <p class="text-xs text-slate-400">كل أداة مشروحة بوضوح دون ازدحام في الشاشة</p>
-        </div>
-        <button id="btn-close-tools" type="button" class="w-9 h-9 rounded-xl bg-elevated hover:bg-slate-800 flex items-center justify-center text-slate-300">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <div class="space-y-2.5">
-        <button type="button" data-tool="ab" class="tool-toggle w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-elevated/80 hover:bg-elevated border border-slate-800 transition text-right">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
-              <i data-lucide="repeat" class="w-5 h-5"></i>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-white">تكرار مقطع محدد (<bdi class="en">A–B Loop</bdi>)</div>
-              <div class="text-xs text-slate-400">إعادة نفس الجملة تلقائياً لتثبيت النطق الأمريكي</div>
-            </div>
-          </div>
-          <span class="tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">متوقف</span>
-        </button>
-
-        <button type="button" data-tool="ladder" class="tool-toggle w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-elevated/80 hover:bg-elevated border border-slate-800 transition text-right">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
-              <i data-lucide="trending-up" class="w-5 h-5"></i>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-white">التدرّج في السرعة (السُلّم الصوتي)</div>
-              <div class="text-xs text-slate-400">يبدأ بـ <bdi class="en">0.75x</bdi> ثم يرفع السرعة تلقائياً حتى <bdi class="en">1.25x</bdi></div>
-            </div>
-          </div>
-          <span class="tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">متوقف</span>
-        </button>
-
-        <button type="button" data-tool="commute" class="tool-toggle w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-elevated/80 hover:bg-elevated border border-slate-800 transition text-right">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
-              <i data-lucide="headphones" class="w-5 h-5"></i>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-white">وضع المواصلات والقيادة</div>
-              <div class="text-xs text-slate-400">تشغيل متواصل للدروس بدون الحاجة للنظر إلى الشاشة</div>
-            </div>
-          </div>
-          <span class="tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">متوقف</span>
-        </button>
-
-        <button type="button" data-tool="sleep" class="tool-toggle w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-elevated/80 hover:bg-elevated border border-slate-800 transition text-right">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-400 flex items-center justify-center shrink-0">
-              <i data-lucide="moon" class="w-5 h-5"></i>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-white">مؤقت النوم التلقائي</div>
-              <div class="text-xs text-slate-400">إيقاف الصوت تلقائياً بعد 15 دقيقة</div>
-            </div>
-          </div>
-          <span class="tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">متوقف</span>
-        </button>
-
-        <button type="button" data-tool="offline" class="tool-toggle w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-elevated/80 hover:bg-elevated border border-slate-800 transition text-right">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-400 flex items-center justify-center shrink-0">
-              <i data-lucide="download" class="w-5 h-5"></i>
-            </div>
-            <div>
-              <div class="text-sm font-bold text-white">حفظ الدرس بدون إنترنت</div>
-              <div class="text-xs text-slate-400">تخزين الصوت والنص للاستماع لاحقاً في أي وقت</div>
-            </div>
-          </div>
-          <span class="tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">غير محفوظ</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Improvements Summary Modal -->
-  <div id="fixes-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-    <div class="w-full max-w-md rounded-3xl bg-panel border border-slate-800 p-5 space-y-3 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <h2 class="text-base font-bold text-white">التحسينات المطبّقة في هذه الشاشة</h2>
-        <button id="btn-close-fixes" type="button" class="w-8 h-8 rounded-xl bg-elevated hover:bg-slate-800 flex items-center justify-center text-slate-300">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-      <ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
-        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>إصلاح اتجاه أزرار الترجيع (<bdi class="en">-10s</bdi>) والتقديم (<bdi class="en">+10s</bdi>) لتطابق شريط الوقت من اليسار لليمين.</span></li>
-        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>تجميع الأدوات الثانوية داخل قائمة «أدوات الاستماع» مع شرح واضح لكل أداة بدلاً من تكديس 13 زراً.</span></li>
-        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>إزالة تكرار أيقونة التاج عن الأزرار والاكتفاء بشارة <bdi class="en">PRO</bdi> واحدة في الشريط العلوي.</span></li>
-        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>عزل النصوص الإنجليزية بوسم <bdi class="en">&lt;bdi dir="ltr"&gt;</bdi> لمنع تشوّه <bdi class="en">Flap-T</bdi> وانقلاب العدادات والنقطتين.</span></li>
-        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>استبدال إيموجي النظام بأيقونات خطية موحدة، وإخفاء رابط الإدارة عن واجهة الطلاب.</span></li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-emerald-500/40 text-emerald-200 text-xs font-semibold shadow-xl flex items-center gap-2">
-    <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400"></i>
-    <span id="toast-text">تم التحديث</span>
-  </div>
-
-  <script>
-    const LESSON = {
-      duration: 105,
-      lines: [
-        {
-          id: 1,
-          start: 0,
-          end: 26,
-          speaker: 'Maya',
-          en: 'Excuse me, my connecting flight to Chicago was just canceled due to the storm.',
-          ar: 'عذراً، رحلتي المتصلة إلى شيكاغو أُلغيت للتو بسبب العاصفة.',
-          words: {
-            connecting: { ar: 'رحلة متصلة (ترانزيت)', ipa: '/kəˈnektɪŋ/' },
-            canceled: { ar: 'أُلغيت', ipa: '/ˈkænsəld/' },
-            storm: { ar: 'عاصفة', ipa: '/stɔːrm/' },
-          },
-        },
-        {
-          id: 2,
-          start: 26,
-          end: 53,
-          speaker: 'Agent',
-          en: 'I genuinely apologize for the delay. Let me see what I can do to get you on the next seat.',
-          ar: 'أعتذر بصدق عن هذا التأخير. دعيني أرى ما يمكنني فعله لحجزك على المقعد التالي.',
-          words: {
-            genuinely: { ar: 'بصدق / حقاً', ipa: '/ˈdʒenjuɪnli/' },
-            delay: { ar: 'تأخير', ipa: '/dɪˈleɪ/' },
-          },
-        },
-        {
-          id: 3,
-          start: 53,
-          end: 79,
-          speaker: 'Maya',
-          en: 'Is there any chance I can catch up on my morning meeting, or am I stuck here overnight?',
-          ar: 'هل هناك أي فرصة لألحق باجتماعي الصباحي، أم أنني سأضطر للبقاء هنا طوال الليل؟',
-          words: {
-            'catch up on': { ar: 'يلحق بما فاته', ipa: '/kætʃ ʌp ɑːn/' },
-            overnight: { ar: 'طوال الليل', ipa: '/ˌoʊvərˈnaɪt/' },
-          },
-        },
-        {
-          id: 4,
-          start: 79,
-          end: 105,
-          speaker: 'Agent',
-          en: 'Good news—there is an early flight at seven thirty, and we will cover your hotel voucher tonight.',
-          ar: 'خبر سار؛ هناك رحلة مبكرة الساعة السابعة والنصف، وسنتكفل بقسيمة الفندق لك الليلة.',
-          words: {
-            voucher: { ar: 'قسيمة مجانية', ipa: '/ˈvaʊtʃər/' },
-            cover: { ar: 'يتكفل بالتكلفة', ipa: '/ˈkʌvər/' },
-          },
-        },
-      ],
-      xray: [
-        {
-          rule: 'Flap-T',
-          phrase: 'what I can do',
-          spoken: 'whad-I can do',
-          note: 'حرف T بين صوتين متحركين يُنطق كدال خفيفة سريعة جداً في اللهجة الأمريكية.',
-        },
-        {
-          rule: 'Linking',
-          phrase: 'catch up on',
-          spoken: 'ca-chu-pon',
-          note: 'تُربط الكلمات الثلاث معاً في نَفَس واحد كأنها كلمة واحدة بدون توقف.',
-        },
-        {
-          rule: 'Reduction',
-          phrase: 'going to / want to',
-          spoken: 'gonna / wanna',
-          note: 'في الحديث الطبيعي السريع تُختصر العبارة لتوفير الجهد والإيقاع.',
-        },
-      ],
-      vocab: [
-        { en: 'canceled', ipa: '/ˈkænsəld/', ar: 'أُلغيت', ex: 'My flight was canceled.' },
-        { en: 'genuinely', ipa: '/ˈdʒenjuɪnli/', ar: 'بصدق / فعلاً', ex: 'I genuinely appreciate your help.' },
-        { en: 'catch up on', ipa: '/kætʃ ʌp ɑːn/', ar: 'يعوّض ما فاته', ex: 'I need to catch up on my emails.' },
-        { en: 'hotel voucher', ipa: '/hoʊˈtel ˈvaʊtʃər/', ar: 'قسيمة إقامة فندقية', ex: 'The airline gave me a hotel voucher.' },
-      ],
-      dictation: {
-        promptBefore: 'I ',
-        answer: 'genuinely',
-        promptAfter: ' apologize for the delay.',
-        hint: 'تعني: بصدق / فعلاً (9 أحرف)',
-      },
-    };
-
-    const state = {
-      isPlaying: false,
-      currentTime: 0,
-      speedIndex: 1,
-      speeds: [0.75, 1.0, 1.25, 1.5],
-      activeStep: 1,
-      showArabic: true,
-      selectedWord: null,
-      completedSteps: new Set([1]),
-      lessonDone: false,
-      xp: 100,
-      tools: {
-        ab: false,
-        ladder: false,
-        commute: false,
-        sleep: false,
-        offline: false,
-      },
-      shadowIdx: 0,
-      dictationInput: '',
-      dictationStatus: null,
-    };
-
-    let timerId = null;
-    let toastTimeout = null;
-    const WAVE_BARS = 38;
-
-    function formatTime(sec) {
-      const s = Math.max(0, Math.floor(sec));
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return `${m}:${r < 10 ? '0' : ''}${r}`;
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      document.getElementById('toast-text').textContent = msg;
-      el.classList.remove('opacity-0', 'translate-y-3');
-      el.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        el.classList.add('opacity-0', 'translate-y-3');
-        el.classList.remove('opacity-100', 'translate-y-0');
-      }, 2400);
-    }
-
-    function getActiveLine() {
-      return (
-        LESSON.lines.find((l) => state.currentTime >= l.start && state.currentTime < l.end) ||
-        LESSON.lines[LESSON.lines.length - 1]
-      );
-    }
-
-    function initWaveform() {
-      const container = document.getElementById('waveform');
-      container.innerHTML = '';
-      for (let i = 0; i < WAVE_BARS; i++) {
-        const bar = document.createElement('div');
-        const baseH = 22 + Math.round(Math.abs(Math.sin(i * 0.55)) * 58);
-        bar.dataset.base = baseH;
-        bar.className = 'wave-bar flex-1 rounded-full bg-slate-700/80';
-        bar.style.height = `${baseH}%`;
-        container.appendChild(bar);
-      }
-    }
-
-    function updateWaveform() {
-      const bars = document.querySelectorAll('#waveform .wave-bar');
-      const progressIdx = Math.floor((state.currentTime / LESSON.duration) * WAVE_BARS);
-      bars.forEach((bar, i) => {
-        const base = Number(bar.dataset.base);
-        const jitter = state.isPlaying ? Math.round(Math.sin(Date.now() / 160 + i) * 18) : 0;
-        bar.style.height = `${Math.max(14, Math.min(100, base + jitter))}%`;
-        if (i <= progressIdx) {
-          bar.classList.remove('bg-slate-700/80');
-          bar.classList.add('bg-emerald-400');
-        } else {
-          bar.classList.add('bg-slate-700/80');
-          bar.classList.remove('bg-emerald-400');
-        }
-      });
-    }
-
-    function speakLine(text) {
-      try {
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(text);
-          utter.lang = 'en-US';
-          utter.rate = state.speeds[state.speedIndex];
-          window.speechSynthesis.speak(utter);
-        }
-      } catch (e) {}
-    }
-
-    function stopSpeech() {
-      try {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      } catch (e) {}
-    }
-
-    function togglePlay() {
-      state.isPlaying = !state.isPlaying;
-      const playIcon = document.getElementById('icon-play');
-      const liveDot = document.getElementById('live-dot');
-
-      if (state.isPlaying) {
-        playIcon.setAttribute('data-lucide', 'pause');
-        playIcon.classList.remove('ml-0.5');
-        liveDot.classList.add('animate-pulse');
-        speakLine(getActiveLine().en);
-        clearInterval(timerId);
-        let lastLineId = getActiveLine().id;
-
-        timerId = setInterval(() => {
-          const speed = state.speeds[state.speedIndex];
-          state.currentTime += 0.25 * speed;
-
-          if (state.tools.ab) {
-            const line = LESSON.lines.find((l) => l.id === lastLineId) || LESSON.lines[0];
-            if (state.currentTime >= line.end) {
-              state.currentTime = line.start;
-              speakLine(line.en);
-            }
-          } else if (state.currentTime >= LESSON.duration) {
-            state.currentTime = 0;
-            state.isPlaying = false;
-            clearInterval(timerId);
-            playIcon.setAttribute('data-lucide', 'play');
-            playIcon.classList.add('ml-0.5');
-            liveDot.classList.remove('animate-pulse');
-            lucide.createIcons();
-            showToast('انتهى المقطع الصوتي — أحسنت!');
-          }
-
-          const nowLine = getActiveLine();
-          if (nowLine.id !== lastLineId && state.isPlaying) {
-            lastLineId = nowLine.id;
-            speakLine(nowLine.en);
-            if (state.activeStep === 1 || state.activeStep === 2) {
-              renderStepContent();
-            }
-          }
-
-          updatePlayerUI();
-        }, 250);
-      } else {
-        clearInterval(timerId);
-        stopSpeech();
-        playIcon.setAttribute('data-lucide', 'play');
-        playIcon.classList.add('ml-0.5');
-        liveDot.classList.remove('animate-pulse');
-      }
-
-      lucide.createIcons();
-      updatePlayerUI();
-    }
-
-    function seekBy(delta) {
-      state.currentTime = Math.max(0, Math.min(LESSON.duration, state.currentTime + delta));
-      updatePlayerUI();
-      if (state.isPlaying) speakLine(getActiveLine().en);
-      if (state.activeStep === 1 || state.activeStep === 2) renderStepContent();
-    }
-
-    function updatePlayerUI() {
-      document.getElementById('audio-scrubber').value = state.currentTime;
-      document.getElementById('time-current').textContent = formatTime(state.currentTime);
-      document.getElementById('time-total').textContent = formatTime(LESSON.duration);
-      const speedVal = state.speeds[state.speedIndex];
-      document.getElementById('btn-speed').textContent = `${speedVal.toFixed(speedVal % 1 === 0 ? 1 : 2)}x`;
-      document.getElementById('stat-xp').textContent = `${state.xp} XP`;
-      document.getElementById('steps-done-count').textContent = state.completedSteps.size;
-
-      document.getElementById('ab-badge').classList.toggle('hidden', !state.tools.ab);
-      document.getElementById('sleep-badge').classList.toggle('hidden', !state.tools.sleep);
-
-      const statusLabel = document.getElementById('player-status-label');
-      if (state.tools.commute) statusLabel.textContent = 'وضع المواصلات';
-      else if (state.tools.ladder) statusLabel.textContent = 'السُلّم الصوتي';
-      else statusLabel.textContent = state.isPlaying ? 'جارٍ التشغيل' : 'استماع طبيعي';
-
-      const compBtn = document.getElementById('btn-complete');
-      const compLabel = document.getElementById('complete-label');
-      if (state.lessonDone) {
-        compBtn.className = 'h-10 px-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-xs font-arabic font-bold text-emerald-300 inline-flex items-center gap-1.5 transition';
-        compLabel.textContent = 'مكتمل';
-      } else {
-        compBtn.className = 'h-10 px-3 rounded-xl bg-elevated hover:bg-slate-800 border border-slate-700/80 text-xs font-arabic font-semibold text-slate-300 hover:text-emerald-300 inline-flex items-center gap-1.5 transition';
-        compLabel.textContent = 'إنجاز';
-      }
-
-      updateWaveform();
-    }
-
-    function renderStepTabs() {
-      document.querySelectorAll('.step-tab').forEach((btn) => {
-        const step = Number(btn.dataset.step);
-        const badge = btn.querySelector('span');
-        const isActive = step === state.activeStep;
-        const isDone = state.completedSteps.has(step);
-
-        if (isActive) {
-          btn.className = 'step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border bg-emerald-500/15 border-emerald-500/50 text-emerald-300 transition';
-          badge.className = 'en w-5 h-5 rounded-lg flex items-center justify-center text-[11px] bg-emerald-500 text-slate-950 font-bold';
-        } else {
-          btn.className = 'step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border bg-panel border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700 transition';
-          badge.className = isDone
-            ? 'en w-5 h-5 rounded-lg flex items-center justify-center text-[11px] bg-emerald-500/20 text-emerald-400 font-bold'
-            : 'en w-5 h-5 rounded-lg flex items-center justify-center text-[11px] bg-elevated text-slate-400 font-bold';
-        }
-      });
-    }
-
-    function formatClickableEnglish(line) {
-      let html = line.en;
-      Object.keys(line.words).forEach((term) => {
-        const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const regex = new RegExp(`(${escaped})`, 'gi');
-        const isActive = state.selectedWord && state.selectedWord.term.toLowerCase() === term.toLowerCase();
-        html = html.replace(
-          regex,
-          `<button type="button" class="clickable-word ${isActive ? 'active' : ''}" data-word="${term}" data-line="${line.id}">$1</button>`
-        );
-      });
-      return html;
-    }
-
-    function renderStepContent() {
-      const container = document.getElementById('step-content');
-      const activeLine = getActiveLine();
-
-      if (state.activeStep === 1) {
-        container.innerHTML = `
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <div>
-                <h2 class="text-base font-bold text-white">الاستماع الصافي بدون قراءة</h2>
-                <p class="text-xs text-slate-400 mt-0.5">ركّز على نبرة الصوت والربط بين الكلمات، واضغط أي جملة للانتقال إليها.</p>
-              </div>
-              <span class="en text-xs font-semibold text-slate-400 bg-elevated px-2.5 py-1 rounded-lg">${LESSON.lines.length} Lines</span>
-            </div>
-            <div class="space-y-2.5">
-              ${LESSON.lines.map((line, idx) => `
-                <button type="button" data-jump="${line.start}" class="jump-line w-full text-right p-3.5 rounded-2xl border transition flex items-center justify-between gap-3 ${
-                  line.id === activeLine.id
-                    ? 'bg-emerald-500/10 border-emerald-500/40'
-                    : 'bg-elevated/50 border-slate-800/80 hover:border-slate-700'
-                }">
-                  <div class="flex items-center gap-3 min-w-0">
-                    <span class="en w-7 h-7 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 ${
-                      line.id === activeLine.id ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-400'
-                    }">0${idx + 1}</span>
-                    <div class="min-w-0">
-                      <div class="text-xs font-bold ${line.id === activeLine.id ? 'text-emerald-300' : 'text-slate-300'}">${line.speaker}</div>
-                      <div class="text-xs text-slate-400 truncate mt-0.5">${line.ar}</div>
-                    </div>
-                  </div>
-                  <span class="en text-[11px] font-medium text-slate-500 shrink-0">${formatTime(line.start)}</span>
-                </button>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      } else if (state.activeStep === 2) {
-        const wordCard = state.selectedWord
-          ? `
-            <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between gap-3">
-              <div>
-                <div class="flex items-center gap-2">
-                  <bdi class="en text-sm font-bold text-emerald-300">${state.selectedWord.term}</bdi>
-                  <bdi class="en text-xs text-slate-400">${state.selectedWord.ipa}</bdi>
-                </div>
-                <div class="text-sm text-white font-semibold mt-0.5">${state.selectedWord.ar}</div>
-              </div>
-              <button type="button" id="btn-speak-word" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 text-xs font-bold inline-flex items-center gap-1.5">
-                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-                <span>نطق</span>
-              </button>
-            </div>
-          `
-          : `
-            <div class="text-xs text-slate-400 bg-elevated/60 border border-slate-800 rounded-2xl px-3.5 py-2.5 flex items-center gap-2">
-              <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-              <span>اضغط على أي كلمة مسطّرة داخل النص الإنجليزي لمعرفة معناها ونطقها فوراً.</span>
-            </div>
-          `;
-
-        container.innerHTML = `
-          <div class="space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="text-base font-bold text-white">النص التفاعلي</h2>
-              <button type="button" id="btn-toggle-ar" class="px-3 py-1.5 rounded-xl bg-elevated hover:bg-slate-800 border border-slate-700/80 text-xs font-semibold text-slate-200 inline-flex items-center gap-1.5">
-                <i data-lucide="${state.showArabic ? 'eye-off' : 'eye'}" class="w-3.5 h-3.5 text-emerald-400"></i>
-                <span>${state.showArabic ? 'إخفاء الترجمة' : 'إظهار الترجمة'}</span>
-              </button>
-            </div>
-            ${wordCard}
-            <div class="space-y-3">
-              ${LESSON.lines.map((line) => `
-                <div class="p-4 rounded-2xl border transition ${
-                  line.id === activeLine.id
-                    ? 'bg-emerald-500/5 border-emerald-500/40'
-                    : 'bg-elevated/40 border-slate-800/80'
-                }">
-                  <div class="flex items-center justify-between mb-1.5">
-                    <span class="en text-xs font-bold text-emerald-400">${line.speaker}</span>
-                    <button type="button" data-jump="${line.start}" class="jump-line text-[11px] text-slate-400 hover:text-emerald-300 inline-flex items-center gap-1">
-                      <i data-lucide="play" class="w-3 h-3"></i>
-                      <span class="en">${formatTime(line.start)}</span>
-                    </button>
-                  </div>
-                  <p class="en text-[15px] leading-relaxed text-slate-100 text-left">${formatClickableEnglish(line)}</p>
-                  ${state.showArabic ? `<p class="text-xs text-slate-400 leading-relaxed mt-2 pt-2 border-t border-slate-800/80">${line.ar}</p>` : ''}
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      } else if (state.activeStep === 3) {
-        container.innerHTML = `
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center">
-                  <i data-lucide="scan-line" class="w-5 h-5"></i>
-                </div>
-                <div>
-                  <h2 class="text-base font-bold text-white">عدسة النطق (<bdi class="en">Sonic X-Ray</bdi>)</h2>
-                  <p class="text-xs text-slate-400">قواعد <bdi class="en">Flap-T</bdi> والـ <bdi class="en">R</bdi> والربط السريع في الشارع الأمريكي</p>
-                </div>
-              </div>
-              <span class="en text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2.5 py-1 rounded-lg">3 / 20</span>
-            </div>
-            <div class="space-y-3">
-              ${LESSON.xray.map((item) => `
-                <div class="p-4 rounded-2xl bg-elevated/60 border border-slate-800 space-y-2">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="en text-xs font-bold px-2.5 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/25">${item.rule}</span>
-                    <button type="button" data-say="${item.phrase}" class="say-btn text-xs text-slate-300 hover:text-emerald-300 inline-flex items-center gap-1">
-                      <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-                      <span>اسمعها</span>
-                    </button>
-                  </div>
-                  <div class="flex flex-wrap items-center gap-2 text-sm" dir="ltr">
-                    <span class="en font-semibold text-slate-300">${item.phrase}</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4 text-slate-500"></i>
-                    <span class="en font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-lg">${item.spoken}</span>
-                  </div>
-                  <p class="text-xs text-slate-400 leading-relaxed">${item.note}</p>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      } else if (state.activeStep === 4) {
-        container.innerHTML = `
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <h2 class="text-base font-bold text-white">المفردات والتعبيرات الأساسية</h2>
-              <span class="en text-xs font-semibold text-slate-400">${LESSON.vocab.length} Words</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              ${LESSON.vocab.map((v) => `
-                <div class="p-4 rounded-2xl bg-elevated/60 border border-slate-800 flex flex-col justify-between gap-2">
-                  <div class="flex items-start justify-between gap-2">
-                    <div>
-                      <div class="en text-base font-bold text-white text-left">${v.en}</div>
-                      <div class="en text-[11px] text-slate-400 text-left">${v.ipa}</div>
-                    </div>
-                    <button type="button" data-say="${v.en}" class="say-btn w-8 h-8 rounded-xl bg-panel hover:bg-slate-800 border border-slate-700/80 flex items-center justify-center text-emerald-400 shrink-0">
-                      <i data-lucide="volume-2" class="w-4 h-4"></i>
-                    </button>
-                  </div>
-                  <div class="text-sm font-semibold text-emerald-300">${v.ar}</div>
-                  <div class="en text-xs text-slate-400 text-left pt-2 border-t border-slate-800/80">${v.ex}</div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      } else if (state.activeStep === 5) {
-        const sLine = LESSON.lines[state.shadowIdx];
-        container.innerHTML = `
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <div>
-                <h2 class="text-base font-bold text-white">تدريب التظليل (<bdi class="en">Shadowing</bdi>)</h2>
-                <p class="text-xs text-slate-400">استمع للجملة ثم ردّدها مباشرة بنفس السرعة والنغمة.</p>
-              </div>
-              <span class="en text-xs font-bold text-emerald-400">${state.shadowIdx + 1} / ${LESSON.lines.length}</span>
-            </div>
-            <div class="p-5 rounded-2xl bg-elevated/70 border border-slate-800 space-y-3">
-              <p class="en text-lg font-semibold text-white leading-relaxed text-left">${sLine.en}</p>
-              <p class="text-xs text-slate-400">${sLine.ar}</p>
-              <div class="pt-3 flex items-center justify-between gap-2 flex-wrap">
-                <button type="button" data-say="${sLine.en}" class="say-btn px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold inline-flex items-center gap-2 transition">
-                  <i data-lucide="volume-2" class="w-4 h-4"></i>
-                  <span>استمع وردّد الآن</span>
-                </button>
-                <div class="flex items-center gap-2">
-                  <button type="button" id="btn-shadow-prev" class="px-3 py-2 rounded-xl bg-panel border border-slate-700 text-xs font-semibold text-slate-300 hover:text-white">السابق</button>
-                  <button type="button" id="btn-shadow-next" class="px-3 py-2 rounded-xl bg-panel border border-slate-700 text-xs font-semibold text-slate-300 hover:text-white">التالي</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      } else if (state.activeStep === 6) {
-        const feedback =
-          state.dictationStatus === 'correct'
-            ? `<div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4"></i><span>إجابة صحيحة! حصلت على +20 XP إضافية.</span></div>`
-            : state.dictationStatus === 'wrong'
-            ? `<div class="p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-bold flex items-center gap-2"><i data-lucide="alert-circle" class="w-4 h-4"></i><span>حاول مرة أخرى — تلميح: الكلمة تبدأ بحرف <bdi class="en">g</bdi> (${LESSON.dictation.hint})</span></div>`
-            : '';
-
-        container.innerHTML = `
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <div>
-                <h2 class="text-base font-bold text-white">اختبار الإملاء السمعي</h2>
-                <p class="text-xs text-slate-400">استمع للجملة واكتب الكلمة الناقصة لتثبيت السمع والإملاء.</p>
-              </div>
-              <button type="button" data-say="${LESSON.lines[1].en}" class="say-btn px-3 py-2 rounded-xl bg-elevated hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-emerald-300 inline-flex items-center gap-1.5">
-                <i data-lucide="volume-2" class="w-4 h-4"></i>
-                <span>سماع الجملة</span>
-              </button>
-            </div>
-            <form id="dictation-form" class="p-5 rounded-2xl bg-elevated/60 border border-slate-800 space-y-4">
-              <div class="en text-base text-slate-100 leading-loose text-left flex flex-wrap items-center gap-2" dir="ltr">
-                <span>${LESSON.dictation.promptBefore}</span>
-                <input id="dictation-input" type="text" value="${state.dictationInput}" placeholder="اكتب الكلمة..." autocomplete="off" class="en w-36 px-3 py-1.5 rounded-xl bg-panel border border-slate-700 focus:border-emerald-400 focus:outline-none text-emerald-300 font-bold text-sm" />
-                <span>${LESSON.dictation.promptAfter}</span>
-              </div>
-              <div class="text-xs text-slate-400">${LESSON.dictation.hint}</div>
-              ${feedback}
-              <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition">
-                تحقق من الإجابة
-              </button>
-            </form>
-          </div>
-        `;
-      }
-
-      lucide.createIcons();
-      bindDynamicEvents();
-    }
-
-    function bindDynamicEvents() {
-      document.querySelectorAll('.jump-line').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.currentTime = Number(btn.dataset.jump);
-          updatePlayerUI();
-          speakLine(getActiveLine().en);
-          renderStepContent();
-        });
-      });
-
-      document.querySelectorAll('.clickable-word').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const line = LESSON.lines.find((l) => l.id === Number(btn.dataset.line));
-          const term = btn.dataset.word;
-          if (line && line.words[term]) {
-            state.selectedWord = { term, ...line.words[term] };
-            speakLine(term);
-            renderStepContent();
-          }
-        });
-      });
-
-      const speakWordBtn = document.getElementById('btn-speak-word');
-      if (speakWordBtn && state.selectedWord) {
-        speakWordBtn.addEventListener('click', () => speakLine(state.selectedWord.term));
-      }
-
-      const toggleArBtn = document.getElementById('btn-toggle-ar');
-      if (toggleArBtn) {
-        toggleArBtn.addEventListener('click', () => {
-          state.showArabic = !state.showArabic;
-          renderStepContent();
-        });
-      }
-
-      document.querySelectorAll('.say-btn').forEach((btn) => {
-        btn.addEventListener('click', () => speakLine(btn.dataset.say));
-      });
-
-      const sPrev = document.getElementById('btn-shadow-prev');
-      const sNext = document.getElementById('btn-shadow-next');
-      if (sPrev) {
-        sPrev.addEventListener('click', () => {
-          state.shadowIdx = (state.shadowIdx - 1 + LESSON.lines.length) % LESSON.lines.length;
-          renderStepContent();
-        });
-      }
-      if (sNext) {
-        sNext.addEventListener('click', () => {
-          state.shadowIdx = (state.shadowIdx + 1) % LESSON.lines.length;
-          renderStepContent();
-        });
-      }
-
-      const dictForm = document.getElementById('dictation-form');
-      if (dictForm) {
-        dictForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const val = document.getElementById('dictation-input').value.trim();
-          state.dictationInput = val;
-          if (val.toLowerCase() === LESSON.dictation.answer.toLowerCase()) {
-            if (state.dictationStatus !== 'correct') state.xp += 20;
-            state.dictationStatus = 'correct';
-            state.completedSteps.add(6);
-            updatePlayerUI();
-            renderStepTabs();
-            showToast('ممتاز! إجابة إملائية صحيحة');
-          } else {
-            state.dictationStatus = 'wrong';
-          }
-          renderStepContent();
-        });
-      }
-    }
-
-    function updateToolsModalUI() {
-      document.querySelectorAll('.tool-toggle').forEach((btn) => {
-        const key = btn.dataset.tool;
-        const active = state.tools[key];
-        const pill = btn.querySelector('.tool-pill');
-        if (active) {
-          btn.classList.add('border-emerald-500/50', 'bg-emerald-500/10');
-          btn.classList.remove('border-slate-800');
-          pill.className = 'tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500 text-slate-950';
-          pill.textContent = key === 'offline' ? 'محفوظ' : 'مفعّل';
-        } else {
-          btn.classList.remove('border-emerald-500/50', 'bg-emerald-500/10');
-          btn.classList.add('border-slate-800');
-          pill.className = 'tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400';
-          pill.textContent = key === 'offline' ? 'غير محفوظ' : 'متوقف';
-        }
-      });
-    }
-
-    // Bind Global Events
-    document.getElementById('btn-play').addEventListener('click', togglePlay);
-    document.getElementById('btn-rewind').addEventListener('click', () => seekBy(-10));
-    document.getElementById('btn-forward').addEventListener('click', () => seekBy(10));
-
-    document.getElementById('audio-scrubber').addEventListener('input', (e) => {
-      state.currentTime = Number(e.target.value);
-      updatePlayerUI();
-      if (state.activeStep === 1 || state.activeStep === 2) renderStepContent();
-    });
-
-    document.getElementById('btn-speed').addEventListener('click', () => {
-      state.speedIndex = (state.speedIndex + 1) % state.speeds.length;
-      updatePlayerUI();
-      showToast(`سرعة التشغيل: ${state.speeds[state.speedIndex]}x`);
-    });
-
-    document.getElementById('btn-complete').addEventListener('click', () => {
-      state.lessonDone = !state.lessonDone;
-      if (state.lessonDone) {
-        state.xp += 50;
-        [1, 2, 3, 4, 5, 6].forEach((s) => state.completedSteps.add(s));
-        showToast('أحسنت! تم إتمام الدرس (+50 XP)');
-      } else {
-        state.xp = Math.max(100, state.xp - 50);
-      }
-      updatePlayerUI();
-      renderStepTabs();
-    });
-
-    document.getElementById('btn-back').addEventListener('click', () => {
-      showToast('هذه معاينة تفاعلية لشاشة الدرس المطوّرة');
-    });
-
-    document.querySelectorAll('.step-tab').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.activeStep = Number(btn.dataset.step);
-        state.completedSteps.add(state.activeStep);
-        renderStepTabs();
-        renderStepContent();
-        updatePlayerUI();
-      });
-    });
-
-    // Modals
-    const toolsModal = document.getElementById('tools-modal');
-    document.getElementById('btn-tools-drawer').addEventListener('click', () => {
-      toolsModal.classList.remove('hidden');
-      toolsModal.classList.add('flex');
-      updateToolsModalUI();
-    });
-    document.getElementById('btn-close-tools').addEventListener('click', () => {
-      toolsModal.classList.add('hidden');
-      toolsModal.classList.remove('flex');
-    });
-    toolsModal.addEventListener('click', (e) => {
-      if (e.target === toolsModal) {
-        toolsModal.classList.add('hidden');
-        toolsModal.classList.remove('flex');
-      }
-    });
-
-    document.querySelectorAll('.tool-toggle').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.dataset.tool;
-        state.tools[key] = !state.tools[key];
-        updateToolsModalUI();
-        updatePlayerUI();
-        const labels = {
-          ab: 'تكرار A–B',
-          ladder: 'السُلّم الصوتي',
-          commute: 'وضع المواصلات',
-          sleep: 'مؤقت النوم (15 دقيقة)',
-          offline: 'الحفظ بدون إنترنت',
-        };
-        showToast(`${labels[key]}: ${state.tools[key] ? 'مفعّل' : 'متوقف'}`);
-      });
-    });
-
-    const fixesModal = document.getElementById('fixes-modal');
-    document.getElementById('btn-fix-summary').addEventListener('click', () => {
-      fixesModal.classList.remove('hidden');
-      fixesModal.classList.add('flex');
-    });
-    document.getElementById('btn-close-fixes').addEventListener('click', () => {
-      fixesModal.classList.add('hidden');
-      fixesModal.classList.remove('flex');
-    });
-    fixesModal.addEventListener('click', (e) => {
-      if (e.target === fixesModal) {
-        fixesModal.classList.add('hidden');
-        fixesModal.classList.remove('flex');
-      }
-    });
-
-    // Initialize
-    initWaveform();
-    renderStepTabs();
-    renderStepContent();
-    updatePlayerUI();
-    lucide.createIcons();
-  </script>
+​<!-- Sticky Glass Header with Soft Bottom Fade (Fixes Harsh Scroll Clipping) -->
+<header class="sticky top-0 z-40 header-glass pb-3 pt-3 px-4">
+<div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
+<!-- Right side (RTL): Back & Lesson context -->
+<div class="flex items-center gap-2.5 min-w-0">
+<button id="btn-back" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-panel/90 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white text-sm font-semibold transition">
+<i data-lucide="arrow-right" class="w-4 h-4"></i>
+<span>الدروس</span>
+</button>
+<div class="hidden sm:flex items-center gap-2 text-xs text-slate-400">
+<span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-latin font-semibold">B1</span>
+<span class="truncate">الدرس 1 من 40</span>
+</div>
+</div>
+​<!-- Left side (RTL): Clean Stats + Single Subtle PRO Badge (No Crown Spam) -->
+<div class="flex items-center gap-2 shrink-0">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-panel border border-slate-800/90 text-xs font-semibold text-amber-400" title="أيام الالتزام المتتالية">
+<i data-lucide="flame" class="w-3.5 h-3.5"></i>
+<span class="en" id="stat-streak">4</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-panel border border-slate-800/90 text-xs font-semibold text-sky-400" title="نقاط الخبرة">
+<i data-lucide="zap" class="w-3.5 h-3.5"></i>
+<span class="en" id="stat-xp">100 XP</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-bold tracking-wide">
+<i data-lucide="crown" class="w-3.5 h-3.5"></i>
+<span class="en">PRO</span>
+</span>
+</div>
+</div>
+</header>
+​<!-- Main Content Container -->
+<main class="max-w-2xl mx-auto px-4 pb-20 space-y-5">
+​<!-- Lesson Title & Clean Progress Counter (Fixes Reversed Counters) -->
+<section class="pt-1 flex items-start justify-between gap-4">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="sm:hidden px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-latin text-xs font-semibold">B1</span>
+<span class="text-xs font-medium text-emerald-400">المستوى الثالث · الطلاقة اليومية</span>
+</div>
+<h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+إلغاء الرحلة والتعامل السريع في المطار
+</h1>
+<p class="en text-sm text-slate-400 font-medium">Lesson 01 — Handling a Flight Cancellation Smoothly</p>
+</div>
+<div class="shrink-0 text-left bg-panel border border-slate-800/90 rounded-2xl px-3.5 py-2">
+<div class="text-[11px] text-slate-400">تقدمك</div>
+<div class="en text-sm font-bold text-emerald-400 mt-0.5"><span id="steps-done-count">1</span> / 6</div>
+</div>
+</section>
+​<!-- Redesigned Uncluttered Audio Player Card -->
+<section class="rounded-3xl bg-panel border border-slate-800/90 p-5 shadow-2xl shadow-black/40 relative overflow-hidden">
+<!-- Subtle ambient glow -->
+<div class="pointer-events-none absolute -top-20 -left-20 w-56 h-56 rounded-full bg-emerald-500/10 blur-3xl"></div>
+​<!-- Top Row: Mode Status Chips + Clean "More Tools" Drawer Trigger -->
+<div class="flex items-center justify-between gap-2 mb-4 relative z-10">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400" id="live-dot"></span>
+<span id="player-status-label">استماع طبيعي</span>
+</span>
+<span id="ab-badge" class="hidden inline-flex items-center gap-1 text-xs font-semibold text-sky-300 bg-sky-500/10 border border-sky-500/20 px-2.5 py-1 rounded-full">
+<i data-lucide="repeat" class="w-3 h-3"></i>
+<span class="en">A–B Loop</span>
+</span>
+<span id="sleep-badge" class="hidden inline-flex items-center gap-1 text-xs font-semibold text-violet-300 bg-violet-500/10 border border-violet-500/20 px-2.5 py-1 rounded-full">
+<i data-lucide="moon" class="w-3 h-3"></i>
+<span id="sleep-badge-text">15 د</span>
+</span>
+</div>
+​<button id="btn-tools-drawer" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-elevated hover:bg-slate-800 border border-slate-700/80 text-xs font-semibold text-slate-200 transition">
+<i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-emerald-400"></i>
+<span>أدوات الاستماع</span>
+</button>
+</div>
+​<!-- Live Waveform Visualizer -->
+<div id="waveform" class="h-12 flex items-center justify-between gap-1 px-1 mb-3 relative z-10" dir="ltr" aria-hidden="true"></div>
+​<!-- Progress Bar (Strictly LTR to Match Audio Time Direction!) -->
+<div class="space-y-1.5 mb-5 relative z-10" dir="ltr">
+<input id="audio-scrubber" type="range" min="0" max="105" value="0" step="0.5" class="audio-range w-full" aria-label="شريط تقدم الصوت" />
+<div class="flex items-center justify-between text-xs font-latin font-medium text-slate-400">
+<span id="time-current">0:00</span>
+<span id="time-total">1:45</span>
+</div>
+</div>
+​<!-- Primary Transport Controls (Strictly LTR: Rewind Left, Play Center, Forward Right!) -->
+<div class="flex items-center justify-between gap-3 relative z-10" dir="ltr">
+<!-- Speed Selector Cycle -->
+<button id="btn-speed" type="button" class="min-w-[58px] h-10 px-2.5 rounded-xl bg-elevated hover:bg-slate-800 border border-slate-700/80 text-xs font-latin font-bold text-slate-200 transition" title="سرعة التشغيل">
+1.0x
+</button>
+​<!-- Center Transport Group -->
+<div class="flex items-center gap-3">
+<button id="btn-rewind" type="button" class="w-11 h-11 rounded-2xl bg-elevated hover:bg-slate-800 border border-slate-700/70 flex flex-col items-center justify-center text-slate-200 hover:text-white transition" title="ترجيع 10 ثوانٍ">
+<i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+<span class="text-[9px] font-latin font-bold leading-none mt-0.5">-10s</span>
+</button>
+​<button id="btn-play" type="button" class="w-14 h-14 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 flex items-center justify-center shadow-lg shadow-emerald-500/30 transition" aria-label="تشغيل أو إيقاف">
+<i id="icon-play" data-lucide="play" class="w-6 h-6 fill-current ml-0.5"></i>
+</button>
+​<button id="btn-forward" type="button" class="w-11 h-11 rounded-2xl bg-elevated hover:bg-slate-800 border border-slate-700/70 flex flex-col items-center justify-center text-slate-200 hover:text-white transition" title="تقديم 10 ثوانٍ">
+<i data-lucide="rotate-cw" class="w-4 h-4"></i>
+<span class="text-[9px] font-latin font-bold leading-none mt-0.5">+10s</span>
+</button>
+</div>
+​<!-- Complete Lesson Quick Toggle -->
+<button id="btn-complete" type="button" class="h-10 px-3 rounded-xl bg-elevated hover:bg-slate-800 border border-slate-700/80 text-xs font-arabic font-semibold text-slate-300 hover:text-emerald-300 inline-flex items-center gap-1.5 transition" dir="rtl" title="تحديد الدرس كمكتمل">
+<i data-lucide="check-circle-2" class="w-4 h-4"></i>
+<span class="hidden sm:inline" id="complete-label">إنجاز</span>
+</button>
+</div>
+</section>
+​<!-- 6-Step Clean Navigation Tabs (Zero Emojis, Crisp Vector Icons) -->
+<nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="خطوات الدرس">
+<button type="button" data-step="1" class="step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition">
+<span class="en w-5 h-5 rounded-lg flex items-center justify-center text-[11px]">1</span>
+<span>الاستماع</span>
+</button>
+<button type="button" data-step="2" class="step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition">
+<span class="en w-5 h-5 rounded-lg flex items-center justify-center text-[11px]">2</span>
+<span>النص التفاعلي</span>
+</button>
+<button type="button" data-step="3" class="step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition">
+<span class="en w-5 h-5 rounded-lg flex items-center justify-center text-[11px]">3</span>
+<span>عدسة النطق</span>
+</button>
+<button type="button" data-step="4" class="step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition">
+<span class="en w-5 h-5 rounded-lg flex items-center justify-center text-[11px]">4</span>
+<span>المفردات</span>
+</button>
+<button type="button" data-step="5" class="step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition">
+<span class="en w-5 h-5 rounded-lg flex items-center justify-center text-[11px]">5</span>
+<span>التظليل</span>
+</button>
+<button type="button" data-step="6" class="step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition">
+<span class="en w-5 h-5 rounded-lg flex items-center justify-center text-[11px]">6</span>
+<span>الإملاء</span>
+</button>
+</nav>
+​<!-- Dynamic Step Content Panel -->
+<section id="step-content" class="rounded-3xl bg-panel border border-slate-800/90 p-5 min-h-[320px]"></section>
+​<!-- Clean Footer (No Public Admin Link!) -->
+<footer class="pt-4 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+<span>أكاديمية الاستماع الأمريكي · American Listening Pro</span>
+<div class="flex items-center gap-4">
+<button id="btn-fix-summary" type="button" class="text-emerald-400/90 hover:text-emerald-300 font-semibold transition">
+عرض التحسينات المطبّقة في هذا التصميم
+</button>
+</div>
+</footer>
+</main>
+​<!-- Secondary Tools Drawer Modal (Replaces Cluttered 13-Button Player Grid) -->
+<div id="tools-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+<div class="w-full max-w-md rounded-3xl bg-panel border border-slate-800 p-5 space-y-4 shadow-2xl">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="text-base font-bold text-white">أدوات الاستماع الذكية</h2>
+<p class="text-xs text-slate-400">كل أداة مشروحة بوضوح دون ازدحام في الشاشة</p>
+</div>
+<button id="btn-close-tools" type="button" class="w-9 h-9 rounded-xl bg-elevated hover:bg-slate-800 flex items-center justify-center text-slate-300">
+<i data-lucide="x" class="w-4 h-4"></i>
+</button>
+</div>
+​<div class="space-y-2.5">
+<!-- A-B Loop -->
+<button type="button" data-tool="ab" class="tool-toggle w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-elevated/80 hover:bg-elevated border border-slate-800 transition text-right">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
+<i data-lucide="repeat" class="w-5 h-5"></i>
+</div>
+<div>
+<div class="text-sm font-bold text-white">تكرار مقطع محدد (<bdi class="en">A–B Loop</bdi>)</div>
+<div class="text-xs text-slate-400">إعادة نفس الجملة تلقائياً لتثبيت النطق الأمريكي</div>
+</div>
+</div>
+<span class="tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">متوقف</span>
+</button>
+​<!-- Ladder Speed Mode -->
+<button type="button" data-tool="ladder" class="tool-toggle w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-elevated/80 hover:bg-elevated border border-slate-800 transition text-right">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+<i data-lucide="trending-up" class="w-5 h-5"></i>
+</div>
+<div>
+<div class="text-sm font-bold text-white">التدرّج في السرعة (السُلّم الصوتي)</div>
+<div class="text-xs text-slate-400">يبدأ بـ <bdi class="en">0.75x</bdi> ثم يرفع السرعة تلقائياً حتى <bdi class="en">1.25x</bdi></div>
+</div>
+</div>
+<span class="tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">متوقف</span>
+</button>
+​<!-- Commute Mode -->
+<button type="button" data-tool="commute" class="tool-toggle w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-elevated/80 hover:bg-elevated border border-slate-800 transition text-right">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+<i data-lucide="headphones" class="w-5 h-5"></i>
+</div>
+<div>
+<div class="text-sm font-bold text-white">وضع المواصلات والقيادة</div>
+<div class="text-xs text-slate-400">تشغيل متواصل للدروس بدون الحاجة للنظر إلى الشاشة</div>
+</div>
+</div>
+<span class="tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">متوقف</span>
+</button>
+​<!-- Sleep Timer -->
+<button type="button" data-tool="sleep" class="tool-toggle w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-elevated/80 hover:bg-elevated border border-slate-800 transition text-right">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-400 flex items-center justify-center shrink-0">
+<i data-lucide="moon" class="w-5 h-5"></i>
+</div>
+<div>
+<div class="text-sm font-bold text-white">مؤقت النوم التلقائي</div>
+<div class="text-xs text-slate-400">إيقاف الصوت تلقائياً بعد 15 دقيقة</div>
+</div>
+</div>
+<span class="tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">متوقف</span>
+</button>
+​<!-- Offline Download -->
+<button type="button" data-tool="offline" class="tool-toggle w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-elevated/80 hover:bg-elevated border border-slate-800 transition text-right">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-400 flex items-center justify-center shrink-0">
+<i data-lucide="download" class="w-5 h-5"></i>
+</div>
+<div>
+<div class="text-sm font-bold text-white">حفظ الدرس بدون إنترنت</div>
+<div class="text-xs text-slate-400">تخزين الصوت والنص للاستماع لاحقاً في أي وقت</div>
+</div>
+</div>
+<span class="tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">غير محفوظ</span>
+</button>
+</div>
+</div>
+</div>
+​<!-- Improvements Summary Modal -->
+<div id="fixes-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+<div class="w-full max-w-md rounded-3xl bg-panel border border-slate-800 p-5 space-y-3 shadow-2xl">
+<div class="flex items-center justify-between">
+<h2 class="text-base font-bold text-white">التحسينات المطبّقة في هذه الشاشة</h2>
+<button id="btn-close-fixes" type="button" class="w-8 h-8 rounded-xl bg-elevated hover:bg-slate-800 flex items-center justify-center text-slate-300">
+<i data-lucide="x" class="w-4 h-4"></i>
+</button>
+</div>
+<ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
+<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>إصلاح اتجاه أزرار الترجيع (<bdi class="en">-10s</bdi>) والتقديم (<bdi class="en">+10s</bdi>) لتطابق شريط الوقت من اليسار لليمين.</span></li>
+<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>تجميع الأدوات الثانوية داخل قائمة «أدوات الاستماع» مع شرح واضح لكل أداة بدلاً من تكديس 13 زراً.</span></li>
+<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>إزالة تكرار أيقونة التاج عن الأزرار والاكتفاء بشارة <bdi class="en">PRO</bdi> واحدة في الشريط العلوي.</span></li>
+<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>عزل النصوص الإنجليزية بوسم <bdi class="en">&lt;bdi dir="ltr"&gt;</bdi> لمنع تشوّه <bdi class="en">Flap-T</bdi> وانقلاب العدادات والنقطتين.</span></li>
+<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>استبدال إيموجي النظام بأيقونات خطية موحدة، وإخفاء رابط الإدارة عن واجهة الطلاب.</span></li>
+</ul>
+</div>
+</div>
+​<!-- In-Page Toast Notification -->
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-emerald-500/40 text-emerald-200 text-xs font-semibold shadow-xl flex items-center gap-2">
+<i data-lucide="sparkles" class="w-4 h-4 text-emerald-400"></i>
+<span id="toast-text">تم التحديث</span>
+</div>
+​<script>
+// Lesson Dataset (Clean Arabic MSA + Natural Spoken American English)
+const LESSON = {
+duration: 105, // 1:45
+lines: [
+{
+id: 1,
+start: 0,
+end: 26,
+speaker: 'Maya',
+en: 'Excuse me, my connecting flight to Chicago was just canceled due to the storm.',
+ar: 'عذراً، رحلتي المتصلة إلى شيكاغو أُلغيت للتو بسبب العاصفة.',
+words: {
+connecting: { ar: 'رحلة متصلة (ترانزيت)', ipa: '/kəˈnektɪŋ/' },
+canceled: { ar: 'أُلغيت', ipa: '/ˈkænsəld/' },
+storm: { ar: 'عاصفة', ipa: '/stɔːrm/' },
+},
+},
+{
+id: 2,
+start: 26,
+end: 53,
+speaker: 'Agent',
+en: 'I genuinely apologize for the delay. Let me see what I can do to get you on the next seat.',
+ar: 'أعتذر بصدق عن هذا التأخير. دعيني أرى ما يمكنني فعله لحجزك على المقعد التالي.',
+words: {
+genuinely: { ar: 'بصدق / حقاً', ipa: '/ˈdʒenjuɪnli/' },
+delay: { ar: 'تأخير', ipa: '/dɪˈleɪ/' },
+},
+},
+{
+id: 3,
+start: 53,
+end: 79,
+speaker: 'Maya',
+en: 'Is there any chance I can catch up on my morning meeting, or am I stuck here overnight?',
+ar: 'هل هناك أي فرصة لألحق باجتماعي الصباحي، أم أنني سأضطر للبقاء هنا طوال الليل؟',
+words: {
+'catch up on': { ar: 'يلحق بما فاته', ipa: '/kætʃ ʌp ɑːn/' },
+overnight: { ar: 'طوال الليل', ipa: '/ˌoʊvərˈnaɪt/' },
+},
+},
+{
+id: 4,
+start: 79,
+end: 105,
+speaker: 'Agent',
+en: 'Good news—there is an early flight at seven thirty, and we will cover your hotel voucher tonight.',
+ar: 'خبر سار؛ هناك رحلة مبكرة الساعة السابعة والنصف، وسنتكفل بقسيمة الفندق لك الليلة.',
+words: {
+voucher: { ar: 'قسيمة مجانية', ipa: '/ˈvaʊtʃər/' },
+cover: { ar: 'يتكفل بالتكلفة', ipa: '/ˈkʌvər/' },
+},
+},
+],
+xray: [
+{
+rule: 'Flap-T',
+phrase: 'what I can do',
+spoken: 'whad-I can do',
+note: 'حرف T بين صوتين متحركين يُنطق كدال خفيفة سريعة جداً في اللهجة الأمريكية.',
+},
+{
+rule: 'Linking',
+phrase: 'catch up on',
+spoken: 'ca-chu-pon',
+note: 'تُربط الكلمات الثلاث معاً في نَفَس واحد كأنها كلمة واحدة بدون توقف.',
+},
+{
+rule: 'Reduction',
+phrase: 'going to / want to',
+spoken: 'gonna / wanna',
+note: 'في الحديث الطبيعي السريع تُختصر العبارة لتوفير الجهد والإيقاع.',
+},
+],
+vocab: [
+{ en: 'canceled', ipa: '/ˈkænsəld/', ar: 'أُلغيت', ex: 'My flight was canceled.' },
+{ en: 'genuinely', ipa: '/ˈdʒenjuɪnli/', ar: 'بصدق / فعلاً', ex: 'I genuinely appreciate your help.' },
+{ en: 'catch up on', ipa: '/kætʃ ʌp ɑːn/', ar: 'يعوّض ما فاته', ex: 'I need to catch up on my emails.' },
+{ en: 'hotel voucher', ipa: '/hoʊˈtel ˈvaʊtʃər/', ar: 'قسيمة إقامة فندقية', ex: 'The airline gave me a hotel voucher.' },
+],
+dictation: {
+promptBefore: 'I ',
+answer: 'genuinely',
+promptAfter: ' apologize for the delay.',
+hint: 'تعني: بصدق / فعلاً (9 أحرف)',
+},
+};
+​// App State
+const state = {
+isPlaying: false,
+currentTime: 0,
+speedIndex: 1, // 1.0x
+speeds: [0.75, 1.0, 1.25, 1.5],
+activeStep: 1,
+showArabic: true,
+selectedWord: null,
+completedSteps: new Set([1]),
+lessonDone: false,
+xp: 100,
+tools: {
+ab: false,
+ladder: false,
+commute: false,
+sleep: false,
+offline: false,
+},
+shadowIdx: 0,
+dictationInput: '',
+dictationStatus: null, // 'correct' | 'wrong' | null
+};
+​let timerId = null;
+let toastTimeout = null;
+const WAVE_BARS = 38;
+​// Helpers
+function formatTime(sec) {
+const s = Math.max(0, Math.floor(sec));
+const m = Math.floor(s / 60);
+const r = s % 60;
+return ${m}:${r &lt; 10 ? &#39;0&#39; : &#39;&#39;}${r};
+}
+​function showToast(msg) {
+const el = document.getElementById('toast');
+document.getElementById('toast-text').textContent = msg;
+el.classList.remove('opacity-0', 'translate-y-3');
+el.classList.add('opacity-100', 'translate-y-0');
+clearTimeout(toastTimeout);
+toastTimeout = setTimeout(() => {
+el.classList.add('opacity-0', 'translate-y-3');
+el.classList.remove('opacity-100', 'translate-y-0');
+}, 2400);
+}
+​function getActiveLine() {
+return (
+LESSON.lines.find((l) => state.currentTime >= l.start && state.currentTime < l.end) ||
+LESSON.lines[LESSON.lines.length - 1]
+);
+}
+​// Build Waveform Bars
+function initWaveform() {
+const container = document.getElementById('waveform');
+container.innerHTML = '';
+for (let i = 0; i < WAVE_BARS; i++) {
+const bar = document.createElement('div');
+const baseH = 22 + Math.round(Math.abs(Math.sin(i * 0.55)) * 58);
+bar.dataset.base = baseH;
+bar.className = 'wave-bar flex-1 rounded-full bg-slate-700/80';
+bar.style.height = ${baseH}%;
+container.appendChild(bar);
+}
+}
+​function updateWaveform() {
+const bars = document.querySelectorAll('#waveform .wave-bar');
+const progressIdx = Math.floor((state.currentTime / LESSON.duration) * WAVE_BARS);
+bars.forEach((bar, i) => {
+const base = Number(bar.dataset.base);
+const jitter = state.isPlaying ? Math.round(Math.sin(Date.now() / 160 + i) * 18) : 0;
+bar.style.height = ${Math.max(14, Math.min(100, base + jitter))}%;
+if (i <= progressIdx) {
+bar.classList.remove('bg-slate-700/80');
+bar.classList.add('bg-emerald-400');
+} else {
+bar.classList.add('bg-slate-700/80');
+bar.classList.remove('bg-emerald-400');
+}
+});
+}
+​// Speech Synthesis helper for live audible feedback
+function speakLine(text) {
+try {
+if ('speechSynthesis' in window) {
+window.speechSynthesis.cancel();
+const utter = new SpeechSynthesisUtterance(text);
+utter.lang = 'en-US';
+utter.rate = state.speeds[state.speedIndex];
+window.speechSynthesis.speak(utter);
+}
+} catch (e) {
+// Silent fallback if browser blocks speechSynthesis
+}
+}
+​function stopSpeech() {
+try {
+if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+} catch (e) {}
+}
+​function togglePlay() {
+state.isPlaying = !state.isPlaying;
+const playIcon = document.getElementById('icon-play');
+const liveDot = document.getElementById('live-dot');
+if (state.isPlaying) {
+playIcon.setAttribute('data-lucide', 'pause');
+playIcon.classList.remove('ml-0.5');
+liveDot.classList.add('animate-pulse');
+speakLine(getActiveLine().en);
+clearInterval(timerId);
+let lastLineId = getActiveLine().id;
+timerId = setInterval(() => {
+const speed = state.speeds[state.speedIndex];
+state.currentTime += 0.25 * speed;
+​// A-B Loop repeats current line
+if (state.tools.ab) {
+const line = LESSON.lines.find((l) => l.id === lastLineId) || LESSON.lines[0];
+if (state.currentTime >= line.end) {
+state.currentTime = line.start;
+speakLine(line.en);
+}
+} else if (state.currentTime >= LESSON.duration) {
+state.currentTime = 0;
+state.isPlaying = false;
+clearInterval(timerId);
+playIcon.setAttribute('data-lucide', 'play');
+playIcon.classList.add('ml-0.5');
+liveDot.classList.remove('animate-pulse');
+lucide.createIcons();
+showToast('انتهى المقطع الصوتي — أحسنت!');
+}
+​const nowLine = getActiveLine();
+if (nowLine.id !== lastLineId && state.isPlaying) {
+lastLineId = nowLine.id;
+speakLine(nowLine.en);
+if (state.activeStep === 1 || state.activeStep === 2) {
+renderStepContent();
+}
+}
+​updatePlayerUI();
+}, 250);
+} else {
+clearInterval(timerId);
+stopSpeech();
+playIcon.setAttribute('data-lucide', 'play');
+playIcon.classList.add('ml-0.5');
+liveDot.classList.remove('animate-pulse');
+}
+lucide.createIcons();
+updatePlayerUI();
+}
+​function seekBy(delta) {
+state.currentTime = Math.max(0, Math.min(LESSON.duration, state.currentTime + delta));
+updatePlayerUI();
+if (state.isPlaying) speakLine(getActiveLine().en);
+if (state.activeStep === 1 || state.activeStep === 2) renderStepContent();
+}
+​function updatePlayerUI() {
+document.getElementById('audio-scrubber').value = state.currentTime;
+document.getElementById('time-current').textContent = formatTime(state.currentTime);
+document.getElementById('time-total').textContent = formatTime(LESSON.duration);
+document.getElementById('btn-speed').textContent = ${state.speeds[state.speedIndex].toFixed( state.speeds[state.speedIndex] % 1 === 0 ? 1 : 2 )}x;
+document.getElementById('stat-xp').textContent = ${state.xp} XP;
+document.getElementById('steps-done-count').textContent = state.completedSteps.size;
+​// Mode badges
+document.getElementById('ab-badge').classList.toggle('hidden', !state.tools.ab);
+document.getElementById('sleep-badge').classList.toggle('hidden', !state.tools.sleep);
+const statusLabel = document.getElementById('player-status-label');
+if (state.tools.commute) statusLabel.textContent = 'وضع المواصلات';
+else if (state.tools.ladder) statusLabel.textContent = 'السُلّم الصوتي';
+else statusLabel.textContent = state.isPlaying ? 'جارٍ التشغيل' : 'استماع طبيعي';
+​// Complete button state
+const compBtn = document.getElementById('btn-complete');
+const compLabel = document.getElementById('complete-label');
+if (state.lessonDone) {
+compBtn.className =
+'h-10 px-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-xs font-arabic font-bold text-emerald-300 inline-flex items-center gap-1.5 transition';
+compLabel.textContent = 'مكتمل';
+} else {
+compBtn.className =
+'h-10 px-3 rounded-xl bg-elevated hover:bg-slate-800 border border-slate-700/80 text-xs font-arabic font-semibold text-slate-300 hover:text-emerald-300 inline-flex items-center gap-1.5 transition';
+compLabel.textContent = 'إنجاز';
+}
+​updateWaveform();
+}
+​function renderStepTabs() {
+document.querySelectorAll('.step-tab').forEach((btn) => {
+const step = Number(btn.dataset.step);
+const badge = btn.querySelector('span');
+const isActive = step === state.activeStep;
+const isDone = state.completedSteps.has(step);
+if (isActive) {
+btn.className =
+'step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border bg-emerald-500/15 border-emerald-500/50 text-emerald-300 transition';
+badge.className =
+'en w-5 h-5 rounded-lg flex items-center justify-center text-[11px] bg-emerald-500 text-slate-950 font-bold';
+} else {
+btn.className =
+'step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border bg-panel border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700 transition';
+badge.className = isDone
+? 'en w-5 h-5 rounded-lg flex items-center justify-center text-[11px] bg-emerald-500/20 text-emerald-400 font-bold'
+: 'en w-5 h-5 rounded-lg flex items-center justify-center text-[11px] bg-elevated text-slate-400 font-bold';
+}
+});
+}
+​// Highlight clickable vocabulary inside English sentence
+function formatClickableEnglish(line) {
+let html = line.en;
+Object.keys(line.words).forEach((term) => {
+const escaped = term.replace(/[.*+?^{}()|[\]\\]/g, &#39;\\&');
+const regex = new RegExp((${escaped}), 'gi');
+const isActive = state.selectedWord && state.selectedWord.term.toLowerCase() === term.toLowerCase();
+html = html.replace(
+regex,
+&lt;button type=&quot;button&quot; class=&quot;clickable-word ${isActive ? &#39;active&#39; : &#39;&#39;}&quot; data-word=&quot;${term}&quot; data-line=&quot;${line.id}&quot;&gt;$1&lt;/button&gt;
+);
+});
+return html;
+}
+​function renderStepContent() {
+const container = document.getElementById('step-content');
+const activeLine = getActiveLine();
+​if (state.activeStep === 1) {
+container.innerHTML = &lt;div class=&quot;space-y-4&quot;&gt; &lt;div class=&quot;flex items-center justify-between&quot;&gt; &lt;div&gt; &lt;h2 class=&quot;text-base font-bold text-white&quot;&gt;الاستماع الصافي بدون قراءة&lt;/h2&gt; &lt;p class=&quot;text-xs text-slate-400 mt-0.5&quot;&gt;ركّز على نبرة الصوت والربط بين الكلمات، واضغط أي جملة للانتقال إليها.&lt;/p&gt; &lt;/div&gt; &lt;span class=&quot;en text-xs font-semibold text-slate-400 bg-elevated px-2.5 py-1 rounded-lg&quot;&gt;${LESSON.lines.length} Lines&lt;/span&gt; &lt;/div&gt; &lt;div class=&quot;space-y-2.5&quot;&gt; ${LESSON.lines.map( (line, idx) =&gt;
+<button type="button" data-jump="{line.start}&quot; class=&quot;jump-line w-full text-right p-3.5 rounded-2xl border transition flex items-center justify-between gap-3 ${
+line.id === activeLine.id
+? &#39;bg-emerald-500/10 border-emerald-500/40&#39;
+: &#39;bg-elevated/50 border-slate-800/80 hover:border-slate-700&#39;
+}&quot;&gt;
+&lt;div class=&quot;flex items-center gap-3 min-w-0&quot;&gt;
+&lt;span class=&quot;en w-7 h-7 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 ${
+line.id === activeLine.id ? &#39;bg-emerald-500 text-slate-950&#39; : &#39;bg-slate-800 text-slate-400&#39;
+}&quot;&gt;0${idx + 1}&lt;/span&gt;
+&lt;div class=&quot;min-w-0&quot;&gt;
+&lt;div class=&quot;text-xs font-bold ${line.id === activeLine.id ? &#39;text-emerald-300&#39; : &#39;text-slate-300&#39;}&quot;&gt;${line.speaker}&lt;/div&gt;
+&lt;div class=&quot;text-xs text-slate-400 truncate mt-0.5&quot;&gt;${line.ar}&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;span class=&quot;en text-[11px] font-medium text-slate-500 shrink-0&quot;&gt;{formatTime(line.start)}</span>
+</button>).join(&#39;&#39;)} &lt;/div&gt; &lt;/div&gt;;
+} else if (state.activeStep === 2) {
+const wordCard = state.selectedWord
+? &lt;div class=&quot;p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between gap-3&quot;&gt; &lt;div&gt; &lt;div class=&quot;flex items-center gap-2&quot;&gt; &lt;bdi class=&quot;en text-sm font-bold text-emerald-300&quot;&gt;${state.selectedWord.term}&lt;/bdi&gt; &lt;bdi class=&quot;en text-xs text-slate-400&quot;&gt;${state.selectedWord.ipa}&lt;/bdi&gt; &lt;/div&gt; &lt;div class=&quot;text-sm text-white font-semibold mt-0.5&quot;&gt;${state.selectedWord.ar}&lt;/div&gt; &lt;/div&gt; &lt;button type=&quot;button&quot; id=&quot;btn-speak-word&quot; class=&quot;px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 text-xs font-bold inline-flex items-center gap-1.5&quot;&gt; &lt;i data-lucide=&quot;volume-2&quot; class=&quot;w-3.5 h-3.5&quot;&gt;&lt;/i&gt; &lt;span&gt;نطق&lt;/span&gt; &lt;/button&gt; &lt;/div&gt;
+: &lt;div class=&quot;text-xs text-slate-400 bg-elevated/60 border border-slate-800 rounded-2xl px-3.5 py-2.5 flex items-center gap-2&quot;&gt; &lt;i data-lucide=&quot;mouse-pointer-click&quot; class=&quot;w-4 h-4 text-emerald-400 shrink-0&quot;&gt;&lt;/i&gt; &lt;span&gt;اضغط على أي كلمة مسطّرة داخل النص الإنجليزي لمعرفة معناها ونطقها فوراً.&lt;/span&gt; &lt;/div&gt;;
+​container.innerHTML = &lt;div class=&quot;space-y-4&quot;&gt; &lt;div class=&quot;flex items-center justify-between gap-2&quot;&gt; &lt;h2 class=&quot;text-base font-bold text-white&quot;&gt;النص التفاعلي&lt;/h2&gt; &lt;button type=&quot;button&quot; id=&quot;btn-toggle-ar&quot; class=&quot;px-3 py-1.5 rounded-xl bg-elevated hover:bg-slate-800 border border-slate-700/80 text-xs font-semibold text-slate-200 inline-flex items-center gap-1.5&quot;&gt; &lt;i data-lucide=&quot;${state.showArabic ? &#39;eye-off&#39; : &#39;eye&#39;}&quot; class=&quot;w-3.5 h-3.5 text-emerald-400&quot;&gt;&lt;/i&gt; &lt;span&gt;${state.showArabic ? &#39;إخفاء الترجمة&#39; : &#39;إظهار الترجمة&#39;}&lt;/span&gt; &lt;/button&gt; &lt;/div&gt; ${wordCard} &lt;div class=&quot;space-y-3&quot;&gt; ${LESSON.lines.map( (line) =&gt;
+<div class="p-4 rounded-2xl border transition {
+line.id === activeLine.id
+? &#39;bg-emerald-500/5 border-emerald-500/40&#39;
+: &#39;bg-elevated/40 border-slate-800/80&#39;
+}&quot;&gt;
+&lt;div class=&quot;flex items-center justify-between mb-1.5&quot;&gt;
+&lt;span class=&quot;en text-xs font-bold text-emerald-400&quot;&gt;{line.speaker}</span>
+<button type="button" data-jump="{line.start}&quot; class=&quot;jump-line text-[11px] text-slate-400 hover:text-emerald-300 inline-flex items-center gap-1&quot;&gt;
+&lt;i data-lucide=&quot;play&quot; class=&quot;w-3 h-3&quot;&gt;&lt;/i&gt;
+&lt;span class=&quot;en&quot;&gt;{formatTime(line.start)}</span>
+</button>
+</div>
+<p class="en text-[15px] leading-relaxed text-slate-100 text-left">{formatClickableEnglish(line)}&lt;/p&gt;
+${state.showArabic ? `&lt;p class=&quot;text-xs text-slate-400 leading-relaxed mt-2 pt-2 border-t border-slate-800/80&quot;&gt;${line.ar}&lt;/p&gt;` : &#39;&#39;}
+&lt;/div&gt;`
+).join(&#39;&#39;)}
+&lt;/div&gt;
+&lt;/div&gt;
+`;
+} else if (state.activeStep === 3) {
+container.innerHTML = `
+&lt;div class=&quot;space-y-4&quot;&gt;
+&lt;div class=&quot;flex items-center justify-between&quot;&gt;
+&lt;div class=&quot;flex items-center gap-2.5&quot;&gt;
+&lt;div class=&quot;w-9 h-9 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center&quot;&gt;
+&lt;i data-lucide=&quot;scan-line&quot; class=&quot;w-5 h-5&quot;&gt;&lt;/i&gt;
+&lt;/div&gt;
+&lt;div&gt;
+&lt;h2 class=&quot;text-base font-bold text-white&quot;&gt;عدسة النطق (&lt;bdi class=&quot;en&quot;&gt;Sonic X-Ray&lt;/bdi&gt;)&lt;/h2&gt;
+&lt;p class=&quot;text-xs text-slate-400&quot;&gt;قواعد &lt;bdi class=&quot;en&quot;&gt;Flap-T&lt;/bdi&gt; والـ &lt;bdi class=&quot;en&quot;&gt;R&lt;/bdi&gt; والربط السريع في الشارع الأمريكي&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;span class=&quot;en text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2.5 py-1 rounded-lg&quot;&gt;3 / 20&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;space-y-3&quot;&gt;
+${LESSON.xray.map(
+(item) =&gt; `
+&lt;div class=&quot;p-4 rounded-2xl bg-elevated/60 border border-slate-800 space-y-2&quot;&gt;
+&lt;div class=&quot;flex items-center justify-between gap-2&quot;&gt;
+&lt;span class=&quot;en text-xs font-bold px-2.5 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/25&quot;&gt;${item.rule}&lt;/span&gt;
+&lt;button type=&quot;button&quot; data-say=&quot;{item.phrase}" class="say-btn text-xs text-slate-300 hover:text-emerald-300 inline-flex items-center gap-1">
+<i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+<span>اسمعها</span>
+</button>
+</div>
+<div class="flex flex-wrap items-center gap-2 text-sm" dir="ltr">
+<span class="en font-semibold text-slate-300">{item.phrase}&lt;/span&gt;
+&lt;i data-lucide=&quot;arrow-right&quot; class=&quot;w-4 h-4 text-slate-500&quot;&gt;&lt;/i&gt;
+&lt;span class=&quot;en font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-lg&quot;&gt;{item.spoken}</span>
+</div>
+<p class="text-xs text-slate-400 leading-relaxed">{item.note}&lt;/p&gt;
+&lt;/div&gt;`
+).join(&#39;&#39;)}
+&lt;/div&gt;
+&lt;/div&gt;
+`;
+} else if (state.activeStep === 4) {
+container.innerHTML = `
+&lt;div class=&quot;space-y-4&quot;&gt;
+&lt;div class=&quot;flex items-center justify-between&quot;&gt;
+&lt;h2 class=&quot;text-base font-bold text-white&quot;&gt;المفردات والتعبيرات الأساسية&lt;/h2&gt;
+&lt;span class=&quot;en text-xs font-semibold text-slate-400&quot;&gt;${LESSON.vocab.length} Words&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;grid grid-cols-1 sm:grid-cols-2 gap-3&quot;&gt;
+${LESSON.vocab.map(
+(v) =&gt; `
+&lt;div class=&quot;p-4 rounded-2xl bg-elevated/60 border border-slate-800 flex flex-col justify-between gap-2&quot;&gt;
+&lt;div class=&quot;flex items-start justify-between gap-2&quot;&gt;
+&lt;div&gt;
+&lt;div class=&quot;en text-base font-bold text-white text-left&quot;&gt;{v.en}</div>
+<div class="en text-[11px] text-slate-400 text-left">{v.ipa}&lt;/div&gt;
+&lt;/div&gt;
+&lt;button type=&quot;button&quot; data-say=&quot;{v.en}" class="say-btn w-8 h-8 rounded-xl bg-panel hover:bg-slate-800 border border-slate-700/80 flex items-center justify-center text-emerald-400 shrink-0">
+<i data-lucide="volume-2" class="w-4 h-4"></i>
+</button>
+</div>
+<div class="text-sm font-semibold text-emerald-300">{v.ar}&lt;/div&gt;
+&lt;div class=&quot;en text-xs text-slate-400 text-left pt-2 border-t border-slate-800/80&quot;&gt;{v.ex}</div>
+</div>).join(&#39;&#39;)} &lt;/div&gt; &lt;/div&gt;;
+} else if (state.activeStep === 5) {
+const sLine = LESSON.lines[state.shadowIdx];
+container.innerHTML = &lt;div class=&quot;space-y-4&quot;&gt; &lt;div class=&quot;flex items-center justify-between&quot;&gt; &lt;div&gt; &lt;h2 class=&quot;text-base font-bold text-white&quot;&gt;تدريب التظليل (&lt;bdi class=&quot;en&quot;&gt;Shadowing&lt;/bdi&gt;)&lt;/h2&gt; &lt;p class=&quot;text-xs text-slate-400&quot;&gt;استمع للجملة ثم ردّدها مباشرة بنفس السرعة والنغمة.&lt;/p&gt; &lt;/div&gt; &lt;span class=&quot;en text-xs font-bold text-emerald-400&quot;&gt;${state.shadowIdx + 1} / ${LESSON.lines.length}&lt;/span&gt; &lt;/div&gt; &lt;div class=&quot;p-5 rounded-2xl bg-elevated/70 border border-slate-800 space-y-3&quot;&gt; &lt;p class=&quot;en text-lg font-semibold text-white leading-relaxed text-left&quot;&gt;${sLine.en}&lt;/p&gt; &lt;p class=&quot;text-xs text-slate-400&quot;&gt;${sLine.ar}&lt;/p&gt; &lt;div class=&quot;pt-3 flex items-center justify-between gap-2 flex-wrap&quot;&gt; &lt;button type=&quot;button&quot; data-say=&quot;${sLine.en}&quot; class=&quot;say-btn px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold inline-flex items-center gap-2 transition&quot;&gt; &lt;i data-lucide=&quot;volume-2&quot; class=&quot;w-4 h-4&quot;&gt;&lt;/i&gt; &lt;span&gt;استمع وردّد الآن&lt;/span&gt; &lt;/button&gt; &lt;div class=&quot;flex items-center gap-2&quot;&gt; &lt;button type=&quot;button&quot; id=&quot;btn-shadow-prev&quot; class=&quot;px-3 py-2 rounded-xl bg-panel border border-slate-700 text-xs font-semibold text-slate-300 hover:text-white&quot;&gt;السابق&lt;/button&gt; &lt;button type=&quot;button&quot; id=&quot;btn-shadow-next&quot; class=&quot;px-3 py-2 rounded-xl bg-panel border border-slate-700 text-xs font-semibold text-slate-300 hover:text-white&quot;&gt;التالي&lt;/button&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt;;
+} else if (state.activeStep === 6) {
+const feedback =
+state.dictationStatus === 'correct'
+? &lt;div class=&quot;p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center gap-2&quot;&gt;&lt;i data-lucide=&quot;check-circle-2&quot; class=&quot;w-4 h-4&quot;&gt;&lt;/i&gt;&lt;span&gt;إجابة صحيحة! حصلت على +20 XP إضافية.&lt;/span&gt;&lt;/div&gt;
+: state.dictationStatus === 'wrong'
+? &lt;div class=&quot;p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-bold flex items-center gap-2&quot;&gt;&lt;i data-lucide=&quot;alert-circle&quot; class=&quot;w-4 h-4&quot;&gt;&lt;/i&gt;&lt;span&gt;حاول مرة أخرى — تلميح: الكلمة تبدأ بحرف &lt;bdi class=&quot;en&quot;&gt;g&lt;/bdi&gt; (${LESSON.dictation.hint})&lt;/span&gt;&lt;/div&gt;
+: '';
+​container.innerHTML = &lt;div class=&quot;space-y-4&quot;&gt; &lt;div class=&quot;flex items-center justify-between&quot;&gt; &lt;div&gt; &lt;h2 class=&quot;text-base font-bold text-white&quot;&gt;اختبار الإملاء السمعي&lt;/h2&gt; &lt;p class=&quot;text-xs text-slate-400&quot;&gt;استمع للجملة واكتب الكلمة الناقصة لتثبيت السمع والإملاء.&lt;/p&gt; &lt;/div&gt; &lt;button type=&quot;button&quot; data-say=&quot;${LESSON.lines[1].en}&quot; class=&quot;say-btn px-3 py-2 rounded-xl bg-elevated hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-emerald-300 inline-flex items-center gap-1.5&quot;&gt; &lt;i data-lucide=&quot;volume-2&quot; class=&quot;w-4 h-4&quot;&gt;&lt;/i&gt; &lt;span&gt;سماع الجملة&lt;/span&gt; &lt;/button&gt; &lt;/div&gt; &lt;form id=&quot;dictation-form&quot; class=&quot;p-5 rounded-2xl bg-elevated/60 border border-slate-800 space-y-4&quot;&gt; &lt;div class=&quot;en text-base text-slate-100 leading-loose text-left flex flex-wrap items-center gap-2&quot; dir=&quot;ltr&quot;&gt; &lt;span&gt;${LESSON.dictation.promptBefore}&lt;/span&gt; &lt;input id=&quot;dictation-input&quot; type=&quot;text&quot; value=&quot;${state.dictationInput}&quot; placeholder=&quot;اكتب الكلمة...&quot; autocomplete=&quot;off&quot; class=&quot;en w-36 px-3 py-1.5 rounded-xl bg-panel border border-slate-700 focus:border-emerald-400 focus:outline-none text-emerald-300 font-bold text-sm&quot; /&gt; &lt;span&gt;${LESSON.dictation.promptAfter}&lt;/span&gt; &lt;/div&gt; &lt;div class=&quot;text-xs text-slate-400&quot;&gt;${LESSON.dictation.hint}&lt;/div&gt; ${feedback} &lt;button type=&quot;submit&quot; class=&quot;px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition&quot;&gt; تحقق من الإجابة &lt;/button&gt; &lt;/form&gt; &lt;/div&gt;;
+}
+​lucide.createIcons();
+bindDynamicEvents();
+}
+​function bindDynamicEvents() {
+document.querySelectorAll('.jump-line').forEach((btn) => {
+btn.addEventListener('click', () => {
+state.currentTime = Number(btn.dataset.jump);
+updatePlayerUI();
+speakLine(getActiveLine().en);
+renderStepContent();
+});
+});
+​document.querySelectorAll('.clickable-word').forEach((btn) => {
+btn.addEventListener('click', () => {
+const line = LESSON.lines.find((l) => l.id === Number(btn.dataset.line));
+const term = btn.dataset.word;
+if (line && line.words[term]) {
+state.selectedWord = { term, ...line.words[term] };
+speakLine(term);
+renderStepContent();
+}
+});
+});
+​const speakWordBtn = document.getElementById('btn-speak-word');
+if (speakWordBtn && state.selectedWord) {
+speakWordBtn.addEventListener('click', () => speakLine(state.selectedWord.term));
+}
+​const toggleArBtn = document.getElementById('btn-toggle-ar');
+if (toggleArBtn) {
+toggleArBtn.addEventListener('click', () => {
+state.showArabic = !state.showArabic;
+renderStepContent();
+});
+}
+​document.querySelectorAll('.say-btn').forEach((btn) => {
+btn.addEventListener('click', () => speakLine(btn.dataset.say));
+});
+​const sPrev = document.getElementById('btn-shadow-prev');
+const sNext = document.getElementById('btn-shadow-next');
+if (sPrev) {
+sPrev.addEventListener('click', () => {
+state.shadowIdx = (state.shadowIdx - 1 + LESSON.lines.length) % LESSON.lines.length;
+renderStepContent();
+});
+}
+if (sNext) {
+sNext.addEventListener('click', () => {
+state.shadowIdx = (state.shadowIdx + 1) % LESSON.lines.length;
+renderStepContent();
+});
+}
+​const dictForm = document.getElementById('dictation-form');
+if (dictForm) {
+dictForm.addEventListener('submit', (e) => {
+e.preventDefault();
+const val = document.getElementById('dictation-input').value.trim();
+state.dictationInput = val;
+if (val.toLowerCase() === LESSON.dictation.answer.toLowerCase()) {
+if (state.dictationStatus !== 'correct') state.xp += 20;
+state.dictationStatus = 'correct';
+state.completedSteps.add(6);
+updatePlayerUI();
+renderStepTabs();
+showToast('ممتاز! إجابة إملائية صحيحة');
+} else {
+state.dictationStatus = 'wrong';
+}
+renderStepContent();
+});
+}
+}
+​function updateToolsModalUI() {
+document.querySelectorAll('.tool-toggle').forEach((btn) => {
+const key = btn.dataset.tool;
+const active = state.tools[key];
+const pill = btn.querySelector('.tool-pill');
+if (active) {
+btn.classList.add('border-emerald-500/50', 'bg-emerald-500/10');
+btn.classList.remove('border-slate-800');
+pill.className = 'tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500 text-slate-950';
+pill.textContent = key === 'offline' ? 'محفوظ' : 'مفعّل';
+} else {
+btn.classList.remove('border-emerald-500/50', 'bg-emerald-500/10');
+btn.classList.add('border-slate-800');
+pill.className = 'tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400';
+pill.textContent = key === 'offline' ? 'غير محفوظ' : 'متوقف';
+}
+});
+}
+​// Bind Global Events
+document.getElementById('btn-play').addEventListener('click', togglePlay);
+document.getElementById('btn-rewind').addEventListener('click', () => seekBy(-10));
+document.getElementById('btn-forward').addEventListener('click', () => seekBy(10));
+​document.getElementById('audio-scrubber').addEventListener('input', (e) => {
+state.currentTime = Number(e.target.value);
+updatePlayerUI();
+if (state.activeStep === 1 || state.activeStep === 2) renderStepContent();
+});
+​document.getElementById('btn-speed').addEventListener('click', () => {
+state.speedIndex = (state.speedIndex + 1) % state.speeds.length;
+updatePlayerUI();
+showToast(سرعة التشغيل: ${state.speeds[state.speedIndex]}x);
+});
+​document.getElementById('btn-complete').addEventListener('click', () => {
+state.lessonDone = !state.lessonDone;
+if (state.lessonDone) {
+state.xp += 50;
+[1, 2, 3, 4, 5, 6].forEach((s) => state.completedSteps.add(s));
+showToast('أحسنت! تم إتمام الدرس (+50 XP)');
+} else {
+state.xp = Math.max(100, state.xp - 50);
+}
+updatePlayerUI();
+renderStepTabs();
+});
+​document.getElementById('btn-back').addEventListener('click', () => {
+showToast('هذه معاينة تفاعلية لشاشة الدرس المطوّرة');
+});
+​document.querySelectorAll('.step-tab').forEach((btn) => {
+btn.addEventListener('click', () => {
+state.activeStep = Number(btn.dataset.step);
+state.completedSteps.add(state.activeStep);
+renderStepTabs();
+renderStepContent();
+updatePlayerUI();
+});
+});
+​// Modals
+const toolsModal = document.getElementById('tools-modal');
+document.getElementById('btn-tools-drawer').addEventListener('click', () => {
+toolsModal.classList.remove('hidden');
+toolsModal.classList.add('flex');
+updateToolsModalUI();
+});
+document.getElementById('btn-close-tools').addEventListener('click', () => {
+toolsModal.classList.add('hidden');
+toolsModal.classList.remove('flex');
+});
+toolsModal.addEventListener('click', (e) => {
+if (e.target === toolsModal) {
+toolsModal.classList.add('hidden');
+toolsModal.classList.remove('flex');
+}
+});
+​document.querySelectorAll('.tool-toggle').forEach((btn) => {
+btn.addEventListener('click', () => {
+const key = btn.dataset.tool;
+state.tools[key] = !state.tools[key];
+updateToolsModalUI();
+updatePlayerUI();
+const labels = {
+ab: 'تكرار A–B',
+ladder: 'السُلّم الصوتي',
+commute: 'وضع المواصلات',
+sleep: 'مؤقت النوم (15 دقيقة)',
+offline: 'الحفظ بدون إنترنت',
+};
+showToast(${labels[key]}: ${state.tools[key] ? &#39;مفعّل&#39; : &#39;متوقف&#39;});
+});
+});
+​const fixesModal = document.getElementById('fixes-modal');
+document.getElementById('btn-fix-summary').addEventListener('click', () => {
+fixesModal.classList.remove('hidden');
+fixesModal.classList.add('flex');
+});
+document.getElementById('btn-close-fixes').addEventListener('click', () => {
+fixesModal.classList.add('hidden');
+fixesModal.classList.remove('flex');
+});
+fixesModal.addEventListener('click', (e) => {
+if (e.target === fixesModal) {
+fixesModal.classList.add('hidden');
+fixesModal.classList.remove('flex');
+}
+});
+​// Initialize
+initWaveform();
+renderStepTabs();
+renderStepContent();
+updatePlayerUI();
+lucide.createIcons();
+</script>
 </body>
 </html>
