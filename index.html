@@ -1,967 +1,427 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="dark">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>American Listening Pro — شاشة الدرس المطوّرة</title>
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<script>
-tailwind.config = {
-darkMode: 'class',
-theme: {
-extend: {
-fontFamily: {
-arabic: ['Cairo', 'system-ui', 'sans-serif'],
-latin: ['Inter', 'system-ui', 'sans-serif'],
-},
-colors: {
-obsidian: '#080D16',
-panel: '#101826',
-elevated: '#172235',
-accent: '#10B981',
-gold: '#F59E0B',
-},
-},
-},
-};
-</script>
-<style>
-:root {
-color-scheme: dark;
-}
-body {
-font-family: 'Cairo', system-ui, sans-serif;
-background-color: #080D16;
-color: #F1F5F9;
--webkit-tap-highlight-color: transparent;
-}
-.en {
-font-family: 'Inter', system-ui, sans-serif;
-direction: ltr;
-unicode-bidi: isolate;
-}
-/* Smooth sticky header fade mask so scrolled content never clips harshly /
-.header-glass {
-background: linear-gradient(180deg, rgba(8, 13, 22, 0.96) 0%, rgba(8, 13, 22, 0.88) 78%, rgba(8, 13, 22, 0) 100%);
-backdrop-filter: blur(14px);
--webkit-backdrop-filter: blur(14px);
-}
-/ Custom slim range slider strictly LTR /
-input[type='range'].audio-range {
--webkit-appearance: none;
-appearance: none;
-direction: ltr;
-background: transparent;
-cursor: pointer;
-}
-input[type='range'].audio-range::-webkit-slider-runnable-track {
-height: 6px;
-border-radius: 999px;
-background: #1E293B;
-}
-input[type='range'].audio-range::-webkit-slider-thumb {
--webkit-appearance: none;
-appearance: none;
-height: 16px;
-width: 16px;
-border-radius: 999px;
-background: #10B981;
-border: 2px solid #080D16;
-margin-top: -5px;
-box-shadow: 0 0 12px rgba(16, 185, 129, 0.55);
-transition: transform 0.15s ease;
-}
-input[type='range'].audio-range:hover::-webkit-slider-thumb {
-transform: scale(1.15);
-}
-/ Animated audio waveform bars */
-.wave-bar {
-transition: height 0.18s ease, background-color 0.2s ease;
-}
-.no-scrollbar::-webkit-scrollbar {
-display: none;
-}
-.no-scrollbar {
--ms-overflow-style: none;
-scrollbar-width: none;
-}
-.clickable-word {
-border-bottom: 1px dashed rgba(16, 185, 129, 0.55);
-cursor: pointer;
-transition: background-color 0.15s ease, color 0.15s ease;
-padding: 0 2px;
-border-radius: 4px;
-}
-.clickable-word:hover,
-.clickable-word.active {
-background-color: rgba(16, 185, 129, 0.18);
-color: #6EE7B7;
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050811" />
+  <title>لوحة المدير والتحكم | Admin Panel</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050811;
+      --surface: rgba(17, 24, 39, 0.86);
+      --surface-2: rgba(30, 41, 59, 0.78);
+      --gold: #f59e0b;
+      --gold-2: #fbbf24;
+      --blue: #38bdf8;
+      --green: #22c55e;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', system-ui, sans-serif; }
+    body {
+      background: var(--bg);
+      background-image: radial-gradient(circle at 20% 0%, rgba(245, 158, 11, 0.14), transparent 40%);
+      color: var(--text);
+      min-height: 100vh;
+      max-width: 780px;
+      margin: auto;
+      padding-bottom: 50px;
+      line-height: 1.6;
+    }
+
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 16px; background: rgba(5, 8, 17, 0.9); backdrop-filter: blur(14px);
+      position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--border);
+    }
+    .topbar h1 { font-size: 16px; font-weight: 800; }
+    .topbar h1 span { color: var(--gold-2); }
+    .nav-btn {
+      background: var(--surface-2); color: var(--text); text-decoration: none;
+      border: 1px solid var(--border); padding: 7px 13px; border-radius: 10px; font-size: 13px; font-weight: 700;
+    }
+
+    .container { padding: 18px 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 20px 18px; margin-bottom: 16px;
+    }
+
+    .login-box { max-width: 400px; margin: 40px auto; text-align: center; }
+    .input {
+      width: 100%; background: #050811; border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px 14px; color: #fff; font-size: 14px; font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .input:focus { outline: none; border-color: var(--gold-2); }
+    .lbl { display: block; font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 5px; }
+
+    .btn-gold {
+      background: linear-gradient(90deg, var(--gold), var(--gold-2)); color: #451a03;
+      border: none; padding: 11px 18px; border-radius: 12px; font-size: 14px; font-weight: 900;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-blue {
+      background: linear-gradient(90deg, var(--blue), #0284c7); color: #04101f;
+      border: none; padding: 11px 16px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .btn-sec {
+      background: var(--surface-2); color: #fff; border: 1px solid var(--border);
+      padding: 10px 14px; border-radius: 11px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 10px 14px; border-radius: 11px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+
+    .tabs { display: flex; gap: 7px; overflow-x: auto; margin-bottom: 16px; }
+    .tab {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 800;
+      white-space: nowrap; cursor: pointer; flex: 1;
+    }
+    .tab.active { background: var(--gold-2); color: #451a03; border-color: var(--gold-2); }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .code-row {
+      background: #050811; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .code-val { font-family: 'Plus Jakarta Sans', monospace; font-size: 15px; font-weight: 800; color: #4ade80; letter-spacing: 1px; direction: ltr; }
+    .code-btns { display: flex; gap: 6px; }
+    .mini-btn {
+      background: var(--surface-2); color: #fff; border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+
+    .demo-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 12px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .demo-row:last-child { border-bottom: none; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #22c55e; color: #052e16; padding: 10px 20px; border-radius: 99px;
+      font-size: 13px; font-weight: 800; display: none; z-index: 100;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    textarea.export-area {
+      width: 100%; height: 180px; background: #050811; color: #38bdf8;
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      font-family: monospace; font-size: 12px; direction: ltr; margin-top: 12px; display: none;
+    }
+
+    .hidden { display: none; }
+  </style>
 </head>
-<body class="min-h-screen bg-obsidian text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
-​<!-- Sticky Glass Header with Soft Bottom Fade (Fixes Harsh Scroll Clipping) -->
-<header class="sticky top-0 z-40 header-glass pb-3 pt-3 px-4">
-<div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
-<!-- Right side (RTL): Back & Lesson context -->
-<div class="flex items-center gap-2.5 min-w-0">
-<button id="btn-back" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-panel/90 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white text-sm font-semibold transition">
-<i data-lucide="arrow-right" class="w-4 h-4"></i>
-<span>الدروس</span>
-</button>
-<div class="hidden sm:flex items-center gap-2 text-xs text-slate-400">
-<span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-latin font-semibold">B1</span>
-<span class="truncate">الدرس 1 من 40</span>
-</div>
-</div>
-​<!-- Left side (RTL): Clean Stats + Single Subtle PRO Badge (No Crown Spam) -->
-<div class="flex items-center gap-2 shrink-0">
-<div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-panel border border-slate-800/90 text-xs font-semibold text-amber-400" title="أيام الالتزام المتتالية">
-<i data-lucide="flame" class="w-3.5 h-3.5"></i>
-<span class="en" id="stat-streak">4</span>
-</div>
-<div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-panel border border-slate-800/90 text-xs font-semibold text-sky-400" title="نقاط الخبرة">
-<i data-lucide="zap" class="w-3.5 h-3.5"></i>
-<span class="en" id="stat-xp">100 XP</span>
-</div>
-<span class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-bold tracking-wide">
-<i data-lucide="crown" class="w-3.5 h-3.5"></i>
-<span class="en">PRO</span>
-</span>
-</div>
-</div>
-</header>
-​<!-- Main Content Container -->
-<main class="max-w-2xl mx-auto px-4 pb-20 space-y-5">
-​<!-- Lesson Title & Clean Progress Counter (Fixes Reversed Counters) -->
-<section class="pt-1 flex items-start justify-between gap-4">
-<div class="space-y-1">
-<div class="flex items-center gap-2">
-<span class="sm:hidden px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-latin text-xs font-semibold">B1</span>
-<span class="text-xs font-medium text-emerald-400">المستوى الثالث · الطلاقة اليومية</span>
-</div>
-<h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-إلغاء الرحلة والتعامل السريع في المطار
-</h1>
-<p class="en text-sm text-slate-400 font-medium">Lesson 01 — Handling a Flight Cancellation Smoothly</p>
-</div>
-<div class="shrink-0 text-left bg-panel border border-slate-800/90 rounded-2xl px-3.5 py-2">
-<div class="text-[11px] text-slate-400">تقدمك</div>
-<div class="en text-sm font-bold text-emerald-400 mt-0.5"><span id="steps-done-count">1</span> / 6</div>
-</div>
-</section>
-​<!-- Redesigned Uncluttered Audio Player Card -->
-<section class="rounded-3xl bg-panel border border-slate-800/90 p-5 shadow-2xl shadow-black/40 relative overflow-hidden">
-<!-- Subtle ambient glow -->
-<div class="pointer-events-none absolute -top-20 -left-20 w-56 h-56 rounded-full bg-emerald-500/10 blur-3xl"></div>
-​<!-- Top Row: Mode Status Chips + Clean "More Tools" Drawer Trigger -->
-<div class="flex items-center justify-between gap-2 mb-4 relative z-10">
-<div class="flex items-center gap-2 flex-wrap">
-<span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
-<span class="w-1.5 h-1.5 rounded-full bg-emerald-400" id="live-dot"></span>
-<span id="player-status-label">استماع طبيعي</span>
-</span>
-<span id="ab-badge" class="hidden inline-flex items-center gap-1 text-xs font-semibold text-sky-300 bg-sky-500/10 border border-sky-500/20 px-2.5 py-1 rounded-full">
-<i data-lucide="repeat" class="w-3 h-3"></i>
-<span class="en">A–B Loop</span>
-</span>
-<span id="sleep-badge" class="hidden inline-flex items-center gap-1 text-xs font-semibold text-violet-300 bg-violet-500/10 border border-violet-500/20 px-2.5 py-1 rounded-full">
-<i data-lucide="moon" class="w-3 h-3"></i>
-<span id="sleep-badge-text">15 د</span>
-</span>
-</div>
-​<button id="btn-tools-drawer" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-elevated hover:bg-slate-800 border border-slate-700/80 text-xs font-semibold text-slate-200 transition">
-<i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-emerald-400"></i>
-<span>أدوات الاستماع</span>
-</button>
-</div>
-​<!-- Live Waveform Visualizer -->
-<div id="waveform" class="h-12 flex items-center justify-between gap-1 px-1 mb-3 relative z-10" dir="ltr" aria-hidden="true"></div>
-​<!-- Progress Bar (Strictly LTR to Match Audio Time Direction!) -->
-<div class="space-y-1.5 mb-5 relative z-10" dir="ltr">
-<input id="audio-scrubber" type="range" min="0" max="105" value="0" step="0.5" class="audio-range w-full" aria-label="شريط تقدم الصوت" />
-<div class="flex items-center justify-between text-xs font-latin font-medium text-slate-400">
-<span id="time-current">0:00</span>
-<span id="time-total">1:45</span>
-</div>
-</div>
-​<!-- Primary Transport Controls (Strictly LTR: Rewind Left, Play Center, Forward Right!) -->
-<div class="flex items-center justify-between gap-3 relative z-10" dir="ltr">
-<!-- Speed Selector Cycle -->
-<button id="btn-speed" type="button" class="min-w-[58px] h-10 px-2.5 rounded-xl bg-elevated hover:bg-slate-800 border border-slate-700/80 text-xs font-latin font-bold text-slate-200 transition" title="سرعة التشغيل">
-1.0x
-</button>
-​<!-- Center Transport Group -->
-<div class="flex items-center gap-3">
-<button id="btn-rewind" type="button" class="w-11 h-11 rounded-2xl bg-elevated hover:bg-slate-800 border border-slate-700/70 flex flex-col items-center justify-center text-slate-200 hover:text-white transition" title="ترجيع 10 ثوانٍ">
-<i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-<span class="text-[9px] font-latin font-bold leading-none mt-0.5">-10s</span>
-</button>
-​<button id="btn-play" type="button" class="w-14 h-14 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 flex items-center justify-center shadow-lg shadow-emerald-500/30 transition" aria-label="تشغيل أو إيقاف">
-<i id="icon-play" data-lucide="play" class="w-6 h-6 fill-current ml-0.5"></i>
-</button>
-​<button id="btn-forward" type="button" class="w-11 h-11 rounded-2xl bg-elevated hover:bg-slate-800 border border-slate-700/70 flex flex-col items-center justify-center text-slate-200 hover:text-white transition" title="تقديم 10 ثوانٍ">
-<i data-lucide="rotate-cw" class="w-4 h-4"></i>
-<span class="text-[9px] font-latin font-bold leading-none mt-0.5">+10s</span>
-</button>
-</div>
-​<!-- Complete Lesson Quick Toggle -->
-<button id="btn-complete" type="button" class="h-10 px-3 rounded-xl bg-elevated hover:bg-slate-800 border border-slate-700/80 text-xs font-arabic font-semibold text-slate-300 hover:text-emerald-300 inline-flex items-center gap-1.5 transition" dir="rtl" title="تحديد الدرس كمكتمل">
-<i data-lucide="check-circle-2" class="w-4 h-4"></i>
-<span class="hidden sm:inline" id="complete-label">إنجاز</span>
-</button>
-</div>
-</section>
-​<!-- 6-Step Clean Navigation Tabs (Zero Emojis, Crisp Vector Icons) -->
-<nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="خطوات الدرس">
-<button type="button" data-step="1" class="step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition">
-<span class="en w-5 h-5 rounded-lg flex items-center justify-center text-[11px]">1</span>
-<span>الاستماع</span>
-</button>
-<button type="button" data-step="2" class="step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition">
-<span class="en w-5 h-5 rounded-lg flex items-center justify-center text-[11px]">2</span>
-<span>النص التفاعلي</span>
-</button>
-<button type="button" data-step="3" class="step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition">
-<span class="en w-5 h-5 rounded-lg flex items-center justify-center text-[11px]">3</span>
-<span>عدسة النطق</span>
-</button>
-<button type="button" data-step="4" class="step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition">
-<span class="en w-5 h-5 rounded-lg flex items-center justify-center text-[11px]">4</span>
-<span>المفردات</span>
-</button>
-<button type="button" data-step="5" class="step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition">
-<span class="en w-5 h-5 rounded-lg flex items-center justify-center text-[11px]">5</span>
-<span>التظليل</span>
-</button>
-<button type="button" data-step="6" class="step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition">
-<span class="en w-5 h-5 rounded-lg flex items-center justify-center text-[11px]">6</span>
-<span>الإملاء</span>
-</button>
-</nav>
-​<!-- Dynamic Step Content Panel -->
-<section id="step-content" class="rounded-3xl bg-panel border border-slate-800/90 p-5 min-h-[320px]"></section>
-​<!-- Clean Footer (No Public Admin Link!) -->
-<footer class="pt-4 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-<span>أكاديمية الاستماع الأمريكي · American Listening Pro</span>
-<div class="flex items-center gap-4">
-<button id="btn-fix-summary" type="button" class="text-emerald-400/90 hover:text-emerald-300 font-semibold transition">
-عرض التحسينات المطبّقة في هذا التصميم
-</button>
-</div>
-</footer>
-</main>
-​<!-- Secondary Tools Drawer Modal (Replaces Cluttered 13-Button Player Grid) -->
-<div id="tools-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-<div class="w-full max-w-md rounded-3xl bg-panel border border-slate-800 p-5 space-y-4 shadow-2xl">
-<div class="flex items-center justify-between">
-<div>
-<h2 class="text-base font-bold text-white">أدوات الاستماع الذكية</h2>
-<p class="text-xs text-slate-400">كل أداة مشروحة بوضوح دون ازدحام في الشاشة</p>
-</div>
-<button id="btn-close-tools" type="button" class="w-9 h-9 rounded-xl bg-elevated hover:bg-slate-800 flex items-center justify-center text-slate-300">
-<i data-lucide="x" class="w-4 h-4"></i>
-</button>
-</div>
-​<div class="space-y-2.5">
-<!-- A-B Loop -->
-<button type="button" data-tool="ab" class="tool-toggle w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-elevated/80 hover:bg-elevated border border-slate-800 transition text-right">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
-<i data-lucide="repeat" class="w-5 h-5"></i>
-</div>
-<div>
-<div class="text-sm font-bold text-white">تكرار مقطع محدد (<bdi class="en">A–B Loop</bdi>)</div>
-<div class="text-xs text-slate-400">إعادة نفس الجملة تلقائياً لتثبيت النطق الأمريكي</div>
-</div>
-</div>
-<span class="tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">متوقف</span>
-</button>
-​<!-- Ladder Speed Mode -->
-<button type="button" data-tool="ladder" class="tool-toggle w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-elevated/80 hover:bg-elevated border border-slate-800 transition text-right">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
-<i data-lucide="trending-up" class="w-5 h-5"></i>
-</div>
-<div>
-<div class="text-sm font-bold text-white">التدرّج في السرعة (السُلّم الصوتي)</div>
-<div class="text-xs text-slate-400">يبدأ بـ <bdi class="en">0.75x</bdi> ثم يرفع السرعة تلقائياً حتى <bdi class="en">1.25x</bdi></div>
-</div>
-</div>
-<span class="tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">متوقف</span>
-</button>
-​<!-- Commute Mode -->
-<button type="button" data-tool="commute" class="tool-toggle w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-elevated/80 hover:bg-elevated border border-slate-800 transition text-right">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
-<i data-lucide="headphones" class="w-5 h-5"></i>
-</div>
-<div>
-<div class="text-sm font-bold text-white">وضع المواصلات والقيادة</div>
-<div class="text-xs text-slate-400">تشغيل متواصل للدروس بدون الحاجة للنظر إلى الشاشة</div>
-</div>
-</div>
-<span class="tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">متوقف</span>
-</button>
-​<!-- Sleep Timer -->
-<button type="button" data-tool="sleep" class="tool-toggle w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-elevated/80 hover:bg-elevated border border-slate-800 transition text-right">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-400 flex items-center justify-center shrink-0">
-<i data-lucide="moon" class="w-5 h-5"></i>
-</div>
-<div>
-<div class="text-sm font-bold text-white">مؤقت النوم التلقائي</div>
-<div class="text-xs text-slate-400">إيقاف الصوت تلقائياً بعد 15 دقيقة</div>
-</div>
-</div>
-<span class="tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">متوقف</span>
-</button>
-​<!-- Offline Download -->
-<button type="button" data-tool="offline" class="tool-toggle w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-elevated/80 hover:bg-elevated border border-slate-800 transition text-right">
-<div class="flex items-center gap-3">
-<div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-400 flex items-center justify-center shrink-0">
-<i data-lucide="download" class="w-5 h-5"></i>
-</div>
-<div>
-<div class="text-sm font-bold text-white">حفظ الدرس بدون إنترنت</div>
-<div class="text-xs text-slate-400">تخزين الصوت والنص للاستماع لاحقاً في أي وقت</div>
-</div>
-</div>
-<span class="tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">غير محفوظ</span>
-</button>
-</div>
-</div>
-</div>
-​<!-- Improvements Summary Modal -->
-<div id="fixes-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-<div class="w-full max-w-md rounded-3xl bg-panel border border-slate-800 p-5 space-y-3 shadow-2xl">
-<div class="flex items-center justify-between">
-<h2 class="text-base font-bold text-white">التحسينات المطبّقة في هذه الشاشة</h2>
-<button id="btn-close-fixes" type="button" class="w-8 h-8 rounded-xl bg-elevated hover:bg-slate-800 flex items-center justify-center text-slate-300">
-<i data-lucide="x" class="w-4 h-4"></i>
-</button>
-</div>
-<ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
-<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>إصلاح اتجاه أزرار الترجيع (<bdi class="en">-10s</bdi>) والتقديم (<bdi class="en">+10s</bdi>) لتطابق شريط الوقت من اليسار لليمين.</span></li>
-<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>تجميع الأدوات الثانوية داخل قائمة «أدوات الاستماع» مع شرح واضح لكل أداة بدلاً من تكديس 13 زراً.</span></li>
-<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>إزالة تكرار أيقونة التاج عن الأزرار والاكتفاء بشارة <bdi class="en">PRO</bdi> واحدة في الشريط العلوي.</span></li>
-<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>عزل النصوص الإنجليزية بوسم <bdi class="en">&lt;bdi dir="ltr"&gt;</bdi> لمنع تشوّه <bdi class="en">Flap-T</bdi> وانقلاب العدادات والنقطتين.</span></li>
-<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>استبدال إيموجي النظام بأيقونات خطية موحدة، وإخفاء رابط الإدارة عن واجهة الطلاب.</span></li>
-</ul>
-</div>
-</div>
-​<!-- In-Page Toast Notification -->
-<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-emerald-500/40 text-emerald-200 text-xs font-semibold shadow-xl flex items-center gap-2">
-<i data-lucide="sparkles" class="w-4 h-4 text-emerald-400"></i>
-<span id="toast-text">تم التحديث</span>
-</div>
-​<script>
-// Lesson Dataset (Clean Arabic MSA + Natural Spoken American English)
-const LESSON = {
-duration: 105, // 1:45
-lines: [
-{
-id: 1,
-start: 0,
-end: 26,
-speaker: 'Maya',
-en: 'Excuse me, my connecting flight to Chicago was just canceled due to the storm.',
-ar: 'عذراً، رحلتي المتصلة إلى شيكاغو أُلغيت للتو بسبب العاصفة.',
-words: {
-connecting: { ar: 'رحلة متصلة (ترانزيت)', ipa: '/kəˈnektɪŋ/' },
-canceled: { ar: 'أُلغيت', ipa: '/ˈkænsəld/' },
-storm: { ar: 'عاصفة', ipa: '/stɔːrm/' },
-},
-},
-{
-id: 2,
-start: 26,
-end: 53,
-speaker: 'Agent',
-en: 'I genuinely apologize for the delay. Let me see what I can do to get you on the next seat.',
-ar: 'أعتذر بصدق عن هذا التأخير. دعيني أرى ما يمكنني فعله لحجزك على المقعد التالي.',
-words: {
-genuinely: { ar: 'بصدق / حقاً', ipa: '/ˈdʒenjuɪnli/' },
-delay: { ar: 'تأخير', ipa: '/dɪˈleɪ/' },
-},
-},
-{
-id: 3,
-start: 53,
-end: 79,
-speaker: 'Maya',
-en: 'Is there any chance I can catch up on my morning meeting, or am I stuck here overnight?',
-ar: 'هل هناك أي فرصة لألحق باجتماعي الصباحي، أم أنني سأضطر للبقاء هنا طوال الليل؟',
-words: {
-'catch up on': { ar: 'يلحق بما فاته', ipa: '/kætʃ ʌp ɑːn/' },
-overnight: { ar: 'طوال الليل', ipa: '/ˌoʊvərˈnaɪt/' },
-},
-},
-{
-id: 4,
-start: 79,
-end: 105,
-speaker: 'Agent',
-en: 'Good news—there is an early flight at seven thirty, and we will cover your hotel voucher tonight.',
-ar: 'خبر سار؛ هناك رحلة مبكرة الساعة السابعة والنصف، وسنتكفل بقسيمة الفندق لك الليلة.',
-words: {
-voucher: { ar: 'قسيمة مجانية', ipa: '/ˈvaʊtʃər/' },
-cover: { ar: 'يتكفل بالتكلفة', ipa: '/ˈkʌvər/' },
-},
-},
-],
-xray: [
-{
-rule: 'Flap-T',
-phrase: 'what I can do',
-spoken: 'whad-I can do',
-note: 'حرف T بين صوتين متحركين يُنطق كدال خفيفة سريعة جداً في اللهجة الأمريكية.',
-},
-{
-rule: 'Linking',
-phrase: 'catch up on',
-spoken: 'ca-chu-pon',
-note: 'تُربط الكلمات الثلاث معاً في نَفَس واحد كأنها كلمة واحدة بدون توقف.',
-},
-{
-rule: 'Reduction',
-phrase: 'going to / want to',
-spoken: 'gonna / wanna',
-note: 'في الحديث الطبيعي السريع تُختصر العبارة لتوفير الجهد والإيقاع.',
-},
-],
-vocab: [
-{ en: 'canceled', ipa: '/ˈkænsəld/', ar: 'أُلغيت', ex: 'My flight was canceled.' },
-{ en: 'genuinely', ipa: '/ˈdʒenjuɪnli/', ar: 'بصدق / فعلاً', ex: 'I genuinely appreciate your help.' },
-{ en: 'catch up on', ipa: '/kætʃ ʌp ɑːn/', ar: 'يعوّض ما فاته', ex: 'I need to catch up on my emails.' },
-{ en: 'hotel voucher', ipa: '/hoʊˈtel ˈvaʊtʃər/', ar: 'قسيمة إقامة فندقية', ex: 'The airline gave me a hotel voucher.' },
-],
-dictation: {
-promptBefore: 'I ',
-answer: 'genuinely',
-promptAfter: ' apologize for the delay.',
-hint: 'تعني: بصدق / فعلاً (9 أحرف)',
-},
-};
-​// App State
-const state = {
-isPlaying: false,
-currentTime: 0,
-speedIndex: 1, // 1.0x
-speeds: [0.75, 1.0, 1.25, 1.5],
-activeStep: 1,
-showArabic: true,
-selectedWord: null,
-completedSteps: new Set([1]),
-lessonDone: false,
-xp: 100,
-tools: {
-ab: false,
-ladder: false,
-commute: false,
-sleep: false,
-offline: false,
-},
-shadowIdx: 0,
-dictationInput: '',
-dictationStatus: null, // 'correct' | 'wrong' | null
-};
-​let timerId = null;
-let toastTimeout = null;
-const WAVE_BARS = 38;
-​// Helpers
-function formatTime(sec) {
-const s = Math.max(0, Math.floor(sec));
-const m = Math.floor(s / 60);
-const r = s % 60;
-return ${m}:${r &lt; 10 ? &#39;0&#39; : &#39;&#39;}${r};
-}
-​function showToast(msg) {
-const el = document.getElementById('toast');
-document.getElementById('toast-text').textContent = msg;
-el.classList.remove('opacity-0', 'translate-y-3');
-el.classList.add('opacity-100', 'translate-y-0');
-clearTimeout(toastTimeout);
-toastTimeout = setTimeout(() => {
-el.classList.add('opacity-0', 'translate-y-3');
-el.classList.remove('opacity-100', 'translate-y-0');
-}, 2400);
-}
-​function getActiveLine() {
-return (
-LESSON.lines.find((l) => state.currentTime >= l.start && state.currentTime < l.end) ||
-LESSON.lines[LESSON.lines.length - 1]
-);
-}
-​// Build Waveform Bars
-function initWaveform() {
-const container = document.getElementById('waveform');
-container.innerHTML = '';
-for (let i = 0; i < WAVE_BARS; i++) {
-const bar = document.createElement('div');
-const baseH = 22 + Math.round(Math.abs(Math.sin(i * 0.55)) * 58);
-bar.dataset.base = baseH;
-bar.className = 'wave-bar flex-1 rounded-full bg-slate-700/80';
-bar.style.height = ${baseH}%;
-container.appendChild(bar);
-}
-}
-​function updateWaveform() {
-const bars = document.querySelectorAll('#waveform .wave-bar');
-const progressIdx = Math.floor((state.currentTime / LESSON.duration) * WAVE_BARS);
-bars.forEach((bar, i) => {
-const base = Number(bar.dataset.base);
-const jitter = state.isPlaying ? Math.round(Math.sin(Date.now() / 160 + i) * 18) : 0;
-bar.style.height = ${Math.max(14, Math.min(100, base + jitter))}%;
-if (i <= progressIdx) {
-bar.classList.remove('bg-slate-700/80');
-bar.classList.add('bg-emerald-400');
-} else {
-bar.classList.add('bg-slate-700/80');
-bar.classList.remove('bg-emerald-400');
-}
-});
-}
-​// Speech Synthesis helper for live audible feedback
-function speakLine(text) {
-try {
-if ('speechSynthesis' in window) {
-window.speechSynthesis.cancel();
-const utter = new SpeechSynthesisUtterance(text);
-utter.lang = 'en-US';
-utter.rate = state.speeds[state.speedIndex];
-window.speechSynthesis.speak(utter);
-}
-} catch (e) {
-// Silent fallback if browser blocks speechSynthesis
-}
-}
-​function stopSpeech() {
-try {
-if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-} catch (e) {}
-}
-​function togglePlay() {
-state.isPlaying = !state.isPlaying;
-const playIcon = document.getElementById('icon-play');
-const liveDot = document.getElementById('live-dot');
-if (state.isPlaying) {
-playIcon.setAttribute('data-lucide', 'pause');
-playIcon.classList.remove('ml-0.5');
-liveDot.classList.add('animate-pulse');
-speakLine(getActiveLine().en);
-clearInterval(timerId);
-let lastLineId = getActiveLine().id;
-timerId = setInterval(() => {
-const speed = state.speeds[state.speedIndex];
-state.currentTime += 0.25 * speed;
-​// A-B Loop repeats current line
-if (state.tools.ab) {
-const line = LESSON.lines.find((l) => l.id === lastLineId) || LESSON.lines[0];
-if (state.currentTime >= line.end) {
-state.currentTime = line.start;
-speakLine(line.en);
-}
-} else if (state.currentTime >= LESSON.duration) {
-state.currentTime = 0;
-state.isPlaying = false;
-clearInterval(timerId);
-playIcon.setAttribute('data-lucide', 'play');
-playIcon.classList.add('ml-0.5');
-liveDot.classList.remove('animate-pulse');
-lucide.createIcons();
-showToast('انتهى المقطع الصوتي — أحسنت!');
-}
-​const nowLine = getActiveLine();
-if (nowLine.id !== lastLineId && state.isPlaying) {
-lastLineId = nowLine.id;
-speakLine(nowLine.en);
-if (state.activeStep === 1 || state.activeStep === 2) {
-renderStepContent();
-}
-}
-​updatePlayerUI();
-}, 250);
-} else {
-clearInterval(timerId);
-stopSpeech();
-playIcon.setAttribute('data-lucide', 'play');
-playIcon.classList.add('ml-0.5');
-liveDot.classList.remove('animate-pulse');
-}
-lucide.createIcons();
-updatePlayerUI();
-}
-​function seekBy(delta) {
-state.currentTime = Math.max(0, Math.min(LESSON.duration, state.currentTime + delta));
-updatePlayerUI();
-if (state.isPlaying) speakLine(getActiveLine().en);
-if (state.activeStep === 1 || state.activeStep === 2) renderStepContent();
-}
-​function updatePlayerUI() {
-document.getElementById('audio-scrubber').value = state.currentTime;
-document.getElementById('time-current').textContent = formatTime(state.currentTime);
-document.getElementById('time-total').textContent = formatTime(LESSON.duration);
-document.getElementById('btn-speed').textContent = ${state.speeds[state.speedIndex].toFixed( state.speeds[state.speedIndex] % 1 === 0 ? 1 : 2 )}x;
-document.getElementById('stat-xp').textContent = ${state.xp} XP;
-document.getElementById('steps-done-count').textContent = state.completedSteps.size;
-​// Mode badges
-document.getElementById('ab-badge').classList.toggle('hidden', !state.tools.ab);
-document.getElementById('sleep-badge').classList.toggle('hidden', !state.tools.sleep);
-const statusLabel = document.getElementById('player-status-label');
-if (state.tools.commute) statusLabel.textContent = 'وضع المواصلات';
-else if (state.tools.ladder) statusLabel.textContent = 'السُلّم الصوتي';
-else statusLabel.textContent = state.isPlaying ? 'جارٍ التشغيل' : 'استماع طبيعي';
-​// Complete button state
-const compBtn = document.getElementById('btn-complete');
-const compLabel = document.getElementById('complete-label');
-if (state.lessonDone) {
-compBtn.className =
-'h-10 px-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-xs font-arabic font-bold text-emerald-300 inline-flex items-center gap-1.5 transition';
-compLabel.textContent = 'مكتمل';
-} else {
-compBtn.className =
-'h-10 px-3 rounded-xl bg-elevated hover:bg-slate-800 border border-slate-700/80 text-xs font-arabic font-semibold text-slate-300 hover:text-emerald-300 inline-flex items-center gap-1.5 transition';
-compLabel.textContent = 'إنجاز';
-}
-​updateWaveform();
-}
-​function renderStepTabs() {
-document.querySelectorAll('.step-tab').forEach((btn) => {
-const step = Number(btn.dataset.step);
-const badge = btn.querySelector('span');
-const isActive = step === state.activeStep;
-const isDone = state.completedSteps.has(step);
-if (isActive) {
-btn.className =
-'step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border bg-emerald-500/15 border-emerald-500/50 text-emerald-300 transition';
-badge.className =
-'en w-5 h-5 rounded-lg flex items-center justify-center text-[11px] bg-emerald-500 text-slate-950 font-bold';
-} else {
-btn.className =
-'step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border bg-panel border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700 transition';
-badge.className = isDone
-? 'en w-5 h-5 rounded-lg flex items-center justify-center text-[11px] bg-emerald-500/20 text-emerald-400 font-bold'
-: 'en w-5 h-5 rounded-lg flex items-center justify-center text-[11px] bg-elevated text-slate-400 font-bold';
-}
-});
-}
-​// Highlight clickable vocabulary inside English sentence
-function formatClickableEnglish(line) {
-let html = line.en;
-Object.keys(line.words).forEach((term) => {
-const escaped = term.replace(/[.*+?^{}()|[\]\\]/g, &#39;\\&');
-const regex = new RegExp((${escaped}), 'gi');
-const isActive = state.selectedWord && state.selectedWord.term.toLowerCase() === term.toLowerCase();
-html = html.replace(
-regex,
-&lt;button type=&quot;button&quot; class=&quot;clickable-word ${isActive ? &#39;active&#39; : &#39;&#39;}&quot; data-word=&quot;${term}&quot; data-line=&quot;${line.id}&quot;&gt;$1&lt;/button&gt;
-);
-});
-return html;
-}
-​function renderStepContent() {
-const container = document.getElementById('step-content');
-const activeLine = getActiveLine();
-​if (state.activeStep === 1) {
-container.innerHTML = &lt;div class=&quot;space-y-4&quot;&gt; &lt;div class=&quot;flex items-center justify-between&quot;&gt; &lt;div&gt; &lt;h2 class=&quot;text-base font-bold text-white&quot;&gt;الاستماع الصافي بدون قراءة&lt;/h2&gt; &lt;p class=&quot;text-xs text-slate-400 mt-0.5&quot;&gt;ركّز على نبرة الصوت والربط بين الكلمات، واضغط أي جملة للانتقال إليها.&lt;/p&gt; &lt;/div&gt; &lt;span class=&quot;en text-xs font-semibold text-slate-400 bg-elevated px-2.5 py-1 rounded-lg&quot;&gt;${LESSON.lines.length} Lines&lt;/span&gt; &lt;/div&gt; &lt;div class=&quot;space-y-2.5&quot;&gt; ${LESSON.lines.map( (line, idx) =&gt;
-<button type="button" data-jump="{line.start}&quot; class=&quot;jump-line w-full text-right p-3.5 rounded-2xl border transition flex items-center justify-between gap-3 ${
-line.id === activeLine.id
-? &#39;bg-emerald-500/10 border-emerald-500/40&#39;
-: &#39;bg-elevated/50 border-slate-800/80 hover:border-slate-700&#39;
-}&quot;&gt;
-&lt;div class=&quot;flex items-center gap-3 min-w-0&quot;&gt;
-&lt;span class=&quot;en w-7 h-7 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 ${
-line.id === activeLine.id ? &#39;bg-emerald-500 text-slate-950&#39; : &#39;bg-slate-800 text-slate-400&#39;
-}&quot;&gt;0${idx + 1}&lt;/span&gt;
-&lt;div class=&quot;min-w-0&quot;&gt;
-&lt;div class=&quot;text-xs font-bold ${line.id === activeLine.id ? &#39;text-emerald-300&#39; : &#39;text-slate-300&#39;}&quot;&gt;${line.speaker}&lt;/div&gt;
-&lt;div class=&quot;text-xs text-slate-400 truncate mt-0.5&quot;&gt;${line.ar}&lt;/div&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;span class=&quot;en text-[11px] font-medium text-slate-500 shrink-0&quot;&gt;{formatTime(line.start)}</span>
-</button>).join(&#39;&#39;)} &lt;/div&gt; &lt;/div&gt;;
-} else if (state.activeStep === 2) {
-const wordCard = state.selectedWord
-? &lt;div class=&quot;p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between gap-3&quot;&gt; &lt;div&gt; &lt;div class=&quot;flex items-center gap-2&quot;&gt; &lt;bdi class=&quot;en text-sm font-bold text-emerald-300&quot;&gt;${state.selectedWord.term}&lt;/bdi&gt; &lt;bdi class=&quot;en text-xs text-slate-400&quot;&gt;${state.selectedWord.ipa}&lt;/bdi&gt; &lt;/div&gt; &lt;div class=&quot;text-sm text-white font-semibold mt-0.5&quot;&gt;${state.selectedWord.ar}&lt;/div&gt; &lt;/div&gt; &lt;button type=&quot;button&quot; id=&quot;btn-speak-word&quot; class=&quot;px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 text-xs font-bold inline-flex items-center gap-1.5&quot;&gt; &lt;i data-lucide=&quot;volume-2&quot; class=&quot;w-3.5 h-3.5&quot;&gt;&lt;/i&gt; &lt;span&gt;نطق&lt;/span&gt; &lt;/button&gt; &lt;/div&gt;
-: &lt;div class=&quot;text-xs text-slate-400 bg-elevated/60 border border-slate-800 rounded-2xl px-3.5 py-2.5 flex items-center gap-2&quot;&gt; &lt;i data-lucide=&quot;mouse-pointer-click&quot; class=&quot;w-4 h-4 text-emerald-400 shrink-0&quot;&gt;&lt;/i&gt; &lt;span&gt;اضغط على أي كلمة مسطّرة داخل النص الإنجليزي لمعرفة معناها ونطقها فوراً.&lt;/span&gt; &lt;/div&gt;;
-​container.innerHTML = &lt;div class=&quot;space-y-4&quot;&gt; &lt;div class=&quot;flex items-center justify-between gap-2&quot;&gt; &lt;h2 class=&quot;text-base font-bold text-white&quot;&gt;النص التفاعلي&lt;/h2&gt; &lt;button type=&quot;button&quot; id=&quot;btn-toggle-ar&quot; class=&quot;px-3 py-1.5 rounded-xl bg-elevated hover:bg-slate-800 border border-slate-700/80 text-xs font-semibold text-slate-200 inline-flex items-center gap-1.5&quot;&gt; &lt;i data-lucide=&quot;${state.showArabic ? &#39;eye-off&#39; : &#39;eye&#39;}&quot; class=&quot;w-3.5 h-3.5 text-emerald-400&quot;&gt;&lt;/i&gt; &lt;span&gt;${state.showArabic ? &#39;إخفاء الترجمة&#39; : &#39;إظهار الترجمة&#39;}&lt;/span&gt; &lt;/button&gt; &lt;/div&gt; ${wordCard} &lt;div class=&quot;space-y-3&quot;&gt; ${LESSON.lines.map( (line) =&gt;
-<div class="p-4 rounded-2xl border transition {
-line.id === activeLine.id
-? &#39;bg-emerald-500/5 border-emerald-500/40&#39;
-: &#39;bg-elevated/40 border-slate-800/80&#39;
-}&quot;&gt;
-&lt;div class=&quot;flex items-center justify-between mb-1.5&quot;&gt;
-&lt;span class=&quot;en text-xs font-bold text-emerald-400&quot;&gt;{line.speaker}</span>
-<button type="button" data-jump="{line.start}&quot; class=&quot;jump-line text-[11px] text-slate-400 hover:text-emerald-300 inline-flex items-center gap-1&quot;&gt;
-&lt;i data-lucide=&quot;play&quot; class=&quot;w-3 h-3&quot;&gt;&lt;/i&gt;
-&lt;span class=&quot;en&quot;&gt;{formatTime(line.start)}</span>
-</button>
-</div>
-<p class="en text-[15px] leading-relaxed text-slate-100 text-left">{formatClickableEnglish(line)}&lt;/p&gt;
-${state.showArabic ? `&lt;p class=&quot;text-xs text-slate-400 leading-relaxed mt-2 pt-2 border-t border-slate-800/80&quot;&gt;${line.ar}&lt;/p&gt;` : &#39;&#39;}
-&lt;/div&gt;`
-).join(&#39;&#39;)}
-&lt;/div&gt;
-&lt;/div&gt;
-`;
-} else if (state.activeStep === 3) {
-container.innerHTML = `
-&lt;div class=&quot;space-y-4&quot;&gt;
-&lt;div class=&quot;flex items-center justify-between&quot;&gt;
-&lt;div class=&quot;flex items-center gap-2.5&quot;&gt;
-&lt;div class=&quot;w-9 h-9 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center&quot;&gt;
-&lt;i data-lucide=&quot;scan-line&quot; class=&quot;w-5 h-5&quot;&gt;&lt;/i&gt;
-&lt;/div&gt;
-&lt;div&gt;
-&lt;h2 class=&quot;text-base font-bold text-white&quot;&gt;عدسة النطق (&lt;bdi class=&quot;en&quot;&gt;Sonic X-Ray&lt;/bdi&gt;)&lt;/h2&gt;
-&lt;p class=&quot;text-xs text-slate-400&quot;&gt;قواعد &lt;bdi class=&quot;en&quot;&gt;Flap-T&lt;/bdi&gt; والـ &lt;bdi class=&quot;en&quot;&gt;R&lt;/bdi&gt; والربط السريع في الشارع الأمريكي&lt;/p&gt;
-&lt;/div&gt;
-&lt;/div&gt;
-&lt;span class=&quot;en text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2.5 py-1 rounded-lg&quot;&gt;3 / 20&lt;/span&gt;
-&lt;/div&gt;
-&lt;div class=&quot;space-y-3&quot;&gt;
-${LESSON.xray.map(
-(item) =&gt; `
-&lt;div class=&quot;p-4 rounded-2xl bg-elevated/60 border border-slate-800 space-y-2&quot;&gt;
-&lt;div class=&quot;flex items-center justify-between gap-2&quot;&gt;
-&lt;span class=&quot;en text-xs font-bold px-2.5 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/25&quot;&gt;${item.rule}&lt;/span&gt;
-&lt;button type=&quot;button&quot; data-say=&quot;{item.phrase}" class="say-btn text-xs text-slate-300 hover:text-emerald-300 inline-flex items-center gap-1">
-<i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-<span>اسمعها</span>
-</button>
-</div>
-<div class="flex flex-wrap items-center gap-2 text-sm" dir="ltr">
-<span class="en font-semibold text-slate-300">{item.phrase}&lt;/span&gt;
-&lt;i data-lucide=&quot;arrow-right&quot; class=&quot;w-4 h-4 text-slate-500&quot;&gt;&lt;/i&gt;
-&lt;span class=&quot;en font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-lg&quot;&gt;{item.spoken}</span>
-</div>
-<p class="text-xs text-slate-400 leading-relaxed">{item.note}&lt;/p&gt;
-&lt;/div&gt;`
-).join(&#39;&#39;)}
-&lt;/div&gt;
-&lt;/div&gt;
-`;
-} else if (state.activeStep === 4) {
-container.innerHTML = `
-&lt;div class=&quot;space-y-4&quot;&gt;
-&lt;div class=&quot;flex items-center justify-between&quot;&gt;
-&lt;h2 class=&quot;text-base font-bold text-white&quot;&gt;المفردات والتعبيرات الأساسية&lt;/h2&gt;
-&lt;span class=&quot;en text-xs font-semibold text-slate-400&quot;&gt;${LESSON.vocab.length} Words&lt;/span&gt;
-&lt;/div&gt;
-&lt;div class=&quot;grid grid-cols-1 sm:grid-cols-2 gap-3&quot;&gt;
-${LESSON.vocab.map(
-(v) =&gt; `
-&lt;div class=&quot;p-4 rounded-2xl bg-elevated/60 border border-slate-800 flex flex-col justify-between gap-2&quot;&gt;
-&lt;div class=&quot;flex items-start justify-between gap-2&quot;&gt;
-&lt;div&gt;
-&lt;div class=&quot;en text-base font-bold text-white text-left&quot;&gt;{v.en}</div>
-<div class="en text-[11px] text-slate-400 text-left">{v.ipa}&lt;/div&gt;
-&lt;/div&gt;
-&lt;button type=&quot;button&quot; data-say=&quot;{v.en}" class="say-btn w-8 h-8 rounded-xl bg-panel hover:bg-slate-800 border border-slate-700/80 flex items-center justify-center text-emerald-400 shrink-0">
-<i data-lucide="volume-2" class="w-4 h-4"></i>
-</button>
-</div>
-<div class="text-sm font-semibold text-emerald-300">{v.ar}&lt;/div&gt;
-&lt;div class=&quot;en text-xs text-slate-400 text-left pt-2 border-t border-slate-800/80&quot;&gt;{v.ex}</div>
-</div>).join(&#39;&#39;)} &lt;/div&gt; &lt;/div&gt;;
-} else if (state.activeStep === 5) {
-const sLine = LESSON.lines[state.shadowIdx];
-container.innerHTML = &lt;div class=&quot;space-y-4&quot;&gt; &lt;div class=&quot;flex items-center justify-between&quot;&gt; &lt;div&gt; &lt;h2 class=&quot;text-base font-bold text-white&quot;&gt;تدريب التظليل (&lt;bdi class=&quot;en&quot;&gt;Shadowing&lt;/bdi&gt;)&lt;/h2&gt; &lt;p class=&quot;text-xs text-slate-400&quot;&gt;استمع للجملة ثم ردّدها مباشرة بنفس السرعة والنغمة.&lt;/p&gt; &lt;/div&gt; &lt;span class=&quot;en text-xs font-bold text-emerald-400&quot;&gt;${state.shadowIdx + 1} / ${LESSON.lines.length}&lt;/span&gt; &lt;/div&gt; &lt;div class=&quot;p-5 rounded-2xl bg-elevated/70 border border-slate-800 space-y-3&quot;&gt; &lt;p class=&quot;en text-lg font-semibold text-white leading-relaxed text-left&quot;&gt;${sLine.en}&lt;/p&gt; &lt;p class=&quot;text-xs text-slate-400&quot;&gt;${sLine.ar}&lt;/p&gt; &lt;div class=&quot;pt-3 flex items-center justify-between gap-2 flex-wrap&quot;&gt; &lt;button type=&quot;button&quot; data-say=&quot;${sLine.en}&quot; class=&quot;say-btn px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold inline-flex items-center gap-2 transition&quot;&gt; &lt;i data-lucide=&quot;volume-2&quot; class=&quot;w-4 h-4&quot;&gt;&lt;/i&gt; &lt;span&gt;استمع وردّد الآن&lt;/span&gt; &lt;/button&gt; &lt;div class=&quot;flex items-center gap-2&quot;&gt; &lt;button type=&quot;button&quot; id=&quot;btn-shadow-prev&quot; class=&quot;px-3 py-2 rounded-xl bg-panel border border-slate-700 text-xs font-semibold text-slate-300 hover:text-white&quot;&gt;السابق&lt;/button&gt; &lt;button type=&quot;button&quot; id=&quot;btn-shadow-next&quot; class=&quot;px-3 py-2 rounded-xl bg-panel border border-slate-700 text-xs font-semibold text-slate-300 hover:text-white&quot;&gt;التالي&lt;/button&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt;;
-} else if (state.activeStep === 6) {
-const feedback =
-state.dictationStatus === 'correct'
-? &lt;div class=&quot;p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center gap-2&quot;&gt;&lt;i data-lucide=&quot;check-circle-2&quot; class=&quot;w-4 h-4&quot;&gt;&lt;/i&gt;&lt;span&gt;إجابة صحيحة! حصلت على +20 XP إضافية.&lt;/span&gt;&lt;/div&gt;
-: state.dictationStatus === 'wrong'
-? &lt;div class=&quot;p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-bold flex items-center gap-2&quot;&gt;&lt;i data-lucide=&quot;alert-circle&quot; class=&quot;w-4 h-4&quot;&gt;&lt;/i&gt;&lt;span&gt;حاول مرة أخرى — تلميح: الكلمة تبدأ بحرف &lt;bdi class=&quot;en&quot;&gt;g&lt;/bdi&gt; (${LESSON.dictation.hint})&lt;/span&gt;&lt;/div&gt;
-: '';
-​container.innerHTML = &lt;div class=&quot;space-y-4&quot;&gt; &lt;div class=&quot;flex items-center justify-between&quot;&gt; &lt;div&gt; &lt;h2 class=&quot;text-base font-bold text-white&quot;&gt;اختبار الإملاء السمعي&lt;/h2&gt; &lt;p class=&quot;text-xs text-slate-400&quot;&gt;استمع للجملة واكتب الكلمة الناقصة لتثبيت السمع والإملاء.&lt;/p&gt; &lt;/div&gt; &lt;button type=&quot;button&quot; data-say=&quot;${LESSON.lines[1].en}&quot; class=&quot;say-btn px-3 py-2 rounded-xl bg-elevated hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-emerald-300 inline-flex items-center gap-1.5&quot;&gt; &lt;i data-lucide=&quot;volume-2&quot; class=&quot;w-4 h-4&quot;&gt;&lt;/i&gt; &lt;span&gt;سماع الجملة&lt;/span&gt; &lt;/button&gt; &lt;/div&gt; &lt;form id=&quot;dictation-form&quot; class=&quot;p-5 rounded-2xl bg-elevated/60 border border-slate-800 space-y-4&quot;&gt; &lt;div class=&quot;en text-base text-slate-100 leading-loose text-left flex flex-wrap items-center gap-2&quot; dir=&quot;ltr&quot;&gt; &lt;span&gt;${LESSON.dictation.promptBefore}&lt;/span&gt; &lt;input id=&quot;dictation-input&quot; type=&quot;text&quot; value=&quot;${state.dictationInput}&quot; placeholder=&quot;اكتب الكلمة...&quot; autocomplete=&quot;off&quot; class=&quot;en w-36 px-3 py-1.5 rounded-xl bg-panel border border-slate-700 focus:border-emerald-400 focus:outline-none text-emerald-300 font-bold text-sm&quot; /&gt; &lt;span&gt;${LESSON.dictation.promptAfter}&lt;/span&gt; &lt;/div&gt; &lt;div class=&quot;text-xs text-slate-400&quot;&gt;${LESSON.dictation.hint}&lt;/div&gt; ${feedback} &lt;button type=&quot;submit&quot; class=&quot;px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition&quot;&gt; تحقق من الإجابة &lt;/button&gt; &lt;/form&gt; &lt;/div&gt;;
-}
-​lucide.createIcons();
-bindDynamicEvents();
-}
-​function bindDynamicEvents() {
-document.querySelectorAll('.jump-line').forEach((btn) => {
-btn.addEventListener('click', () => {
-state.currentTime = Number(btn.dataset.jump);
-updatePlayerUI();
-speakLine(getActiveLine().en);
-renderStepContent();
-});
-});
-​document.querySelectorAll('.clickable-word').forEach((btn) => {
-btn.addEventListener('click', () => {
-const line = LESSON.lines.find((l) => l.id === Number(btn.dataset.line));
-const term = btn.dataset.word;
-if (line && line.words[term]) {
-state.selectedWord = { term, ...line.words[term] };
-speakLine(term);
-renderStepContent();
-}
-});
-});
-​const speakWordBtn = document.getElementById('btn-speak-word');
-if (speakWordBtn && state.selectedWord) {
-speakWordBtn.addEventListener('click', () => speakLine(state.selectedWord.term));
-}
-​const toggleArBtn = document.getElementById('btn-toggle-ar');
-if (toggleArBtn) {
-toggleArBtn.addEventListener('click', () => {
-state.showArabic = !state.showArabic;
-renderStepContent();
-});
-}
-​document.querySelectorAll('.say-btn').forEach((btn) => {
-btn.addEventListener('click', () => speakLine(btn.dataset.say));
-});
-​const sPrev = document.getElementById('btn-shadow-prev');
-const sNext = document.getElementById('btn-shadow-next');
-if (sPrev) {
-sPrev.addEventListener('click', () => {
-state.shadowIdx = (state.shadowIdx - 1 + LESSON.lines.length) % LESSON.lines.length;
-renderStepContent();
-});
-}
-if (sNext) {
-sNext.addEventListener('click', () => {
-state.shadowIdx = (state.shadowIdx + 1) % LESSON.lines.length;
-renderStepContent();
-});
-}
-​const dictForm = document.getElementById('dictation-form');
-if (dictForm) {
-dictForm.addEventListener('submit', (e) => {
-e.preventDefault();
-const val = document.getElementById('dictation-input').value.trim();
-state.dictationInput = val;
-if (val.toLowerCase() === LESSON.dictation.answer.toLowerCase()) {
-if (state.dictationStatus !== 'correct') state.xp += 20;
-state.dictationStatus = 'correct';
-state.completedSteps.add(6);
-updatePlayerUI();
-renderStepTabs();
-showToast('ممتاز! إجابة إملائية صحيحة');
-} else {
-state.dictationStatus = 'wrong';
-}
-renderStepContent();
-});
-}
-}
-​function updateToolsModalUI() {
-document.querySelectorAll('.tool-toggle').forEach((btn) => {
-const key = btn.dataset.tool;
-const active = state.tools[key];
-const pill = btn.querySelector('.tool-pill');
-if (active) {
-btn.classList.add('border-emerald-500/50', 'bg-emerald-500/10');
-btn.classList.remove('border-slate-800');
-pill.className = 'tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500 text-slate-950';
-pill.textContent = key === 'offline' ? 'محفوظ' : 'مفعّل';
-} else {
-btn.classList.remove('border-emerald-500/50', 'bg-emerald-500/10');
-btn.classList.add('border-slate-800');
-pill.className = 'tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400';
-pill.textContent = key === 'offline' ? 'غير محفوظ' : 'متوقف';
-}
-});
-}
-​// Bind Global Events
-document.getElementById('btn-play').addEventListener('click', togglePlay);
-document.getElementById('btn-rewind').addEventListener('click', () => seekBy(-10));
-document.getElementById('btn-forward').addEventListener('click', () => seekBy(10));
-​document.getElementById('audio-scrubber').addEventListener('input', (e) => {
-state.currentTime = Number(e.target.value);
-updatePlayerUI();
-if (state.activeStep === 1 || state.activeStep === 2) renderStepContent();
-});
-​document.getElementById('btn-speed').addEventListener('click', () => {
-state.speedIndex = (state.speedIndex + 1) % state.speeds.length;
-updatePlayerUI();
-showToast(سرعة التشغيل: ${state.speeds[state.speedIndex]}x);
-});
-​document.getElementById('btn-complete').addEventListener('click', () => {
-state.lessonDone = !state.lessonDone;
-if (state.lessonDone) {
-state.xp += 50;
-[1, 2, 3, 4, 5, 6].forEach((s) => state.completedSteps.add(s));
-showToast('أحسنت! تم إتمام الدرس (+50 XP)');
-} else {
-state.xp = Math.max(100, state.xp - 50);
-}
-updatePlayerUI();
-renderStepTabs();
-});
-​document.getElementById('btn-back').addEventListener('click', () => {
-showToast('هذه معاينة تفاعلية لشاشة الدرس المطوّرة');
-});
-​document.querySelectorAll('.step-tab').forEach((btn) => {
-btn.addEventListener('click', () => {
-state.activeStep = Number(btn.dataset.step);
-state.completedSteps.add(state.activeStep);
-renderStepTabs();
-renderStepContent();
-updatePlayerUI();
-});
-});
-​// Modals
-const toolsModal = document.getElementById('tools-modal');
-document.getElementById('btn-tools-drawer').addEventListener('click', () => {
-toolsModal.classList.remove('hidden');
-toolsModal.classList.add('flex');
-updateToolsModalUI();
-});
-document.getElementById('btn-close-tools').addEventListener('click', () => {
-toolsModal.classList.add('hidden');
-toolsModal.classList.remove('flex');
-});
-toolsModal.addEventListener('click', (e) => {
-if (e.target === toolsModal) {
-toolsModal.classList.add('hidden');
-toolsModal.classList.remove('flex');
-}
-});
-​document.querySelectorAll('.tool-toggle').forEach((btn) => {
-btn.addEventListener('click', () => {
-const key = btn.dataset.tool;
-state.tools[key] = !state.tools[key];
-updateToolsModalUI();
-updatePlayerUI();
-const labels = {
-ab: 'تكرار A–B',
-ladder: 'السُلّم الصوتي',
-commute: 'وضع المواصلات',
-sleep: 'مؤقت النوم (15 دقيقة)',
-offline: 'الحفظ بدون إنترنت',
-};
-showToast(${labels[key]}: ${state.tools[key] ? &#39;مفعّل&#39; : &#39;متوقف&#39;});
-});
-});
-​const fixesModal = document.getElementById('fixes-modal');
-document.getElementById('btn-fix-summary').addEventListener('click', () => {
-fixesModal.classList.remove('hidden');
-fixesModal.classList.add('flex');
-});
-document.getElementById('btn-close-fixes').addEventListener('click', () => {
-fixesModal.classList.add('hidden');
-fixesModal.classList.remove('flex');
-});
-fixesModal.addEventListener('click', (e) => {
-if (e.target === fixesModal) {
-fixesModal.classList.add('hidden');
-fixesModal.classList.remove('flex');
-}
-});
-​// Initialize
-initWaveform();
-renderStepTabs();
-renderStepContent();
-updatePlayerUI();
-lucide.createIcons();
-</script>
+<body>
+
+  <header class="topbar">
+    <h1>⚙️ لوحة <span>المدير والـ White-Label</span></h1>
+    <a href="index.html" class="nav-btn">⬅ الموقع الرئيسي</a>
+  </header>
+
+  <main class="container">
+    <!-- شاشة الدخول -->
+    <section id="loginView" class="card login-box">
+      <div style="font-size:40px;margin-bottom:8px;">🔐</div>
+      <h2 style="font-size:20px;font-weight:900;margin-bottom:6px;">بوابة الإدارة السرية</h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">أدخل رمز المرور للتحكم في أكواد PRO وتخصيص هوية المنصة.</p>
+      <input type="password" id="pinInput" class="input" placeholder="أدخل رمز المدير" style="text-align:center;letter-spacing:3px;direction:ltr;" />
+      <div id="pinErr" style="color:#f87171;font-size:12px;font-weight:700;min-height:18px;margin-bottom:8px;"></div>
+      <button class="btn-gold" id="loginBtn" style="width:100%;">دخول لوحة التحكم ⬅</button>
+    </section>
+
+    <!-- لوحة التحكم -->
+    <div id="adminView" class="hidden">
+      <div class="tabs">
+        <button class="tab active" data-t="0">🔑 مولّد أكواد PRO</button>
+        <button class="tab" data-t="1">🎨 تخصيص White-Label</button>
+        <button class="tab" data-t="2">🎬 وضع العرض للمشترين</button>
+      </div>
+
+      <!-- 1. مولّد الأكواد -->
+      <section class="card panel active" id="p0">
+        <h3 style="font-size:16px;font-weight:900;color:var(--gold-2);margin-bottom:6px;">توليد أكواد تفعيل PRO</h3>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">كل كود يتم توليده هنا مطابق لمعادلة التحقق في الموقع ويعمل فوراً بدون تعديل ملفات GitHub.</p>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <button class="btn-gold" id="gen1">+ توليد كود واحد</button>
+          <button class="btn-blue" id="gen5">+ توليد 5 أكواد</button>
+          <button class="btn-sec" id="gen10">+ توليد 10 أكواد</button>
+        </div>
+
+        <div id="codesList"></div>
+      </section>
+
+      <!-- 2. تخصيص White-Label -->
+      <section class="card panel" id="p1">
+        <h3 style="font-size:16px;font-weight:900;color:var(--gold-2);margin-bottom:6px;">تغيير هوية المنصة بالكامل (White-Label)</h3>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">اعرض المنصة أمام أي أكاديمية أو مدرس باسمهم ورقمهم خلال ثوانٍ، ثم انسخ ملف <code>config.js</code> النهائي لهم.</p>
+
+        <label class="lbl">اسم الأكاديمية (بالعربية)</label>
+        <input type="text" id="wlName" class="input" />
+
+        <label class="lbl">الاسم الإنجليزي (في الشعار والشهادة)</label>
+        <input type="text" id="wlEn" class="input" style="direction:ltr;" />
+
+        <label class="lbl">الوصف المختصر (Tagline)</label>
+        <input type="text" id="wlTag" class="input" />
+
+        <label class="lbl">رقم الواتساب (بكود الدولة بدون + مثل 2010...)</label>
+        <input type="text" id="wlWa" class="input" style="direction:ltr;" />
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+          <div style="flex:1;min-width:150px;">
+            <label class="lbl">تفعيل قفل أدوات PRO؟</label>
+            <select id="wlPaywall" class="input">
+              <option value="true">نعم — أدوات PRO بكود (100 ج.م)</option>
+              <option value="false">لا — كل الميزات مفتوحة</option>
+            </select>
+          </div>
+          <div style="flex:1;min-width:150px;">
+            <label class="lbl">عدد الدروس المجانية لكل مستوى</label>
+            <input type="number" id="wlFree" class="input" min="0" max="40" />
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-gold" id="applyPreviewBtn">⚡ تطبيق معاينة فورية على جهازي</button>
+          <button class="btn-blue" id="exportConfigBtn">📋 توليد ونسخ كود config.js للنشر</button>
+          <button class="btn-danger" id="resetBrandBtn">↺ استعادة الأصل</button>
+        </div>
+
+        <textarea id="exportArea" class="export-area" readonly></textarea>
+      </section>
+
+      <!-- 3. وضع العرض للمشترين -->
+      <section class="card panel" id="p2">
+        <h3 style="font-size:16px;font-weight:900;color:var(--gold-2);margin-bottom:6px;">أدوات العرض الاحترافي أمام المشترين</h3>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">تتحكم في حالة جهازك الحالي فقط لالتقاط سكرين شوتات أو استعراض المنصة والشهادات بالكامل.</p>
+
+        <div class="demo-row">
+          <div>
+            <div style="font-size:14px;font-weight:800;">حالة PRO على جهازك</div>
+            <div style="font-size:12px;color:var(--muted);" id="proStatusTxt">...</div>
+          </div>
+          <button class="btn-sec" id="toggleProBtn">تبديل PRO</button>
+        </div>
+
+        <div class="demo-row">
+          <div>
+            <div style="font-size:14px;font-weight:800;">فتح معاينة وتحميل كل الشهادات (Demo)</div>
+            <div style="font-size:12px;color:var(--muted);" id="certDemoTxt">...</div>
+          </div>
+          <button class="btn-sec" id="toggleCertDemoBtn">تبديل وضع الشهادات</button>
+        </div>
+
+        <div class="demo-row">
+          <div>
+            <div style="font-size:14px;font-weight:800;">محاكاة تقدم طالب نشط (125/160 درس + 4250 XP)</div>
+            <div style="font-size:12px;color:var(--muted);">يملأ أشرطة التقدم والرتب لتصوير منشورات واضحة للمنصة</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn-blue" id="simProgressBtn">تفعيل المحاكاة</button>
+            <button class="btn-danger" id="clearProgressBtn">تصفير</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast">تم النسخ بنجاح!</div>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const ADMIN_PIN = "73918462";
+      const SECRET_SALT = "KING_ALEX_2026_SECURE";
+      const DEFAULT_CFG = window.PLATFORM_CONFIG || {};
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.style.display = "block";
+        setTimeout(() => { t.style.display = "none"; }, 2200);
+      }
+
+      function unlockAdmin() {
+        document.getElementById("loginView").classList.add("hidden");
+        document.getElementById("adminView").classList.remove("hidden");
+        loadWhiteLabelForm();
+        refreshDemoStatus();
+        renderGeneratedCodes(3);
+      }
+
+      document.getElementById("loginBtn").onclick = () => {
+        if (document.getElementById("pinInput").value.trim() === ADMIN_PIN) {
+          sessionStorage.setItem("alp_admin_ok", "1");
+          unlockAdmin();
+        } else {
+          document.getElementById("pinErr").textContent = "رمز المرور غير صحيح.";
+        }
+      };
+
+      document.getElementById("pinInput").addEventListener("keydown", e => {
+        if (e.key === "Enter") document.getElementById("loginBtn").click();
+      });
+
+      if (sessionStorage.getItem("alp_admin_ok") === "1") unlockAdmin();
+
+      document.querySelectorAll(".tab").forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+          document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("p" + btn.dataset.t).classList.add("active");
+        };
+      });
+
+      function computeCheck(payload) {
+        const str = payload + "|" + SECRET_SALT;
+        let hash = 0;
+        for (let i = 0; i < str.length; i++) {
+          hash = (hash * 31 + str.charCodeAt(i) * (i + 5)) % 10000;
+        }
+        return String(hash).padStart(4, "0");
+      }
+
+      function generateValidCode() {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        let body = "";
+        for (let i = 0; i < 4; i++) body += chars[Math.floor(Math.random() * chars.length)];
+        const payload = `PRO-${body}`;
+        const check = computeCheck(payload);
+        return `${payload}-${check}`;
+      }
+
+      function renderGeneratedCodes(count) {
+        const list = document.getElementById("codesList");
+        list.innerHTML = "";
+        const siteUrl = location.href.replace(/admin\.html.*$/i, "index.html");
+        for (let i = 0; i < count; i++) {
+          const code = generateValidCode();
+          const row = document.createElement("div");
+          row.className = "code-row";
+          row.innerHTML = `
+            <span class="code-val">${code}</span>
+            <div class="code-btns">
+              <button class="mini-btn copy-code">📋 نسخ الكود</button>
+              <button class="mini-btn copy-wa" style="color:#4ade80;border-color:rgba(34,197,94,0.4);">💬 رسالة واتساب للعميل</button>
+            </div>
+          `;
+          row.querySelector(".copy-code").onclick = () => {
+            navigator.clipboard.writeText(code).then(() => showToast(`تم نسخ الكود: ${code}`));
+          };
+          row.querySelector(".copy-wa").onclick = () => {
+            const msg = `🎉 أهلاً بك في أكاديمية الاستماع الأمريكي!\n\n✅ تم تفعيل نسخة PRO بنجاح.\n🔗 رابط المنصة:\n${siteUrl}\n\n🔑 كود التفعيل الخاص بك:\n*${code}*\n\nاضغط على زر "ترقية PRO" أعلى الصفحة وأدخل الكود لفتح أدوات PRO والشهادات مدى الحياة 🚀`;
+            navigator.clipboard.writeText(msg).then(() => showToast("تم نسخ رسالة التفعيل الجاهزة للواتساب!"));
+          };
+          list.appendChild(row);
+        }
+      }
+
+      document.getElementById("gen1").onclick = () => renderGeneratedCodes(1);
+      document.getElementById("gen5").onclick = () => renderGeneratedCodes(5);
+      document.getElementById("gen10").onclick = () => renderGeneratedCodes(10);
+
+      function getEffectiveCfg() {
+        try {
+          const ov = JSON.parse(localStorage.getItem("alp_brand_override") || "null");
+          if (ov && typeof ov === "object") return Object.assign({}, DEFAULT_CFG, ov);
+        } catch (e) {}
+        return DEFAULT_CFG;
+      }
+
+      function loadWhiteLabelForm() {
+        const c = getEffectiveCfg();
+        document.getElementById("wlName").value = c.brandName || "";
+        document.getElementById("wlEn").value = c.brandEn || "";
+        document.getElementById("wlTag").value = c.tagline || "";
+        document.getElementById("wlWa").value = c.whatsappNumber || "";
+        document.getElementById("wlPaywall").value = String(c.enablePaywall !== false);
+        document.getElementById("wlFree").value = c.freeLessonsPerLevel != null ? c.freeLessonsPerLevel : 40;
+      }
+
+      function collectForm() {
+        return {
+          brandName: document.getElementById("wlName").value.trim() || DEFAULT_CFG.brandName,
+          brandEn: document.getElementById("wlEn").value.trim() || DEFAULT_CFG.brandEn,
+          tagline: document.getElementById("wlTag").value.trim() || DEFAULT_CFG.tagline,
+          whatsappNumber: document.getElementById("wlWa").value.trim() || DEFAULT_CFG.whatsappNumber,
+          enablePaywall: document.getElementById("wlPaywall").value === "true",
+          freeLessonsPerLevel: parseInt(document.getElementById("wlFree").value || "40", 10)
+        };
+      }
+
+      document.getElementById("applyPreviewBtn").onclick = () => {
+        localStorage.setItem("alp_brand_override", JSON.stringify(collectForm()));
+        showToast("تم تطبيق الهوية الجديدة! افتح الرئيسية لمشاهدتها فوراً.");
+      };
+
+      document.getElementById("resetBrandBtn").onclick = () => {
+        localStorage.removeItem("alp_brand_override");
+        loadWhiteLabelForm();
+        document.getElementById("exportArea").style.display = "none";
+        showToast("تمت استعادة الإعدادات الأصلية.");
+      };
+
+      document.getElementById("exportConfigBtn").onclick = () => {
+        const merged = Object.assign({}, DEFAULT_CFG, collectForm());
+        const out = `// ملف config.js الجاهز للنشر على GitHub\nwindow.PLATFORM_CONFIG = ${JSON.stringify(merged, null, 2)};\n`;
+        const area = document.getElementById("exportArea");
+        area.value = out;
+        area.style.display = "block";
+        navigator.clipboard.writeText(out).then(() => showToast("تم نسخ كود config.js الكامل للحافظة!"));
+      };
+
+      function refreshDemoStatus() {
+        const pro = localStorage.getItem("alp_vip_unlocked") === "true";
+        const cd = localStorage.getItem("alp_admin_demo") === "true";
+        document.getElementById("proStatusTxt").textContent = pro ? "👑 PRO مفعل حالياً على جهازك" : "● الـ 160 درس مجانية + أدوات PRO تنتظر الكود";
+        document.getElementById("certDemoTxt").textContent = cd ? "✅ مفتوح — تقدر تستعرض وتحمّل جميع الشهادات" : "🔒 مقفول — يفتح فقط عند إتمام 40 درس";
+      }
+
+      document.getElementById("toggleProBtn").onclick = () => {
+        const next = localStorage.getItem("alp_vip_unlocked") !== "true";
+        localStorage.setItem("alp_vip_unlocked", String(next));
+        refreshDemoStatus();
+        showToast(next ? "تم تفعيل PRO على جهازك" : "تمت العودة للوضع المجاني + PRO");
+      };
+
+      document.getElementById("toggleCertDemoBtn").onclick = () => {
+        const next = localStorage.getItem("alp_admin_demo") !== "true";
+        localStorage.setItem("alp_admin_demo", String(next));
+        refreshDemoStatus();
+        showToast(next ? "تم فتح معاينة كل الشهادات!" : "تم قفل وضع معاينة الشهادات");
+      };
+
+      document.getElementById("simProgressBtn").onclick = () => {
+        const range = (n) => Array.from({ length: n }, (_, i) => i + 1);
+        localStorage.setItem("a1_done_v2", JSON.stringify(range(40)));
+        localStorage.setItem("a2_done_v1", JSON.stringify(range(40)));
+        localStorage.setItem("b1_done_v1", JSON.stringify(range(35)));
+        localStorage.setItem("b2_done_v1", JSON.stringify(range(10)));
+        localStorage.setItem("alp_xp", "4250");
+        localStorage.setItem("alp_streak", "19");
+        localStorage.setItem("alp_vip_unlocked", "true");
+        refreshDemoStatus();
+        showToast("تمت محاكاة تقدم طالب (125 درس) بنجاح!");
+      };
+
+      document.getElementById("clearProgressBtn").onclick = () => {
+        ["a1_done_v2", "a2_done_v1", "b1_done_v1", "b2_done_v1", "alp_xp", "alp_streak", "alp_placement_result"].forEach(k => localStorage.removeItem(k));
+        showToast("تم تصفير التقدم التجريبي.");
+      };
+    })();
+  </script>
 </body>
 </html>
