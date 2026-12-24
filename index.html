@@ -1,1681 +1,967 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#030408" />
-  <title>أكاديمية الاستماع الأمريكي | American Listening Pro</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="icon.svg" />
-  <link rel="apple-touch-icon" href="icon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #030408;
-      --surface: #0b0e17;
-      --surface-elevated: #111624;
-      --gold: #d4af37;
-      --gold-light: #f6df96;
-      --gold-deep: #9c7a1a;
-      --cyan: #38bdf8;
-      --purple: #a855f7;
-      --emerald: #10b981;
-      --amber: #f59e0b;
-      --text: #f8fafc;
-      --text-soft: #cbd5e1;
-      --muted: #8492a8;
-      --border: rgba(255, 255, 255, 0.075);
-      --border-strong: rgba(255, 255, 255, 0.14);
-      --gold-border: rgba(212, 175, 55, 0.36);
-      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --ease: cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 64px;
-      line-height: 1.6;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* Ambient Luxury Backdrop */
-    .ambient-bg {
-      position: fixed;
-      top: 0; right: 0; bottom: 0; left: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-    .ambient-bg::before {
-      content: "";
-      position: absolute;
-      top: 0; right: 0; bottom: 0; left: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 0);
-      background-size: 26px 26px;
-      opacity: 0.7;
-    }
-    .glow {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(110px);
-      opacity: 0.22;
-      animation: drift 16s ease-in-out infinite alternate;
-    }
-    .glow-gold { width: 340px; height: 340px; background: #c59b27; top: -150px; right: -90px; }
-    .glow-blue { width: 320px; height: 320px; background: #1d4ed8; top: 18%; left: -130px; animation-delay: -6s; opacity: 0.18; }
-    .glow-emerald { width: 260px; height: 260px; background: #0f766e; bottom: 6%; right: -100px; animation-delay: -10s; opacity: 0.14; }
-
-    @keyframes drift {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(22px, 28px) scale(1.12); }
-    }
-
-    .wrap {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 0 16px;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Sticky Glass Topbar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(3, 4, 8, 0.82);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
-      padding: 11px 16px;
-      margin-bottom: 18px;
-    }
-    .topbar-inner {
-      max-width: 780px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(145deg, #171d2e, #090c14);
-      border: 1px solid rgba(212, 175, 55, 0.42);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(246, 223, 150, 0.25);
-      overflow: hidden;
-    }
-    .brand-mark img {
-      width: 38px;
-      height: 38px;
-      object-fit: cover;
-      display: block;
-    }
-    .brand-name {
-      font-size: 15px;
-      font-weight: 900;
-      line-height: 1.2;
-      color: #fff;
-      white-space: nowrap;
-    }
-    .brand-en {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 9.5px;
-      letter-spacing: 1.55px;
-      font-weight: 800;
-      color: var(--gold-light);
-      display: block;
-      margin-top: 1px;
-      direction: ltr;
-      text-align: right;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-    .pill {
-      background: rgba(17, 22, 36, 0.9);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      padding: 5px 10px;
-      border-radius: 99px;
-      font-size: 11.5px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
-      text-decoration: none;
-      font-variant-numeric: tabular-nums;
-      transition: transform 0.16s var(--spring), border-color 0.2s ease;
-    }
-    .pill:active { transform: scale(0.94); }
-    .pill-num { font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; direction: ltr; display: inline-block; }
-
-    .pill-streak { color: #fb923c; border-color: rgba(251, 146, 60, 0.25); }
-    .pill-xp { color: var(--gold-light); border-color: rgba(212, 175, 55, 0.28); }
-    .pill-install {
-      background: rgba(56, 189, 248, 0.12);
-      border-color: rgba(56, 189, 248, 0.4);
-      color: var(--cyan);
-      display: none;
-    }
-    .pill-vip {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.08));
-      border-color: rgba(212, 175, 55, 0.52);
-      color: var(--gold-light);
-      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.14);
-    }
-    .pill-vip.unlocked {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #080602;
-      border-color: transparent;
-      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.3);
-    }
-
-    /* Reveal Animation */
-    .reveal {
-      animation: fadeRise 0.55s var(--ease) both;
-    }
-    .reveal-2 { animation-delay: 0.08s; }
-    .reveal-3 { animation-delay: 0.16s; }
-    @keyframes fadeRise {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Hero Stage */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(160deg, #101625 0%, #07090f 60%, #100d07 100%);
-      border: 1px solid var(--border-strong);
-      border-top-color: rgba(246, 223, 150, 0.38);
-      border-radius: 28px;
-      padding: 28px 20px 22px;
-      text-align: center;
-      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-      margin-bottom: 18px;
-    }
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 16%; right: 16%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
-      opacity: 0.7;
-    }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(16, 185, 129, 0.1);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.34);
-      padding: 5px 14px;
-      border-radius: 99px;
-      font-size: 11.5px;
-      font-weight: 800;
-      margin-bottom: 15px;
-    }
-    .live-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 10px #34d399;
-      animation: dotPulse 1.8s ease-in-out infinite;
-    }
-    @keyframes dotPulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.45; }
-    }
-
-    .hero h1 {
-      font-size: clamp(23px, 5.4vw, 35px);
-      font-weight: 900;
-      line-height: 1.32;
-      margin-bottom: 11px;
-      letter-spacing: -0.3px;
-      background: linear-gradient(110deg, #ffffff 12%, #f6df96 48%, #38bdf8 92%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .hero-sub {
-      font-size: 13.5px;
-      color: var(--muted);
-      max-width: 540px;
-      margin: 0 auto 20px;
-      line-height: 1.7;
-    }
-
-    /* Studio Sample Console */
-    .sample-box {
-      background: rgba(4, 6, 12, 0.85);
-      border: 1px solid rgba(212, 175, 55, 0.24);
-      border-radius: 20px;
-      padding: 15px 15px 14px;
-      max-width: 540px;
-      margin: 0 auto 20px;
-      text-align: right;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 14px 32px rgba(0, 0, 0, 0.45);
-    }
-    .sample-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .sample-lbl {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--gold-light);
-    }
-    .sample-tabs {
-      display: flex;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
-    }
-    .s-tab {
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      padding: 4px 10px;
-      border-radius: 7px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-    .s-tab.active {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #080602;
-    }
-
-    .sample-row {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
-    .sample-play {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: none;
-      flex-shrink: 0;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #080602;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 24px rgba(212, 175, 55, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.7);
-      transition: transform 0.15s var(--spring);
-    }
-    .sample-play:active { transform: scale(0.92); }
-    .sample-box.playing .sample-play {
-      animation: playPulse 1.6s infinite;
-    }
-    @keyframes playPulse {
-      0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.5); }
-      70% { box-shadow: 0 0 0 14px rgba(212, 175, 55, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
-    }
-
-    .sample-info { flex: 1; min-width: 0; }
-    .sample-title { font-size: 13px; font-weight: 800; color: #fff; line-height: 1.3; }
-    .sample-desc { font-size: 11px; color: var(--muted); }
-
-    .sample-waves {
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      height: 28px;
-      flex-shrink: 0;
-    }
-    .sample-waves span {
-      width: 3px;
-      height: 7px;
-      border-radius: 99px;
-      background: var(--gold);
-      opacity: 0.4;
-      transform-origin: center;
-      transition: opacity 0.2s;
-    }
-    .sample-waves span:nth-child(even) { background: var(--cyan); }
-    .sample-box.playing .sample-waves span {
-      opacity: 1;
-      animation: eqMove 0.72s ease-in-out infinite alternate;
-    }
-    @keyframes eqMove {
-      0% { transform: scaleY(0.5); }
-      100% { transform: scaleY(2.6); }
-    }
-
-    .sample-timeline {
-      margin-top: 12px;
-      direction: ltr;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-    .sample-track {
-      flex: 1;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 99px;
-      overflow: hidden;
-      cursor: pointer;
-    }
-    .sample-track-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--gold), var(--cyan));
-      border-radius: 99px;
-      transition: width 0.15s linear;
-    }
-    .sample-time {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-      min-width: 68px;
-      text-align: right;
-    }
-
-    /* Hero CTAs */
-    .hero-ctas {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-    .btn-primary, .btn-secondary {
-      border-radius: 15px;
-      padding: 12px 22px;
-      font-size: 13.5px;
-      font-weight: 900;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.16s var(--spring), box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    .btn-primary:active, .btn-secondary:active { transform: scale(0.95); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #090702;
-      border: none;
-      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.65);
-    }
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.045);
-      color: #f8fafc;
-      border: 1px solid var(--border-strong);
-    }
-
-    /* Architectural Stats Strip */
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      background: rgba(4, 6, 12, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-    .stat-cell {
-      padding: 12px 6px;
-      border-left: 1px solid var(--border);
-    }
-    .stat-cell:last-child { border-left: none; }
-    .stat-num {
-      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
-      font-size: 17px;
-      font-weight: 800;
-      color: #fff;
-      line-height: 1.25;
-      font-variant-numeric: tabular-nums;
-    }
-    .stat-num.gold { color: var(--gold-light); }
-    .stat-lbl { font-size: 10.5px; color: var(--muted); font-weight: 700; margin-top: 2px; }
-    @media (max-width: 480px) {
-      .stats-strip { grid-template-columns: repeat(2, 1fr); }
-      .stat-cell:nth-child(2) { border-left: none; }
-      .stat-cell:nth-child(1), .stat-cell:nth-child(2) { border-bottom: 1px solid var(--border); }
-    }
-
-    /* Black Metal Progress Card */
-    .metal-card {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(140deg, #131826 0%, #090b12 50%, #15110a 100%);
-      border: 1px solid var(--gold-border);
-      border-top-color: rgba(246, 223, 150, 0.45);
-      border-radius: 24px;
-      padding: 19px 18px;
-      margin-bottom: 22px;
-      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-    .metal-card::after {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; bottom: 0;
-      width: 38%;
-      background: linear-gradient(90deg, transparent, rgba(246, 223, 150, 0.09), transparent);
-      transform: translateX(-180%) skewX(-22deg);
-      animation: foilSweep 6s ease-in-out infinite;
-      pointer-events: none;
-    }
-    @keyframes foilSweep {
-      0% { transform: translateX(-180%) skewX(-22deg); }
-      35%, 100% { transform: translateX(360%) skewX(-22deg); }
-    }
-
-    .metal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      position: relative;
-      z-index: 1;
-    }
-    .rank-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.34);
-      color: #6ee7b7;
-      padding: 3px 11px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 800;
-      margin-bottom: 7px;
-    }
-    .metal-title { font-size: 15.5px; font-weight: 900; color: #fff; line-height: 1.3; }
-    .metal-sub { font-size: 12px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
-
-    .ring-wrap {
-      position: relative;
-      width: 72px;
-      height: 72px;
-      flex-shrink: 0;
-    }
-    .ring-wrap svg { transform: rotate(-90deg); width: 72px; height: 72px; display: block; }
-    .ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 5.5; }
-    .ring-fg {
-      fill: none;
-      stroke: #d4af37;
-      stroke-width: 5.5;
-      stroke-linecap: round;
-      stroke-dasharray: 201.06;
-      stroke-dashoffset: 201.06;
-      transition: stroke-dashoffset 0.7s var(--ease);
-    }
-    .ring-center {
-      position: absolute;
-      top: 0; right: 0; bottom: 0; left: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--gold-light);
-      line-height: 1.05;
-      font-variant-numeric: tabular-nums;
-    }
-    .ring-center small {
-      font-family: 'Cairo', sans-serif;
-      font-size: 9px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .metal-bar-wrap { margin-top: 14px; position: relative; z-index: 1; }
-    .bar-bg {
-      background: rgba(255, 255, 255, 0.06);
-      height: 7px;
-      border-radius: 99px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 99px;
-      transition: width 0.65s var(--ease);
-    }
-    .bar-total { background: linear-gradient(90deg, var(--gold), var(--cyan)); }
-    .bar-a1 { background: linear-gradient(90deg, #0284c7, var(--cyan)); }
-    .bar-a2 { background: linear-gradient(90deg, #7e22ce, var(--purple)); }
-    .bar-b1 { background: linear-gradient(90deg, #059669, var(--emerald)); }
-    .bar-b2 { background: linear-gradient(90deg, #b45309, var(--gold-light)); }
-    .bar-gold { background: linear-gradient(90deg, var(--gold-deep), var(--gold-light)); }
-    .bar-emerald { background: linear-gradient(90deg, #047857, #34d399); }
-
-    /* Section Headers */
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      margin: 26px 2px 13px;
-    }
-    .sec-head h2 { font-size: 17px; font-weight: 900; color: #fff; }
-    .sec-head span {
-      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: var(--gold-light);
-      opacity: 0.85;
-    }
-
-    /* Studio Tools Bento Grid */
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 11px;
-    }
-    .tool-card {
-      position: relative;
-      text-decoration: none;
-      color: var(--text);
-      background: linear-gradient(155deg, rgba(19, 25, 40, 0.94), rgba(9, 12, 20, 0.98));
-      border: 1px solid var(--border);
-      border-top-color: var(--border-strong);
-      border-radius: 20px;
-      padding: 15px 14px;
-      display: flex;
-      align-items: flex-start;
-      gap: 13px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
-      transition: transform 0.16s var(--spring), border-color 0.2s ease;
-    }
-    .tool-card:active { transform: scale(0.975); }
-    .tool-card.span-2 { grid-column: 1 / -1; }
-    .tool-card.accent-gold { border-color: rgba(212, 175, 55, 0.34); }
-    .tool-card.accent-emerald { border-color: rgba(16, 185, 129, 0.28); }
-    .tool-card.accent-cyan { border-color: rgba(56, 189, 248, 0.3); }
-
-    .tool-card.compact {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 15px;
-    }
-
-    @media (max-width: 560px) {
-      .tool-card.pro-row { grid-column: 1 / -1; }
-    }
-
-    .tool-ico {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid transparent;
-    }
-    .ico-gold { background: rgba(212, 175, 55, 0.12); border-color: rgba(212, 175, 55, 0.35); color: #f6df96; }
-    .ico-emerald { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.35); color: #34d399; }
-    .ico-cyan { background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.35); color: #38bdf8; }
-    .ico-purple { background: rgba(168, 85, 247, 0.13); border-color: rgba(168, 85, 247, 0.36); color: #c084fc; }
-
-    .tool-body { flex: 1; min-width: 0; }
-    .tool-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 2px;
-    }
-    .tool-title {
-      font-size: 14.5px;
-      font-weight: 900;
-      color: #fff;
-      line-height: 1.3;
-    }
-    .tool-state {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 99px;
-      border: 1px solid rgba(212, 175, 55, 0.38);
-      background: rgba(212, 175, 55, 0.12);
-      color: var(--gold-light);
-      white-space: nowrap;
-    }
-    .tool-state.open {
-      background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(16, 185, 129, 0.38);
-      color: #6ee7b7;
-    }
-    .tool-en-sub {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.7px;
-      color: var(--muted);
-      direction: ltr;
-      text-align: right;
-      margin-bottom: 3px;
-    }
-    .tool-sub { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
-
-    .tool-prog-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 9px;
-    }
-    .tool-prog-track {
-      flex: 1;
-      height: 4px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.06);
-      overflow: hidden;
-    }
-    .tool-prog-val {
-      font-size: 10.5px;
-      font-weight: 800;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Level Cards */
-    .levels-grid { display: grid; grid-template-columns: 1fr; gap: 13px; }
-    .level-card {
-      position: relative;
-      overflow: hidden;
-      display: block;
-      text-decoration: none;
-      color: var(--text);
-      background: linear-gradient(155deg, rgba(16, 21, 34, 0.94), rgba(8, 11, 18, 0.98));
-      border: 1px solid var(--border);
-      border-top-color: var(--border-strong);
-      border-radius: 22px;
-      padding: 19px 20px 18px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
-      transition: transform 0.16s var(--spring), border-color 0.2s ease;
-    }
-    .level-card:active { transform: scale(0.98); }
-
-    /* Architectural Side Accent */
-    .level-card::before {
-      content: "";
-      position: absolute;
-      top: 14px; bottom: 14px; right: 0;
-      width: 3px;
-      border-radius: 99px;
-    }
-    .level-card.a1::before { background: var(--cyan); box-shadow: 0 0 14px rgba(56, 189, 248, 0.65); }
-    .level-card.a2::before { background: var(--purple); box-shadow: 0 0 14px rgba(168, 85, 247, 0.65); }
-    .level-card.b1::before { background: var(--emerald); box-shadow: 0 0 14px rgba(16, 185, 129, 0.65); }
-    .level-card.b2::before { background: var(--gold); box-shadow: 0 0 14px rgba(212, 175, 55, 0.65); }
-
-    .level-card.locked-card { border-color: rgba(212, 175, 55, 0.24); }
-
-    .lvl-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .lvl-badge {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.9px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      direction: ltr;
-    }
-    .a1 .lvl-badge { background: rgba(56, 189, 248, 0.14); color: var(--cyan); }
-    .a2 .lvl-badge { background: rgba(168, 85, 247, 0.14); color: #c084fc; }
-    .b1 .lvl-badge { background: rgba(16, 185, 129, 0.14); color: #34d399; }
-    .b2 .lvl-badge { background: rgba(212, 175, 55, 0.15); color: var(--gold-light); }
-
-    .lvl-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 10.5px;
-      font-weight: 800;
-      color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.11);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 3px 10px;
-      border-radius: 99px;
-    }
-    .lvl-tag.locked {
-      color: var(--gold-light);
-      background: rgba(212, 175, 55, 0.1);
-      border-color: rgba(212, 175, 55, 0.34);
-    }
-
-    .lvl-title { font-size: 17.5px; font-weight: 900; color: #fff; margin-bottom: 4px; line-height: 1.35; }
-    .lvl-desc { font-size: 12.5px; color: var(--muted); margin-bottom: 13px; }
-    .lvl-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .cta-btn {
-      margin-top: 14px;
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 13px;
-      font-size: 13.5px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      transition: transform 0.15s ease;
-    }
-    .a1 .cta-btn { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #03101d; }
-    .a2 .cta-btn { background: linear-gradient(135deg, #c084fc, #7e22ce); color: #fff; }
-    .b1 .cta-btn { background: linear-gradient(135deg, #34d399, #059669); color: #022118; }
-    .b2 .cta-btn { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #080602; }
-    .level-card.locked-card .cta-btn {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.08));
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      color: var(--gold-light);
-    }
-
-    /* Bespoke VIP Offer Banner */
-    .offer-banner {
-      position: relative;
-      overflow: hidden;
-      margin-top: 24px;
-      background: linear-gradient(145deg, #17130a 0%, #0b0e17 55%, #090c14 100%);
-      border: 1px solid var(--gold-border);
-      border-radius: 24px;
-      padding: 24px 18px;
-      text-align: center;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
-    }
-    .offer-eyebrow {
-      display: inline-block;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1.6px;
-      color: var(--gold-light);
-      margin-bottom: 7px;
-      direction: ltr;
-    }
-    .offer-banner h2 {
-      font-size: 19px;
-      font-weight: 900;
-      color: #fff;
-      margin-bottom: 7px;
-    }
-    .offer-banner p {
-      font-size: 12.5px;
-      color: var(--text-soft);
-      max-width: 520px;
-      margin: 0 auto 17px;
-      line-height: 1.7;
-    }
-    .offer-banner p strong { color: var(--gold-light); }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      margin-top: 32px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      font-size: 11.5px;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      align-items: center;
-    }
-
-    /* Luxury VIP Modal */
-    .modal-backdrop {
-      position: fixed;
-      top: 0; right: 0; bottom: 0; left: 0;
-      background: rgba(2, 4, 10, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-    .modal-backdrop.open { display: flex; animation: fadeInModal 0.22s ease; }
-    @keyframes fadeInModal { from { opacity: 0; } to { opacity: 1; } }
-
-    .vip-modal {
-      background: linear-gradient(160deg, #131826, #080a11);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      border-radius: 26px;
-      padding: 24px 20px 20px;
-      width: 100%;
-      max-width: 430px;
-      text-align: center;
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8);
-      animation: popModal 0.26s var(--ease);
-    }
-    @keyframes popModal { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
-
-    .modal-crown {
-      width: 54px;
-      height: 54px;
-      border-radius: 18px;
-      margin: 0 auto 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      color: var(--gold-light);
-    }
-    .plans-box {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
-      margin: 14px 0 12px;
-      text-align: right;
-    }
-    .plan-card {
-      background: rgba(3, 5, 10, 0.8);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 12px;
-    }
-    .plan-card.best {
-      border-color: rgba(212, 175, 55, 0.55);
-      background: linear-gradient(155deg, rgba(212, 175, 55, 0.12), rgba(5, 7, 13, 0.9));
-    }
-    .plan-name { font-size: 11.5px; font-weight: 800; color: #fff; margin-bottom: 2px; }
-    .plan-price { font-size: 19px; font-weight: 900; color: var(--gold-light); font-variant-numeric: tabular-nums; }
-    .plan-sub { font-size: 10.5px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
-
-    .code-input {
-      width: 100%;
-      background: #04060c;
-      border: 1px solid var(--border-strong);
-      border-radius: 13px;
-      padding: 13px;
-      color: #fff;
-      font-family: 'Plus Jakarta Sans', monospace;
-      font-size: 14.5px;
-      font-weight: 800;
-      text-align: center;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
-      margin: 8px 0 6px;
-      direction: ltr;
-      outline: none;
-    }
-    .code-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16); }
-    .vip-err { color: #f87171; font-size: 11.5px; font-weight: 700; min-height: 18px; margin-bottom: 8px; }
-    .vip-wa-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      width: 100%;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.42);
-      color: #6ee7b7;
-      text-decoration: none;
-      padding: 11px;
-      border-radius: 13px;
-      font-size: 13px;
-      font-weight: 800;
-      margin-top: 9px;
-    }
-    .vip-close-btn {
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 12px;
-      padding: 4px 10px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>American Listening Pro — شاشة الدرس المطوّرة</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+fontFamily: {
+arabic: ['Cairo', 'system-ui', 'sans-serif'],
+latin: ['Inter', 'system-ui', 'sans-serif'],
+},
+colors: {
+obsidian: '#080D16',
+panel: '#101826',
+elevated: '#172235',
+accent: '#10B981',
+gold: '#F59E0B',
+},
+},
+},
+};
+</script>
+<style>
+:root {
+color-scheme: dark;
+}
+body {
+font-family: 'Cairo', system-ui, sans-serif;
+background-color: #080D16;
+color: #F1F5F9;
+-webkit-tap-highlight-color: transparent;
+}
+.en {
+font-family: 'Inter', system-ui, sans-serif;
+direction: ltr;
+unicode-bidi: isolate;
+}
+/* Smooth sticky header fade mask so scrolled content never clips harshly /
+.header-glass {
+background: linear-gradient(180deg, rgba(8, 13, 22, 0.96) 0%, rgba(8, 13, 22, 0.88) 78%, rgba(8, 13, 22, 0) 100%);
+backdrop-filter: blur(14px);
+-webkit-backdrop-filter: blur(14px);
+}
+/ Custom slim range slider strictly LTR /
+input[type='range'].audio-range {
+-webkit-appearance: none;
+appearance: none;
+direction: ltr;
+background: transparent;
+cursor: pointer;
+}
+input[type='range'].audio-range::-webkit-slider-runnable-track {
+height: 6px;
+border-radius: 999px;
+background: #1E293B;
+}
+input[type='range'].audio-range::-webkit-slider-thumb {
+-webkit-appearance: none;
+appearance: none;
+height: 16px;
+width: 16px;
+border-radius: 999px;
+background: #10B981;
+border: 2px solid #080D16;
+margin-top: -5px;
+box-shadow: 0 0 12px rgba(16, 185, 129, 0.55);
+transition: transform 0.15s ease;
+}
+input[type='range'].audio-range:hover::-webkit-slider-thumb {
+transform: scale(1.15);
+}
+/ Animated audio waveform bars */
+.wave-bar {
+transition: height 0.18s ease, background-color 0.2s ease;
+}
+.no-scrollbar::-webkit-scrollbar {
+display: none;
+}
+.no-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+.clickable-word {
+border-bottom: 1px dashed rgba(16, 185, 129, 0.55);
+cursor: pointer;
+transition: background-color 0.15s ease, color 0.15s ease;
+padding: 0 2px;
+border-radius: 4px;
+}
+.clickable-word:hover,
+.clickable-word.active {
+background-color: rgba(16, 185, 129, 0.18);
+color: #6EE7B7;
+}
+</style>
 </head>
-<body>
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="glow glow-gold"></div>
-    <div class="glow glow-blue"></div>
-    <div class="glow glow-emerald"></div>
-  </div>
-
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-mark">
-          <img src="icon.svg" alt="American Listening Pro" />
-        </div>
-        <div>
-          <div class="brand-name" id="brandAr">أكاديمية الاستماع الأمريكي</div>
-          <span class="brand-en" id="brandEn">AMERICAN LISTENING PRO</span>
-        </div>
-      </div>
-
-      <div class="top-actions">
-        <span class="pill pill-streak" id="streakPill">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="#fb923c" aria-hidden="true"><path d="M12 2c.6 3.7-2.8 5.6-2.8 9.6A4.8 4.8 0 0 0 14 16.4c2.6 0 4.8-2.2 4.8-5.1 0-2.6-1.5-4.4-2.8-5.9.2 1.8-.9 3-2 3.1.8-2.8-.2-5-2-6.5z"/></svg>
-          <span class="pill-num" id="streakVal">1</span>
-        </span>
-        <span class="pill pill-xp" id="xpPill">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="#f6df96" aria-hidden="true"><polygon points="13 2 3 14 11 14 10 22 21 10 13 10 13 2"/></svg>
-          <span class="pill-num" id="xpVal">0 XP</span>
-        </span>
-        <button class="pill pill-install" id="installBtn">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          تثبيت
-        </button>
-        <button class="pill pill-vip" id="vipTopBtn">
-          <span id="vipTopIco" style="display:inline-flex;align-items:center;"></span>
-          <span id="vipTopTxt">ترقية PRO • 100 ج.م</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <!-- Hero Showcase -->
-    <section class="hero reveal">
-      <div class="hero-eyebrow">
-        <span class="live-dot"></span>
-        <span>مستوى A1 مجاني بالكامل • باقة PRO بـ 100 ج.م</span>
-      </div>
-      <h1 id="heroTitle">افهم الأمريكان بالسرعة الطبيعية<br>بدون ترجمة في عقلك</h1>
-      <p class="hero-sub" id="heroSub">أكاديمية استماع وترديد أمريكي تضم 160 درس استوديو مقسّمة إلى 4 مستويات مع فخاخ النطق السريع، قواعد الشارع، مختبر القراءة، ومعمل اللهجة.</p>
-
-      <!-- Studio Audio Sample Console -->
-      <div class="sample-box" id="sampleBox">
-        <div class="sample-head">
-          <span class="sample-lbl">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f6df96" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-            استمع لعينة الاستوديو الآن
-          </span>
-          <div class="sample-tabs">
-            <button class="s-tab active" data-sample="a1">A1 مجاني</button>
-            <button class="s-tab" data-sample="b2">B2 • PRO</button>
-          </div>
-        </div>
-
-        <div class="sample-row">
-          <button class="sample-play" id="samplePlayBtn" aria-label="تشغيل العينة">
-            <svg id="samplePlayIco" width="19" height="19" viewBox="0 0 24 24" fill="#080602"><polygon points="7 4 20 12 7 20 7 4"/></svg>
-          </button>
-          <div class="sample-info">
-            <div class="sample-title" id="sampleTitle">الدرس 1 — مستوى A1 (مجاني)</div>
-            <div class="sample-desc" id="sampleDesc">تأسيس ووضوح لتدريب الأذن</div>
-          </div>
-          <div class="sample-waves" aria-hidden="true">
-            <span style="animation-delay:0s"></span>
-            <span style="animation-delay:0.18s"></span>
-            <span style="animation-delay:0.36s"></span>
-            <span style="animation-delay:0.12s"></span>
-            <span style="animation-delay:0.28s"></span>
-            <span style="animation-delay:0.06s"></span>
-            <span style="animation-delay:0.22s"></span>
-            <span style="animation-delay:0.4s"></span>
-          </div>
-        </div>
-
-        <div class="sample-timeline">
-          <div class="sample-track" id="sampleProgTrack">
-            <div class="sample-track-fill" id="sampleProgFill"></div>
-          </div>
-          <span class="sample-time" id="sampleTime">0:00 / --:--</span>
-        </div>
-        <audio id="sampleAudio" preload="none"></audio>
-      </div>
-
-      <div class="hero-ctas">
-        <a href="#levelsSection" class="btn-primary">
-          <span>ابدأ A1 مجاناً الآن</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        </a>
-        <a href="placement.html" class="btn-secondary">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#38bdf8"/></svg>
-          <span>حدّد مستواك في 3 دقائق</span>
-        </a>
-      </div>
-
-      <div class="stats-strip">
-        <div class="stat-cell">
-          <div class="stat-num">160</div>
-          <div class="stat-lbl">درس استوديو</div>
-        </div>
-        <div class="stat-cell">
-          <div class="stat-num">40</div>
-          <div class="stat-lbl">قطعة قراءة</div>
-        </div>
-        <div class="stat-cell">
-          <div class="stat-num">25 + 20</div>
-          <div class="stat-lbl">قواعد ولهجة</div>
-        </div>
-        <div class="stat-cell">
-          <div class="stat-num gold">100 ج.م</div>
-          <div class="stat-lbl">مرة واحدة فقط</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Black Metal VIP Progress Card -->
-    <section class="metal-card reveal reveal-2">
-      <div class="metal-top">
-        <div>
-          <span class="rank-badge" id="rankBadge">الرتبة: مستكشف جديد</span>
-          <div class="metal-title">تقدمك الإجمالي في الأكاديمية</div>
-          <div class="metal-sub" id="totalText">0 / 160 درس مكتمل (0%)</div>
-        </div>
-
-        <div class="ring-wrap" aria-hidden="true">
-          <svg viewBox="0 0 72 72">
-            <circle class="ring-bg" cx="36" cy="36" r="32" />
-            <circle class="ring-fg" id="totalRingFg" cx="36" cy="36" r="32" />
-          </svg>
-          <div class="ring-center">
-            <span id="totalRingPct">0%</span>
-            <small>الإنجاز</small>
-          </div>
-        </div>
-      </div>
-
-      <div class="metal-bar-wrap">
-        <div class="bar-bg"><div class="bar-fill bar-total" id="totalBar"></div></div>
-      </div>
-    </section>
-
-    <!-- Studio Tools Bento -->
-    <div class="sec-head reveal reveal-3">
-      <h2>الأدوات الاحترافية</h2>
-      <span dir="ltr">STUDIO TOOLS</span>
-    </div>
-
-    <section class="tools-grid reveal reveal-3">
-      <a href="accent.html" class="tool-card span-2 accent-cyan" data-pro-tool="accent">
-        <div class="tool-ico ico-cyan" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <rect x="2.5" y="9" width="2.2" height="6" rx="1.1" fill="#38bdf8"/>
-            <rect x="6.7" y="5.5" width="2.2" height="13" rx="1.1" fill="#7dd3fc"/>
-            <rect x="10.9" y="2.5" width="2.2" height="19" rx="1.1" fill="#f6df96"/>
-            <rect x="15.1" y="6.5" width="2.2" height="11" rx="1.1" fill="#38bdf8"/>
-            <rect x="19.3" y="9" width="2.2" height="6" rx="1.1" fill="#7dd3fc"/>
-          </svg>
-        </div>
-        <div class="tool-body">
-          <div class="tool-top-row">
-            <div class="tool-title">معمل اللهجة الأمريكية</div>
-            <span class="tool-state" data-state-for="accent">PRO</span>
-          </div>
-          <div class="tool-en-sub">AMERICAN ACCENT LAB</div>
-          <div class="tool-sub">20 سر لقاعدة <span dir="ltr">Flap-T</span> و<span dir="ltr">R</span> والربط السريع في الشارع</div>
-          <div class="tool-prog-row">
-            <div class="tool-prog-track"><div class="bar-fill bar-a1" id="accentBar"></div></div>
-            <span class="tool-prog-val" id="accentProg" style="color:var(--cyan);">0 / 20 سر</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="grammar.html" class="tool-card pro-row accent-gold" data-pro-tool="grammar">
-        <div class="tool-ico ico-gold" aria-hidden="true">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#f6df96" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        </div>
-        <div class="tool-body">
-          <div class="tool-top-row">
-            <div class="tool-title">قواعد الشارع الأمريكي</div>
-            <span class="tool-state" data-state-for="grammar">PRO</span>
-          </div>
-          <div class="tool-en-sub">STREET GRAMMAR</div>
-          <div class="tool-sub">25 قاعدة مع صوت استوديو واقعي</div>
-          <div class="tool-prog-row">
-            <div class="tool-prog-track"><div class="bar-fill bar-gold" id="gramBar"></div></div>
-            <span class="tool-prog-val" id="gramProg" style="color:var(--gold-light);">0 / 25</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="reading.html" class="tool-card pro-row accent-emerald" data-pro-tool="reading">
-        <div class="tool-ico ico-emerald" aria-hidden="true">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        </div>
-        <div class="tool-body">
-          <div class="tool-top-row">
-            <div class="tool-title">مختبر القراءة</div>
-            <span class="tool-state" data-state-for="reading">PRO</span>
-          </div>
-          <div class="tool-en-sub">READING LAB • A1–B2</div>
-          <div class="tool-sub">40 قطعة تفاعلية + صوت استوديو</div>
-          <div class="tool-prog-row">
-            <div class="tool-prog-track"><div class="bar-fill bar-emerald" id="readBar"></div></div>
-            <span class="tool-prog-val" id="readProg" style="color:#34d399;">0 / 40</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="placement.html" class="tool-card compact">
-        <div class="tool-ico ico-purple" aria-hidden="true">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-        </div>
-        <div class="tool-body">
-          <div class="tool-title">تحديد المستوى</div>
-          <div class="tool-sub">اختبار صوتي سريع يرشّح لك بدايتك</div>
-        </div>
-      </a>
-
-      <a href="certificate.html" class="tool-card compact">
-        <div class="tool-ico ico-gold" aria-hidden="true">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#f6df96" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
-        </div>
-        <div class="tool-body">
-          <div class="tool-title">مركز الشهادات</div>
-          <div class="tool-sub">شهادة إتمام رسمية باسمك لكل مستوى</div>
-        </div>
-      </a>
-    </section>
-
-    <!-- Fluency Path -->
-    <div class="sec-head" id="levelsSection">
-      <h2>مسار الطلاقة الكامل</h2>
-      <span dir="ltr">4 LEVELS • 160 LESSONS</span>
-    </div>
-
-    <section class="levels-grid">
-      <a href="a1.html" class="level-card a1" data-lvl="a1">
-        <div class="lvl-head">
-          <span class="lvl-badge">LEVEL A1 • FREE</span>
-          <span class="lvl-tag" data-lvl-tag="a1">مجاني بالكامل • 40 درس</span>
-        </div>
-        <div class="lvl-title">المستوى الأول: التأسيس وبناء الأذن اليومية</div>
-        <div class="lvl-desc">متاح مجاناً للتجربة والتأسيس اليومي بخطوات واضحة.</div>
-        <div class="lvl-meta"><span>إنجازك في المستوى الأول</span><span id="a1Text">0 / 40 درس</span></div>
-        <div class="bar-bg"><div class="bar-fill bar-a1" id="a1Bar"></div></div>
-        <div class="cta-btn" id="a1Btn">دخول المستوى الأول</div>
-      </a>
-
-      <a href="a2.html" class="level-card a2" data-lvl="a2">
-        <div class="lvl-head">
-          <span class="lvl-badge">LEVEL A2 • PRO</span>
-          <span class="lvl-tag locked" data-lvl-tag="a2">ضمن باقة PRO</span>
-        </div>
-        <div class="lvl-title">المستوى الثاني: ما قبل المتوسط والقصص الواقعية</div>
-        <div class="lvl-desc">40 درساً بحوارات أعمق وسرعة أقرب للطبيعي.</div>
-        <div class="lvl-meta"><span>إنجازك في المستوى الثاني</span><span id="a2Text">0 / 40 درس</span></div>
-        <div class="bar-bg"><div class="bar-fill bar-a2" id="a2Bar"></div></div>
-        <div class="cta-btn" id="a2Btn">فتح مع باقة PRO (100 ج.م)</div>
-      </a>
-
-      <a href="b1.html" class="level-card b1" data-lvl="b1">
-        <div class="lvl-head">
-          <span class="lvl-badge">LEVEL B1 • PRO</span>
-          <span class="lvl-tag locked" data-lvl-tag="b1">ضمن باقة PRO</span>
-        </div>
-        <div class="lvl-title">المستوى الثالث: المتوسط وفهم الأفلام والبودكاست</div>
-        <div class="lvl-desc">40 درساً بالتعبيرات الاصطلاحية والنطق الأمريكي السريع.</div>
-        <div class="lvl-meta"><span>إنجازك في المستوى الثالث</span><span id="b1Text">0 / 40 درس</span></div>
-        <div class="bar-bg"><div class="bar-fill bar-b1" id="b1Bar"></div></div>
-        <div class="cta-btn" id="b1Btn">فتح مع باقة PRO (100 ج.م)</div>
-      </a>
-
-      <a href="b2.html" class="level-card b2" data-lvl="b2">
-        <div class="lvl-head">
-          <span class="lvl-badge">LEVEL B2 • PRO</span>
-          <span class="lvl-tag locked" data-lvl-tag="b2">ضمن باقة PRO</span>
-        </div>
-        <div class="lvl-title">المستوى الرابع: فوق المتوسط والطلاقة الكاملة</div>
-        <div class="lvl-desc">40 درساً بسرعة البودكاست الأمريكية الحقيقية.</div>
-        <div class="lvl-meta"><span>إنجازك في المستوى الرابع</span><span id="b2Text">0 / 40 درس</span></div>
-        <div class="bar-bg"><div class="bar-fill bar-b2" id="b2Bar"></div></div>
-        <div class="cta-btn" id="b2Btn">فتح مع باقة PRO (100 ج.م)</div>
-      </a>
-    </section>
-
-    <!-- Bespoke VIP Offer Banner -->
-    <section class="offer-banner" id="offerBanner">
-      <span class="offer-eyebrow">LIFETIME LAUNCH ACCESS</span>
-      <h2>باقة PRO الكاملة بـ 100 ج.م فقط</h2>
-      <p><strong>مجاني:</strong> مستوى A1 بالكامل. <strong>PRO (مرة واحدة):</strong> فتح A2 و B1 و B2 + قواعد الشارع + مختبر القراءة + معمل اللهجة + صوتيات الاستوديو.</p>
-      <div class="hero-ctas" style="margin-bottom:0;">
-        <button class="btn-primary" id="openVipFooter">أدخل كود التفعيل</button>
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" id="waDirectBtn">اطلب الكود عبر واتساب</a>
-      </div>
-    </section>
-
-    <footer>
-      <div id="footerCopy">جميع الحقوق محفوظة © أكاديمية الاستماع الأمريكي</div>
-    </footer>
-  </main>
-
-  <!-- Luxury VIP Modal -->
-  <div class="modal-backdrop" id="vipModal">
-    <div class="vip-modal">
-      <div class="modal-crown" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="#f6df96"><path d="M2 18h20v2H2v-2zm0-2l2-10 5 4 3-6 3 6 5-4 2 10H2z"/></svg>
-      </div>
-      <h2 id="vipModalTitle" style="font-size:18.5px;font-weight:900;color:#fff;margin-bottom:4px;">ترقية إلى باقة PRO</h2>
-      <p style="font-size:12px;color:var(--muted);">قارن بين الباقتين وأدخل كود التفعيل بعد التحويل:</p>
-
-      <div class="plans-box">
-        <div class="plan-card">
-          <div class="plan-name">المجانية</div>
-          <div class="plan-price" style="color:#fff;">0 ج.م</div>
-          <div class="plan-sub">مستوى A1 + تجربة صوت المتصفح</div>
-        </div>
-        <div class="plan-card best">
-          <div class="plan-name">PRO • سعر إطلاق</div>
-          <div class="plan-price">100 ج.م</div>
-          <div class="plan-sub">A1–B2 + قواعد + قراءة + لهجة + صوت استوديو</div>
-        </div>
-      </div>
-
-      <input type="text" id="vipCodeInput" class="code-input" placeholder="PRO-XXXX-XXXX" autocomplete="off" />
-      <div class="vip-err" id="vipErr"></div>
-      <button class="btn-primary" id="vipActivateBtn" style="width:100%;">تفعيل باقة PRO الآن</button>
-      <a href="#" target="_blank" rel="noopener noreferrer" class="vip-wa-btn" id="waModalBtn">اطلب كود PRO عبر واتساب</a>
-      <button class="vip-close-btn" id="vipCloseBtn">إغلاق والمتابعة في المستوى المجاني</button>
-    </div>
-  </div>
-
-  <script src="config.js"></script>
-  <script>
-    (function () {
-      const SVG_LOCK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
-      const SVG_CROWN = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M2 18h20v2H2v-2zm0-2l2-10 5 4 3-6 3 6 5-4 2 10H2z"/></svg>';
-      const SVG_ARROW = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>';
-      const SVG_PLAY = '<svg width="19" height="19" viewBox="0 0 24 24" fill="#080602"><polygon points="7 4 20 12 7 20 7 4"/></svg>';
-      const SVG_PAUSE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="#080602"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
-
-      const DEFAULT_CFG = window.PLATFORM_CONFIG || {};
-      let cfg = DEFAULT_CFG;
-      try {
-        const ov = JSON.parse(localStorage.getItem("alp_brand_override") || "null");
-        if (ov && typeof ov === "object") cfg = Object.assign({}, DEFAULT_CFG, ov);
-      } catch (e) {}
-
-      if (cfg.brandName) {
-        document.getElementById("brandAr").textContent = cfg.brandName;
-        document.getElementById("footerCopy").textContent = `جميع الحقوق محفوظة © ${cfg.brandName}`;
-        document.title = `${cfg.brandName} | ${cfg.brandEn || "American Listening Pro"}`;
-      }
-      if (cfg.brandEn) document.getElementById("brandEn").textContent = cfg.brandEn;
-
-      const waNumber = cfg.whatsappNumber || "201098872363";
-      const waText = cfg.supportMessage || "السلام عليكم، أنا عايز أفعّل باقة PRO في American Listening بـ 100 ج.م ومحتاج تفاصيل فودافون كاش (01098872363).";
-      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`;
-      document.getElementById("waDirectBtn").href = waUrl;
-      document.getElementById("waModalBtn").href = waUrl;
-
-      const SECRET_SALT = "KING_ALEX_2026_SECURE";
-      function computeCheck(payload) {
-        const str = payload + "|" + SECRET_SALT;
-        let hash = 0;
-        for (let i = 0; i < str.length; i++) {
-          hash = (hash * 31 + str.charCodeAt(i) * (i + 5)) % 10000;
-        }
-        return String(hash).padStart(4, "0");
-      }
-
-      function isFullPro() {
-        return (
-          cfg.enablePaywall === false ||
-          localStorage.getItem("alp_vip_unlocked") === "true" ||
-          localStorage.getItem("isPro") === "true" ||
-          localStorage.getItem("pro_unlocked") === "true"
-        );
-      }
-
-      function isLevelUnlocked(lvl) {
-        return lvl === "a1" || isFullPro();
-      }
-
-      function verifyProCode(raw) {
-        const code = (raw || "").trim().toUpperCase();
-        if (!code) return false;
-        const m = code.match(/^(PRO|FULL)-([A-Z0-9]{4})-(\d{4})$/);
-        if (m && computeCheck(`${m[1]}-${m[2]}`) === m[3]) return true;
-        const list = (cfg.validCodes || []).map(c => String(c).trim().toUpperCase());
-        return list.includes(code);
-      }
-
-      const lvlTitles = {
-        a1: "دخول المستوى الأول",
-        a2: "دخول المستوى الثاني",
-        b1: "دخول المستوى الثالث",
-        b2: "دخول المستوى الرابع"
-      };
-
-      const doneCounts = {
-        a1: JSON.parse(localStorage.getItem("a1_done_v2") || "[]").length,
-        a2: JSON.parse(localStorage.getItem("a2_done_v1") || "[]").length,
-        b1: JSON.parse(localStorage.getItem("b1_done_v1") || "[]").length,
-        b2: JSON.parse(localStorage.getItem("b2_done_v1") || "[]").length
-      };
-
-      function refreshProToolsUI() {
-        const full = isFullPro();
-        document.querySelectorAll("[data-state-for]").forEach(badge => {
-          if (full) {
-            badge.classList.add("open");
-            badge.innerHTML = `${SVG_CROWN}<span>مفعّل</span>`;
-          } else {
-            badge.classList.remove("open");
-            badge.innerHTML = `${SVG_LOCK}<span>PRO</span>`;
-          }
-        });
-      }
-
-      function refreshVipUI() {
-        const full = isFullPro();
-        const topBtn = document.getElementById("vipTopBtn");
-        const topIco = document.getElementById("vipTopIco");
-        const topTxt = document.getElementById("vipTopTxt");
-        const banner = document.getElementById("offerBanner");
-
-        if (full) {
-          topBtn.classList.add("unlocked");
-          topIco.innerHTML = SVG_CROWN;
-          topTxt.textContent = "PRO مفعّل";
-          banner.style.display = "none";
-        } else {
-          topBtn.classList.remove("unlocked");
-          topIco.innerHTML = SVG_LOCK;
-          topTxt.textContent = "ترقية PRO • 100 ج.م";
-          banner.style.display = "";
-        }
-
-        ["a1", "a2", "b1", "b2"].forEach(lvl => {
-          const card = document.querySelector(`.level-card[data-lvl="${lvl}"]`);
-          const tag = document.querySelector(`[data-lvl-tag="${lvl}"]`);
-          const btn = document.getElementById(lvl + "Btn");
-          if (!card || !tag || !btn) return;
-
-          if (lvl === "a1") {
-            card.classList.remove("locked-card");
-            tag.classList.remove("locked");
-            tag.textContent = "مجاني بالكامل • 40 درس";
-            btn.innerHTML = `<span>${doneCounts.a1 > 0 ? "متابعة التعلّم" : lvlTitles.a1}</span>${SVG_ARROW}`;
-            return;
-          }
-
-          if (full) {
-            card.classList.remove("locked-card");
-            tag.classList.remove("locked");
-            tag.innerHTML = `${SVG_CROWN}<span>PRO مفعّل</span>`;
-            btn.innerHTML = `<span>${doneCounts[lvl] > 0 ? "متابعة التعلّم" : lvlTitles[lvl]}</span>${SVG_ARROW}`;
-          } else {
-            card.classList.add("locked-card");
-            tag.classList.add("locked");
-            tag.innerHTML = `${SVG_LOCK}<span>ضمن باقة PRO</span>`;
-            btn.innerHTML = `${SVG_LOCK}<span>فتح مع باقة PRO (100 ج.م)</span>`;
-          }
-        });
-
-        refreshProToolsUI();
-      }
-      refreshVipUI();
-
-      // Modal Controls
-      const vipModal = document.getElementById("vipModal");
-      const openModal = (targetName) => {
-        if (isFullPro()) return;
-        document.getElementById("vipModalTitle").textContent = targetName
-          ? `${targetName} ضمن باقة PRO`
-          : "ترقية إلى باقة PRO";
-        document.getElementById("vipErr").textContent = "";
-        document.getElementById("vipCodeInput").value = "";
-        vipModal.classList.add("open");
-      };
-
-      document.querySelectorAll(".level-card[data-lvl]").forEach(card => {
-        card.addEventListener("click", (e) => {
-          const lvl = card.dataset.lvl;
-          if (!isLevelUnlocked(lvl)) {
-            e.preventDefault();
-            openModal(`مستوى ${lvl.toUpperCase()}`);
-          }
-        });
-      });
-
-      document.querySelectorAll("[data-pro-tool]").forEach(card => {
-        card.addEventListener("click", (e) => {
-          if (!isFullPro()) {
-            e.preventDefault();
-            openModal("أدوات PRO");
-          }
-        });
-      });
-
-      document.getElementById("vipTopBtn").onclick = () => openModal(null);
-      document.getElementById("openVipFooter").onclick = () => openModal(null);
-      document.getElementById("vipCloseBtn").onclick = () => vipModal.classList.remove("open");
-      vipModal.addEventListener("click", (e) => {
-        if (e.target === vipModal) vipModal.classList.remove("open");
-      });
-
-      document.getElementById("vipActivateBtn").onclick = () => {
-        const ok = verifyProCode(document.getElementById("vipCodeInput").value);
-        if (ok) {
-          localStorage.setItem("alp_vip_unlocked", "true");
-          localStorage.setItem("isPro", "true");
-          localStorage.setItem("pro_unlocked", "true");
-          vipModal.classList.remove("open");
-          refreshVipUI();
-        } else {
-          document.getElementById("vipErr").textContent = "الكود غير صحيح — راجع التحويل أو اطلب كود PRO عبر واتساب.";
-        }
-      };
-
-      // Studio Sample Audio Player
-      const sampleAudio = document.getElementById("sampleAudio");
-      const sampleBox = document.getElementById("sampleBox");
-      const samplePlayBtn = document.getElementById("samplePlayBtn");
-      const samplePlayIco = document.getElementById("samplePlayIco");
-      const sampleTitle = document.getElementById("sampleTitle");
-      const sampleDesc = document.getElementById("sampleDesc");
-      const sampleProgFill = document.getElementById("sampleProgFill");
-      const sampleProgTrack = document.getElementById("sampleProgTrack");
-      const sampleTime = document.getElementById("sampleTime");
-      const paths = cfg.audioPaths || { a1: "audio/a1/a1_", b2: "audio/b2/b2_" };
-
-      const samples = {
-        a1: { src: `${paths.a1}01.mp3`, title: "الدرس 1 — مستوى A1 (مجاني)", desc: "تأسيس ووضوح لتدريب الأذن" },
-        b2: { src: `${paths.b2}01.mp3`, title: "الدرس 1 — مستوى B2 (PRO)", desc: "سرعة بودكاست حقيقية" }
-      };
-
-      function fmtTime(sec) {
-        if (!isFinite(sec) || sec < 0) return "--:--";
-        const m = Math.floor(sec / 60);
-        const s = Math.floor(sec % 60);
-        return `${m}:${String(s).padStart(2, "0")}`;
-      }
-
-      let activeSample = "a1";
-      sampleAudio.src = samples.a1.src;
-
-      document.querySelectorAll(".s-tab").forEach(btn => {
-        btn.onclick = () => {
-          const key = btn.dataset.sample;
-          if (key === activeSample) return;
-          activeSample = key;
-          document.querySelectorAll(".s-tab").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          sampleAudio.pause();
-          sampleProgFill.style.width = "0%";
-          sampleTime.textContent = "0:00 / --:--";
-          sampleAudio.src = samples[key].src;
-          sampleTitle.textContent = samples[key].title;
-          sampleDesc.textContent = samples[key].desc;
-          sampleAudio.play().catch(() => {});
-        };
-      });
-
-      samplePlayBtn.onclick = () => {
-        if (sampleAudio.paused) sampleAudio.play().catch(() => {});
-        else sampleAudio.pause();
-      };
-      sampleAudio.addEventListener("play", () => {
-        samplePlayIco.outerHTML = SVG_PAUSE.replace("<svg ", '<svg id="samplePlayIco" ');
-        sampleBox.classList.add("playing");
-      });
-      sampleAudio.addEventListener("pause", () => {
-        document.getElementById("samplePlayIco").outerHTML = SVG_PLAY.replace("<svg ", '<svg id="samplePlayIco" ');
-        sampleBox.classList.remove("playing");
-      });
-      sampleAudio.addEventListener("ended", () => {
-        document.getElementById("samplePlayIco").outerHTML = SVG_PLAY.replace("<svg ", '<svg id="samplePlayIco" ');
-        sampleBox.classList.remove("playing");
-        sampleProgFill.style.width = "0%";
-      });
-      sampleAudio.addEventListener("timeupdate", () => {
-        const dur = sampleAudio.duration || 0;
-        const cur = sampleAudio.currentTime || 0;
-        if (dur > 0) sampleProgFill.style.width = `${Math.min(100, (cur / dur) * 100)}%`;
-        sampleTime.textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
-      });
-      sampleAudio.addEventListener("loadedmetadata", () => {
-        sampleTime.textContent = `0:00 / ${fmtTime(sampleAudio.duration)}`;
-      });
-      sampleProgTrack.addEventListener("click", (e) => {
-        if (!sampleAudio.duration) return;
-        const rect = sampleProgTrack.getBoundingClientRect();
-        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-        sampleAudio.currentTime = ratio * sampleAudio.duration;
-      });
-
-      // Stats & Progress
-      const streak = parseInt(localStorage.getItem("alp_streak") || "1", 10);
-      const xp = parseInt(localStorage.getItem("alp_xp") || "0", 10);
-      document.getElementById("streakVal").textContent = String(streak);
-      document.getElementById("xpVal").textContent = `${xp} XP`;
-
-      const totalDone = doneCounts.a1 + doneCounts.a2 + doneCounts.b1 + doneCounts.b2;
-
-      const setLvl = (id, count) => {
-        const pct = Math.round((count / 40) * 100);
-        document.getElementById(id + "Text").textContent = `${count} / 40 درس (${pct}%)`;
-        document.getElementById(id + "Bar").style.width = pct + "%";
-      };
-      setLvl("a1", doneCounts.a1);
-      setLvl("a2", doneCounts.a2);
-      setLvl("b1", doneCounts.b1);
-      setLvl("b2", doneCounts.b2);
-
-      const totalPct = Math.round((totalDone / 160) * 100);
-      document.getElementById("totalText").textContent = `${totalDone} / 160 درس مكتمل (${totalPct}%)`;
-      document.getElementById("totalBar").style.width = totalPct + "%";
-      document.getElementById("totalRingPct").textContent = `${totalPct}%`;
-      const ringCirc = 201.06;
-      document.getElementById("totalRingFg").style.strokeDashoffset = String(ringCirc * (1 - totalPct / 100));
-
-      let rank = "الرتبة: مستكشف جديد";
-      if (totalDone >= 120) rank = "الرتبة: متحدث أمريكي طليق";
-      else if (totalDone >= 80) rank = "الرتبة: مستمع محترف";
-      else if (totalDone >= 40) rank = "الرتبة: متدرب واثق";
-      else if (totalDone >= 10) rank = "الرتبة: متعلم نشط";
-      document.getElementById("rankBadge").textContent = rank;
-
-      const gramDone = JSON.parse(localStorage.getItem("alp_grammar_done") || "[]").length;
-      const readDone = JSON.parse(localStorage.getItem("alp_reading_done_v2") || "[]").length;
-      const accentDone = JSON.parse(localStorage.getItem("alp_accent_done") || "[]").length;
-      document.getElementById("gramProg").textContent = `${gramDone} / 25`;
-      document.getElementById("readProg").textContent = `${readDone} / 40`;
-      document.getElementById("accentProg").textContent = `${accentDone} / 20 سر`;
-      document.getElementById("gramBar").style.width = `${Math.round((gramDone / 25) * 100)}%`;
-      document.getElementById("readBar").style.width = `${Math.round((readDone / 40) * 100)}%`;
-      document.getElementById("accentBar").style.width = `${Math.round((accentDone / 20) * 100)}%`;
-
-      // Service Worker & PWA Install
-      if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      }
-
-      let deferredPrompt = null;
-      const installBtn = document.getElementById("installBtn");
-      window.addEventListener("beforeinstallprompt", (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        installBtn.style.display = "inline-flex";
-      });
-      installBtn.onclick = async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        installBtn.style.display = "none";
-      };
-    })();
-  </script>
+<body class="min-h-screen bg-obsidian text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+​<!-- Sticky Glass Header with Soft Bottom Fade (Fixes Harsh Scroll Clipping) -->
+<header class="sticky top-0 z-40 header-glass pb-3 pt-3 px-4">
+<div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
+<!-- Right side (RTL): Back & Lesson context -->
+<div class="flex items-center gap-2.5 min-w-0">
+<button id="btn-back" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-panel/90 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white text-sm font-semibold transition">
+<i data-lucide="arrow-right" class="w-4 h-4"></i>
+<span>الدروس</span>
+</button>
+<div class="hidden sm:flex items-center gap-2 text-xs text-slate-400">
+<span class="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-latin font-semibold">B1</span>
+<span class="truncate">الدرس 1 من 40</span>
+</div>
+</div>
+​<!-- Left side (RTL): Clean Stats + Single Subtle PRO Badge (No Crown Spam) -->
+<div class="flex items-center gap-2 shrink-0">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-panel border border-slate-800/90 text-xs font-semibold text-amber-400" title="أيام الالتزام المتتالية">
+<i data-lucide="flame" class="w-3.5 h-3.5"></i>
+<span class="en" id="stat-streak">4</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-panel border border-slate-800/90 text-xs font-semibold text-sky-400" title="نقاط الخبرة">
+<i data-lucide="zap" class="w-3.5 h-3.5"></i>
+<span class="en" id="stat-xp">100 XP</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-bold tracking-wide">
+<i data-lucide="crown" class="w-3.5 h-3.5"></i>
+<span class="en">PRO</span>
+</span>
+</div>
+</div>
+</header>
+​<!-- Main Content Container -->
+<main class="max-w-2xl mx-auto px-4 pb-20 space-y-5">
+​<!-- Lesson Title & Clean Progress Counter (Fixes Reversed Counters) -->
+<section class="pt-1 flex items-start justify-between gap-4">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="sm:hidden px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-latin text-xs font-semibold">B1</span>
+<span class="text-xs font-medium text-emerald-400">المستوى الثالث · الطلاقة اليومية</span>
+</div>
+<h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+إلغاء الرحلة والتعامل السريع في المطار
+</h1>
+<p class="en text-sm text-slate-400 font-medium">Lesson 01 — Handling a Flight Cancellation Smoothly</p>
+</div>
+<div class="shrink-0 text-left bg-panel border border-slate-800/90 rounded-2xl px-3.5 py-2">
+<div class="text-[11px] text-slate-400">تقدمك</div>
+<div class="en text-sm font-bold text-emerald-400 mt-0.5"><span id="steps-done-count">1</span> / 6</div>
+</div>
+</section>
+​<!-- Redesigned Uncluttered Audio Player Card -->
+<section class="rounded-3xl bg-panel border border-slate-800/90 p-5 shadow-2xl shadow-black/40 relative overflow-hidden">
+<!-- Subtle ambient glow -->
+<div class="pointer-events-none absolute -top-20 -left-20 w-56 h-56 rounded-full bg-emerald-500/10 blur-3xl"></div>
+​<!-- Top Row: Mode Status Chips + Clean "More Tools" Drawer Trigger -->
+<div class="flex items-center justify-between gap-2 mb-4 relative z-10">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400" id="live-dot"></span>
+<span id="player-status-label">استماع طبيعي</span>
+</span>
+<span id="ab-badge" class="hidden inline-flex items-center gap-1 text-xs font-semibold text-sky-300 bg-sky-500/10 border border-sky-500/20 px-2.5 py-1 rounded-full">
+<i data-lucide="repeat" class="w-3 h-3"></i>
+<span class="en">A–B Loop</span>
+</span>
+<span id="sleep-badge" class="hidden inline-flex items-center gap-1 text-xs font-semibold text-violet-300 bg-violet-500/10 border border-violet-500/20 px-2.5 py-1 rounded-full">
+<i data-lucide="moon" class="w-3 h-3"></i>
+<span id="sleep-badge-text">15 د</span>
+</span>
+</div>
+​<button id="btn-tools-drawer" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-elevated hover:bg-slate-800 border border-slate-700/80 text-xs font-semibold text-slate-200 transition">
+<i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-emerald-400"></i>
+<span>أدوات الاستماع</span>
+</button>
+</div>
+​<!-- Live Waveform Visualizer -->
+<div id="waveform" class="h-12 flex items-center justify-between gap-1 px-1 mb-3 relative z-10" dir="ltr" aria-hidden="true"></div>
+​<!-- Progress Bar (Strictly LTR to Match Audio Time Direction!) -->
+<div class="space-y-1.5 mb-5 relative z-10" dir="ltr">
+<input id="audio-scrubber" type="range" min="0" max="105" value="0" step="0.5" class="audio-range w-full" aria-label="شريط تقدم الصوت" />
+<div class="flex items-center justify-between text-xs font-latin font-medium text-slate-400">
+<span id="time-current">0:00</span>
+<span id="time-total">1:45</span>
+</div>
+</div>
+​<!-- Primary Transport Controls (Strictly LTR: Rewind Left, Play Center, Forward Right!) -->
+<div class="flex items-center justify-between gap-3 relative z-10" dir="ltr">
+<!-- Speed Selector Cycle -->
+<button id="btn-speed" type="button" class="min-w-[58px] h-10 px-2.5 rounded-xl bg-elevated hover:bg-slate-800 border border-slate-700/80 text-xs font-latin font-bold text-slate-200 transition" title="سرعة التشغيل">
+1.0x
+</button>
+​<!-- Center Transport Group -->
+<div class="flex items-center gap-3">
+<button id="btn-rewind" type="button" class="w-11 h-11 rounded-2xl bg-elevated hover:bg-slate-800 border border-slate-700/70 flex flex-col items-center justify-center text-slate-200 hover:text-white transition" title="ترجيع 10 ثوانٍ">
+<i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+<span class="text-[9px] font-latin font-bold leading-none mt-0.5">-10s</span>
+</button>
+​<button id="btn-play" type="button" class="w-14 h-14 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 flex items-center justify-center shadow-lg shadow-emerald-500/30 transition" aria-label="تشغيل أو إيقاف">
+<i id="icon-play" data-lucide="play" class="w-6 h-6 fill-current ml-0.5"></i>
+</button>
+​<button id="btn-forward" type="button" class="w-11 h-11 rounded-2xl bg-elevated hover:bg-slate-800 border border-slate-700/70 flex flex-col items-center justify-center text-slate-200 hover:text-white transition" title="تقديم 10 ثوانٍ">
+<i data-lucide="rotate-cw" class="w-4 h-4"></i>
+<span class="text-[9px] font-latin font-bold leading-none mt-0.5">+10s</span>
+</button>
+</div>
+​<!-- Complete Lesson Quick Toggle -->
+<button id="btn-complete" type="button" class="h-10 px-3 rounded-xl bg-elevated hover:bg-slate-800 border border-slate-700/80 text-xs font-arabic font-semibold text-slate-300 hover:text-emerald-300 inline-flex items-center gap-1.5 transition" dir="rtl" title="تحديد الدرس كمكتمل">
+<i data-lucide="check-circle-2" class="w-4 h-4"></i>
+<span class="hidden sm:inline" id="complete-label">إنجاز</span>
+</button>
+</div>
+</section>
+​<!-- 6-Step Clean Navigation Tabs (Zero Emojis, Crisp Vector Icons) -->
+<nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="خطوات الدرس">
+<button type="button" data-step="1" class="step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition">
+<span class="en w-5 h-5 rounded-lg flex items-center justify-center text-[11px]">1</span>
+<span>الاستماع</span>
+</button>
+<button type="button" data-step="2" class="step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition">
+<span class="en w-5 h-5 rounded-lg flex items-center justify-center text-[11px]">2</span>
+<span>النص التفاعلي</span>
+</button>
+<button type="button" data-step="3" class="step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition">
+<span class="en w-5 h-5 rounded-lg flex items-center justify-center text-[11px]">3</span>
+<span>عدسة النطق</span>
+</button>
+<button type="button" data-step="4" class="step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition">
+<span class="en w-5 h-5 rounded-lg flex items-center justify-center text-[11px]">4</span>
+<span>المفردات</span>
+</button>
+<button type="button" data-step="5" class="step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition">
+<span class="en w-5 h-5 rounded-lg flex items-center justify-center text-[11px]">5</span>
+<span>التظليل</span>
+</button>
+<button type="button" data-step="6" class="step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition">
+<span class="en w-5 h-5 rounded-lg flex items-center justify-center text-[11px]">6</span>
+<span>الإملاء</span>
+</button>
+</nav>
+​<!-- Dynamic Step Content Panel -->
+<section id="step-content" class="rounded-3xl bg-panel border border-slate-800/90 p-5 min-h-[320px]"></section>
+​<!-- Clean Footer (No Public Admin Link!) -->
+<footer class="pt-4 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+<span>أكاديمية الاستماع الأمريكي · American Listening Pro</span>
+<div class="flex items-center gap-4">
+<button id="btn-fix-summary" type="button" class="text-emerald-400/90 hover:text-emerald-300 font-semibold transition">
+عرض التحسينات المطبّقة في هذا التصميم
+</button>
+</div>
+</footer>
+</main>
+​<!-- Secondary Tools Drawer Modal (Replaces Cluttered 13-Button Player Grid) -->
+<div id="tools-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+<div class="w-full max-w-md rounded-3xl bg-panel border border-slate-800 p-5 space-y-4 shadow-2xl">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="text-base font-bold text-white">أدوات الاستماع الذكية</h2>
+<p class="text-xs text-slate-400">كل أداة مشروحة بوضوح دون ازدحام في الشاشة</p>
+</div>
+<button id="btn-close-tools" type="button" class="w-9 h-9 rounded-xl bg-elevated hover:bg-slate-800 flex items-center justify-center text-slate-300">
+<i data-lucide="x" class="w-4 h-4"></i>
+</button>
+</div>
+​<div class="space-y-2.5">
+<!-- A-B Loop -->
+<button type="button" data-tool="ab" class="tool-toggle w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-elevated/80 hover:bg-elevated border border-slate-800 transition text-right">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
+<i data-lucide="repeat" class="w-5 h-5"></i>
+</div>
+<div>
+<div class="text-sm font-bold text-white">تكرار مقطع محدد (<bdi class="en">A–B Loop</bdi>)</div>
+<div class="text-xs text-slate-400">إعادة نفس الجملة تلقائياً لتثبيت النطق الأمريكي</div>
+</div>
+</div>
+<span class="tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">متوقف</span>
+</button>
+​<!-- Ladder Speed Mode -->
+<button type="button" data-tool="ladder" class="tool-toggle w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-elevated/80 hover:bg-elevated border border-slate-800 transition text-right">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+<i data-lucide="trending-up" class="w-5 h-5"></i>
+</div>
+<div>
+<div class="text-sm font-bold text-white">التدرّج في السرعة (السُلّم الصوتي)</div>
+<div class="text-xs text-slate-400">يبدأ بـ <bdi class="en">0.75x</bdi> ثم يرفع السرعة تلقائياً حتى <bdi class="en">1.25x</bdi></div>
+</div>
+</div>
+<span class="tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">متوقف</span>
+</button>
+​<!-- Commute Mode -->
+<button type="button" data-tool="commute" class="tool-toggle w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-elevated/80 hover:bg-elevated border border-slate-800 transition text-right">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+<i data-lucide="headphones" class="w-5 h-5"></i>
+</div>
+<div>
+<div class="text-sm font-bold text-white">وضع المواصلات والقيادة</div>
+<div class="text-xs text-slate-400">تشغيل متواصل للدروس بدون الحاجة للنظر إلى الشاشة</div>
+</div>
+</div>
+<span class="tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">متوقف</span>
+</button>
+​<!-- Sleep Timer -->
+<button type="button" data-tool="sleep" class="tool-toggle w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-elevated/80 hover:bg-elevated border border-slate-800 transition text-right">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-400 flex items-center justify-center shrink-0">
+<i data-lucide="moon" class="w-5 h-5"></i>
+</div>
+<div>
+<div class="text-sm font-bold text-white">مؤقت النوم التلقائي</div>
+<div class="text-xs text-slate-400">إيقاف الصوت تلقائياً بعد 15 دقيقة</div>
+</div>
+</div>
+<span class="tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">متوقف</span>
+</button>
+​<!-- Offline Download -->
+<button type="button" data-tool="offline" class="tool-toggle w-full flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-elevated/80 hover:bg-elevated border border-slate-800 transition text-right">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-400 flex items-center justify-center shrink-0">
+<i data-lucide="download" class="w-5 h-5"></i>
+</div>
+<div>
+<div class="text-sm font-bold text-white">حفظ الدرس بدون إنترنت</div>
+<div class="text-xs text-slate-400">تخزين الصوت والنص للاستماع لاحقاً في أي وقت</div>
+</div>
+</div>
+<span class="tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">غير محفوظ</span>
+</button>
+</div>
+</div>
+</div>
+​<!-- Improvements Summary Modal -->
+<div id="fixes-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+<div class="w-full max-w-md rounded-3xl bg-panel border border-slate-800 p-5 space-y-3 shadow-2xl">
+<div class="flex items-center justify-between">
+<h2 class="text-base font-bold text-white">التحسينات المطبّقة في هذه الشاشة</h2>
+<button id="btn-close-fixes" type="button" class="w-8 h-8 rounded-xl bg-elevated hover:bg-slate-800 flex items-center justify-center text-slate-300">
+<i data-lucide="x" class="w-4 h-4"></i>
+</button>
+</div>
+<ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
+<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>إصلاح اتجاه أزرار الترجيع (<bdi class="en">-10s</bdi>) والتقديم (<bdi class="en">+10s</bdi>) لتطابق شريط الوقت من اليسار لليمين.</span></li>
+<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>تجميع الأدوات الثانوية داخل قائمة «أدوات الاستماع» مع شرح واضح لكل أداة بدلاً من تكديس 13 زراً.</span></li>
+<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>إزالة تكرار أيقونة التاج عن الأزرار والاكتفاء بشارة <bdi class="en">PRO</bdi> واحدة في الشريط العلوي.</span></li>
+<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>عزل النصوص الإنجليزية بوسم <bdi class="en">&lt;bdi dir="ltr"&gt;</bdi> لمنع تشوّه <bdi class="en">Flap-T</bdi> وانقلاب العدادات والنقطتين.</span></li>
+<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>استبدال إيموجي النظام بأيقونات خطية موحدة، وإخفاء رابط الإدارة عن واجهة الطلاب.</span></li>
+</ul>
+</div>
+</div>
+​<!-- In-Page Toast Notification -->
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-emerald-500/40 text-emerald-200 text-xs font-semibold shadow-xl flex items-center gap-2">
+<i data-lucide="sparkles" class="w-4 h-4 text-emerald-400"></i>
+<span id="toast-text">تم التحديث</span>
+</div>
+​<script>
+// Lesson Dataset (Clean Arabic MSA + Natural Spoken American English)
+const LESSON = {
+duration: 105, // 1:45
+lines: [
+{
+id: 1,
+start: 0,
+end: 26,
+speaker: 'Maya',
+en: 'Excuse me, my connecting flight to Chicago was just canceled due to the storm.',
+ar: 'عذراً، رحلتي المتصلة إلى شيكاغو أُلغيت للتو بسبب العاصفة.',
+words: {
+connecting: { ar: 'رحلة متصلة (ترانزيت)', ipa: '/kəˈnektɪŋ/' },
+canceled: { ar: 'أُلغيت', ipa: '/ˈkænsəld/' },
+storm: { ar: 'عاصفة', ipa: '/stɔːrm/' },
+},
+},
+{
+id: 2,
+start: 26,
+end: 53,
+speaker: 'Agent',
+en: 'I genuinely apologize for the delay. Let me see what I can do to get you on the next seat.',
+ar: 'أعتذر بصدق عن هذا التأخير. دعيني أرى ما يمكنني فعله لحجزك على المقعد التالي.',
+words: {
+genuinely: { ar: 'بصدق / حقاً', ipa: '/ˈdʒenjuɪnli/' },
+delay: { ar: 'تأخير', ipa: '/dɪˈleɪ/' },
+},
+},
+{
+id: 3,
+start: 53,
+end: 79,
+speaker: 'Maya',
+en: 'Is there any chance I can catch up on my morning meeting, or am I stuck here overnight?',
+ar: 'هل هناك أي فرصة لألحق باجتماعي الصباحي، أم أنني سأضطر للبقاء هنا طوال الليل؟',
+words: {
+'catch up on': { ar: 'يلحق بما فاته', ipa: '/kætʃ ʌp ɑːn/' },
+overnight: { ar: 'طوال الليل', ipa: '/ˌoʊvərˈnaɪt/' },
+},
+},
+{
+id: 4,
+start: 79,
+end: 105,
+speaker: 'Agent',
+en: 'Good news—there is an early flight at seven thirty, and we will cover your hotel voucher tonight.',
+ar: 'خبر سار؛ هناك رحلة مبكرة الساعة السابعة والنصف، وسنتكفل بقسيمة الفندق لك الليلة.',
+words: {
+voucher: { ar: 'قسيمة مجانية', ipa: '/ˈvaʊtʃər/' },
+cover: { ar: 'يتكفل بالتكلفة', ipa: '/ˈkʌvər/' },
+},
+},
+],
+xray: [
+{
+rule: 'Flap-T',
+phrase: 'what I can do',
+spoken: 'whad-I can do',
+note: 'حرف T بين صوتين متحركين يُنطق كدال خفيفة سريعة جداً في اللهجة الأمريكية.',
+},
+{
+rule: 'Linking',
+phrase: 'catch up on',
+spoken: 'ca-chu-pon',
+note: 'تُربط الكلمات الثلاث معاً في نَفَس واحد كأنها كلمة واحدة بدون توقف.',
+},
+{
+rule: 'Reduction',
+phrase: 'going to / want to',
+spoken: 'gonna / wanna',
+note: 'في الحديث الطبيعي السريع تُختصر العبارة لتوفير الجهد والإيقاع.',
+},
+],
+vocab: [
+{ en: 'canceled', ipa: '/ˈkænsəld/', ar: 'أُلغيت', ex: 'My flight was canceled.' },
+{ en: 'genuinely', ipa: '/ˈdʒenjuɪnli/', ar: 'بصدق / فعلاً', ex: 'I genuinely appreciate your help.' },
+{ en: 'catch up on', ipa: '/kætʃ ʌp ɑːn/', ar: 'يعوّض ما فاته', ex: 'I need to catch up on my emails.' },
+{ en: 'hotel voucher', ipa: '/hoʊˈtel ˈvaʊtʃər/', ar: 'قسيمة إقامة فندقية', ex: 'The airline gave me a hotel voucher.' },
+],
+dictation: {
+promptBefore: 'I ',
+answer: 'genuinely',
+promptAfter: ' apologize for the delay.',
+hint: 'تعني: بصدق / فعلاً (9 أحرف)',
+},
+};
+​// App State
+const state = {
+isPlaying: false,
+currentTime: 0,
+speedIndex: 1, // 1.0x
+speeds: [0.75, 1.0, 1.25, 1.5],
+activeStep: 1,
+showArabic: true,
+selectedWord: null,
+completedSteps: new Set([1]),
+lessonDone: false,
+xp: 100,
+tools: {
+ab: false,
+ladder: false,
+commute: false,
+sleep: false,
+offline: false,
+},
+shadowIdx: 0,
+dictationInput: '',
+dictationStatus: null, // 'correct' | 'wrong' | null
+};
+​let timerId = null;
+let toastTimeout = null;
+const WAVE_BARS = 38;
+​// Helpers
+function formatTime(sec) {
+const s = Math.max(0, Math.floor(sec));
+const m = Math.floor(s / 60);
+const r = s % 60;
+return ${m}:${r &lt; 10 ? &#39;0&#39; : &#39;&#39;}${r};
+}
+​function showToast(msg) {
+const el = document.getElementById('toast');
+document.getElementById('toast-text').textContent = msg;
+el.classList.remove('opacity-0', 'translate-y-3');
+el.classList.add('opacity-100', 'translate-y-0');
+clearTimeout(toastTimeout);
+toastTimeout = setTimeout(() => {
+el.classList.add('opacity-0', 'translate-y-3');
+el.classList.remove('opacity-100', 'translate-y-0');
+}, 2400);
+}
+​function getActiveLine() {
+return (
+LESSON.lines.find((l) => state.currentTime >= l.start && state.currentTime < l.end) ||
+LESSON.lines[LESSON.lines.length - 1]
+);
+}
+​// Build Waveform Bars
+function initWaveform() {
+const container = document.getElementById('waveform');
+container.innerHTML = '';
+for (let i = 0; i < WAVE_BARS; i++) {
+const bar = document.createElement('div');
+const baseH = 22 + Math.round(Math.abs(Math.sin(i * 0.55)) * 58);
+bar.dataset.base = baseH;
+bar.className = 'wave-bar flex-1 rounded-full bg-slate-700/80';
+bar.style.height = ${baseH}%;
+container.appendChild(bar);
+}
+}
+​function updateWaveform() {
+const bars = document.querySelectorAll('#waveform .wave-bar');
+const progressIdx = Math.floor((state.currentTime / LESSON.duration) * WAVE_BARS);
+bars.forEach((bar, i) => {
+const base = Number(bar.dataset.base);
+const jitter = state.isPlaying ? Math.round(Math.sin(Date.now() / 160 + i) * 18) : 0;
+bar.style.height = ${Math.max(14, Math.min(100, base + jitter))}%;
+if (i <= progressIdx) {
+bar.classList.remove('bg-slate-700/80');
+bar.classList.add('bg-emerald-400');
+} else {
+bar.classList.add('bg-slate-700/80');
+bar.classList.remove('bg-emerald-400');
+}
+});
+}
+​// Speech Synthesis helper for live audible feedback
+function speakLine(text) {
+try {
+if ('speechSynthesis' in window) {
+window.speechSynthesis.cancel();
+const utter = new SpeechSynthesisUtterance(text);
+utter.lang = 'en-US';
+utter.rate = state.speeds[state.speedIndex];
+window.speechSynthesis.speak(utter);
+}
+} catch (e) {
+// Silent fallback if browser blocks speechSynthesis
+}
+}
+​function stopSpeech() {
+try {
+if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+} catch (e) {}
+}
+​function togglePlay() {
+state.isPlaying = !state.isPlaying;
+const playIcon = document.getElementById('icon-play');
+const liveDot = document.getElementById('live-dot');
+if (state.isPlaying) {
+playIcon.setAttribute('data-lucide', 'pause');
+playIcon.classList.remove('ml-0.5');
+liveDot.classList.add('animate-pulse');
+speakLine(getActiveLine().en);
+clearInterval(timerId);
+let lastLineId = getActiveLine().id;
+timerId = setInterval(() => {
+const speed = state.speeds[state.speedIndex];
+state.currentTime += 0.25 * speed;
+​// A-B Loop repeats current line
+if (state.tools.ab) {
+const line = LESSON.lines.find((l) => l.id === lastLineId) || LESSON.lines[0];
+if (state.currentTime >= line.end) {
+state.currentTime = line.start;
+speakLine(line.en);
+}
+} else if (state.currentTime >= LESSON.duration) {
+state.currentTime = 0;
+state.isPlaying = false;
+clearInterval(timerId);
+playIcon.setAttribute('data-lucide', 'play');
+playIcon.classList.add('ml-0.5');
+liveDot.classList.remove('animate-pulse');
+lucide.createIcons();
+showToast('انتهى المقطع الصوتي — أحسنت!');
+}
+​const nowLine = getActiveLine();
+if (nowLine.id !== lastLineId && state.isPlaying) {
+lastLineId = nowLine.id;
+speakLine(nowLine.en);
+if (state.activeStep === 1 || state.activeStep === 2) {
+renderStepContent();
+}
+}
+​updatePlayerUI();
+}, 250);
+} else {
+clearInterval(timerId);
+stopSpeech();
+playIcon.setAttribute('data-lucide', 'play');
+playIcon.classList.add('ml-0.5');
+liveDot.classList.remove('animate-pulse');
+}
+lucide.createIcons();
+updatePlayerUI();
+}
+​function seekBy(delta) {
+state.currentTime = Math.max(0, Math.min(LESSON.duration, state.currentTime + delta));
+updatePlayerUI();
+if (state.isPlaying) speakLine(getActiveLine().en);
+if (state.activeStep === 1 || state.activeStep === 2) renderStepContent();
+}
+​function updatePlayerUI() {
+document.getElementById('audio-scrubber').value = state.currentTime;
+document.getElementById('time-current').textContent = formatTime(state.currentTime);
+document.getElementById('time-total').textContent = formatTime(LESSON.duration);
+document.getElementById('btn-speed').textContent = ${state.speeds[state.speedIndex].toFixed( state.speeds[state.speedIndex] % 1 === 0 ? 1 : 2 )}x;
+document.getElementById('stat-xp').textContent = ${state.xp} XP;
+document.getElementById('steps-done-count').textContent = state.completedSteps.size;
+​// Mode badges
+document.getElementById('ab-badge').classList.toggle('hidden', !state.tools.ab);
+document.getElementById('sleep-badge').classList.toggle('hidden', !state.tools.sleep);
+const statusLabel = document.getElementById('player-status-label');
+if (state.tools.commute) statusLabel.textContent = 'وضع المواصلات';
+else if (state.tools.ladder) statusLabel.textContent = 'السُلّم الصوتي';
+else statusLabel.textContent = state.isPlaying ? 'جارٍ التشغيل' : 'استماع طبيعي';
+​// Complete button state
+const compBtn = document.getElementById('btn-complete');
+const compLabel = document.getElementById('complete-label');
+if (state.lessonDone) {
+compBtn.className =
+'h-10 px-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-xs font-arabic font-bold text-emerald-300 inline-flex items-center gap-1.5 transition';
+compLabel.textContent = 'مكتمل';
+} else {
+compBtn.className =
+'h-10 px-3 rounded-xl bg-elevated hover:bg-slate-800 border border-slate-700/80 text-xs font-arabic font-semibold text-slate-300 hover:text-emerald-300 inline-flex items-center gap-1.5 transition';
+compLabel.textContent = 'إنجاز';
+}
+​updateWaveform();
+}
+​function renderStepTabs() {
+document.querySelectorAll('.step-tab').forEach((btn) => {
+const step = Number(btn.dataset.step);
+const badge = btn.querySelector('span');
+const isActive = step === state.activeStep;
+const isDone = state.completedSteps.has(step);
+if (isActive) {
+btn.className =
+'step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border bg-emerald-500/15 border-emerald-500/50 text-emerald-300 transition';
+badge.className =
+'en w-5 h-5 rounded-lg flex items-center justify-center text-[11px] bg-emerald-500 text-slate-950 font-bold';
+} else {
+btn.className =
+'step-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs font-bold border bg-panel border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700 transition';
+badge.className = isDone
+? 'en w-5 h-5 rounded-lg flex items-center justify-center text-[11px] bg-emerald-500/20 text-emerald-400 font-bold'
+: 'en w-5 h-5 rounded-lg flex items-center justify-center text-[11px] bg-elevated text-slate-400 font-bold';
+}
+});
+}
+​// Highlight clickable vocabulary inside English sentence
+function formatClickableEnglish(line) {
+let html = line.en;
+Object.keys(line.words).forEach((term) => {
+const escaped = term.replace(/[.*+?^{}()|[\]\\]/g, &#39;\\&');
+const regex = new RegExp((${escaped}), 'gi');
+const isActive = state.selectedWord && state.selectedWord.term.toLowerCase() === term.toLowerCase();
+html = html.replace(
+regex,
+&lt;button type=&quot;button&quot; class=&quot;clickable-word ${isActive ? &#39;active&#39; : &#39;&#39;}&quot; data-word=&quot;${term}&quot; data-line=&quot;${line.id}&quot;&gt;$1&lt;/button&gt;
+);
+});
+return html;
+}
+​function renderStepContent() {
+const container = document.getElementById('step-content');
+const activeLine = getActiveLine();
+​if (state.activeStep === 1) {
+container.innerHTML = &lt;div class=&quot;space-y-4&quot;&gt; &lt;div class=&quot;flex items-center justify-between&quot;&gt; &lt;div&gt; &lt;h2 class=&quot;text-base font-bold text-white&quot;&gt;الاستماع الصافي بدون قراءة&lt;/h2&gt; &lt;p class=&quot;text-xs text-slate-400 mt-0.5&quot;&gt;ركّز على نبرة الصوت والربط بين الكلمات، واضغط أي جملة للانتقال إليها.&lt;/p&gt; &lt;/div&gt; &lt;span class=&quot;en text-xs font-semibold text-slate-400 bg-elevated px-2.5 py-1 rounded-lg&quot;&gt;${LESSON.lines.length} Lines&lt;/span&gt; &lt;/div&gt; &lt;div class=&quot;space-y-2.5&quot;&gt; ${LESSON.lines.map( (line, idx) =&gt;
+<button type="button" data-jump="{line.start}&quot; class=&quot;jump-line w-full text-right p-3.5 rounded-2xl border transition flex items-center justify-between gap-3 ${
+line.id === activeLine.id
+? &#39;bg-emerald-500/10 border-emerald-500/40&#39;
+: &#39;bg-elevated/50 border-slate-800/80 hover:border-slate-700&#39;
+}&quot;&gt;
+&lt;div class=&quot;flex items-center gap-3 min-w-0&quot;&gt;
+&lt;span class=&quot;en w-7 h-7 rounded-xl flex items-center justify-center text-xs font-bold shrink-0 ${
+line.id === activeLine.id ? &#39;bg-emerald-500 text-slate-950&#39; : &#39;bg-slate-800 text-slate-400&#39;
+}&quot;&gt;0${idx + 1}&lt;/span&gt;
+&lt;div class=&quot;min-w-0&quot;&gt;
+&lt;div class=&quot;text-xs font-bold ${line.id === activeLine.id ? &#39;text-emerald-300&#39; : &#39;text-slate-300&#39;}&quot;&gt;${line.speaker}&lt;/div&gt;
+&lt;div class=&quot;text-xs text-slate-400 truncate mt-0.5&quot;&gt;${line.ar}&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;span class=&quot;en text-[11px] font-medium text-slate-500 shrink-0&quot;&gt;{formatTime(line.start)}</span>
+</button>).join(&#39;&#39;)} &lt;/div&gt; &lt;/div&gt;;
+} else if (state.activeStep === 2) {
+const wordCard = state.selectedWord
+? &lt;div class=&quot;p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between gap-3&quot;&gt; &lt;div&gt; &lt;div class=&quot;flex items-center gap-2&quot;&gt; &lt;bdi class=&quot;en text-sm font-bold text-emerald-300&quot;&gt;${state.selectedWord.term}&lt;/bdi&gt; &lt;bdi class=&quot;en text-xs text-slate-400&quot;&gt;${state.selectedWord.ipa}&lt;/bdi&gt; &lt;/div&gt; &lt;div class=&quot;text-sm text-white font-semibold mt-0.5&quot;&gt;${state.selectedWord.ar}&lt;/div&gt; &lt;/div&gt; &lt;button type=&quot;button&quot; id=&quot;btn-speak-word&quot; class=&quot;px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 text-xs font-bold inline-flex items-center gap-1.5&quot;&gt; &lt;i data-lucide=&quot;volume-2&quot; class=&quot;w-3.5 h-3.5&quot;&gt;&lt;/i&gt; &lt;span&gt;نطق&lt;/span&gt; &lt;/button&gt; &lt;/div&gt;
+: &lt;div class=&quot;text-xs text-slate-400 bg-elevated/60 border border-slate-800 rounded-2xl px-3.5 py-2.5 flex items-center gap-2&quot;&gt; &lt;i data-lucide=&quot;mouse-pointer-click&quot; class=&quot;w-4 h-4 text-emerald-400 shrink-0&quot;&gt;&lt;/i&gt; &lt;span&gt;اضغط على أي كلمة مسطّرة داخل النص الإنجليزي لمعرفة معناها ونطقها فوراً.&lt;/span&gt; &lt;/div&gt;;
+​container.innerHTML = &lt;div class=&quot;space-y-4&quot;&gt; &lt;div class=&quot;flex items-center justify-between gap-2&quot;&gt; &lt;h2 class=&quot;text-base font-bold text-white&quot;&gt;النص التفاعلي&lt;/h2&gt; &lt;button type=&quot;button&quot; id=&quot;btn-toggle-ar&quot; class=&quot;px-3 py-1.5 rounded-xl bg-elevated hover:bg-slate-800 border border-slate-700/80 text-xs font-semibold text-slate-200 inline-flex items-center gap-1.5&quot;&gt; &lt;i data-lucide=&quot;${state.showArabic ? &#39;eye-off&#39; : &#39;eye&#39;}&quot; class=&quot;w-3.5 h-3.5 text-emerald-400&quot;&gt;&lt;/i&gt; &lt;span&gt;${state.showArabic ? &#39;إخفاء الترجمة&#39; : &#39;إظهار الترجمة&#39;}&lt;/span&gt; &lt;/button&gt; &lt;/div&gt; ${wordCard} &lt;div class=&quot;space-y-3&quot;&gt; ${LESSON.lines.map( (line) =&gt;
+<div class="p-4 rounded-2xl border transition {
+line.id === activeLine.id
+? &#39;bg-emerald-500/5 border-emerald-500/40&#39;
+: &#39;bg-elevated/40 border-slate-800/80&#39;
+}&quot;&gt;
+&lt;div class=&quot;flex items-center justify-between mb-1.5&quot;&gt;
+&lt;span class=&quot;en text-xs font-bold text-emerald-400&quot;&gt;{line.speaker}</span>
+<button type="button" data-jump="{line.start}&quot; class=&quot;jump-line text-[11px] text-slate-400 hover:text-emerald-300 inline-flex items-center gap-1&quot;&gt;
+&lt;i data-lucide=&quot;play&quot; class=&quot;w-3 h-3&quot;&gt;&lt;/i&gt;
+&lt;span class=&quot;en&quot;&gt;{formatTime(line.start)}</span>
+</button>
+</div>
+<p class="en text-[15px] leading-relaxed text-slate-100 text-left">{formatClickableEnglish(line)}&lt;/p&gt;
+${state.showArabic ? `&lt;p class=&quot;text-xs text-slate-400 leading-relaxed mt-2 pt-2 border-t border-slate-800/80&quot;&gt;${line.ar}&lt;/p&gt;` : &#39;&#39;}
+&lt;/div&gt;`
+).join(&#39;&#39;)}
+&lt;/div&gt;
+&lt;/div&gt;
+`;
+} else if (state.activeStep === 3) {
+container.innerHTML = `
+&lt;div class=&quot;space-y-4&quot;&gt;
+&lt;div class=&quot;flex items-center justify-between&quot;&gt;
+&lt;div class=&quot;flex items-center gap-2.5&quot;&gt;
+&lt;div class=&quot;w-9 h-9 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center&quot;&gt;
+&lt;i data-lucide=&quot;scan-line&quot; class=&quot;w-5 h-5&quot;&gt;&lt;/i&gt;
+&lt;/div&gt;
+&lt;div&gt;
+&lt;h2 class=&quot;text-base font-bold text-white&quot;&gt;عدسة النطق (&lt;bdi class=&quot;en&quot;&gt;Sonic X-Ray&lt;/bdi&gt;)&lt;/h2&gt;
+&lt;p class=&quot;text-xs text-slate-400&quot;&gt;قواعد &lt;bdi class=&quot;en&quot;&gt;Flap-T&lt;/bdi&gt; والـ &lt;bdi class=&quot;en&quot;&gt;R&lt;/bdi&gt; والربط السريع في الشارع الأمريكي&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;span class=&quot;en text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2.5 py-1 rounded-lg&quot;&gt;3 / 20&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;space-y-3&quot;&gt;
+${LESSON.xray.map(
+(item) =&gt; `
+&lt;div class=&quot;p-4 rounded-2xl bg-elevated/60 border border-slate-800 space-y-2&quot;&gt;
+&lt;div class=&quot;flex items-center justify-between gap-2&quot;&gt;
+&lt;span class=&quot;en text-xs font-bold px-2.5 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/25&quot;&gt;${item.rule}&lt;/span&gt;
+&lt;button type=&quot;button&quot; data-say=&quot;{item.phrase}" class="say-btn text-xs text-slate-300 hover:text-emerald-300 inline-flex items-center gap-1">
+<i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+<span>اسمعها</span>
+</button>
+</div>
+<div class="flex flex-wrap items-center gap-2 text-sm" dir="ltr">
+<span class="en font-semibold text-slate-300">{item.phrase}&lt;/span&gt;
+&lt;i data-lucide=&quot;arrow-right&quot; class=&quot;w-4 h-4 text-slate-500&quot;&gt;&lt;/i&gt;
+&lt;span class=&quot;en font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-lg&quot;&gt;{item.spoken}</span>
+</div>
+<p class="text-xs text-slate-400 leading-relaxed">{item.note}&lt;/p&gt;
+&lt;/div&gt;`
+).join(&#39;&#39;)}
+&lt;/div&gt;
+&lt;/div&gt;
+`;
+} else if (state.activeStep === 4) {
+container.innerHTML = `
+&lt;div class=&quot;space-y-4&quot;&gt;
+&lt;div class=&quot;flex items-center justify-between&quot;&gt;
+&lt;h2 class=&quot;text-base font-bold text-white&quot;&gt;المفردات والتعبيرات الأساسية&lt;/h2&gt;
+&lt;span class=&quot;en text-xs font-semibold text-slate-400&quot;&gt;${LESSON.vocab.length} Words&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;grid grid-cols-1 sm:grid-cols-2 gap-3&quot;&gt;
+${LESSON.vocab.map(
+(v) =&gt; `
+&lt;div class=&quot;p-4 rounded-2xl bg-elevated/60 border border-slate-800 flex flex-col justify-between gap-2&quot;&gt;
+&lt;div class=&quot;flex items-start justify-between gap-2&quot;&gt;
+&lt;div&gt;
+&lt;div class=&quot;en text-base font-bold text-white text-left&quot;&gt;{v.en}</div>
+<div class="en text-[11px] text-slate-400 text-left">{v.ipa}&lt;/div&gt;
+&lt;/div&gt;
+&lt;button type=&quot;button&quot; data-say=&quot;{v.en}" class="say-btn w-8 h-8 rounded-xl bg-panel hover:bg-slate-800 border border-slate-700/80 flex items-center justify-center text-emerald-400 shrink-0">
+<i data-lucide="volume-2" class="w-4 h-4"></i>
+</button>
+</div>
+<div class="text-sm font-semibold text-emerald-300">{v.ar}&lt;/div&gt;
+&lt;div class=&quot;en text-xs text-slate-400 text-left pt-2 border-t border-slate-800/80&quot;&gt;{v.ex}</div>
+</div>).join(&#39;&#39;)} &lt;/div&gt; &lt;/div&gt;;
+} else if (state.activeStep === 5) {
+const sLine = LESSON.lines[state.shadowIdx];
+container.innerHTML = &lt;div class=&quot;space-y-4&quot;&gt; &lt;div class=&quot;flex items-center justify-between&quot;&gt; &lt;div&gt; &lt;h2 class=&quot;text-base font-bold text-white&quot;&gt;تدريب التظليل (&lt;bdi class=&quot;en&quot;&gt;Shadowing&lt;/bdi&gt;)&lt;/h2&gt; &lt;p class=&quot;text-xs text-slate-400&quot;&gt;استمع للجملة ثم ردّدها مباشرة بنفس السرعة والنغمة.&lt;/p&gt; &lt;/div&gt; &lt;span class=&quot;en text-xs font-bold text-emerald-400&quot;&gt;${state.shadowIdx + 1} / ${LESSON.lines.length}&lt;/span&gt; &lt;/div&gt; &lt;div class=&quot;p-5 rounded-2xl bg-elevated/70 border border-slate-800 space-y-3&quot;&gt; &lt;p class=&quot;en text-lg font-semibold text-white leading-relaxed text-left&quot;&gt;${sLine.en}&lt;/p&gt; &lt;p class=&quot;text-xs text-slate-400&quot;&gt;${sLine.ar}&lt;/p&gt; &lt;div class=&quot;pt-3 flex items-center justify-between gap-2 flex-wrap&quot;&gt; &lt;button type=&quot;button&quot; data-say=&quot;${sLine.en}&quot; class=&quot;say-btn px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold inline-flex items-center gap-2 transition&quot;&gt; &lt;i data-lucide=&quot;volume-2&quot; class=&quot;w-4 h-4&quot;&gt;&lt;/i&gt; &lt;span&gt;استمع وردّد الآن&lt;/span&gt; &lt;/button&gt; &lt;div class=&quot;flex items-center gap-2&quot;&gt; &lt;button type=&quot;button&quot; id=&quot;btn-shadow-prev&quot; class=&quot;px-3 py-2 rounded-xl bg-panel border border-slate-700 text-xs font-semibold text-slate-300 hover:text-white&quot;&gt;السابق&lt;/button&gt; &lt;button type=&quot;button&quot; id=&quot;btn-shadow-next&quot; class=&quot;px-3 py-2 rounded-xl bg-panel border border-slate-700 text-xs font-semibold text-slate-300 hover:text-white&quot;&gt;التالي&lt;/button&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt;;
+} else if (state.activeStep === 6) {
+const feedback =
+state.dictationStatus === 'correct'
+? &lt;div class=&quot;p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center gap-2&quot;&gt;&lt;i data-lucide=&quot;check-circle-2&quot; class=&quot;w-4 h-4&quot;&gt;&lt;/i&gt;&lt;span&gt;إجابة صحيحة! حصلت على +20 XP إضافية.&lt;/span&gt;&lt;/div&gt;
+: state.dictationStatus === 'wrong'
+? &lt;div class=&quot;p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-bold flex items-center gap-2&quot;&gt;&lt;i data-lucide=&quot;alert-circle&quot; class=&quot;w-4 h-4&quot;&gt;&lt;/i&gt;&lt;span&gt;حاول مرة أخرى — تلميح: الكلمة تبدأ بحرف &lt;bdi class=&quot;en&quot;&gt;g&lt;/bdi&gt; (${LESSON.dictation.hint})&lt;/span&gt;&lt;/div&gt;
+: '';
+​container.innerHTML = &lt;div class=&quot;space-y-4&quot;&gt; &lt;div class=&quot;flex items-center justify-between&quot;&gt; &lt;div&gt; &lt;h2 class=&quot;text-base font-bold text-white&quot;&gt;اختبار الإملاء السمعي&lt;/h2&gt; &lt;p class=&quot;text-xs text-slate-400&quot;&gt;استمع للجملة واكتب الكلمة الناقصة لتثبيت السمع والإملاء.&lt;/p&gt; &lt;/div&gt; &lt;button type=&quot;button&quot; data-say=&quot;${LESSON.lines[1].en}&quot; class=&quot;say-btn px-3 py-2 rounded-xl bg-elevated hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-emerald-300 inline-flex items-center gap-1.5&quot;&gt; &lt;i data-lucide=&quot;volume-2&quot; class=&quot;w-4 h-4&quot;&gt;&lt;/i&gt; &lt;span&gt;سماع الجملة&lt;/span&gt; &lt;/button&gt; &lt;/div&gt; &lt;form id=&quot;dictation-form&quot; class=&quot;p-5 rounded-2xl bg-elevated/60 border border-slate-800 space-y-4&quot;&gt; &lt;div class=&quot;en text-base text-slate-100 leading-loose text-left flex flex-wrap items-center gap-2&quot; dir=&quot;ltr&quot;&gt; &lt;span&gt;${LESSON.dictation.promptBefore}&lt;/span&gt; &lt;input id=&quot;dictation-input&quot; type=&quot;text&quot; value=&quot;${state.dictationInput}&quot; placeholder=&quot;اكتب الكلمة...&quot; autocomplete=&quot;off&quot; class=&quot;en w-36 px-3 py-1.5 rounded-xl bg-panel border border-slate-700 focus:border-emerald-400 focus:outline-none text-emerald-300 font-bold text-sm&quot; /&gt; &lt;span&gt;${LESSON.dictation.promptAfter}&lt;/span&gt; &lt;/div&gt; &lt;div class=&quot;text-xs text-slate-400&quot;&gt;${LESSON.dictation.hint}&lt;/div&gt; ${feedback} &lt;button type=&quot;submit&quot; class=&quot;px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition&quot;&gt; تحقق من الإجابة &lt;/button&gt; &lt;/form&gt; &lt;/div&gt;;
+}
+​lucide.createIcons();
+bindDynamicEvents();
+}
+​function bindDynamicEvents() {
+document.querySelectorAll('.jump-line').forEach((btn) => {
+btn.addEventListener('click', () => {
+state.currentTime = Number(btn.dataset.jump);
+updatePlayerUI();
+speakLine(getActiveLine().en);
+renderStepContent();
+});
+});
+​document.querySelectorAll('.clickable-word').forEach((btn) => {
+btn.addEventListener('click', () => {
+const line = LESSON.lines.find((l) => l.id === Number(btn.dataset.line));
+const term = btn.dataset.word;
+if (line && line.words[term]) {
+state.selectedWord = { term, ...line.words[term] };
+speakLine(term);
+renderStepContent();
+}
+});
+});
+​const speakWordBtn = document.getElementById('btn-speak-word');
+if (speakWordBtn && state.selectedWord) {
+speakWordBtn.addEventListener('click', () => speakLine(state.selectedWord.term));
+}
+​const toggleArBtn = document.getElementById('btn-toggle-ar');
+if (toggleArBtn) {
+toggleArBtn.addEventListener('click', () => {
+state.showArabic = !state.showArabic;
+renderStepContent();
+});
+}
+​document.querySelectorAll('.say-btn').forEach((btn) => {
+btn.addEventListener('click', () => speakLine(btn.dataset.say));
+});
+​const sPrev = document.getElementById('btn-shadow-prev');
+const sNext = document.getElementById('btn-shadow-next');
+if (sPrev) {
+sPrev.addEventListener('click', () => {
+state.shadowIdx = (state.shadowIdx - 1 + LESSON.lines.length) % LESSON.lines.length;
+renderStepContent();
+});
+}
+if (sNext) {
+sNext.addEventListener('click', () => {
+state.shadowIdx = (state.shadowIdx + 1) % LESSON.lines.length;
+renderStepContent();
+});
+}
+​const dictForm = document.getElementById('dictation-form');
+if (dictForm) {
+dictForm.addEventListener('submit', (e) => {
+e.preventDefault();
+const val = document.getElementById('dictation-input').value.trim();
+state.dictationInput = val;
+if (val.toLowerCase() === LESSON.dictation.answer.toLowerCase()) {
+if (state.dictationStatus !== 'correct') state.xp += 20;
+state.dictationStatus = 'correct';
+state.completedSteps.add(6);
+updatePlayerUI();
+renderStepTabs();
+showToast('ممتاز! إجابة إملائية صحيحة');
+} else {
+state.dictationStatus = 'wrong';
+}
+renderStepContent();
+});
+}
+}
+​function updateToolsModalUI() {
+document.querySelectorAll('.tool-toggle').forEach((btn) => {
+const key = btn.dataset.tool;
+const active = state.tools[key];
+const pill = btn.querySelector('.tool-pill');
+if (active) {
+btn.classList.add('border-emerald-500/50', 'bg-emerald-500/10');
+btn.classList.remove('border-slate-800');
+pill.className = 'tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500 text-slate-950';
+pill.textContent = key === 'offline' ? 'محفوظ' : 'مفعّل';
+} else {
+btn.classList.remove('border-emerald-500/50', 'bg-emerald-500/10');
+btn.classList.add('border-slate-800');
+pill.className = 'tool-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400';
+pill.textContent = key === 'offline' ? 'غير محفوظ' : 'متوقف';
+}
+});
+}
+​// Bind Global Events
+document.getElementById('btn-play').addEventListener('click', togglePlay);
+document.getElementById('btn-rewind').addEventListener('click', () => seekBy(-10));
+document.getElementById('btn-forward').addEventListener('click', () => seekBy(10));
+​document.getElementById('audio-scrubber').addEventListener('input', (e) => {
+state.currentTime = Number(e.target.value);
+updatePlayerUI();
+if (state.activeStep === 1 || state.activeStep === 2) renderStepContent();
+});
+​document.getElementById('btn-speed').addEventListener('click', () => {
+state.speedIndex = (state.speedIndex + 1) % state.speeds.length;
+updatePlayerUI();
+showToast(سرعة التشغيل: ${state.speeds[state.speedIndex]}x);
+});
+​document.getElementById('btn-complete').addEventListener('click', () => {
+state.lessonDone = !state.lessonDone;
+if (state.lessonDone) {
+state.xp += 50;
+[1, 2, 3, 4, 5, 6].forEach((s) => state.completedSteps.add(s));
+showToast('أحسنت! تم إتمام الدرس (+50 XP)');
+} else {
+state.xp = Math.max(100, state.xp - 50);
+}
+updatePlayerUI();
+renderStepTabs();
+});
+​document.getElementById('btn-back').addEventListener('click', () => {
+showToast('هذه معاينة تفاعلية لشاشة الدرس المطوّرة');
+});
+​document.querySelectorAll('.step-tab').forEach((btn) => {
+btn.addEventListener('click', () => {
+state.activeStep = Number(btn.dataset.step);
+state.completedSteps.add(state.activeStep);
+renderStepTabs();
+renderStepContent();
+updatePlayerUI();
+});
+});
+​// Modals
+const toolsModal = document.getElementById('tools-modal');
+document.getElementById('btn-tools-drawer').addEventListener('click', () => {
+toolsModal.classList.remove('hidden');
+toolsModal.classList.add('flex');
+updateToolsModalUI();
+});
+document.getElementById('btn-close-tools').addEventListener('click', () => {
+toolsModal.classList.add('hidden');
+toolsModal.classList.remove('flex');
+});
+toolsModal.addEventListener('click', (e) => {
+if (e.target === toolsModal) {
+toolsModal.classList.add('hidden');
+toolsModal.classList.remove('flex');
+}
+});
+​document.querySelectorAll('.tool-toggle').forEach((btn) => {
+btn.addEventListener('click', () => {
+const key = btn.dataset.tool;
+state.tools[key] = !state.tools[key];
+updateToolsModalUI();
+updatePlayerUI();
+const labels = {
+ab: 'تكرار A–B',
+ladder: 'السُلّم الصوتي',
+commute: 'وضع المواصلات',
+sleep: 'مؤقت النوم (15 دقيقة)',
+offline: 'الحفظ بدون إنترنت',
+};
+showToast(${labels[key]}: ${state.tools[key] ? &#39;مفعّل&#39; : &#39;متوقف&#39;});
+});
+});
+​const fixesModal = document.getElementById('fixes-modal');
+document.getElementById('btn-fix-summary').addEventListener('click', () => {
+fixesModal.classList.remove('hidden');
+fixesModal.classList.add('flex');
+});
+document.getElementById('btn-close-fixes').addEventListener('click', () => {
+fixesModal.classList.add('hidden');
+fixesModal.classList.remove('flex');
+});
+fixesModal.addEventListener('click', (e) => {
+if (e.target === fixesModal) {
+fixesModal.classList.add('hidden');
+fixesModal.classList.remove('flex');
+}
+});
+​// Initialize
+initWaveform();
+renderStepTabs();
+renderStepContent();
+updatePlayerUI();
+lucide.createIcons();
+</script>
 </body>
 </html>
