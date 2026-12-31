@@ -156,6 +156,7 @@
         <button class="ltab" data-lvl="A2">A2 • أساسي</button>
         <button class="ltab" data-lvl="B1">B1 • متوسط</button>
         <button class="ltab" data-lvl="B2">B2 • متقدم</button>
+        <button class="ltab" data-lvl="NOVELLA" style="border-color:rgba(212,175,55,0.5);color:#f6df96;">📖 روايات 30 دقيقة</button>
       </div>
 
       <input class="search-box" id="searchInput" type="search" placeholder="🔍 ابحث باسم القصة أو النوع (نيويورك، كول سنتر، غموض...)">
@@ -173,6 +174,7 @@
           <div class="p-title" id="pTitle">Story Title</div>
           <span class="badge" id="pLvl">A1</span>
         </div>
+        <div id="chapterBar" class="lvl-tabs hidden" style="margin-bottom:8px;padding-bottom:2px;"></div>
         <div class="scrub-row">
           <span class="scrub-time" id="curT">0:00</span>
           <input type="range" id="scrub" min="0" max="100" value="0">
@@ -201,9 +203,19 @@
 
   <script src="config.js"></script>
   <script src="stories-data.js"></script>
+  <script src="novellas-data.js"></script>
   <script>
     (function () {
-      const DATA = window.ALP_STORIES_DATA || [];
+      const BASE_STORIES = window.ALP_STORIES_DATA || [];
+      const NOVELLAS = (window.ALP_NOVELLAS_DATA || []).map((n) => ({
+        id: n.id, level: "NOVELLA", realLevel: n.level, free: n.free, ico: n.ico,
+        genre: n.genre, dur: n.dur, titleEn: n.titleEn, titleAr: n.titleAr,
+        isNovella: true, chapters: n.chapters, quiz: n.quiz,
+        audio: n.chapters[0].audio, paras: n.chapters[0].paras
+      }));
+      const DATA = NOVELLAS.concat(BASE_STORIES);
+      let activeChapterIdx = 0;
+      const chapterBar = document.getElementById("chapterBar");
       let doneIds = [];
       try { doneIds = JSON.parse(localStorage.getItem("alp_stories_done") || "[]"); } catch (e) {}
 
@@ -293,8 +305,33 @@
         scrub.value = 0; curT.textContent = "0:00"; durT.textContent = st.dur;
 
         document.getElementById("pTitle").textContent = st.titleAr;
-        document.getElementById("pLvl").textContent = st.level + " • " + st.genre;
-        renderBody(st);
+        document.getElementById("pLvl").textContent = (st.realLevel || st.level) + " • " + st.genre;
+        if (st.isNovella && st.chapters) {
+          activeChapterIdx = 0;
+          chapterBar.classList.remove("hidden");
+          const loadChapter = (ci, autoplay) => {
+            activeChapterIdx = ci;
+            const ch = st.chapters[ci];
+            audio.pause();
+            audio.src = ch.audio;
+            audio.playbackRate = speeds[spdIdx];
+            document.getElementById("pTitle").textContent = st.titleAr + " — " + ch.titleAr;
+            renderBody(ch);
+            chapterBar.innerHTML = st.chapters.map((c, idxC) =>
+              '<button class="ltab' + (idxC === ci ? ' active' : '') + '" data-ci="' + idxC + '">فصل ' + c.num + '</button>'
+            ).join("");
+            chapterBar.querySelectorAll("button").forEach((cb) => {
+              cb.onclick = () => loadChapter(parseInt(cb.dataset.ci, 10), true);
+            });
+            if (autoplay) audio.play().catch(() => {});
+          };
+          loadChapter(0, false);
+          st._loadChapter = loadChapter;
+        } else {
+          chapterBar.classList.add("hidden");
+          chapterBar.innerHTML = "";
+          renderBody(st);
+        }
 
         document.getElementById("qText").textContent = st.quiz.q;
         document.getElementById("qFb").textContent = "";
@@ -348,6 +385,11 @@
       audio.onloadedmetadata = () => { scrub.max = Math.floor(audio.duration || 100); durT.textContent = fmt(audio.duration); };
       audio.ontimeupdate = () => { scrub.value = Math.floor(audio.currentTime); curT.textContent = fmt(audio.currentTime); };
       audio.onended = () => {
+        const curSt = DATA[curStoryIdx];
+        if (curSt && curSt.isNovella && curSt.chapters && activeChapterIdx < curSt.chapters.length - 1) {
+          curSt._loadChapter(activeChapterIdx + 1, true);
+          return;
+        }
         playBtn.textContent = "▶ إعادة القصة";
         if (autoNext) {
           const isPro = window.ALP_AUTH ? window.ALP_AUTH.isPro() : (localStorage.getItem("alp_vip_unlocked") === "true");
