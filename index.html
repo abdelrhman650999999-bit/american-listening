@@ -502,6 +502,36 @@
       <a id="dailyMissionBtn" href="roleplay.html" style="text-decoration:none;padding:9px 15px;border-radius:12px;background:linear-gradient(135deg,#e5c158,#b48619);color:#090d16;font-size:12.5px;font-weight:900;white-space:nowrap;">ابدأ مهمة اليوم ⬅</a>
     </section>
 
+        <!-- 5-Axis Golden Ear Radar + Hollywood Cinema Flagship -->
+    <section class="radar-card" style="background:var(--card);border:1px solid var(--border);border-radius:22px;padding:16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;box-shadow:inset 0 1px 0 rgba(255,255,255,0.08);">
+      <div style="flex:1;min-width:170px;">
+        <div style="font-size:11px;font-weight:900;color:var(--gold-l);margin-bottom:4px;">📊 بصمة أذنك الأمريكية (Live Radar)</div>
+        <div style="font-size:16px;font-weight:900;margin-bottom:4px;">قوة أذنك: <span id="earMasteryPct" style="color:var(--emerald);" dir="ltr">0%</span></div>
+        <div style="font-size:11.5px;color:var(--muted);line-height:1.55;">كل درس أو مشهد سينما أو موقف تخلصه بيكبّر خماسي الطلاقة بتاعك لايف!</div>
+      </div>
+      <svg id="earRadarSvg" width="134" height="128" viewBox="0 0 160 154" style="flex-shrink:0;margin:0 auto;">
+        <polygon points="80,18 139,61 116,130 44,130 21,61" fill="none" stroke="rgba(212,175,55,0.22)" stroke-width="1.2"/>
+        <polygon points="80,45 113,69 100,108 60,108 47,69" fill="none" stroke="rgba(212,175,55,0.14)" stroke-width="1"/>
+        <polygon id="earRadarPoly" points="80,62 96,74 90,94 70,94 64,74" fill="rgba(212,175,55,0.28)" stroke="#f6df96" stroke-width="2"/>
+        <text x="80" y="12" text-anchor="middle" fill="#f6df96" font-size="9.5" font-weight="800">الاستماع</text>
+        <text x="148" y="63" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="700">المواقف</text>
+        <text x="122" y="146" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="700">الإنترفيو</text>
+        <text x="38" y="146" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="700">السينما</text>
+        <text x="13" y="63" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="700">اللهجة</text>
+      </svg>
+    </section>
+
+    <a href="cinema.html" class="bento-tile" style="min-height:auto;flex-direction:row;align-items:center;gap:14px;margin-bottom:14px;background:linear-gradient(135deg,rgba(212,175,55,0.16),rgba(15,23,42,0.94));border-color:rgba(212,175,55,0.45);">
+      <div class="bt-ico" style="width:52px;height:52px;font-size:26px;flex-shrink:0;">🎬</div>
+      <div style="flex:1;min-width:0;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px;">
+          <div class="bt-title" style="margin:0;font-size:15.5px;color:var(--gold-l);">استوديو سينما هوليوود (مشاهد حوارية)</div>
+          <span class="bt-tag">ممثلين أمريكيين</span>
+        </div>
+        <div class="bt-sub" style="font-size:12px;">4 مشاهد أفلام حقيقية بين شخصين + 3 أوضاع ترجمة ذكية + تعبيرات الشارع القابلة للضغط</div>
+      </div>
+    </a>
+
     <!-- Daily American Street Idiom Ribbon -->
     <div class="idiom-ribbon" id="idiomRibbon">
       <div>
@@ -1082,6 +1112,32 @@
         en.textContent = '"' + idioms[dayIdx][0] + '"';
         ar.textContent = idioms[dayIdx][1];
       }
+    })();
+  </script>
+  <script>
+    (function () {
+      try {
+        var cnt = function (k) { try { return JSON.parse(localStorage.getItem(k) || "[]").length; } catch (e) { return 0; } };
+        var pListen = Math.min(1, (cnt("alp_done_a1") + cnt("alp_done_a2") + cnt("alp_done_b1") + cnt("alp_done_b2")) / 40);
+        var pRole = Math.min(1, cnt("alp_roleplay_done") / 6);
+        var pInt = Math.min(1, cnt("alp_interview_done") / 12);
+        var pCin = Math.min(1, cnt("alp_cinema_done") / 4);
+        var pAcc = Math.min(1, cnt("alp_accent_done") / 20);
+        var vals = [pListen, pRole, pInt, pCin, pAcc];
+        var avg = Math.round(((pListen + pRole + pInt + pCin + pAcc) / 5) * 100);
+        var pctEl = document.getElementById("earMasteryPct");
+        if (pctEl) pctEl.textContent = avg + "%";
+
+        var cx = 80, cy = 80, maxR = 60, minR = 14;
+        var angles = [-90, -18, 54, 126, 198];
+        var pts = vals.map(function (v, i) {
+          var r = minR + v * (maxR - minR);
+          var rad = angles[i] * Math.PI / 180;
+          return (cx + r * Math.cos(rad)).toFixed(1) + "," + (cy + r * Math.sin(rad)).toFixed(1);
+        }).join(" ");
+        var poly = document.getElementById("earRadarPoly");
+        if (poly) poly.setAttribute("points", pts);
+      } catch (e) {}
     })();
   </script>
 </body>
