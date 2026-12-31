@@ -1,4 +1,4 @@
-const CACHE_NAME = "alp-cache-v6";
+const CACHE_NAME = "alp-cache-v7";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -6,6 +6,8 @@ const CORE_ASSETS = [
   "./studio.css",
   "./studio.js",
   "./placement.html",
+  "./challenge.html",
+  "./interview.html",
   "./certificate.html",
   "./vault.html",
   "./accent.html",

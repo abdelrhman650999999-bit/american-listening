@@ -1007,6 +1007,74 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
+
+    /* Whale v3: Smart Resume + Goal Plan + Native Bottom Nav */
+    body { padding-bottom: 92px; }
+    .resume-card {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(135deg, rgba(56,189,248,0.16), rgba(16,185,129,0.11));
+      border: 1px solid rgba(56,189,248,0.45);
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.42);
+    }
+    .resume-card.show { display: flex; }
+    .resume-tag { font-size: 10.5px; font-weight: 800; color: #7dd3fc; margin-bottom: 2px; }
+    .resume-title { font-size: 14.5px; font-weight: 900; color: #fff; }
+    .resume-go { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #03101d; font-size: 12px; font-weight: 900; padding: 8px 13px; border-radius: 12px; white-space: nowrap; }
+
+    .goal-card {
+      background: linear-gradient(155deg, rgba(16,22,36,0.94), rgba(8,11,18,0.98));
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .goal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .goal-head h3 { font-size: 14.5px; font-weight: 900; color: #fff; }
+    .goal-chips { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 11px; }
+    .g-chip { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--muted); border-radius: 99px; padding: 6px 12px; font-size: 11.5px; font-weight: 800; cursor: pointer; font-family: inherit; transition: 0.16s; }
+    .g-chip.active { background: rgba(212,175,55,0.16); border-color: rgba(212,175,55,0.55); color: var(--gold-light); }
+    .goal-plan { font-size: 12px; color: var(--text-soft); background: rgba(4,6,12,0.75); border: 1px solid var(--border); border-radius: 13px; padding: 10px 12px; line-height: 1.65; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 60;
+      background: rgba(5, 8, 16, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(255,255,255,0.09);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 7px 6px calc(7px + env(safe-area-inset-bottom));
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .bnav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-decoration: none;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 3px 2px;
+    }
+    .bnav-item.active, .bnav-item.gold { color: var(--gold-light); }
+    .bnav-ico { font-size: 17px; line-height: 1.1; }
   </style>
 </head>
 <body>
@@ -1132,6 +1200,29 @@
       </div>
     </section>
 
+    <!-- Smart Resume Last Lesson Card -->
+    <a href="#" class="resume-card reveal" id="resumeCard">
+      <div>
+        <div class="resume-tag">▶ أكمل من حيث توقفت</div>
+        <div class="resume-title" id="resumeTitle">...</div>
+      </div>
+      <span class="resume-go">متابعة ⬅</span>
+    </a>
+
+    <!-- 30-Day Personal Goal & Daily Routine -->
+    <section class="goal-card reveal reveal-2">
+      <div class="goal-head">
+        <h3>🎯 خطتك اليومية الذكية (15 دقيقة)</h3>
+        <span style="font-size:10.5px;font-weight:800;color:var(--gold-light);">اختر هدفك</span>
+      </div>
+      <div class="goal-chips" id="goalChips">
+        <button type="button" class="g-chip active" data-goal="movies">🎧 أفلام وبودكاست</button>
+        <button type="button" class="g-chip" data-goal="callcenter">💼 إنترفيو كول سنتر</button>
+        <button type="button" class="g-chip" data-goal="daily">✈️ محادثات يومية</button>
+      </div>
+      <div class="goal-plan" id="goalPlanText"></div>
+    </section>
+
     <!-- Black Metal VIP Progress Card -->
     <section class="metal-card reveal reveal-2">
       <div class="metal-top">
@@ -1165,6 +1256,37 @@
     </div>
 
     <section class="tools-grid reveal reveal-3">
+      <a href="challenge.html" class="tool-card span-2 accent-gold">
+        <div class="tool-ico ico-gold" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f6df96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <div class="tool-body">
+          <div class="tool-top-row">
+            <div class="tool-title">⚡ تحدي الـ 60 ثانية للأذن الأمريكية</div>
+            <span class="tool-state open">مجاني • جديد</span>
+          </div>
+          <div class="tool-en-sub">60-SECOND EAR CHALLENGE + X-RAY</div>
+          <div class="tool-sub">اختبر أذنك في 5 مقاطع سريعة واحصل على بطاقة نتيجتك لتتحدى بها أصحابك</div>
+        </div>
+      </a>
+
+      <a href="interview.html" class="tool-card span-2 accent-emerald" data-pro-tool="interview">
+        <div class="tool-ico ico-emerald" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </div>
+        <div class="tool-body">
+          <div class="tool-top-row">
+            <div class="tool-title">💼 مختبر إنترفيو الكول سنتر والشغل</div>
+            <span class="tool-state open" data-state-for="interview">3 أسئلة مجاناً</span>
+          </div>
+          <div class="tool-en-sub">CALL CENTER & AMERICAN HR LAB</div>
+          <div class="tool-sub">12 سؤال HR حقيقي بالصوت + إجابات B2/C1 + تقييم فوري لنطقك بالمايك</div>
+          <div class="tool-prog-row">
+            <div class="tool-prog-track"><div class="bar-fill bar-emerald" id="intBar"></div></div>
+            <span class="tool-prog-val" id="intProg" style="color:#34d399;" dir="ltr">0 / 12</span>
+          </div>
+        </div>
+      </a>
       <a href="accent.html" class="tool-card span-2 accent-cyan" data-pro-tool="accent">
         <div class="tool-ico ico-cyan" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
@@ -1347,6 +1469,14 @@
       <button class="vip-close-btn" id="vipCloseBtn">إغلاق والمتابعة في المستوى المجاني</button>
     </div>
   </div>
+
+    <nav class="bottom-nav" aria-label="التنقل السريع">
+    <a href="index.html" class="bnav-item active"><span class="bnav-ico">🏠</span><span>الرئيسية</span></a>
+    <a href="challenge.html" class="bnav-item"><span class="bnav-ico">⚡</span><span>تحدي 60ث</span></a>
+    <a href="interview.html" class="bnav-item"><span class="bnav-ico">💼</span><span>الإنترفيو</span></a>
+    <a href="#levelsSection" class="bnav-item"><span class="bnav-ico">🎧</span><span>المستويات</span></a>
+    <button type="button" class="bnav-item gold" id="bnavProBtn"><span class="bnav-ico">👑</span><span>PRO</span></button>
+  </nav>
 
   <script src="config.js"></script>
   <script>
@@ -1630,6 +1760,51 @@
           navigator.serviceWorker.register("./sw.js").catch(() => {});
         });
       }
+
+      // Whale v3: Resume Card + Goal Routine + Interview Progress + Bottom Nav
+      try {
+        const lastL = JSON.parse(localStorage.getItem("alp_last_lesson") || "null");
+        if (lastL && lastL.url && lastL.ar) {
+          const rc = document.getElementById("resumeCard");
+          document.getElementById("resumeTitle").textContent = lastL.code + " • الدرس " + lastL.num + ": " + lastL.ar;
+          rc.href = lastL.url;
+          rc.classList.add("show");
+        }
+      } catch (e) {}
+
+      const GOAL_PLANS = {
+        movies: "📌 روتين اليوم (15 دقيقة): 1 درس من مستواك مع تفعيل «أشعة X للنطق» + سر واحد من معمل اللهجة + تحدي الـ 60 ثانية.",
+        callcenter: "💼 روتين القبول في الإنترفيو: تدرّب على سؤالين من «مختبر إنترفيو الكول سنتر» بالمايك + درس استماع B1/B2 + سر ربط كلمات.",
+        daily: "✈️ روتين الطلاقة اليومية: درس واحد من A1 أو A2 + الترديد مع جمل الشادونج + قاعدة واحدة من قواعد الشارع الأمريكي."
+      };
+      let activeGoal = localStorage.getItem("alp_user_goal") || "movies";
+      function renderGoal() {
+        document.querySelectorAll("#goalChips .g-chip").forEach((b) => {
+          b.classList.toggle("active", b.dataset.goal === activeGoal);
+        });
+        const gp = document.getElementById("goalPlanText");
+        if (gp) gp.textContent = GOAL_PLANS[activeGoal] || GOAL_PLANS.movies;
+      }
+      document.querySelectorAll("#goalChips .g-chip").forEach((b) => {
+        b.onclick = () => {
+          activeGoal = b.dataset.goal;
+          localStorage.setItem("alp_user_goal", activeGoal);
+          renderGoal();
+        };
+      });
+      renderGoal();
+
+      const intDone = safeList("alp_interview_done").length;
+      const intProg = document.getElementById("intProg");
+      const intBar = document.getElementById("intBar");
+      if (intProg) intProg.textContent = intDone + " / 12";
+      if (intBar) intBar.style.width = Math.min(100, Math.round((intDone / 12) * 100)) + "%";
+
+      const bnavPro = document.getElementById("bnavProBtn");
+      if (bnavPro) bnavPro.onclick = () => {
+        if (AUTH && AUTH.isPro()) return;
+        openProModal();
+      };
 
       loadSample("a1", false);
       updateStreakAndTopbar();

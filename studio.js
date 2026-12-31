@@ -114,7 +114,7 @@
       ".price-sub{font-size:11.5px;color:#cbd5e1;margin-top:2px}",
       ".pkg-wa-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}",
       ".pkg-wa-btn{display:block;text-decoration:none;background:rgba(34,197,94,0.16);border:1px solid rgba(34,197,94,0.45);color:#86efac;border-radius:12px;padding:9px 8px;font-size:12px;font-weight:800;text-align:center}",
-      ".weak-item{display:flex;justify-content:space-between;align-items:center;background:rgba(30,41,59,0.7);border:1px solid rgba(239,68,68,0.3);border-radius:11px;padding:9px 12px;margin-bottom:8px}"
+      ".xray-w{background:rgba(212,175,55,0.18);border-bottom:2px solid #d4af37;color:#fde68a;border-radius:5px;padding:0 4px;cursor:pointer;display:inline-block;margin:0 1px;transition:0.15s}",".xray-w:hover{background:rgba(212,175,55,0.34);color:#fff}",".xray-tip{display:none;background:linear-gradient(145deg,rgba(212,175,55,0.16),rgba(15,23,42,0.96));border:1px solid rgba(212,175,55,0.48);border-radius:13px;padding:10px 12px;margin-bottom:10px;font-size:12.5px;color:#fef3c7;line-height:1.6}",".xray-tip.show{display:block;animation:fadeIn 0.2s ease}",".line-card.active-karaoke{border-color:var(--accent) !important;background:rgba(56,189,248,0.11) !important;box-shadow:0 0 18px rgba(56,189,248,0.18);transition:0.25s}",".adv-drawer{display:none;flex-wrap:wrap;gap:6px;margin-top:9px;padding-top:9px;border-top:1px dashed rgba(148,163,184,0.22);width:100%}",".adv-drawer.open{display:flex}",".weak-item{display:flex;justify-content:space-between;align-items:center;background:rgba(30,41,59,0.7);border:1px solid rgba(239,68,68,0.3);border-radius:11px;padding:9px 12px;margin-bottom:8px}"
     ].join("");
     document.head.appendChild(st);
   }
@@ -328,6 +328,36 @@
     }).join("");
   }
 
+  const XRAY_RULES = [
+    { re: /\bgoing to\b/gi, street: "gonna", note: "في الشارع الأمريكي بتتخطف لـ gonna" },
+    { re: /\bwant to\b/gi, street: "wanna", note: "بتتدمج بسرعة لـ wanna" },
+    { re: /\bgot to\b/gi, street: "gotta", note: "بتتنطق gotta" },
+    { re: /\bhave to\b/gi, street: "hafta", note: "الـ v بتقلب f خفيفة: hafta" },
+    { re: /\bkind of\b/gi, street: "kinda", note: "بتتختصر لـ kinda" },
+    { re: /\bout of\b/gi, street: "outta", note: "بتتختصر لـ outta" },
+    { re: /\blet me\b/gi, street: "lemme", note: "بتتدمج لـ lemme" },
+    { re: /\bmeet you\b/gi, street: "meetcha", note: "T + You بتقلب تشا: meetcha" },
+    { re: /\babout you\b/gi, street: "boutcha", note: "T + You بتقلب تشا: boutcha" },
+    { re: /\bdid you\b/gi, street: "didja", note: "D + You بتقلب جا: didja" },
+    { re: /\bcould you\b/gi, street: "couldja", note: "D + You بتقلب جا: couldja" },
+    { re: /\bwould you\b/gi, street: "wouldja", note: "D + You بتقلب جا: wouldja" },
+    { re: /\bdon't you\b/gi, street: "doncha", note: "T + You بتقلب تشا: doncha" },
+    { re: /\bwhat are you\b/gi, street: "whatcha", note: "بتتدمج كلها لـ whatcha" },
+    { re: /\ba lot of\b/gi, street: "a lodda", note: "Flap-T + ربط سريع: a lodda" },
+    { re: /\b(pretty|water|better|little|city|later|matter|meeting)\b/gi, street: "Flap-T (d خفيفة)", note: "حرف T بين متحركين بيتنطق d خفيفة وسريعة (Flap-T)" },
+    { re: /\b(interview|internet|twenty|center)\b/gi, street: "Silent T", note: "حرف T بعد N بيختفي في الكلام الأمريكي السريع" }
+  ];
+
+  function renderSonicXray(sentence) {
+    let html = escHtml(sentence || "");
+    XRAY_RULES.forEach((rule, idx) => {
+      html = html.replace(rule.re, (match) => {
+        return '<span class="xray-w" data-xi="' + idx + '" data-xm="' + escHtml(match) + '">' + match + '</span>';
+      });
+    });
+    return html;
+  }
+
   window.initStudioLevel = function (levelKey, lessonsData, unitNames) {
     injectProStyles();
     const cfg = getConfig();
@@ -394,14 +424,14 @@
           '<audio id="audioPlayer" preload="metadata"></audio>',
           '<div class="scrub-wrap"><span class="time-lbl" id="curTime">0:00</span><input type="range" id="scrubBar" class="scrub-bar" min="0" max="100" value="0" step="0.1" /><span class="time-lbl" id="durTime">0:00</span></div>',
           '<div class="player-main-btns" dir="ltr"><button class="skip-btn" id="skipBack">⏪ 10s</button><button class="play-fab" id="playFab">▶</button><button class="skip-btn" id="skipFwd">10s ⏩</button></div>',
-          '<div class="audio-tools-row"><div class="tool-group"><button class="ctrl-btn spd" data-rate="0.75">0.75x</button><button class="ctrl-btn spd active" data-rate="1">1x</button><button class="ctrl-btn spd" data-rate="1.25">1.25x</button><button class="ctrl-btn" id="ladderBtn">🪜 سُلّم 👑</button><button class="ctrl-btn" id="offlineBtn">📥 بدون نت 👑</button><button class="ctrl-btn" id="abLoopBtn">🔁 A-B 👑</button><button class="ctrl-btn" id="autoPlayBtn">🚗 مواصلات 👑</button><button class="ctrl-btn" id="sleepBtn">🌙 نوم 👑</button></div><button class="done-btn" id="doneBtn">✓ تم الإنجاز</button></div>',
+          '<div class="audio-tools-row"><div class="tool-group"><button class="ctrl-btn spd" data-rate="0.75">0.75x</button><button class="ctrl-btn spd active" data-rate="1">1x</button><button class="ctrl-btn spd" data-rate="1.25">1.25x</button><button class="ctrl-btn" id="advToolsToggle">⚙ أدوات الاستوديو</button></div><button class="done-btn" id="doneBtn">✓ تم الإنجاز</button><div class="adv-drawer" id="advDrawer"><button class="ctrl-btn" id="ladderBtn">🪜 سُلّم السرعة 👑</button><button class="ctrl-btn" id="offlineBtn">📥 حفظ بدون نت 👑</button><button class="ctrl-btn" id="abLoopBtn">🔁 تكرار A-B 👑</button><button class="ctrl-btn" id="autoPlayBtn">🚗 وضع المواصلات 👑</button><button class="ctrl-btn" id="sleepBtn">🌙 مؤقت نوم 👑</button></div></div>',
         '</div>',
         '<div class="tabs" id="tabsBar">',
           '<button class="tab active" data-tab="0">1️⃣ الاستماع</button><button class="tab" data-tab="1">2️⃣ فخاخ النطق</button><button class="tab" data-tab="2">3️⃣ النص والترجمة</button><button class="tab" data-tab="3">4️⃣ ترديد AI</button><button class="tab" data-tab="4">5️⃣ الاختبار</button><button class="tab" data-tab="5">6️⃣ إملاء 👑</button>',
         '</div>',
         '<div class="panel active" id="tab0"><h3>🎧 الخطوة 1: الاستماع الأعمى</h3><p class="hint">اسمع الحوار بالسرعة الأمريكية الطبيعية أولاً بدون فتح النص.</p><div style="margin-bottom:12px;"><button class="q-tool-btn" id="exportPdfBtn" style="width:100%;">📄 تصدير ملخص الدرس PDF للطباعة والمراجعة <span class="pro-pill">PRO</span></button></div><div class="notes-box"><div style="font-size:13px;font-weight:800;">📝 دفتر ملاحظاتي لهذا الدرس</div><textarea id="lessonNoteInput" placeholder="اكتب هنا أي كلمة جديدة أو ملاحظة..."></textarea></div></div>',
         '<div class="panel" id="tab1"><h3>🎯 الخطوة 2: فخاخ النطق والتعبيرات</h3><div id="trapsBox"></div></div>',
-        '<div class="panel" id="tab2"><h3>📜 الخطوة 3: النص الكامل والترجمة</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;"><button class="toggle-tr" id="toggleTrBtn" style="flex:1;margin:0;">إخفاء/إظهار العربي</button><button class="toggle-tr" id="toggleEnBtn" style="flex:1;margin:0;">إخفاء/إظهار الإنجليزي</button></div><div id="transcriptBox"></div></div>',
+        '<div class="panel" id="tab2"><h3>📜 الخطوة 3: النص الكامل + أشعة X للنطق</h3><div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px;"><button class="toggle-tr" id="toggleXrayBtn" style="flex:1;margin:0;border-color:rgba(212,175,55,0.55);color:#fde68a;">🔬 أشعة X: مفعّلة</button><button class="toggle-tr" id="toggleTrBtn" style="flex:1;margin:0;">العربي</button><button class="toggle-tr" id="toggleEnBtn" style="flex:1;margin:0;">الإنجليزي</button></div><div class="xray-tip" id="xrayTipBox"></div><div id="transcriptBox"></div></div>',
         '<div class="panel" id="tab3"><h3>🗣️ الخطوة 4: المحادثة التفاعلية وتقييم النطق AI</h3><div class="rp-box"><div style="font-size:14px;font-weight:900;color:#d8b4fe;margin-bottom:4px;">🎭 وضع المحادثة التفاعلية (Roleplay AI)</div><button class="q-tool-btn" id="rpStartBtn" style="width:100%;border-color:#a855f7;color:#fff;">🎙️ ابدأ المحادثة التفاعلية مع AI</button><div class="rp-stage" id="rpStage"><div id="rpLog"></div><div id="rpActionRow" style="display:flex;gap:8px;margin-top:8px;"></div></div></div><div class="coach-bar"><button class="q-tool-btn" id="coachBtn" style="border-color:var(--accent);color:#fff;">🤖 جلسة الترديد الآلي <span class="pro-pill">PRO</span></button><div class="coach-status" id="coachStatus"></div></div><p class="hint" id="aiTrialHint"></p><div id="shadowBox"></div><div class="recorder-box" style="margin-top:14px;"><div class="rec-title">🎙️ مسجّل المقارنة الحرة</div><div class="rec-sub" id="recStatus">سجّل نفسك وأنت بتقرأ الحوار كامل واسمع صوتك</div><div class="rec-controls"><button class="rec-btn" id="recBtn">● ابدأ التسجيل</button></div><div class="rec-playback" id="recPlayback"><audio id="recAudio" controls></audio></div></div></div>',
         '<div class="panel" id="tab4"><h3>📝 الخطوة 5: اختبار الفهم السريع</h3><div id="quizBox"></div></div>',
         '<div class="panel" id="tab5"><h3>✍️ الخطوة 6: تحدي «اسمع واكتب» <span class="pro-pill">PRO</span></h3><div id="dictationBox"></div></div>',
@@ -472,9 +502,27 @@
       }
     });
     audio.addEventListener("loadedmetadata", () => { scrubBar.max = audio.duration || 100; durTimeEl.textContent = fmtTime(audio.duration); });
+    let xrayEnabled = true;
+    const advToggle = document.getElementById("advToolsToggle");
+    const advDrawer = document.getElementById("advDrawer");
+    if (advToggle && advDrawer) {
+      advToggle.onclick = () => {
+        advDrawer.classList.toggle("open");
+        advToggle.classList.toggle("on", advDrawer.classList.contains("open"));
+      };
+    }
+
     audio.addEventListener("timeupdate", () => {
       if (loopA !== null && loopB !== null && audio.currentTime >= loopB) audio.currentTime = loopA;
       scrubBar.value = audio.currentTime; curTimeEl.textContent = fmtTime(audio.currentTime);
+      if (audio.duration > 0) {
+        const cards = document.querySelectorAll("#transcriptBox .line-card");
+        if (cards.length) {
+          const ratio = Math.min(0.999, Math.max(0, audio.currentTime / audio.duration));
+          const activeIdx = Math.floor(ratio * cards.length);
+          cards.forEach((c, ci) => c.classList.toggle("active-karaoke", ci === activeIdx));
+        }
+      }
     });
     scrubBar.addEventListener("input", () => { audio.currentTime = parseFloat(scrubBar.value); });
     document.getElementById("skipBack").onclick = () => { audio.currentTime = Math.max(0, audio.currentTime - 10); };
@@ -876,14 +924,57 @@
         trapsBox.appendChild(card);
       });
 
-      const trBox = document.getElementById("transcriptBox"); trBox.classList.remove("hide-ar", "hide-en");
-      trBox.innerHTML = (l.lines || []).map(line => '<div class="line-card spk-' + escHtml(line[0]) + '"><div class="line-en">' + wrapTappableWords(line[1]) + '</div><div class="line-ar">' + escHtml(line[2]) + '</div></div>').join("");
-      trBox.querySelectorAll(".line-en").forEach(el => {
-        el.onclick = (e) => {
-          if (trBox.classList.contains("hide-en") && !el.classList.contains("revealed")) { el.classList.add("revealed"); return; }
-          if (e.target.classList.contains("tap-w")) showWordBar(e.target.dataset.w);
+      try {
+        localStorage.setItem("alp_last_lesson", JSON.stringify({
+          levelKey: levelKey,
+          code: lvl.code,
+          num: l.n,
+          ar: l.ar,
+          en: l.en,
+          url: levelKey + ".html?lesson=" + l.n
+        }));
+      } catch (e) {}
+
+      const trBox = document.getElementById("transcriptBox");
+      const xrayTipBox = document.getElementById("xrayTipBox");
+      const toggleXrayBtn = document.getElementById("toggleXrayBtn");
+      trBox.classList.remove("hide-ar", "hide-en");
+      if (xrayTipBox) xrayTipBox.classList.remove("show");
+
+      function drawTranscript() {
+        trBox.innerHTML = (l.lines || []).map((line, li) =>
+          '<div class="line-card spk-' + escHtml(line[0]) + '" data-li="' + li + '">' +
+            '<div class="line-en">' + (xrayEnabled ? renderSonicXray(line[1]) : wrapTappableWords(line[1])) + '</div>' +
+            '<div class="line-ar">' + escHtml(line[2]) + '</div>' +
+          '</div>'
+        ).join("");
+        trBox.querySelectorAll(".line-en").forEach(el => {
+          el.onclick = (e) => {
+            if (trBox.classList.contains("hide-en") && !el.classList.contains("revealed")) { el.classList.add("revealed"); return; }
+            if (e.target.classList.contains("xray-w")) {
+              const r = XRAY_RULES[parseInt(e.target.dataset.xi, 10)];
+              const m = e.target.dataset.xm || e.target.textContent;
+              if (r && xrayTipBox) {
+                xrayTipBox.innerHTML = '<strong>🔬 أشعة X:</strong> <span dir="ltr" style="color:#fff;font-family:Plus Jakarta Sans,sans-serif;">' + escHtml(m) + '</span> ⬅ <span dir="ltr" style="color:#38bdf8;font-weight:900;font-family:Plus Jakarta Sans,sans-serif;">' + escHtml(r.street) + '</span><br>' + escHtml(r.note);
+                xrayTipBox.classList.add("show");
+              }
+              speakUS(m, 0.78);
+              return;
+            }
+            if (e.target.classList.contains("tap-w")) showWordBar(e.target.dataset.w);
+          };
+        });
+      }
+      drawTranscript();
+      if (toggleXrayBtn) {
+        toggleXrayBtn.textContent = xrayEnabled ? "🔬 أشعة X: مفعّلة" : "🔬 أشعة X: متوقفة";
+        toggleXrayBtn.onclick = () => {
+          xrayEnabled = !xrayEnabled;
+          toggleXrayBtn.textContent = xrayEnabled ? "🔬 أشعة X: مفعّلة" : "🔬 أشعة X: متوقفة";
+          if (!xrayEnabled && xrayTipBox) xrayTipBox.classList.remove("show");
+          drawTranscript();
         };
-      });
+      }
 
       updateTrialHint();
       const shadowBox = document.getElementById("shadowBox"); shadowBox.innerHTML = "";
@@ -978,5 +1069,10 @@
     };
 
     renderList();
+    try {
+      const params = new URLSearchParams(location.search);
+      const qLesson = parseInt(params.get("lesson") || "0", 10);
+      if (qLesson > 0) openLesson(qLesson);
+    } catch (e) {}
   };
 })();

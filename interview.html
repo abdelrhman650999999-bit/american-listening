@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#030408" />
+  <title>مختبر إنترفيو الكول سنتر والشغل | American Listening Pro</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #030408;
+      --card: #0c1220;
+      --gold: #d4af37;
+      --gold-l: #f6df96;
+      --cyan: #38bdf8;
+      --green: #10b981;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255,255,255,0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: radial-gradient(circle at top left, rgba(16,185,129,0.12), transparent 40%), var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 45px; }
+    .top { position: sticky; top: 0; z-index: 40; background: rgba(3,4,8,0.88); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .back { text-decoration: none; color: #fff; background: rgba(255,255,255,0.06); border: 1px solid var(--border); padding: 6px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 800; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 16px; }
+    .hero { background: linear-gradient(150deg, #101829, #080b14); border: 1px solid rgba(16,185,129,0.34); border-radius: 22px; padding: 20px 18px; margin-bottom: 18px; }
+    .badge { display: inline-block; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.4); color: #6ee7b7; font-size: 11px; font-weight: 800; padding: 3px 11px; border-radius: 99px; margin-bottom: 9px; }
+    .hero h1 { font-size: 20px; font-weight: 900; margin-bottom: 6px; }
+    .hero p { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+    .pbar-row { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 800; color: var(--muted); margin: 12px 0 6px; }
+    .pbar { height: 7px; background: rgba(255,255,255,0.06); border-radius: 99px; overflow: hidden; }
+    .pfill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--green), var(--cyan)); transition: width 0.35s; }
+
+    .card { background: linear-gradient(160deg, rgba(16,22,36,0.96), rgba(8,11,19,0.98)); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 14px; }
+    .card.done { border-color: rgba(16,185,129,0.45); }
+    .c-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+    .q-en { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15.5px; font-weight: 800; color: #fff; direction: ltr; text-align: left; flex: 1; }
+    .q-num { background: rgba(56,189,248,0.14); color: var(--cyan); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 8px; white-space: nowrap; }
+    .q-ar { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .btn-row { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+    .m-btn { background: rgba(15,23,42,0.9); border: 1px solid rgba(148,163,184,0.26); color: #e2e8f0; border-radius: 10px; padding: 7px 11px; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .m-btn.primary { background: rgba(56,189,248,0.15); border-color: rgba(56,189,248,0.45); color: #7dd3fc; }
+    .m-btn.ai { background: rgba(212,175,55,0.14); border-color: rgba(212,175,55,0.45); color: var(--gold-l); }
+    .m-btn.listening { background: rgba(239,68,68,0.22); border-color: #ef4444; color: #fca5a5; }
+    .m-btn.done-ok { background: rgba(16,185,129,0.16); border-color: rgba(16,185,129,0.45); color: #6ee7b7; }
+
+    .ans-box { background: rgba(4,6,12,0.78); border: 1px solid rgba(255,255,255,0.07); border-radius: 13px; padding: 12px; margin-bottom: 9px; }
+    .ans-lbl { font-size: 11px; font-weight: 800; color: #6ee7b7; margin-bottom: 4px; }
+    .ans-en { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px; font-weight: 700; color: #f8fafc; direction: ltr; text-align: left; line-height: 1.65; margin-bottom: 6px; }
+    .ans-ar { font-size: 12px; color: #cbd5e1; line-height: 1.6; }
+
+    .trap-warn { background: rgba(239,68,68,0.09); border: 1px solid rgba(239,68,68,0.3); border-radius: 11px; padding: 9px 11px; font-size: 11.5px; color: #fca5a5; line-height: 1.6; margin-bottom: 8px; }
+    .ai-res { display: none; background: rgba(5,8,17,0.85); border: 1px solid rgba(56,189,248,0.35); border-radius: 11px; padding: 10px 12px; font-size: 12px; margin-top: 8px; }
+    .ai-res.show { display: block; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a href="index.html" class="back">⬅ الرئيسية</a>
+    <div style="font-size:14.5px;font-weight:900;color:#6ee7b7;">💼 مختبر إنترفيو الكول سنتر</div>
+    <span id="topCount" style="font-size:11.5px;font-weight:800;color:#94a3b8;" dir="ltr">0 / 12</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">🎯 3 أسئلة مجانية • 12 سؤال HR حقيقي</span>
+      <h1>جهّز نفسك لإنترفيو الكول سنتر والشركات الأمريكية</h1>
+      <p>اسمع سؤال الـ HR بالأمريكي، احفظ الإجابة النموذجية بمستوى B2/C1، تجنّب الأخطاء اللي بتسقّط المتقدمين في مصر، وقيّم نطقك فوراً بالمايك!</p>
+      <div class="pbar-row"><span>تقدمك في تجهيز الإنترفيو</span><span id="progTxt" dir="ltr">0 / 12</span></div>
+      <div class="pbar"><div class="pfill" id="progFill"></div></div>
+    </section>
+
+    <div id="listBox"></div>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const QUESTIONS = [
+        {
+          id: 1,
+          q: "Tell me a little bit about yourself.",
+          ar: "كلّمني شوية عن نفسك (أول وأهم سؤال في أي إنترفيو).",
+          ans: "I'm a detail-oriented communicator who enjoys solving customer problems calmly. Over the past year, I've focused heavily on improving my American English listening and speaking fluency so I can handle international calls smoothly.",
+          ansAr: "أنا شخص منظم وبحب أحل مشاكل العملاء بهدوء. خلال السنة اللي فاتت ركزت بشكل كبير على تطوير الاستماع والتحدث بالإنجليزي الأمريكي عشان أتعامل مع المكالمات الدولية بسلاسة.",
+          trap: "⚠️ فخ مصري شائع: ما تقولش 'I am graduated from...' الصح تقول 'I graduated from...' وما تحكيش تاريخ حياتك العائلي!"
+        },
+        {
+          id: 2,
+          q: "Why do you want to work in customer service?",
+          ar: "ليه عايز تشتغل في خدمة العملاء / الكول سنتر؟",
+          ans: "I genuinely enjoy talking to people and turning a frustrating situation into a positive experience. It's also a fast-paced environment where I can grow my communication skills and build a stable career.",
+          ansAr: "بحب فعلاً التعامل مع الناس وتحويل موقف مزعج لتجربة إيجابية، وكمان بيئة سريعة بتطور مهارات التواصل عندي وبتفتح مجال للترقي.",
+          trap: "⚠️ ما تقولش 'Because the salary is high' بس — اربطها بمهارات التواصل وحل المشكلات."
+        },
+        {
+          id: 3,
+          q: "How would you handle an angry or upset customer?",
+          ar: "إزاي هتتعامل مع عميل غاضب جداً على التليفون؟",
+          ans: "First, I stay calm and listen without interrupting so the customer feels heard. Then I empathize sincerely, apologize for the inconvenience, and focus immediately on finding a clear solution.",
+          ansAr: "أولاً بهدى وبسمعه من غير مقاطعة عشان يحس إني مهتم، بعدين بتعاطف بصدق وأعتذر عن الإزعاج وأركز فوراً على حل واضح.",
+          trap: "⚠️ الكلمة السحرية اللي الـ HR بيستناها: 'Empathize' (التعاطف) + 'Without interrupting' (بدون مقاطعة)."
+        },
+        {
+          id: 4,
+          q: "What are your greatest strengths?",
+          ar: "إيه أبرز نقاط قوتك؟",
+          ans: "My biggest strengths are active listening, patience under pressure, and learning new systems quickly. When things get busy, I stay organized and keep my tone friendly.",
+          ansAr: "أقوى نقاطي هي الاستماع الفعّال، الصبر تحت الضغط، وتعلم الأنظمة الجديدة بسرعة مع الحفاظ على نبرة ودودة.",
+          trap: "⚠️ ابعد عن الإجابات المحفوظة المملة زي 'I am hardworking' لوحدها — ادّي مثال عملي."
+        },
+        {
+          id: 5,
+          q: "What is your biggest weakness?",
+          ar: "إيه أكبر نقطة ضعف عندك؟",
+          ans: "Sometimes I spend a bit too much time double-checking details to make sure everything is accurate, so I've been practicing setting quick time limits to balance speed and quality.",
+          ansAr: "أحياناً بأخذ وقت زيادة في مراجعة التفاصيل عشان أتأكد من الدقة، فبقيت بدرب نفسي أوازن بين السرعة والجودة.",
+          trap: "⚠️ أوعى تقول 'I have no weaknesses' أو 'I get angry quickly'!"
+        },
+        {
+          id: 6,
+          q: "Can you work overnight shifts or rotational schedules?",
+          ar: "هل تقدر تشتغل شيفتات ليلية أو متغيرة (US Account)؟",
+          ans: "Yes, I'm completely flexible with overnight and rotational shifts. I've already adjusted my daily routine to handle US time zones comfortably.",
+          ansAr: "أيوة، مرن تماماً مع الشيفتات الليلية والمتغيرة، وظبطت روتيني اليومي للتعامل مع توقيت أمريكا براحة.",
+          trap: "⚠️ الحسابات الأمريكية في مصر كلها شيفتات ليلية — التردد هنا بيقلل فرصتك فوراً."
+        },
+        {
+          id: 7,
+          q: "Tell me about a time you solved a difficult problem.",
+          ar: "احكيلي عن موقف صعب وقدرت تحله.",
+          ans: "Once a teammate missed a deadline right before a presentation. Instead of panicking, I split the remaining tasks, stayed focused for two hours, and we delivered everything on time.",
+          ansAr: "مرة زميل اتأخر في تسليم جزء قبل عرض مهم، بدل التوتر قسمت المهام المتبقية وركزنا ساعتين وسلمنا في المعاد.",
+          trap: "⚠️ استخدم قاعدة STAR باختصار: الموقف ← خطوتك ← النتيجة."
+        },
+        {
+          id: 8,
+          q: "What would you do if you didn't know the answer to a customer's question?",
+          ar: "هتعمل إيه لو عميل سألك سؤال مش عارف إجابته؟",
+          ans: "I would never guess or give wrong information. I'd politely ask to put them on a brief hold, check the knowledge base or ask my supervisor, and come back with the exact answer.",
+          ansAr: "عمري ما هخمن معلومة غلط. هستأذن العميل أحطه على Hold ثواني، أراجع قاعدة المعرفة أو المشرف وأرجعله بالإجابة الأكيدة.",
+          trap: "⚠️ قول 'Brief hold' بدل 'Wait a minute' عشان تبان محترف."
+        },
+        {
+          id: 9,
+          q: "How do you deal with repetitive tasks or high call volume?",
+          ar: "إزاي بتتعامل مع ضغط المكالمات الكتيرة والشغل المتكرر؟",
+          ans: "I treat every single call as a fresh conversation because it's the customer's first time calling today. Setting small hourly targets also keeps my energy high.",
+          ansAr: "بتعامل مع كل مكالمة كأنها جديدة لأن دي أول مرة العميل يتصل النهاردة، وبحط أهداف صغيرة كل ساعة تحافظ على حماسي.",
+          trap: "⚠️ الـ HR عايز يطمن إن نبرتك مش هتبرد بعد أول 20 مكالمة."
+        },
+        {
+          id: 10,
+          q: "Where do you see yourself in two years?",
+          ar: "شايف نفسك فين بعد سنتين؟",
+          ans: "I want to master this role first, consistently hit my KPIs, and grow into a Senior Agent or Quality Assurance specialist within the company.",
+          ansAr: "عايز أتقن الدور ده الأول وأحقق الـ KPIs باستمرار، وبعدها أترقى لـ Senior Agent أو Quality Assurance جوه الشركة.",
+          trap: "⚠️ ذكر مصطلحات زي 'KPIs' و 'Quality Assurance' بيدّي انطباع احترافي ضخم!"
+        },
+        {
+          id: 11,
+          q: "Describe your favorite movie or hobby in 30 seconds.",
+          ar: "اوصف فيلمك المفضل أو هوايتك في 30 ثانية (اختبار الطلاقة الحرة).",
+          ans: "I really enjoy watching tech documentaries and learning how modern apps work. It keeps me curious, and watching them in English also trains my ear for natural American accents.",
+          ansAr: "بستمتع بمشاهدة الوثائقيات التقنية وتعلم إزاي التطبيقات بتشتغل، ده بيخليني متجدد وبيقوي أذني في اللهجة الأمريكية.",
+          trap: "⚠️ الهدف هنا مش محتوى الفيلم — الهدف إنك تتكلم 4 جمل متصلة من غير وقفات طويلة (umm / ehh)."
+        },
+        {
+          id: 12,
+          q: "Do you have any questions for me?",
+          ar: "عندك أي أسئلة ليا قبل ما نخلص؟",
+          ans: "Yes! What does success look like in the first 90 days for someone joining this account, and what training support is provided?",
+          ansAr: "أيوة! إيه معيار النجاح في أول 90 يوم للشخص اللي بينضم للحساب ده، وإيه التدريب المتاح؟",
+          trap: "⚠️ أوعى تقول 'No, I'm good' — السؤال ده بيثبت إنك مهتم وجاد في الشغل."
+        }
+      ];
+
+      let doneIds = [];
+      try { doneIds = JSON.parse(localStorage.getItem("alp_interview_done") || "[]"); } catch (e) {}
+
+      function speakUS(text, rate) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-US";
+        u.rate = rate || 0.94;
+        const voices = window.speechSynthesis.getVoices();
+        const us = voices.find(v => v.lang === "en-US" && /Google|Samantha|Aria|Jenny|Guy/i.test(v.name)) ||
+                   voices.find(v => v.lang && v.lang.startsWith("en-US"));
+        if (us) u.voice = us;
+        window.speechSynthesis.speak(u);
+      }
+
+      function updateProgress() {
+        const pct = Math.round((doneIds.length / QUESTIONS.length) * 100);
+        document.getElementById("progTxt").textContent = doneIds.length + " / " + QUESTIONS.length;
+        document.getElementById("topCount").textContent = doneIds.length + " / " + QUESTIONS.length;
+        document.getElementById("progFill").style.width = pct + "%";
+      }
+
+      function scoreSpeech(target, spoken) {
+        const clean = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").trim().split(/\s+/).filter(Boolean);
+        const tWords = clean(target);
+        const sSet = new Set(clean(spoken));
+        let hit = 0;
+        tWords.forEach(w => { if (sSet.has(w)) hit++; });
+        return tWords.length ? Math.round((hit / tWords.length) * 100) : 0;
+      }
+
+      function render() {
+        const box = document.getElementById("listBox");
+        box.innerHTML = "";
+        const isPro = window.ALP_AUTH ? window.ALP_AUTH.isPro() : (localStorage.getItem("alp_vip_unlocked") === "true");
+
+        QUESTIONS.forEach((item) => {
+          const isDone = doneIds.includes(item.id);
+          const isLocked = !isPro && item.id > 3;
+          const card = document.createElement("div");
+          card.className = "card" + (isDone ? " done" : "");
+
+          if (isLocked) {
+            card.innerHTML = `
+              <div class="c-head">
+                <div class="q-en">🔒 ${item.q}</div>
+                <span class="q-num">Q${item.id} • PRO</span>
+              </div>
+              <div class="q-ar">${item.ar}</div>
+              <div style="background:rgba(212,175,55,0.08);border:1px dashed rgba(212,175,55,0.42);border-radius:13px;padding:14px;text-align:center;">
+                <div style="font-size:12.5px;font-weight:800;color:#f6df96;margin-bottom:8px;">افتح الـ 12 سؤال إنترفيو + الـ 160 درس ومعمل اللهجة بـ 100 ج.م مدى الحياة</div>
+                <button class="m-btn ai" id="unlock-${item.id}" style="padding:9px 16px;">🔓 فتح باقة PRO الآن</button>
+              </div>
+            `;
+            card.querySelector("#unlock-" + item.id).onclick = () => {
+              if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) {
+                window.ALP_AUTH.openUpgradeModal("افتح جميع أسئلة إنترفيو الكول سنتر الـ 12 + الـ 160 درس بـ 100 ج.م مرة واحدة مدى الحياة.", render);
+              }
+            };
+            box.appendChild(card);
+            return;
+          }
+
+          card.innerHTML = `
+            <div class="c-head">
+              <div class="q-en">${item.q}</div>
+              <span class="q-num">Q${item.id} ${isDone ? "✅" : ""}</span>
+            </div>
+            <div class="q-ar">${item.ar}</div>
+            <div class="btn-row">
+              <button class="m-btn primary spk-q">🔊 اسمع السؤال</button>
+              <button class="m-btn spk-a">🎧 اسمع الإجابة</button>
+              <button class="m-btn ai rec-ai">🎤 قيّم إجابتي AI</button>
+              <button class="m-btn ${isDone ? "done-ok" : ""} mark-done">${isDone ? "✓ تم التدريب" : "✓ علّم كمتقن"}</button>
+            </div>
+            <div class="ans-box">
+              <div class="ans-lbl">✨ إجابة نموذجية بمستوى B2/C1:</div>
+              <div class="ans-en">${item.ans}</div>
+              <div class="ans-ar">${item.ansAr}</div>
+            </div>
+            <div class="trap-warn">${item.trap}</div>
+            <div class="ai-res"></div>
+          `;
+
+          card.querySelector(".spk-q").onclick = () => speakUS(item.q, 0.94);
+          card.querySelector(".spk-a").onclick = () => speakUS(item.ans, 0.9);
+          card.querySelector(".mark-done").onclick = () => {
+            if (!doneIds.includes(item.id)) doneIds.push(item.id);
+            else doneIds = doneIds.filter(x => x !== item.id);
+            localStorage.setItem("alp_interview_done", JSON.stringify(doneIds));
+            updateProgress();
+            render();
+          };
+          const recBtn = card.querySelector(".rec-ai");
+          const aiRes = card.querySelector(".ai-res");
+          recBtn.onclick = () => {
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SR) {
+              aiRes.classList.add("show");
+              aiRes.innerHTML = '<span style="color:#fbbf24;">⚠️ استخدم متصفح Google Chrome لتقييم الإجابة بالمايك.</span>';
+              return;
+            }
+            const recog = new SR();
+            recog.lang = "en-US";
+            recog.interimResults = false;
+            recBtn.classList.add("listening");
+            recBtn.textContent = "🎙️ جاوب الآن...";
+            recog.onresult = (e) => {
+              const spoken = e.results[0][0].transcript;
+              const pct = scoreSpeech(item.ans, spoken);
+              aiRes.classList.add("show");
+              const msg = pct >= 65 ? "🔥 إجابة قوية وجاهزة للـ HR!" : (pct >= 35 ? "👏 بداية ممتازة — كررها لحد ما تزيد الطلاقة" : "💪 حاول تقول الجمل الأساسية بوضوح أهدى");
+              aiRes.innerHTML = '<div style="font-weight:800;color:#6ee7b7;margin-bottom:4px;">' + msg + ' (' + pct + '% تطابق)</div><div style="direction:ltr;text-align:left;color:#94a3b8;font-family:Plus Jakarta Sans,sans-serif;">Heard: "' + spoken + '"</div>';
+            };
+            recog.onerror = () => {
+              aiRes.classList.add("show");
+              aiRes.innerHTML = '<span style="color:#fca5a5;">لم يتم التقاط صوت واضح — اسمح بإذن الميكروفون وجرّب تاني.</span>';
+            };
+            recog.onend = () => {
+              recBtn.classList.remove("listening");
+              recBtn.textContent = "🎤 قيّم إجابتي AI";
+            };
+            try { recog.start(); } catch (e) {}
+          };
+
+          box.appendChild(card);
+        });
+      }
+
+      updateProgress();
+      render();
+    })();
+  </script>
+</body>
+</html>
