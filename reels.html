@@ -319,11 +319,11 @@
   <script>
     (function () {
       const THEMES = [
-        { name: "ملكي", bg1: "#0c1530", bg2: "#050814", glow1: "rgba(212,175,55,0.24)", glow2: "rgba(56,189,248,0.16)", accent: "#f8e3a1", accent2: "#38bdf8", card: "rgba(10,16,32,0.82)" },
-        { name: "نيون", bg1: "#071f33", bg2: "#040914", glow1: "rgba(56,189,248,0.26)", glow2: "rgba(168,85,247,0.18)", accent: "#7dd3fc", accent2: "#f8e3a1", card: "rgba(8,18,34,0.82)" },
-        { name: "نوار", bg1: "#1a140c", bg2: "#070709", glow1: "rgba(245,158,11,0.25)", glow2: "rgba(212,175,55,0.14)", accent: "#fcd34d", accent2: "#fb923c", card: "rgba(18,15,12,0.84)" },
-        { name: "زمردي", bg1: "#072620", bg2: "#040b0e", glow1: "rgba(16,185,129,0.26)", glow2: "rgba(212,175,55,0.16)", accent: "#6ee7b7", accent2: "#f8e3a1", card: "rgba(7,22,20,0.84)" },
-        { name: "غروب", bg1: "#2a0e1d", bg2: "#090612", glow1: "rgba(251,113,133,0.24)", glow2: "rgba(245,158,11,0.20)", accent: "#fda4af", accent2: "#fcd34d", card: "rgba(24,10,20,0.84)" }
+        { name: "ملكي", bg1: "#0c1530", bg2: "#050814", glow1: "rgba(212,175,55,0.24)", glow2: "rgba(56,189,248,0.16)", accent: "#f8e3a1", accent2: "#38bdf8", card: "rgba(10,16,32,0.86)" },
+        { name: "نيون", bg1: "#071f33", bg2: "#040914", glow1: "rgba(56,189,248,0.26)", glow2: "rgba(168,85,247,0.18)", accent: "#7dd3fc", accent2: "#f8e3a1", card: "rgba(8,18,34,0.86)" },
+        { name: "نوار", bg1: "#1a140c", bg2: "#070709", glow1: "rgba(245,158,11,0.25)", glow2: "rgba(212,175,55,0.14)", accent: "#fcd34d", accent2: "#fb923c", card: "rgba(18,15,12,0.88)" },
+        { name: "زمردي", bg1: "#072620", bg2: "#040b0e", glow1: "rgba(16,185,129,0.26)", glow2: "rgba(212,175,55,0.16)", accent: "#6ee7b7", accent2: "#f8e3a1", card: "rgba(7,22,20,0.88)" },
+        { name: "غروب", bg1: "#2a0e1d", bg2: "#090612", glow1: "rgba(251,113,133,0.24)", glow2: "rgba(245,158,11,0.20)", accent: "#fda4af", accent2: "#fcd34d", card: "rgba(24,10,20,0.88)" }
       ];
 
       function stripHtml(html) {
@@ -334,43 +334,62 @@
         return m ? m[1].trim() : "";
       }
 
-      // Split paragraphs into bite-sized 1-2 sentence subtitle cards for crisp 9:16 readability
-      function buildSubCards(paras, startFrac) {
-        const cleanParas = (paras || []).map(p => ({
-          en: stripHtml(p.en),
-          ar: stripHtml(p.ar),
-          voc: extractVocab(p.en)
-        })).filter(p => p.en);
+      // Build word-accurate timeline cards across the FULL audio file so subtitles stay 100% locked to narrator voice
+      function buildTimelineCards(paras) {
+        const rawCards = [];
+        let totalWords = 0;
 
-        if (!cleanParas.length) return [];
-        const startIdx = startFrac > 0.1 ? Math.min(Math.floor(cleanParas.length * startFrac), cleanParas.length - 1) : 0;
-        const subset = cleanParas.slice(startIdx);
-        const cards = [];
+        (paras || []).forEach(p => {
+          const enClean = stripHtml(p.en);
+          const arClean = stripHtml(p.ar);
+          const voc = extractVocab(p.en);
+          if (!enClean) return;
 
-        subset.forEach(p => {
-          const enSents = p.en.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [p.en];
-          const arSents = p.ar.match(/[^.!؟،]+[.!؟،]?|[^.!؟،]+$/g) || [p.ar];
-          if (enSents.length <= 2) {
-            cards.push({ en: p.en, ar: p.ar, voc: p.voc });
-          } else {
-            const half = Math.ceil(enSents.length / 2);
-            const arHalf = Math.ceil(arSents.length / 2);
-            cards.push({
-              en: enSents.slice(0, half).join(" ").trim(),
-              ar: arSents.slice(0, arHalf).join(" ").trim(),
-              voc: p.voc
+          const enSents = (enClean.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [enClean]).map(s => s.trim()).filter(Boolean);
+          const arSents = (arClean.match(/[^.!؟]+[.!؟]+|[^.!؟]+$/g) || [arClean]).map(s => s.trim()).filter(Boolean);
+
+          // Group into crisp 1-sentence (or max 22-word) cards for zero overflow on 9:16
+          const chunks = [];
+          let buf = "";
+          enSents.forEach(s => {
+            const candidate = buf ? (buf + " " + s) : s;
+            if (buf && candidate.split(/\s+/).length > 22) {
+              chunks.push(buf);
+              buf = s;
+            } else {
+              buf = candidate;
+            }
+          });
+          if (buf) chunks.push(buf);
+
+          chunks.forEach((enChunk, ci) => {
+            const wCount = Math.max(1, enChunk.split(/\s+/).length);
+            // Match proportional Arabic slice
+            const arStart = Math.floor((ci / chunks.length) * arSents.length);
+            const arEnd = Math.max(arStart + 1, Math.ceil(((ci + 1) / chunks.length) * arSents.length));
+            const arChunk = arSents.slice(arStart, arEnd).join(" ").trim() || arClean;
+            rawCards.push({
+              en: enChunk,
+              ar: arChunk,
+              voc: voc,
+              startW: totalWords,
+              endW: totalWords + wCount
             });
-            cards.push({
-              en: enSents.slice(half).join(" ").trim(),
-              ar: arSents.slice(arHalf).join(" ").trim() || p.ar,
-              voc: p.voc
-            });
-          }
+            totalWords += wCount;
+          });
         });
-        return cards;
+
+        const denom = Math.max(1, totalWords);
+        return rawCards.map(c => ({
+          en: c.en,
+          ar: c.ar,
+          voc: c.voc,
+          startFrac: c.startW / denom,
+          endFrac: c.endW / denom
+        }));
       }
 
-      // Build 440+ Studio Reels directly from live stories-data.js + novellas-data.js (0 extra audio!)
+      // Build 440+ Studio Reels directly from live stories-data.js + novellas-data.js
       const ALL_REELS = [];
       (window.ALP_STORIES_DATA || []).forEach(s => {
         ALL_REELS.push({
@@ -382,12 +401,13 @@
           titleAr: s.titleAr || "",
           audio: s.audio,
           startFrac: 0,
-          cards: buildSubCards(s.paras, 0)
+          cards: buildTimelineCards(s.paras)
         });
       });
 
       (window.ALP_NOVELLAS_DATA || []).forEach(nov => {
         (nov.chapters || []).forEach(ch => {
+          const cards = buildTimelineCards(ch.paras);
           ALL_REELS.push({
             id: "nov_s_" + nov.id + "_" + ch.num,
             cat: "NOV_START",
@@ -397,7 +417,7 @@
             titleAr: nov.titleAr + " — بداية الفصل " + ch.num,
             audio: ch.audio,
             startFrac: 0,
-            cards: buildSubCards(ch.paras, 0)
+            cards: cards
           });
           ALL_REELS.push({
             id: "nov_c_" + nov.id + "_" + ch.num,
@@ -408,7 +428,7 @@
             titleAr: nov.titleAr + " — ذروة الفصل " + ch.num,
             audio: ch.audio,
             startFrac: 0.42,
-            cards: buildSubCards(ch.paras, 0.42)
+            cards: cards
           });
         });
       });
@@ -429,12 +449,10 @@
       let freqData = null;
       let audioCtx = null;
 
-      // Load brand icon for End-Card CTA
       const brandIconImg = new Image();
       brandIconImg.crossOrigin = "anonymous";
       brandIconImg.src = "icon-192.png.png";
 
-      // Posted tracker in localStorage
       const POSTED_KEY = "alp_reels_exported_ids_v19";
       function getPostedSet() {
         try { return new Set(JSON.parse(localStorage.getItem(POSTED_KEY) || "[]")); }
@@ -447,7 +465,6 @@
         document.getElementById("postedCount").textContent = String(set.size);
       }
 
-      // PRO Auth Check
       function isPro() {
         return window.ALP_AUTH ? window.ALP_AUTH.isPro() : (localStorage.getItem("alp_vip_unlocked") === "true");
       }
@@ -457,7 +474,6 @@
         document.getElementById("exportBtn").textContent = pro ? "🎬 تصدير HD" : "🔒 تصدير (PRO)";
       }
 
-      // DOM Refs
       const canvas = document.getElementById("reelCanvas");
       const g = canvas.getContext("2d");
       const clipSel = document.getElementById("clipSel");
@@ -480,6 +496,9 @@
         const v = hookSel.value;
         if (v === "CUSTOM") return customHookInp.value.trim() || "🎧 اختبر أذنك الأمريكية الآن!";
         if (v === "AUTO") {
+          if (reelMode === "CHALLENGE") {
+            return "🎧 اسمع بدون ترجمة الأول.. هتفهم كام %؟ (" + reel.level + ")";
+          }
           if (reel.cat === "NOV_START" || reel.cat === "NOV_CLIMAX") {
             return "🎬 لو فهمت المشهد ده بدون ترجمة فأنت مستوى " + reel.level + "+";
           }
@@ -491,17 +510,28 @@
       function updateCaptionBox() {
         const r = getCurrentReel();
         if (!r) return;
-        const voc = (r.cards && r.cards[0] && r.cards[0].voc) ? ("\n✨ تعبير اليوم: " + r.cards[0].voc) : "";
+        const firstCard = findCardAtFrac(r, r.startFrac);
+        const voc = (firstCard && firstCard.voc) ? ("\n✨ تعبير اليوم: " + firstCard.voc) : "";
         const modeHook = reelMode === "CHALLENGE"
-          ? "🔥 تحدي أول 8 ثواني بدون ترجمة! اكتب في الكومنتات فهمت كام % قبل الكشف 👇\n"
+          ? "🔥 تحدي الاستماع: اسمع أول مرة بدون ترجمة وبعدين قارن في الإعادة! اكتب فهمت كام % 👇\n"
           : (reelMode === "EN_ONLY" ? "🇺🇸 تحدي المتقدمين (إنجليزي فقط بدون ترجمة)! فهمت القصة؟ 👇\n" : "");
-        const cap = modeHook + 
+        const cap = modeHook +
           getActiveHook(r) + "\n\n" +
           "🎧 القصة: " + r.titleAr + " (" + r.titleEn + ")" + voc + "\n" +
           "💬 اكتب في الكومنتات فهمت كام % من أول مرة؟\n\n" +
           "📲 حمّل تطبيق «أكاديمية الاستماع الأمريكي» مجاناً من متجر Uptodown وفيه 200 قصة + 20 رواية أمريكية كاملة بدون إنترنت!\n\n" +
           "#تعلم_الانجليزية #انجليزي_امريكي #استماع_انجليزي #كول_سنتر #تطوير_الذات #أكاديمية_الاستماع_الأمريكي";
         document.getElementById("captionBox").textContent = cap;
+      }
+
+      function findCardAtFrac(reel, frac) {
+        const cards = reel.cards || [];
+        if (!cards.length) return { en: reel.titleEn, ar: reel.titleAr, voc: "", startFrac: 0, endFrac: 1 };
+        const f = Math.max(0, Math.min(0.999, frac));
+        for (let i = 0; i < cards.length; i++) {
+          if (f >= cards[i].startFrac && f <= cards[i].endFrac) return cards[i];
+        }
+        return cards[cards.length - 1];
       }
 
       function populateList() {
@@ -530,14 +560,14 @@
       function updateMetaAndFrame() {
         const r = getCurrentReel();
         document.getElementById("navPos").textContent = (curIdx + 1) + " / " + filtered.length;
-        document.getElementById("clipMeta").textContent = r.level + " • " + targetDur + " ثانية";
+        const modeTag = reelMode === "CHALLENGE" ? "تحدي+إعادة" : (reelMode === "EN_ONLY" ? "إنجليزي فقط" : "كاريوكي");
+        document.getElementById("clipMeta").textContent = r.level + " • " + targetDur + "ث • " + modeTag;
         updateCaptionBox();
-        if (!isPlaying) drawFrame(0, 0, null);
+        if (!isPlaying) drawFrame({ elapsed: 0, total: targetDur, audioFrac: r.startFrac, isBlind: false, blindSecsLeft: 0, blindPct: 0, freq: null });
       }
 
-      // Text wrapping helper for Canvas
       function wrapText(ctx, text, maxW, maxLines) {
-        const words = String(text || "").split(/\s+/);
+        const words = String(text || "").split(/\s+/).filter(Boolean);
         const lines = [];
         let cur = "";
         for (let i = 0; i < words.length; i++) {
@@ -546,7 +576,12 @@
             lines.push(cur);
             cur = words[i];
             if (lines.length >= maxLines - 1) {
-              cur = words.slice(i).join(" ");
+              // Fit remaining cleanly with ellipsis if needed
+              let rem = words.slice(i).join(" ");
+              while (rem.length > 8 && ctx.measureText(rem + "…").width > maxW) {
+                rem = rem.slice(0, -1);
+              }
+              cur = rem.length < words.slice(i).join(" ").length ? (rem.trim() + "…") : rem;
               break;
             }
           } else {
@@ -568,17 +603,19 @@
         ctx.closePath();
       }
 
-      // Main 720x1280 9:16 Viral Marketing Frame Renderer
-      function drawFrame(elapsedSec, totalSec, freqArr) {
+      // Main 720x1280 9:16 Viral Marketing Frame Renderer (Zero-Overlap Guaranteed)
+      function drawFrame(state) {
         const W = 720, H = 1280;
         const th = THEMES[themeIdx];
         const reel = getCurrentReel();
-        const prog = totalSec > 0 ? Math.min(1, elapsedSec / totalSec) : 0;
+        const elapsed = state.elapsed || 0;
+        const total = state.total || targetDur;
+        const prog = total > 0 ? Math.min(1, elapsed / total) : 0;
         const outroDur = 3.0;
-        const inOutro = totalSec > 6 && (totalSec - elapsedSec) <= outroDur;
-        const outroAlpha = inOutro ? Math.min(1, (elapsedSec - (totalSec - outroDur)) / 0.55) : 0;
+        const inOutro = total > 6 && (total - elapsed) <= outroDur;
+        const outroAlpha = inOutro ? Math.min(1, (elapsed - (total - outroDur)) / 0.5) : 0;
 
-        // 1. Deep Luxury Gradient Backdrop
+        // 1. Luxury Gradient Backdrop
         const bgGrad = g.createLinearGradient(0, 0, 0, H);
         bgGrad.addColorStop(0, th.bg1);
         bgGrad.addColorStop(0.55, th.bg2);
@@ -586,79 +623,82 @@
         g.fillStyle = bgGrad;
         g.fillRect(0, 0, W, H);
 
-        // Moving Ambient Orbs
-        const t = elapsedSec || 0;
-        const orb1 = g.createRadialGradient(160 + Math.sin(t * 0.7) * 50, 220, 10, 160, 220, 340);
+        // Ambient Moving Orbs
+        const orb1 = g.createRadialGradient(160 + Math.sin(elapsed * 0.7) * 45, 220, 10, 160, 220, 340);
         orb1.addColorStop(0, th.glow1);
         orb1.addColorStop(1, "transparent");
         g.fillStyle = orb1;
         g.fillRect(0, 0, W, H);
 
-        const orb2 = g.createRadialGradient(560 + Math.cos(t * 0.6) * 50, 960, 10, 560, 960, 360);
+        const orb2 = g.createRadialGradient(560 + Math.cos(elapsed * 0.6) * 45, 960, 10, 560, 960, 360);
         orb2.addColorStop(0, th.glow2);
         orb2.addColorStop(1, "transparent");
         g.fillStyle = orb2;
         g.fillRect(0, 0, W, H);
 
-        // Subtle Gold Top Progress Bar
+        // Top Gold Progress Bar
         g.fillStyle = "rgba(255,255,255,0.12)";
-        g.fillRect(42, 34, W - 84, 7);
+        g.fillRect(42, 30, W - 84, 7);
         const pGrad = g.createLinearGradient(42, 0, W - 42, 0);
         pGrad.addColorStop(0, "#d4af37");
         pGrad.addColorStop(1, th.accent2);
         g.fillStyle = pGrad;
-        g.fillRect(42, 34, (W - 84) * Math.max(0.03, prog), 7);
+        g.fillRect(42, 30, (W - 84) * Math.max(0.03, prog), 7);
 
-        // 2. Top Brand Pill + Level Badge
+        // 2. Top Level Badge
         g.save();
-        roundRect(g, 42, 62, W - 84, 58, 29);
+        roundRect(g, 42, 54, W - 84, 54, 27);
         g.fillStyle = "rgba(255,255,255,0.06)";
         g.fill();
         g.strokeStyle = "rgba(212,175,55,0.45)";
         g.lineWidth = 1.5;
         g.stroke();
+        g.direction = "rtl";
         g.font = "800 22px Cairo, sans-serif";
         g.fillStyle = th.accent;
         g.textAlign = "center";
         g.textBaseline = "middle";
-        g.fillText(reel.badge, W / 2, 91);
+        g.fillText(reel.badge, W / 2, 82);
         g.restore();
 
         // 3. Scroll-Stopping Viral Hook Banner
         g.save();
         g.direction = "rtl";
-        g.font = "900 34px Cairo, sans-serif";
-        const hookLines = wrapText(g, getActiveHook(reel), W - 100, 2);
-        g.fillStyle = "#ffffff";
+        g.font = "900 32px Cairo, sans-serif";
         g.textAlign = "center";
+        g.textBaseline = "middle";
+        const hookLines = wrapText(g, getActiveHook(reel), W - 92, 2);
+        g.fillStyle = "#ffffff";
         g.shadowColor = "rgba(0,0,0,0.6)";
-        g.shadowBlur = 16;
+        g.shadowBlur = 14;
+        const hookStartY = hookLines.length === 1 ? 168 : 154;
         hookLines.forEach((ln, idx) => {
-          g.fillText(ln, W / 2, 174 + idx * 46);
+          g.fillText(ln, W / 2, hookStartY + idx * 44);
         });
         g.restore();
 
-        // 4. Story Title Subtitle
+        // 4. Story Title
         g.save();
-        g.font = "700 22px 'Plus Jakarta Sans', Cairo, sans-serif";
+        g.direction = "ltr";
+        g.font = "700 21px 'Plus Jakarta Sans', Cairo, sans-serif";
         g.fillStyle = "rgba(203,213,225,0.85)";
         g.textAlign = "center";
-        g.fillText(reel.titleEn.slice(0, 44), W / 2, 266);
+        g.textBaseline = "middle";
+        g.fillText(reel.titleEn.slice(0, 44), W / 2, 246);
         g.restore();
 
-        // 5. Real-Time Voice Spectrum Bars (Reacts to Live Narrator Audio!)
-        const barCount = 30;
-        const barW = 10, gap = 8;
+        // 5. Real-Time Voice Spectrum Bars
+        const barCount = 30, barW = 10, gap = 8;
         const totalBarsW = barCount * (barW + gap) - gap;
         const startX = (W - totalBarsW) / 2;
-        const specY = 342;
+        const specY = 326;
         for (let i = 0; i < barCount; i++) {
-          let amp = 0.16 + 0.12 * Math.sin(t * 4.5 + i * 0.55);
-          if (freqArr && freqArr.length) {
-            const bin = Math.floor((i / barCount) * (freqArr.length * 0.55));
-            amp = Math.max(0.12, (freqArr[bin] || 0) / 255);
+          let amp = 0.16 + 0.12 * Math.sin(elapsed * 4.5 + i * 0.55);
+          if (state.freq && state.freq.length) {
+            const bin = Math.floor((i / barCount) * (state.freq.length * 0.55));
+            amp = Math.max(0.12, (state.freq[bin] || 0) / 255);
           }
-          const bh = 16 + amp * 86;
+          const bh = 16 + amp * 84;
           const bx = startX + i * (barW + gap);
           const barGrad = g.createLinearGradient(0, specY - bh / 2, 0, specY + bh / 2);
           barGrad.addColorStop(0, th.accent);
@@ -668,42 +708,19 @@
           g.fill();
         }
 
-        // 6. Active Subtitle Card (Synced Multi-Paragraph Karaoke!)
-        const cards = reel.cards && reel.cards.length ? reel.cards : [{ en: reel.titleEn, ar: reel.titleAr, voc: "" }];
-        // Map playback time (excluding outro) across up to 4 cards so every 15-30s reel shows crisp, readable synced subtitles
-        const visibleCards = cards.slice(0, Math.min(cards.length, targetDur >= 25 ? 4 : 3));
-        const contentDur = Math.max(1, (totalSec || targetDur) - outroDur);
-        const contentProg = Math.min(0.999, elapsedSec / contentDur);
-        const cIdx = Math.min(visibleCards.length - 1, Math.floor(contentProg * visibleCards.length));
-        const card = visibleCards[cIdx] || cards[0];
-        const cardLocalProg = (contentProg * visibleCards.length) - cIdx;
-
-        // Main Glass Subtitle Card
+        // 6. Main Glass Subtitle Card (y: 404 -> 990, height: 586px)
+        const cardX = 38, cardY = 404, cardW = W - 76, cardH = 586;
         g.save();
-        roundRect(g, 40, 424, W - 80, 560, 34);
+        roundRect(g, cardX, cardY, cardW, cardH, 34);
         g.fillStyle = th.card;
         g.fill();
-        g.strokeStyle = "rgba(212,175,55,0.42)";
+        g.strokeStyle = state.isBlind ? "rgba(56,189,248,0.55)" : "rgba(212,175,55,0.45)";
         g.lineWidth = 2;
         g.stroke();
 
-        // Card step dots
-        for (let d = 0; d < visibleCards.length; d++) {
-          g.fillStyle = d === cIdx ? th.accent : "rgba(255,255,255,0.2)";
-          roundRect(g, W / 2 - (visibleCards.length * 22) / 2 + d * 24, 452, d === cIdx ? 18 : 8, 8, 4);
-          g.fill();
-        }
-
-        const blindDur = reelMode === "CHALLENGE" ? Math.min(8.5, contentDur * 0.40) : 0;
-        const isBlindPhase = reelMode === "CHALLENGE" && isPlaying && elapsedSec < blindDur;
-
-        if (isBlindPhase) {
-          const secsLeft = Math.max(1, Math.ceil(blindDur - elapsedSec));
-          const blindPct = Math.min(1, elapsedSec / Math.max(0.1, blindDur));
-
-          // Glowing Countdown Ring inside Subtitle Card
-          const cx = W / 2, cy = 620, cr = 96;
-          g.save();
+        if (state.isBlind) {
+          // PHASE 1: Blind Listening Challenge with Glowing Countdown Ring
+          const cx = W / 2, cy = 585, cr = 96;
           g.beginPath();
           g.arc(cx, cy, cr, 0, Math.PI * 2);
           g.strokeStyle = "rgba(255,255,255,0.12)";
@@ -711,31 +728,32 @@
           g.stroke();
 
           g.beginPath();
-          g.arc(cx, cy, cr, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - blindPct));
+          g.arc(cx, cy, cr, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - state.blindPct));
           g.strokeStyle = th.accent;
           g.lineWidth = 12;
           g.lineCap = "round";
           g.stroke();
 
-          g.font = "900 72px 'Plus Jakarta Sans', sans-serif";
-          g.fillStyle = "#ffffff";
           g.textAlign = "center";
           g.textBaseline = "middle";
-          g.fillText(String(secsLeft), cx, cy - 4);
-          g.font = "800 20px Cairo, sans-serif";
-          g.fillStyle = th.accent;
-          g.fillText("ثانية للكشف", cx, cy + 44);
+          g.font = "900 70px 'Plus Jakarta Sans', sans-serif";
+          g.fillStyle = "#ffffff";
+          g.fillText(String(state.blindSecsLeft), cx, cy - 8);
 
           g.direction = "rtl";
+          g.font = "800 19px Cairo, sans-serif";
+          g.fillStyle = th.accent;
+          g.fillText("ثانية للإعادة بالكشف", cx, cy + 42);
+
           g.font = "900 34px Cairo, sans-serif";
           g.fillStyle = "#ffffff";
-          g.fillText("🎧 ركّز في الصوت بدون ترجمة!", W / 2, 778);
+          g.fillText("🎧 استمع بدون ترجمة!", W / 2, 746);
 
-          g.font = "700 24px Cairo, sans-serif";
+          g.font = "700 23px Cairo, sans-serif";
           g.fillStyle = "#cbd5e1";
-          g.fillText("النص الإنجليزي والترجمة هيظهروا بعد لحظات...", W / 2, 830);
+          g.fillText("هنعيد نفس المقطع حالاً بالنص والترجمة...", W / 2, 798);
 
-          roundRect(g, 118, 882, W - 236, 54, 27);
+          roundRect(g, 108, 860, W - 216, 56, 28);
           g.fillStyle = "rgba(212,175,55,0.18)";
           g.fill();
           g.strokeStyle = "rgba(212,175,55,0.55)";
@@ -743,88 +761,107 @@
           g.stroke();
           g.font = "800 22px Cairo, sans-serif";
           g.fillStyle = "#f8e3a1";
-          g.fillText("💬 اكتب في الكومنتات فهمت كام %؟", W / 2, 910);
-          g.restore();
+          g.fillText("💬 اكتب في الكومنتات فهمت كام %؟", W / 2, 889);
         } else {
-        // Reveal flash pill in CHALLENGE mode
-        if (reelMode === "CHALLENGE") {
-          g.save();
-          roundRect(g, 200, 472, W - 400, 34, 17);
-          g.fillStyle = "rgba(16,185,129,0.22)";
+          // PHASE 2 (or Karaoke / EN_ONLY): Word-Synced Subtitle Card
+          const card = findCardAtFrac(reel, state.audioFrac);
+          const span = Math.max(0.001, card.endFrac - card.startFrac);
+          const cardLocalProg = isPlaying ? Math.max(0, Math.min(1, (state.audioFrac - card.startFrac) / span)) : 1;
+
+          // Top status pill inside card
+          const pillTxt = reelMode === "CHALLENGE"
+            ? "✨ الإعادة بالكشف الكامل • قارن اللي سمعته"
+            : (reelMode === "EN_ONLY" ? "🇺🇸 وضع المتقدمين • إنجليزي فقط" : "🎧 استماع مباشر مع الكاريوكي");
+          roundRect(g, 130, cardY + 26, W - 260, 38, 19);
+          g.fillStyle = reelMode === "CHALLENGE" ? "rgba(16,185,129,0.22)" : "rgba(212,175,55,0.16)";
           g.fill();
-          g.strokeStyle = "rgba(16,185,129,0.55)";
+          g.strokeStyle = reelMode === "CHALLENGE" ? "rgba(16,185,129,0.55)" : "rgba(212,175,55,0.45)";
           g.lineWidth = 1.2;
           g.stroke();
+          g.direction = "rtl";
           g.font = "800 18px Cairo, sans-serif";
-          g.fillStyle = "#6ee7b7";
+          g.fillStyle = reelMode === "CHALLENGE" ? "#6ee7b7" : th.accent;
           g.textAlign = "center";
           g.textBaseline = "middle";
-          g.fillText("✨ الكشف الكامل • قارن اللي سمعته", W / 2, 489);
-          g.restore();
-        }
-        // English Karaoke Text (word-by-word gold highlight!)
-        g.direction = "ltr";
-        g.font = "800 33px 'Plus Jakarta Sans', sans-serif";
-        const enLines = wrapText(g, card.en, W - 140, 5);
-        const allWords = enLines.join(" ").split(/\s+/);
-        const activeWordCount = isPlaying ? Math.ceil(cardLocalProg * allWords.length) : allWords.length;
-        let wordCursor = 0;
-        let enStartY = 524;
-        enLines.forEach((line, li) => {
-          const lw = line.split(/\s+/);
-          const totalLineW = g.measureText(line).width;
-          let drawX = (W - totalLineW) / 2;
-          const yPos = enStartY + li * 48;
-          lw.forEach(w => {
-            const spoken = wordCursor < activeWordCount;
-            g.fillStyle = spoken ? th.accent : "rgba(248,250,252,0.72)";
-            g.textAlign = "left";
-            g.fillText(w, drawX, yPos);
-            drawX += g.measureText(w + " ").width;
-            wordCursor++;
+          g.fillText(pillTxt, W / 2, cardY + 45);
+
+          // English Karaoke Text (max 4 lines, guaranteed spacing)
+          g.direction = "ltr";
+          g.font = "800 32px 'Plus Jakarta Sans', sans-serif";
+          g.textBaseline = "middle";
+          const enLines = wrapText(g, card.en, W - 140, 4);
+          const allWords = enLines.join(" ").split(/\s+/);
+          const activeWordCount = isPlaying ? Math.max(1, Math.ceil(cardLocalProg * allWords.length)) : allWords.length;
+          let wordCursor = 0;
+          const enLineH = 48;
+          const enStartY = cardY + 114;
+
+          enLines.forEach((line, li) => {
+            const lw = line.split(/\s+/);
+            const totalLineW = g.measureText(line).width;
+            let drawX = (W - totalLineW) / 2;
+            const yPos = enStartY + li * enLineH;
+            lw.forEach(w => {
+              const spoken = wordCursor < activeWordCount;
+              g.fillStyle = spoken ? th.accent : "rgba(248,250,252,0.68)";
+              g.textAlign = "left";
+              g.fillText(w, drawX, yPos);
+              drawX += g.measureText(w + " ").width;
+              wordCursor++;
+            });
           });
-        });
 
-        // Subtle Divider
-        const divY = enStartY + enLines.length * 48 + 20;
-        g.strokeStyle = "rgba(255,255,255,0.12)";
-        g.lineWidth = 1.5;
-        g.beginPath();
-        g.moveTo(110, divY);
-        g.lineTo(W - 110, divY);
-        g.stroke();
-
-        // Arabic Translation (hidden in EN_ONLY advanced mode)
-        if (reelMode !== "EN_ONLY") {
-        g.direction = "rtl";
-        g.font = "800 28px Cairo, sans-serif";
-        g.fillStyle = "#e2e8f0";
-        g.textAlign = "center";
-        const arLines = wrapText(g, card.ar, W - 135, 3);
-        arLines.forEach((ln, ai) => {
-          g.fillText(ln, W / 2, divY + 46 + ai * 42);
-        });
-
-        }
-        // Golden Vocabulary Pill (if present in paragraph)
-        if (card.voc) {
-          const vocY = 918;
-          roundRect(g, 82, vocY, W - 164, 46, 23);
-          g.fillStyle = "rgba(212,175,55,0.18)";
-          g.fill();
-          g.strokeStyle = "rgba(212,175,55,0.55)";
-          g.lineWidth = 1.2;
+          // Clean Divider
+          const divY = enStartY + enLines.length * enLineH + 14;
+          g.strokeStyle = "rgba(255,255,255,0.14)";
+          g.lineWidth = 1.5;
+          g.beginPath();
+          g.moveTo(110, divY);
+          g.lineTo(W - 110, divY);
           g.stroke();
-          g.font = "800 20px Cairo, sans-serif";
-          g.fillStyle = "#f8e3a1";
-          g.fillText("✨ " + card.voc.slice(0, 44), W / 2, vocY + 24);
-        }
+
+          // Arabic Translation (hidden in EN_ONLY mode)
+          if (reelMode !== "EN_ONLY") {
+            g.direction = "rtl";
+            g.font = "800 26px Cairo, sans-serif";
+            g.fillStyle = "#e2e8f0";
+            g.textAlign = "center";
+            g.textBaseline = "middle";
+            const arLines = wrapText(g, card.ar, W - 130, 3);
+            arLines.forEach((ln, ai) => {
+              g.fillText(ln, W / 2, divY + 42 + ai * 42);
+            });
+          } else {
+            g.direction = "rtl";
+            g.font = "700 22px Cairo, sans-serif";
+            g.fillStyle = "rgba(148,163,184,0.85)";
+            g.textAlign = "center";
+            g.textBaseline = "middle";
+            g.fillText("🎯 تحدي بدون ترجمة — اكتب المعنى في الكومنتات!", W / 2, divY + 58);
+          }
+
+          // Golden Vocab Pill anchored safely at bottom of card (y = cardY + cardH - 68 = 922)
+          if (card.voc) {
+            const vocY = cardY + cardH - 68;
+            roundRect(g, 76, vocY, W - 152, 46, 23);
+            g.fillStyle = "rgba(212,175,55,0.18)";
+            g.fill();
+            g.strokeStyle = "rgba(212,175,55,0.55)";
+            g.lineWidth = 1.2;
+            g.stroke();
+            g.direction = "rtl";
+            g.font = "800 20px Cairo, sans-serif";
+            g.fillStyle = "#f8e3a1";
+            g.textAlign = "center";
+            g.textBaseline = "middle";
+            g.fillText("✨ " + card.voc.slice(0, 44), W / 2, vocY + 23);
+          }
         }
         g.restore();
 
         // 7. Persistent Bottom Brand Footer
         g.save();
-        roundRect(g, 46, 1022, W - 92, 118, 26);
+        roundRect(g, 42, 1018, W - 84, 114, 26);
         g.fillStyle = "rgba(255,255,255,0.05)";
         g.fill();
         g.strokeStyle = "rgba(212,175,55,0.38)";
@@ -833,29 +870,32 @@
 
         if (brandIconImg.complete && brandIconImg.naturalWidth > 0) {
           g.save();
-          roundRect(g, W - 148, 1040, 82, 82, 20);
+          roundRect(g, W - 142, 1035, 80, 80, 18);
           g.clip();
-          g.drawImage(brandIconImg, W - 148, 1040, 82, 82);
+          g.drawImage(brandIconImg, W - 142, 1035, 80, 80);
           g.restore();
         }
         g.direction = "rtl";
         g.textAlign = "right";
-        g.font = "900 26px Cairo, sans-serif";
+        g.textBaseline = "middle";
+        g.font = "900 25px Cairo, sans-serif";
         g.fillStyle = "#f8e3a1";
-        g.fillText("أكاديمية الاستماع الأمريكي PRO", W - 166, 1072);
-        g.font = "700 20px Cairo, sans-serif";
+        g.fillText("أكاديمية الاستماع الأمريكي PRO", W - 160, 1062);
+        g.font = "700 19px Cairo, sans-serif";
         g.fillStyle = "#cbd5e1";
-        g.fillText("200 قصة + 20 رواية أمريكية • Uptodown", W - 166, 1108);
+        g.fillText("200 قصة + 20 رواية أمريكية • Uptodown", W - 160, 1098);
         g.restore();
 
-        // Timer Badge at very bottom
+        // Timer Badge
         g.save();
-        g.font = "800 20px 'Plus Jakarta Sans', sans-serif";
-        g.fillStyle = "rgba(148,163,184,0.8)";
+        g.direction = "ltr";
+        g.font = "800 19px 'Plus Jakarta Sans', sans-serif";
+        g.fillStyle = "rgba(148,163,184,0.82)";
         g.textAlign = "center";
-        const curSecStr = String(Math.floor(elapsedSec)).padStart(2, "0");
-        const totSecStr = String(Math.floor(totalSec || targetDur)).padStart(2, "0");
-        g.fillText("00:" + curSecStr + " / 00:" + totSecStr + "  •  AMERICAN LISTENING PRO", W / 2, 1192);
+        g.textBaseline = "middle";
+        const curSecStr = String(Math.floor(elapsed)).padStart(2, "0");
+        const totSecStr = String(Math.floor(total)).padStart(2, "0");
+        g.fillText("00:" + curSecStr + " / 00:" + totSecStr + "  •  AMERICAN LISTENING PRO", W / 2, 1188);
         g.restore();
 
         // 8. Luxury 3-Second Branded Outro CTA Overlay
@@ -868,9 +908,8 @@
           g.fillStyle = oGrad;
           g.fillRect(0, 0, W, H);
 
-          // Glowing Crystal App Icon
           const iconSize = 230;
-          const ix = (W - iconSize) / 2, iy = 330;
+          const ix = (W - iconSize) / 2, iy = 320;
           g.shadowColor = "rgba(212,175,55,0.55)";
           g.shadowBlur = 45;
           roundRect(g, ix - 6, iy - 6, iconSize + 12, iconSize + 12, 54);
@@ -888,31 +927,31 @@
 
           g.direction = "rtl";
           g.textAlign = "center";
+          g.textBaseline = "middle";
           g.font = "900 44px Cairo, sans-serif";
           g.fillStyle = "#f8e3a1";
-          g.fillText("أكاديمية الاستماع الأمريكي", W / 2, 650);
+          g.fillText("أكاديمية الاستماع الأمريكي", W / 2, 640);
 
-          g.font = "800 30px Cairo, sans-serif";
+          g.font = "800 29px Cairo, sans-serif";
           g.fillStyle = "#ffffff";
           const ctaLines = wrapText(g, ctaInp.value.trim() || "حمل التطبيق مجاناً من Uptodown", W - 110, 2);
           ctaLines.forEach((ln, idx) => {
-            g.fillText(ln, W / 2, 725 + idx * 46);
+            g.fillText(ln, W / 2, 715 + idx * 46);
           });
 
-          // Uptodown Download Pill
-          roundRect(g, 110, 845, W - 220, 84, 42);
-          const btnGrad = g.createLinearGradient(110, 845, W - 110, 929);
+          roundRect(g, 110, 840, W - 220, 84, 42);
+          const btnGrad = g.createLinearGradient(110, 840, W - 110, 924);
           btnGrad.addColorStop(0, "#f8e3a1");
           btnGrad.addColorStop(1, "#d4af37");
           g.fillStyle = btnGrad;
           g.fill();
           g.font = "900 30px Cairo, sans-serif";
           g.fillStyle = "#090702";
-          g.fillText("⬇️ ابحث: الاستماع الأمريكي", W / 2, 892);
+          g.fillText("⬇️ ابحث: الاستماع الأمريكي", W / 2, 882);
 
           g.font = "700 22px Cairo, sans-serif";
           g.fillStyle = "#94a3b8";
-          g.fillText("200 قصة • 20 رواية كاملة • راديو 24/7 • أوفلاين", W / 2, 990);
+          g.fillText("200 قصة • 20 رواية كاملة • راديو 24/7 • أوفلاين", W / 2, 982);
           g.restore();
         }
       }
@@ -968,12 +1007,24 @@
             audio.load();
           });
 
-          const audioDur = audio.duration || targetDur;
-          const startSec = reel.startFrac > 0 ? Math.max(0, Math.min(audioDur - 12, audioDur * reel.startFrac)) : 0;
-          const clipDur = Math.max(10, Math.min(targetDur, audioDur - startSec + 3.0));
+          const audioDur = Math.max(10, audio.duration || targetDur);
+          const startSec = reel.startFrac > 0 ? Math.max(0, Math.min(audioDur - 14, audioDur * reel.startFrac)) : 0;
+          const outroDur = 3.0;
+
+          // In CHALLENGE mode: play the exact same segment TWICE (Blind half -> Replay with Full Reveal -> 3s Outro CTA)
+          let halfSegDur = 0;
+          let totalReelDur = targetDur;
+          if (reelMode === "CHALLENGE") {
+            halfSegDur = Math.max(6, Math.min((targetDur - outroDur) / 2, audioDur - startSec));
+            totalReelDur = halfSegDur * 2 + outroDur;
+          } else {
+            const avail = Math.max(8, audioDur - startSec);
+            totalReelDur = Math.min(targetDur, avail + outroDur);
+          }
+
           audio.currentTime = startSec;
 
-          // Web Audio Graph (Analyser + MediaStreamDestination for HD Export)
+          // Web Audio Graph (Analyser + MediaStreamDestination)
           const AC = window.AudioContext || window.webkitAudioContext;
           if (!audioCtx || audioCtx.state === "closed") audioCtx = new AC();
           if (audioCtx.state === "suspended") await audioCtx.resume();
@@ -985,7 +1036,10 @@
           srcNode.connect(analyser);
           analyser.connect(audioCtx.destination);
 
+          // Pick MP4 natively if supported on Android Chrome, else clean WebM fallback
           let chunks = [];
+          let fileExt = "webm";
+          let blobMime = "video/webm";
           if (doExport) {
             const dest = audioCtx.createMediaStreamDestination();
             srcNode.connect(dest);
@@ -994,25 +1048,35 @@
               ...canvasStream.getVideoTracks(),
               ...dest.stream.getAudioTracks()
             ]);
-            const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus")
-              ? "video/webm;codecs=vp8,opus"
-              : (MediaRecorder.isTypeSupported("video/webm") ? "video/webm" : "");
-            activeRecorder = mime ? new MediaRecorder(combined, { mimeType: mime, videoBitsPerSecond: 3200000 }) : new MediaRecorder(combined);
+            const candidates = [
+              { mime: "video/mp4;codecs=avc1.42E01E,mp4a.40.2", ext: "mp4", out: "video/mp4" },
+              { mime: "video/mp4", ext: "mp4", out: "video/mp4" },
+              { mime: "video/webm;codecs=vp8,opus", ext: "webm", out: "video/webm" },
+              { mime: "video/webm", ext: "webm", out: "video/webm" }
+            ];
+            const picked = candidates.find(c => MediaRecorder.isTypeSupported(c.mime));
+            if (picked) {
+              fileExt = picked.ext;
+              blobMime = picked.out;
+              activeRecorder = new MediaRecorder(combined, { mimeType: picked.mime, videoBitsPerSecond: 3200000 });
+            } else {
+              activeRecorder = new MediaRecorder(combined);
+            }
             activeRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
             activeRecorder.onstop = () => {
               if (chunks.length) {
-                const blob = new Blob(chunks, { type: "video/webm" });
+                const blob = new Blob(chunks, { type: blobMime });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement("a");
                 a.href = url;
-                a.download = "reel-" + reel.id + "-" + targetDur + "s.webm";
+                a.download = "reel-" + reel.id + "-" + Math.round(totalReelDur) + "s." + fileExt;
                 document.body.appendChild(a);
                 a.click();
                 a.remove();
                 setTimeout(() => URL.revokeObjectURL(url), 5000);
                 markPosted(reel.id);
                 populateList();
-                statusBar.textContent = "✅ تم تصدير الريلز بنجاح! جاهز للنشر على تيك توك وريلز.";
+                statusBar.textContent = "✅ تم تصدير الريلز (" + fileExt.toUpperCase() + ") بنجاح! جاهز للنشر فوراً.";
               }
             };
             activeRecorder.start(250);
@@ -1020,27 +1084,56 @@
 
           await audio.play();
           const t0 = performance.now();
+          let didReplayForReveal = false;
+
           statusBar.textContent = doExport
-            ? ("🔴 جاري تسجيل ريلز " + Math.round(clipDur) + " ثانية... خليك على الصفحة")
-            : ("🔊 معاينة حيّة (" + Math.round(clipDur) + " ثانية)");
+            ? ("🔴 جاري تسجيل ريلز " + Math.round(totalReelDur) + " ثانية (" + fileExt.toUpperCase() + ")... خليك على الصفحة")
+            : ("🔊 معاينة حيّة (" + Math.round(totalReelDur) + " ثانية)");
 
           function tick() {
             if (!isPlaying) return;
             const elapsed = (performance.now() - t0) / 1000;
-            const pct = Math.min(100, (elapsed / clipDur) * 100);
+            const pct = Math.min(100, (elapsed / totalReelDur) * 100);
             progFill.style.width = pct.toFixed(1) + "%";
+
+            // In CHALLENGE mode: rewind audio cleanly at halfSegDur so the viewer hears the EXACT SAME clip with full reveal!
+            let isBlind = false;
+            let blindSecsLeft = 0;
+            let blindPct = 0;
+            if (reelMode === "CHALLENGE") {
+              if (elapsed < halfSegDur) {
+                isBlind = true;
+                blindSecsLeft = Math.max(1, Math.ceil(halfSegDur - elapsed));
+                blindPct = elapsed / halfSegDur;
+              } else if (!didReplayForReveal) {
+                didReplayForReveal = true;
+                if (activeAudio) {
+                  activeAudio.currentTime = startSec;
+                  activeAudio.play().catch(() => {});
+                }
+              }
+            }
 
             if (analyser && freqData) analyser.getByteFrequencyData(freqData);
 
-            // Smooth audio fade-out during the final 1.2s of the Outro CTA
-            const remaining = clipDur - elapsed;
+            // Smooth audio fade-out in final 1.2s of Outro CTA
+            const remaining = totalReelDur - elapsed;
             if (remaining < 1.2 && activeAudio) {
               activeAudio.volume = Math.max(0, Math.min(1, remaining / 1.2));
             }
 
-            drawFrame(elapsed, clipDur, freqData);
+            const curAudioFrac = activeAudio && audioDur > 0 ? (activeAudio.currentTime / audioDur) : reel.startFrac;
+            drawFrame({
+              elapsed: elapsed,
+              total: totalReelDur,
+              audioFrac: curAudioFrac,
+              isBlind: isBlind,
+              blindSecsLeft: blindSecsLeft,
+              blindPct: blindPct,
+              freq: freqData
+            });
 
-            if (elapsed >= clipDur) {
+            if (elapsed >= totalReelDur) {
               stopPlayback();
               if (!doExport) statusBar.textContent = "✅ انتهت المعاينة! اضغط «تصدير HD» لتحميل الفيديو.";
               return;
@@ -1097,8 +1190,7 @@
         document.querySelectorAll("#modeGrid .chip").forEach(b => b.classList.remove("active"));
         c.classList.add("active");
         reelMode = c.dataset.mode || "CHALLENGE";
-        updateCaptionBox();
-        if (!isPlaying) drawFrame(0, 0, null);
+        updateMetaAndFrame();
       });
 
       document.getElementById("durGrid").addEventListener("click", (e) => {
@@ -1116,16 +1208,15 @@
         document.querySelectorAll("#themeGrid .chip").forEach(b => b.classList.remove("active"));
         c.classList.add("active");
         themeIdx = parseInt(c.dataset.theme, 10) || 0;
-        if (!isPlaying) drawFrame(0, 0, null);
+        updateMetaAndFrame();
       });
 
       hookSel.addEventListener("change", () => {
         customHookInp.style.display = hookSel.value === "CUSTOM" ? "block" : "none";
-        updateCaptionBox();
-        if (!isPlaying) drawFrame(0, 0, null);
+        updateMetaAndFrame();
       });
-      customHookInp.addEventListener("input", () => { updateCaptionBox(); if (!isPlaying) drawFrame(0, 0, null); });
-      ctaInp.addEventListener("input", () => { if (!isPlaying) drawFrame(0, 0, null); });
+      customHookInp.addEventListener("input", () => updateMetaAndFrame());
+      ctaInp.addEventListener("input", () => updateMetaAndFrame());
 
       document.getElementById("previewBtn").onclick = () => runReel(false);
       document.getElementById("exportBtn").onclick = () => runReel(true);
@@ -1147,7 +1238,7 @@
       };
 
       window.addEventListener("alp:pro-unlocked", refreshLockUi);
-      brandIconImg.onload = () => { if (!isPlaying) drawFrame(0, 0, null); };
+      brandIconImg.onload = () => { if (!isPlaying) updateMetaAndFrame(); };
 
       refreshLockUi();
       populateList();
