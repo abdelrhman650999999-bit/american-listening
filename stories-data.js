@@ -406,5 +406,549 @@ window.ALP_STORIES_DATA = [
       ],
       "ans": 0
     }
+  },
+  {
+    "id": "a1_04",
+    "level": "A1",
+    "free": true,
+    "ico": "🐶",
+    "genre": "حكاية لطيفة",
+    "dur": "1:10",
+    "titleEn": "The Dog at the Subway Station",
+    "titleAr": "الكلب الوفي في محطة المترو",
+    "audio": "audio/stories/a1_04.mp3",
+    "paras": [
+      {
+        "en": "Every Friday afternoon, Hassan takes the subway home from his English class in Manhattan. Near the station stairs, he always sees a small brown dog sitting quietly next to a flower shop. The dog wears a bright red collar and watches every person who walks past.",
+        "ar": "كل يوم جمعة بعد الظهر، بيركب حسن المترو راجع من كورس الإنجليزي في مانهاتن. جنب سلم المحطة بيشوف دايماً كلب بني صغير قاعد بهدوء جنب محل ورد بطوق أحمر لامع."
+      },
+      {
+        "en": "One rainy Friday, Hassan buys a small paper cup of water and gives it to the dog. The flower shop owner comes outside with a warm smile. \"His name is Max,\" she says. \"He waits here every day at four o'clock because his owner works in the office building across the street.\"",
+        "ar": "في جمعة ممطرة، اشترى حسن كوباية مية صغيرة وادّاها للكلب. طلعت صاحبة محل الورد بابتسامة وقالتله: اسمه ماكس، بيستنى هنا كل يوم الساعة 4 لأن صاحبه شغال في العمارة اللي قصادنا."
+      },
+      {
+        "en": "Just then, a tall man in a blue coat steps out of the building and whistles softly. Max jumps up happily and runs straight into his arms! Hassan smiles as he walks down to his train. Even in the busiest city in America, <span class='voc' data-tip='loyalty = الوفاء والإخلاص'>loyalty</span> is easy to spot.",
+        "ar": "في نفس اللحظة خرج راجل طويل ببالطو أزرق وصفر بصوت هادي، فجرى ماكس بفرحة في حضنه! ابتسم حسن وهو نازل للقطر؛ حتى في أزحم مدينة في أمريكا، الوفاء باين وواضح."
+      }
+    ],
+    "quiz": {
+      "q": "ليه الكلب ماكس بيستنى جنب محل الورد كل يوم الساعة 4؟",
+      "opts": [
+        "بيستنى صاحبه يخرج من شغله في العمارة المقابلة",
+        "عشان ياكل ورد من المحل",
+        "لأنه تايه من محطة المترو"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a1_05",
+    "level": "A1",
+    "free": false,
+    "ico": "🍕",
+    "genre": "موقف طريف",
+    "dur": "1:08",
+    "titleEn": "Two Slices of New York Pizza",
+    "titleAr": "شريحتين بيتزا في نيويورك",
+    "audio": "audio/stories/a1_05.mp3",
+    "paras": [
+      {
+        "en": "Mona visits New York for the very first time, and her friend tells her she must try classic street pizza. She walks into a tiny, noisy pizza shop where the smell of hot cheese fills the air. Behind the counter, a fast-talking cook asks, \"What can I getcha, regular or pepperoni?\"",
+        "ar": "بتزور منى نيويورك لأول مرة، وصاحبتها قالتلها لازم تجرّبي بيتزا الشارع الأصلية. دخلت محل صغير زحمة ريحته جبنة سخنة، والطباخ سألها بسرعة: تحبي عادية ولا بيبروني؟"
+      },
+      {
+        "en": "Mona points at the big round cheese pizza and says, \"Two slices, please!\" When the cook puts them on paper plates, Mona's eyes open wide. Each slice is almost <span class='voc' data-tip='as big as her face = بحجم وشها تقريباً'>as big as her face</span>! She tries to eat one with a plastic fork, and the cook laughs kindly.",
+        "ar": "أشارت منى للبيتزا الجبنة وطلبت شريحتين، واتصدمت لما شافت كل شريحة بحجم وشها تقريباً! حاولت تاكلها بشوكة بلاستيك فضحك الطباخ بلطف."
+      },
+      {
+        "en": "\"No fork in New York!\" he says, showing her how to <span class='voc' data-tip='fold it in half = تتنيها نصين'>fold it in half</span> like a book. Mona folds her slice, takes a big bite, and smiles immediately. It is crispy, hot, and delicious. She finishes one slice and saves the second for dinner — now she eats pizza like a true New Yorker.",
+        "ar": "قالها: مفيش شوكة في نيويورك! وورّاها إزاي تتني الشريحة نصين زي الكتاب. أكلت أول قطمة وابتسمت فوراً لأنها مقرمشة ولذيذة، وبقت تاكل البيتزا زي أهل نيويورك الأصليين."
+      }
+    ],
+    "quiz": {
+      "q": "إزاي الطباخ علّم منى تاكل شريحة البيتزا في نيويورك؟",
+      "opts": [
+        "تتنيها نصين زي الكتاب من غير شوكة",
+        "تقطعها بالسكينة لـ 10 قطع صغيرة",
+        "تاكلها بالملعقة وهي باردة"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a1_06",
+    "level": "A1",
+    "free": false,
+    "ico": "📚",
+    "genre": "حياة يومية",
+    "dur": "1:12",
+    "titleEn": "The Quiet Corner at the Library",
+    "titleAr": "الركن الهادي في المكتبة العامة",
+    "audio": "audio/stories/a1_06.mp3",
+    "paras": [
+      {
+        "en": "Sami wants to practice English every evening, but his apartment is right next to a noisy highway. One afternoon, he discovers the public library two blocks away. It is free, warm, and has huge windows overlooking a green park.",
+        "ar": "عايز سامي يتدرب على الإنجليزي كل يوم بالليل، لكن شقته جنب طريق سريع دوشة. في يوم اكتشف المكتبة العامة على بُعد شارعين؛ مجانية ودافية وشبابيكها بتطل على حديقة خضراء."
+      },
+      {
+        "en": "He finds a wooden desk in the quiet corner and puts on his headphones to listen to American stories. On the second week, he notices a sign on the wall: \"Free English Conversation Club — Every Thursday at Five.\" Sami feels a little shy, yet he decides to <span class='voc' data-tip='give it a try = يجربها'>give it a try</span>.",
+        "ar": "قعد على مكتب خشب وسمع قصص أمريكية، وفي تاني أسبوع شاف لافتة لنادي محادثة إنجليزي مجاني كل خميس الساعة 5. كان مكسوف شوية بس قرر يجرب."
+      },
+      {
+        "en": "At the club, six friendly people from different countries sit around a round table with a retired American teacher. Nobody laughs at mistakes; everyone helps each other. After one month, Sami speaks with twice the confidence, all because he walked into a quiet library.",
+        "ar": "في النادي قعد مع 6 أشخاص ودودين ومدرس أمريكي متقاعد، مفيش حد بيضحك على الغلطات والكل بيساعد بعضه. بعد شهر واحد، ثقة سامي في الكلام اتضاعفت!"
+      }
+    ],
+    "quiz": {
+      "q": "إيه اللي سامي اكتشفه في المكتبة غير المكان الهادي؟",
+      "opts": [
+        "نادي محادثة إنجليزي مجاني كل يوم خميس",
+        "مقهى بيبيع كتب مستعملة",
+        "كورس برمجة مدفوع"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a1_07",
+    "level": "A1",
+    "free": false,
+    "ico": "🎸",
+    "genre": "موسيقى وشارع",
+    "dur": "1:09",
+    "titleEn": "The Street Guitarist in Central Park",
+    "titleAr": "عازف الجيتار في سنترال بارك",
+    "audio": "audio/stories/a1_07.mp3",
+    "paras": [
+      {
+        "en": "On a sunny Saturday afternoon, Dina walks through Central Park with a cup of iced tea. Near an old stone bridge, a small crowd is clapping happily. In the center stands a young guitarist wearing sunglasses and a denim jacket.",
+        "ar": "في يوم سبت مشمس، بتمشي دينا في سنترال بارك ومعاها شاي مثلج. جنب كوبري حجري قديم شافت ناس بتسقف بحماس حولين عازف جيتار شاب."
+      },
+      {
+        "en": "When he finishes his song, he smiles and asks the crowd, \"Does anyone here want to request a song?\" A little boy shouts the name of a famous cartoon song, and the guitarist plays it right away! Everyone starts singing along, and the boy dances with a huge smile.",
+        "ar": "لما خلص مقطوعته سأل الناس لو حد عايز يطلب لحن معين، فطلب ولد صغير أغنية كرتون مشهورة وعزفها فوراً والكل بقى يبتسم ويسقف."
+      },
+      {
+        "en": "Dina drops a five-dollar bill into his open guitar case and thanks him for <span class='voc' data-tip='making everyone&#39;s day = أسعد يوم الكل'>making everyone's day</span>. As she continues her walk under the tall trees, she realizes that the best memories in travel are often completely free.",
+        "ar": "حطت دينا 5 دولار في شنطة الجيتار وشكرته إنه أسعد يوم الكل، وأدركت إن أجمل ذكريات السفر غالباً بتكون مجانية تماماً."
+      }
+    ],
+    "quiz": {
+      "q": "مين اللي طلب اللحن من عازف الجيتار؟",
+      "opts": [
+        "ولد صغير طلب لحن كرتون مشهور",
+        "شرطي كان معدي في الحديقة",
+        "دينا نفسها"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a2_04",
+    "level": "A2",
+    "free": true,
+    "ico": "✈️",
+    "genre": "سفر ومواقف",
+    "dur": "1:18",
+    "titleEn": "The Mixed-Up Suitcase at LAX",
+    "titleAr": "الشنطة المتبدلة في مطار لوس أنجلوس",
+    "audio": "audio/stories/a2_04.mp3",
+    "paras": [
+      {
+        "en": "After a fourteen-hour flight to Los Angeles, Amr was exhausted and just wanted to reach his hotel bed. He grabbed his black rolling suitcase from the baggage carousel, jumped into a shuttle, and checked into his room.",
+        "ar": "بعد رحلة طيران 14 ساعة للوس أنجلوس، كان عمرو مرهق جداً. خطف شنطته السودة من سير الشنط وطلع على الفندق على طول."
+      },
+      {
+        "en": "When he tried to unzip the suitcase, his lock code wouldn't work! He looked closely at the paper tag on the handle and gasped — the name said \"David Chen, San Diego.\" Amr had grabbed an identical black suitcase <span class='voc' data-tip='by mistake = بالغلط'>by mistake</span>!",
+        "ar": "ولما حاول يفتحها، الرقم السري مش راضي يشتغل! بص على الورقة اللي على الإيد واتصدم — مكتوب عليها ديفيد تشين! أخد شنطة شبه شنطته بالغلط."
+      },
+      {
+        "en": "He immediately called the phone number written on the tag. David answered right away and burst out laughing: \"Wait — I'm literally staring at your suitcase in my hotel lobby right now!\" They met halfway at a coffee shop ten minutes later, swapped bags, and laughed over iced lattes. Amr bought a bright neon-yellow luggage strap the very next morning.",
+        "ar": "اتصل فوراً بالرقم اللي على الشنطة فرد ديفيد وهو بيضحك: أنا حرفياً باصص على شنطتك في لوبي الفندق دلوقتي! اتقابلوا في كافيه بعد 10 دقايق وبدّلوا الشنط، وتاني يوم اشترى عمرو شريط فسفوري لشنطته."
+      }
+    ],
+    "quiz": {
+      "q": "إزاي عمرو قدر يرجّع شنطته في 10 دقايق بس؟",
+      "opts": [
+        "اتصل برقم التليفون المكتوب على بطاقة الشنطة واتقابلوا في كافيه",
+        "رجع المطار واستنى تاني يوم",
+        "اشترى هدوم جديدة ونسى الشنطة"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a2_05",
+    "level": "A2",
+    "free": false,
+    "ico": "🍔",
+    "genre": "ثقافة أمريكية",
+    "dur": "1:15",
+    "titleEn": "The Drive-Thru Challenge",
+    "titleAr": "أول تجربة درايف ثرو في أمريكا",
+    "audio": "audio/stories/a2_05.mp3",
+    "paras": [
+      {
+        "en": "For many newcomers in America, ordering through a crackly drive-thru speaker is way harder than talking face to face. On his first road trip in Florida, Khaled pulled up to a famous burger chain with three cars honking impatiently behind him.",
+        "ar": "بالنسبة لناس كتير، الطلب من سماعة الدرايف ثرو في أمريكا أصعب بكتير من الكلام وجهاً لوجه. في أول رحلة لخالد في فلوريدا، وقف قدام السماعة ووراه 3 عربيات."
+      },
+      {
+        "en": "A fast voice came through the speaker: \"Welcome, whaddya want? Combo or just the sandwich?\" Khaled froze for two seconds, then remembered his listening trick: stay calm and speak clearly. \"Number two combo, no onions, medium fries, and a water, please.\"",
+        "ar": "جاله صوت سريع من السماعة: عايز كومبو ولا ساندوتش بس؟ سكت خالد ثانيتين وبعدين افتكر نصيحة الاستماع: اهدى واتكلم بوضوح، وطلب وجبة رقم 2 من غير بصل."
+      },
+      {
+        "en": "\"Pull around to the second window, nine eighty-five!\" the voice replied cleanly. When Khaled drove away holding his exact order — with zero onions — he pumped his fist in victory. He had officially <span class='voc' data-tip='conquered = تغلب على / هزم'>conquered</span> the American drive-thru!",
+        "ar": "رد الموظف بوضوح: اطلع على الشباك التاني، 9.85 دولار! لما استلم خالد طلبه مظبوط بالملّي من غير بصل، احتفل إنه أخيراً هزم عقدة الدرايف ثرو الأمريكي!"
+      }
+    ],
+    "quiz": {
+      "q": "إيه السبب اللي بيخلي الدرايف ثرو صعب في البداية؟",
+      "opts": [
+        "السماعة مش واضحة والموظف بيتكلم بسرعة من غير ما تشوف وشه",
+        "الأسعار مكتوبة بلغة تانية",
+        "مفيش منيو قدام العربية"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a2_06",
+    "level": "A2",
+    "free": false,
+    "ico": "📱",
+    "genre": "حياة رقمية",
+    "dur": "1:16",
+    "titleEn": "The Sunday Without a Phone",
+    "titleAr": "يوم أحد كامل بدون موبايل",
+    "audio": "audio/stories/a2_06.mp3",
+    "paras": [
+      {
+        "en": "Mariam noticed that her phone screen time had climbed to seven hours a day. Even during breakfast, she scrolled endlessly through short videos and felt strangely tired before work even started.",
+        "ar": "لاحظت مريم إن وقت استخدامها للموبايل وصل 7 ساعات يومياً، وحتى وهي بتفطر بتقلّب في فيديوهات قصيرة وبتحس بإرهاق قبل ما يومها يبدأ."
+      },
+      {
+        "en": "So she made a bold bet with her sister: turn off her smartphone from Saturday night until Monday morning. The first three hours felt awful — her hand kept reaching for an empty pocket every five minutes! Slowly, however, her mind began to quiet down.",
+        "ar": "فعملت رهان جريء مع أختها: تقفل الموبايل من السبت بالليل لحد الإثنين الصبح. أول 3 ساعات كانوا صعبين وإيدها بتروح لجيبها الفاضي كل شوية، لكن شوية شوية دماغها هديت."
+      },
+      {
+        "en": "She cooked a real homemade lunch, finished four chapters of an English novel, and took a long walk along the river without checking a single notification. When she turned her phone back on Monday morning, nothing urgent had happened — and she felt like she had just returned from a <span class='voc' data-tip='mini vacation = إجازة قصيرة'>mini vacation</span>.",
+        "ar": "طبخت غدا في البيت، خلصت 4 فصول من رواية إنجليزي، واتمشت على النهر من غير ولا إشعار. لما فتحته الإثنين ما كانش فيه أي حاجة طارئة، وحست كأنها راجعة من إجازة!"
+      }
+    ],
+    "quiz": {
+      "q": "إيه اللي حصل لما مريم فتحت موبايلها يوم الإثنين الصبح؟",
+      "opts": [
+        "ما كانش فيه أي حاجة طارئة وحست براحة كأنها كانت في إجازة",
+        "فاتها اجتماع مهم في الشغل",
+        "قررت تبيع موبايلها نهائياً"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a2_07",
+    "level": "A2",
+    "free": false,
+    "ico": "🏠",
+    "genre": "حياة المغتربين",
+    "dur": "1:18",
+    "titleEn": "The Used Bike That Changed Everything",
+    "titleAr": "العجلة المستعملة اللي غيّرت حياته",
+    "audio": "audio/stories/a2_07.mp3",
+    "paras": [
+      {
+        "en": "When Ziad moved to Portland for his graduate program, buying a car was completely out of his budget. Walking forty-five minutes to campus every morning left him sweaty and late for his eight-thirty lecture.",
+        "ar": "لما نقل زياد لبورتلاند عشان الماجستير، شراء عربية كان بره ميزانيته تماماً، والمشي 45 دقيقة للجامعة كل صبح كان بيخليه يوصل مرهق ومتأخر."
+      },
+      {
+        "en": "On a local neighborhood app, he spotted a dusty blue bicycle selling for sixty dollars. The seller, a retired carpenter named Bob, didn't just sell him the bike — he pumped the tires, oiled the chain, and threw in a free helmet and lock.",
+        "ar": "على تطبيق للجيران لقى عجلة زرقا مستعملة بـ 60 دولار. البائع بوب ما باعهالوش وبس، ده نفخ الكاوتش وزيت الجنزير وادّاله خوذة وقفل هدية!"
+      },
+      {
+        "en": "The next morning, Ziad rode through Portland's tree-lined bike lanes and reached campus in twelve minutes flat! He saved over two hundred dollars a month on transit and felt energized before class even started. Sometimes the smartest upgrade is the simplest one.",
+        "ar": "تاني يوم وصل الجامعة في 12 دقيقة بالظبط وسط ممرات العجل المشجّرة، ووفّر أكتر من 200 دولار شهرياً وحس بنشاط رهيب. أحياناً أذكى حل هو أبسط حل."
+      }
+    ],
+    "quiz": {
+      "q": "بكام اشترى زياد العجلة المستعملة من بوب؟",
+      "opts": [
+        "بـ 60 دولار ومعاها خوذة وقفل مجاناً",
+        "بـ 200 دولار بالتقسيط",
+        "استعارها مجاناً من الجامعة"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b1_04",
+    "level": "B1",
+    "free": true,
+    "ico": "🎙️",
+    "genre": "إعلام وبودكاست",
+    "dur": "1:22",
+    "titleEn": "The Podcast Recorded in a Closet",
+    "titleAr": "البودكاست اللي اتسجل جوه دولاب هدوم",
+    "audio": "audio/stories/b1_04.mp3",
+    "paras": [
+      {
+        "en": "Nour dreamed of launching an English career podcast for Arab professionals, yet she kept delaying it for months. Every time she watched YouTube studio tours, she convinced herself she needed a thousand-dollar microphone and soundproof foam walls.",
+        "ar": "كانت نور بتحلم تطلق بودكاست إنجليزي للكارير، لكنها كانت بتأجل شهور لأنها مقتنعة إنها محتاجة مايك بـ 1000 دولار واستوديو عازل للصوت."
+      },
+      {
+        "en": "One night, an audio engineer friend gave her a hilarious insider secret: \"Hanging winter coats absorb echo better than cheap studio foam!\" Laughing at how absurd it sounded, Nour plugged a thirty-dollar USB mic into her laptop, sat inside her walk-in closet surrounded by jackets, and recorded a ten-minute episode on acing remote job interviews.",
+        "ar": "في ليلة قالها مهندس صوت سر خطير: الجواكت الشتوية بتمتص الصدى أحسن من الفوم الرخيص! قعدت نور جوه الدولاب بمايك بـ 30 دولار وسجلت أول حلقة 10 دقايق."
+      },
+      {
+        "en": "Listeners immediately commented on how crisp and studio-clean her audio sounded! Within six weeks, her show crossed fifty thousand downloads and landed its first sponsor. Nour still jokes that her best business decision was refusing to wait for <span class='voc' data-tip='perfection = الكمال المثالي'>perfection</span>.",
+        "ar": "المستمعين انبهروا بنقاء الصوت، وفي 6 أسابيع عدّت 50 ألف تحميل وجالها أول راعي! ولسه بتضحك إن أحسن قرار أخدته إنها ما استنتش الكمال عشان تبدأ."
+      }
+    ],
+    "quiz": {
+      "q": "ليه نور سجّلت أول حلقة بودكاست جوه دولاب الهدوم؟",
+      "opts": [
+        "لأن الجواكت والهدوم بتمتص صدى الصوت وتخلي الصوت نقي زي الاستوديو",
+        "عشان ما حدش من أهلها يشوفها",
+        "لأن التكييف في الأوضة كان بايظ"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b1_05",
+    "level": "B1",
+    "free": false,
+    "ico": "🛫",
+    "genre": "مغامرة مطار",
+    "dur": "1:20",
+    "titleEn": "Stranded in Chicago O'Hare",
+    "titleAr": "ليلة العاصفة الثلجية في مطار شيكاغو",
+    "audio": "audio/stories/b1_05.mp3",
+    "paras": [
+      {
+        "en": "A sudden December blizzard grounded over four hundred flights at Chicago O'Hare, turning Gate K12 into a sea of tired travelers. Most people stared angrily at the departure board or argued with exhausted airline agents.",
+        "ar": "عاصفة ثلجية مفاجئة في ديسمبر لغت أكتر من 400 رحلة في مطار شيكاغو، والكل كان متعصب وبيتخانق مع موظفي الطيران."
+      },
+      {
+        "en": "Farid noticed an elderly couple struggling to rebook their connection on a tiny phone screen. He walked over, helped them navigate the airline app, and secured them two seats on the early morning flight. While they waited, the husband — a retired jazz pianist — pulled out a small travel chessboard and challenged Farid to a game.",
+        "ar": "لاحظ فريد زوجين كبار في السن مش عارفين يعدّلوا حجزهم على الموبايل، فساعدهم وحجزلهم على رحلة الصبح بدري. ولما قعدوا يستنوا، طلّع الزوج رقعة شطرنج صغيرة وتحدّاه."
+      },
+      {
+        "en": "Before long, four other stranded strangers gathered around, sharing snacks and travel stories until sunrise. What could have been the most miserable night of Farid's trip turned into an unforgettable memory. When you can't control the weather, you can still control the <span class='voc' data-tip='atmosphere = الأجواء والطاقة اللي حواليك'>atmosphere</span>.",
+        "ar": "شوية واتجمع 4 مسافرين تانيين يتبادلوا الحكايات لحد الفجر، والليلة اللي كانت ممكن تبقى كابوس اتحولت لأجمل ذكرى في الرحلة."
+      }
+    ],
+    "quiz": {
+      "q": "إزاي فريد ساعد الزوجين الكبار في مطار شيكاغو؟",
+      "opts": [
+        "ساعدهم يعيدوا حجز رحلتهم على تطبيق شركة الطيران",
+        "ادّاهم تذكرته الشخصية",
+        "حجزلهم أوضة في فندق بره المطار"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b1_06",
+    "level": "B1",
+    "free": false,
+    "ico": "🍳",
+    "genre": "طعام وثقافة",
+    "dur": "1:18",
+    "titleEn": "The Egyptian Food Truck in Brooklyn",
+    "titleAr": "عربية الكشري اللي كسرت الدنيا في بروكلين",
+    "audio": "audio/stories/b1_06.mp3",
+    "paras": [
+      {
+        "en": "When Sherif parked his bright yellow food truck near a busy subway exit in Brooklyn, he didn't serve burgers or tacos — he served authentic Cairo koshary with crispy fried onions and spicy garlic sauce.",
+        "ar": "لما ركن شريف عربية الأكل الصفراء بتاعته جنب محطة مترو في بروكلين، ما قدّمش برجر ولا تاكو — قدّم كشري مصري أصلي بالبصل المقرمش والدقّة والشطة!"
+      },
+      {
+        "en": "During the first week, New Yorkers walked past curiously without stopping because they had never heard the word \"koshary.\" So Sherif changed his chalkboard sign overnight to read: \"100% Vegan Egyptian Comfort Bowl — Free Taste Test!\" Within an hour, a line of fifteen curious office workers formed outside his window.",
+        "ar": "أول أسبوع الناس كانت بتعدي ومش فاهمة يعني إيه كشري، فغيّر شريف السبورة وكتب: طبق مصري نباتي 100% — تذوق مجاني! وخلال ساعة اتكون طابور 15 موظف."
+      },
+      {
+        "en": "A local food blogger tried one spoonful, filmed a glowing sixty-second review, and posted it on Instagram. By Friday afternoon, Sherif sold out completely before two o'clock! Good food crosses every border — you just have to translate the story.",
+        "ar": "فود بلوجر محلي جرب معلقة وصوّر فيديو 60 ثانية على إنستجرام، ويوم الجمعة خلصت كل الكمية قبل الساعة 2 الضهر! الأكل الحلو بيعدي كل الحدود لو عرفت تحكي قصته صح."
+      }
+    ],
+    "quiz": {
+      "q": "إيه الحركة الذكية اللي عملها شريف عشان يجذب أهل نيويورك لعربية الكشري؟",
+      "opts": [
+        "كتب وصف مفهوم (طبق نباتي مصري) وقدّم تذوق مجاني",
+        "غيّر الكشري وخلاه برجر أمريكي",
+        "وزّع فلايرات في المترو بس"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b1_07",
+    "level": "B1",
+    "free": false,
+    "ico": "⏰",
+    "genre": "إنتاجية ونجاح",
+    "dur": "1:19",
+    "titleEn": "The Fifteen-Minute Rule",
+    "titleAr": "قاعدة الـ 15 دقيقة اللي كسرت التسويف",
+    "audio": "audio/stories/b1_07.mp3",
+    "paras": [
+      {
+        "en": "For two whole years, Bassem bought expensive English courses and quit every single one after ten days. His mistake wasn't laziness — it was setting an impossible goal of studying two hours every night after a tiring workday.",
+        "ar": "لمدة سنتين كان باسم بيشتري كورسات إنجليزي غالية ويسيبها بعد 10 أيام. غلطته ما كانتش الكسل، غلطته إنه كان بيحط هدف مستحيل يذاكر ساعتين كل ليلة بعد الشغل."
+      },
+      {
+        "en": "In January, he tried a radically smaller rule: fifteen minutes of active American listening every morning with his coffee — never skipped, even on weekends. If he felt tired after fifteen minutes, he had full permission to stop.",
+        "ar": "في يناير جرب قاعدة صغيرة جداً: 15 دقيقة استماع أمريكي نشط كل صبح مع القهوة من غير ما يفوّت ولا يوم، ولو تعب بعد 15 دقيقة يقف عادي."
+      },
+      {
+        "en": "Surprisingly, once he started, he rarely stopped at fifteen minutes. By August, he had logged over ninety hours of real native audio without ever burning out. When a recruiter called him unexpectedly for an English screening call, Bassem answered effortlessly. Small daily habits beat massive bursts of motivation <span class='voc' data-tip='hands down = بلا منازع / وبفارق كبير'>hands down</span>.",
+        "ar": "المفاجأة إنه أول ما كان بيبدأ نادراً ما كان بيقف عند 15 دقيقة، وعلى أغسطس كان عدّى 90 ساعة استماع حقيقي ومن غير إحراق نفسي! العادات اليومية الصغيرة بتغلب الحماس المؤقت بلا منازع."
+      }
+    ],
+    "quiz": {
+      "q": "ليه باسم كان بيسيب الكورسات بعد 10 أيام في الأول؟",
+      "opts": [
+        "لأنه كان بيحط لنفسه هدف ضخم مستحيل (ساعتين كل ليلة بعد الشغل)",
+        "لأن الكورسات كانت بالفرنساوي",
+        "لأنه ما كانش عنده إنترنت"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b2_04",
+    "level": "B2",
+    "free": true,
+    "ico": "🧠",
+    "genre": "علم نفس وإقناع",
+    "dur": "1:28",
+    "titleEn": "The Silence That Won the Negotiation",
+    "titleAr": "الصمت اللي كسب صفقة التفاوض",
+    "audio": "audio/stories/b2_04.mp3",
+    "paras": [
+      {
+        "en": "During her first major enterprise negotiation in Seattle, Heba was pitching a custom analytics platform to a notoriously tough procurement director. When she quoted her annual fee of sixty thousand dollars, the director frowned deeply, leaned back, and said nothing.",
+        "ar": "في أول مفاوضة كبرى لهبة في سياتل، لما عرضت سعر 60 ألف دولار سنوياً، كشّر مدير المشتريات ورجع بضهره وسكت تماماً."
+      },
+      {
+        "en": "Every instinct in Heba's body screamed at her to fill the awkward silence by immediately offering a twenty-percent discount. Instead, she remembered a golden piece of advice from her mentor: \"In high-stakes negotiations, the first person to speak after a price is named usually loses leverage.\" She held calm eye contact and waited silently for eight full seconds.",
+        "ar": "كل غرائزها كانت بتقولها اكسر الصمت المحرج واعرضي خصم 20% فوراً، لكنها افتكرت نصيحة معلمها: أول شخص يتكلم بعد ذكر السعر بيخسر قوة التفاوض! ففضلت ساكتة بهدوء 8 ثواني كاملة."
+      },
+      {
+        "en": "Suddenly, the director broke the silence himself: \"Alright, sixty thousand works — as long as you include onboarding training for our regional managers.\" Heba smiled warmly and shook his hand. Mastering English isn't only about choosing sharp words; sometimes it's knowing when to let <span class='voc' data-tip='silence do the heavy lifting = تسيب الصمت يعمل الشغل التقيل'>silence do the heavy lifting</span>.",
+        "ar": "فجأة كسر المدير الصمت بنفسه وقال: تمام، 60 ألف موافقين بشرط تشمل التدريب! إتقان التواصل مش بس كلام حلو، أحياناً إنك تعرف إمتى تسيب الصمت يشتغل لصالحك."
+      }
+    ],
+    "quiz": {
+      "q": "إيه اللي حصل لما هبة فضلت ساكتة 8 ثواني بعد ما قالت السعر؟",
+      "opts": [
+        "المدير وافق على السعر الكامل (60 ألف دولار) بنفسه",
+        "المدير لغى الاجتماع ومشى",
+        "اضطرت تعمل خصم 50%"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b2_05",
+    "level": "B2",
+    "free": false,
+    "ico": "⚡",
+    "genre": "أزمة تقنية",
+    "dur": "1:26",
+    "titleEn": "The Black Friday Server Meltdown",
+    "titleAr": "انهيار السيرفرات ليلة البلاك فرايداي",
+    "audio": "audio/stories/b2_05.mp3",
+    "paras": [
+      {
+        "en": "At 11:58 PM on Thanksgiving night, two minutes before Black Friday sales went live across the United States, traffic surged to twelve times normal volume — and the checkout microservice froze solid.",
+        "ar": "الساعة 11:58 ليلة عيد الشكر، قبل دقيقتين من انطلاق البلاك فرايداي في أمريكا، الزيارات زادت 12 ضعف وخدمة الدفع اتجمدت تماماً."
+      },
+      {
+        "en": "On the emergency Zoom war room, engineers were shouting competing theories while revenue ticked down by thousands of dollars a minute. Rather than adding to the noise, Lead Architect Mazen muted the chaos and ran a single database lock diagnostic. Within ninety seconds, he spotted a rogue caching query that was choking the payment gateway.",
+        "ar": "في غرفة الطوارئ على زووم الكل كان بيزعق بنظريات مختلفة والخسارة بالآلاف كل دقيقة. بدل الزعيق، فحص مازن قفل قاعدة البيانات وفي 90 ثانية لقى استعلام كاش واحد خانق بوابة الدفع."
+      },
+      {
+        "en": "He deployed a surgical three-line rollback, and checkout latency plummeted from fourteen seconds back to ninety milliseconds. Orders flooded in smoothly, breaking the company's all-time single-day sales record. Under extreme pressure, clarity always <span class='voc' data-tip='outperforms panic = يتفوق على الذعر'>outperforms panic</span>.",
+        "ar": "نفّذ تعديل جراحي من 3 سطور فرجعت سرعة الدفع لـ 90 مللي ثانية وحققت الشركة أعلى مبيعات في تاريخها! تحت الضغط الشديد، الوضوح دايماً بيغلب الذعر."
+      }
+    ],
+    "quiz": {
+      "q": "إيه السبب الحقيقي اللي كان خانق بوابة الدفع ليلة البلاك فرايداي؟",
+      "opts": [
+        "استعلام كاش خاطئ (rogue caching query) عامل قفل في قاعدة البيانات",
+        "انقطاع الكهرباء عن مركز البيانات",
+        "هجوم إلكتروني من منافسين"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b2_06",
+    "level": "B2",
+    "free": false,
+    "ico": "🎭",
+    "genre": "إلهام وأداء",
+    "dur": "1:25",
+    "titleEn": "The Speech Without Slides",
+    "titleAr": "العرض التقديمي اللي نجح بدون ولا شريحة",
+    "audio": "audio/stories/b2_06.mp3",
+    "paras": [
+      {
+        "en": "Minutes before stepping onto the stage at a tech summit in Austin, Rana plugged her laptop into the podium — and the projector screen flashed a brutal blue error: \"No Signal Detected.\" Forty carefully designed slides were suddenly unreachable in front of six hundred executives.",
+        "ar": "قبل دقايق من صعود رنا على مسرح مؤتمر تقني في أوستن قدام 600 مدير، البروجيكتور فصل تماماً و40 شريحة مصممة بعناية اختفوا!"
+      },
+      {
+        "en": "A technician whispered that fixing the adapter would take at least fifteen minutes. Rana didn't miss a beat. She stepped away from the podium, walked to the edge of the stage with just a handheld microphone, and opened with a grin: \"Looks like the universe wants us to have a real conversation instead of reading bullet points.\"",
+        "ar": "ما ارتبكتش رنا لحظة؛ سابت المنصة ومشت لطرف المسرح بالمايك وقالت بابتسامة: واضح إن الكون عايزنا نتكلم بجد بدل ما نقرا نقاط من شاشة!"
+      },
+      {
+        "en": "Freed from staring at a screen, she told three vivid customer stories with natural eye contact and crisp pacing. When she finished, she received the only <span class='voc' data-tip='standing ovation = تصفيق حار والجمهور واقف'>standing ovation</span> of the entire conference. Slides are a crutch — real mastery lives in your voice.",
+        "ar": "وحكت 3 قصص حقيقية بتواصل بصري طبيعي، ولما خلصت أخدت التصفيق الوحيد في المؤتمر كله والجمهور واقف! الشرائح مجرد عكاز، التمكن الحقيقي في صوتك."
+      }
+    ],
+    "quiz": {
+      "q": "إزاي رنا اتصرفت لما البروجيكتور عطل قدام 600 شخص؟",
+      "opts": [
+        "حولتها لنكتة لطيفة وقدّمت العرض كحوار حي بالقصص من غير شرائح",
+        "أجّلت كلمتها 15 دقيقة لحد ما يصلحوا السلك",
+        "قرت الشرائح من شاشة اللابتوب وهي قاعدة"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b2_07",
+    "level": "B2",
+    "free": false,
+    "ico": "🌌",
+    "genre": "حكاية استثنائية",
+    "dur": "1:28",
+    "titleEn": "The Architect's Hidden Blueprint",
+    "titleAr": "الخريطة المخفية للمهندس العبقري",
+    "audio": "audio/stories/b2_07.mp3",
+    "paras": [
+      {
+        "en": "While renovating a century-old theater in downtown Chicago, a restoration team noticed that the acoustic echo in the balcony was inexplicably flawless — far better than modern concert halls built with computer modeling.",
+        "ar": "أثناء ترميم مسرح عمره 100 سنة في وسط شيكاغو، لاحظ فريق الترميم إن نقاء الصوت في البلكونة خيالي — أحسن من مسارح حديثة متصممة بالكمبيوتر."
+      },
+      {
+        "en": "Curious, lead engineer Elena pulled down a loose plaster panel behind the stage and discovered a sealed copper tube containing the original 1924 blueprints. Scribbled along the margin in faded pencil was a note from the original architect explaining how he had hidden hollow clay jars inside the ceiling arches to trap low-frequency hums.",
+        "ar": "فتحت المهندسة إيلينا لوح جبس ورا المسرح ولقت أنبوبة نحاس فيها الخرائط الأصلية لسنة 1924 وملاحظة إن المعماري خبّى أواني فخارية مفرغة جوه عقود السقف لامتصاص الضوضاء."
+      },
+      {
+        "en": "Had the crew demolished the ceiling blindly, they would have erased a century-old acoustic miracle. Instead, they preserved every single jar and documented the technique for modern engineering journals. True innovation often starts by having the humility to <span class='voc' data-tip='listen to the past = تستمع لحكمة الماضي وتتعلم منها'>listen to the past</span>.",
+        "ar": "لو كانوا هدموا السقف بدون فحص كانوا مسحوا معجزة هندسية، لكنهم حافظوا عليها ووثقوها في مجلات الهندسة الحديثة. الابتكار الحقيقي بيبدأ أحياناً بالاستماع لحكمة الماضي."
+      }
+    ],
+    "quiz": {
+      "q": "إيه السر اللي كان بيخلي الصوت في المسرح القديم نقي بشكل خيالي؟",
+      "opts": [
+        "أواني فخارية مفرغة مخفية جوه السقف بتمتص الضوضاء",
+        "سماعات مخفية ورا الستارة",
+        "سجاد سميك مستورد من أوروبا"
+      ],
+      "ans": 0
+    }
   }
 ];
