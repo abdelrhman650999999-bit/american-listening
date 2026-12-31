@@ -195,7 +195,7 @@ window.ALP_NOVELLAS_DATA = [
     "free": false,
     "ico": "🌉",
     "genre": "مغامرة وسفر • كاليفورنيا",
-    "dur": "≈ 20 دقيقة (6 فصول)",
+    "dur": "≈ 15 دقيقة (6 فصول)",
     "titleEn": "The Golden Gate Detour",
     "titleAr": "رحلة سان فرانسيسكو غير المتوقعة (رواية A2–B1)",
     "desc": "رواية شيقة وممتعة بلغة أمريكية يومية واضحة عن شاب مصري وصل سان فرانسيسكو لحضور مؤتمر وفقد شنطته وجواز سفره قبل العرض بساعات!",
@@ -385,7 +385,7 @@ window.ALP_NOVELLAS_DATA = [
     "free": false,
     "ico": "🏛️",
     "genre": "غموض تقني • وادي السيليكون",
-    "dur": "≈ 20 دقيقة (6 فصول)",
+    "dur": "≈ 14 دقيقة (6 فصول)",
     "titleEn": "The Silicon Valley Ghost",
     "titleAr": "شبح وادي السيليكون (رواية B2 متقدمة)",
     "desc": "رواية B2 عالية المستوى في قلب بالو ألتو وأوستن عن مهندسة ذكاء اصطناعي تكتشف شيفرة مخفية جوه نموذج عملاق قبل طرحه في البورصة بيومين!",
@@ -565,6 +565,196 @@ window.ALP_NOVELLAS_DATA = [
         "قدّما الدليل التشفيري القاطع لرئيسة المخاطر في البنك الضامن للطرح فسحبت الضمان فوراً",
         "قطعا الكهرباء عن مبنى البورصة في نيويورك",
         "أرسلا بريداً إلكترونياً عادياً لجوليان فانس"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "nov_04",
+    "level": "A1",
+    "free": true,
+    "ico": "☀️",
+    "genre": "حياة يومية دافئة • بوسطن",
+    "dur": "≈ 12 دقيقة (6 فصول)",
+    "titleEn": "Sunny Street Bakery",
+    "titleAr": "مخبز شارع الشمس (رواية A1 للمبتدئين)",
+    "desc": "رواية أمريكية كاملة وسهلة جداً للمبتدئين في قلب بوسطن. تتابع كريم، شاب مصري بدأ أول أسبوع شغل في مخبز أمريكي صغير، بيتعلم الكلام اليومي ويكوّن صحاب ويحل مشكلة كبيرة يوم السبت.",
+    "chapters": [
+      {
+        "num": 1,
+        "titleEn": "Chapter 1: First Morning in Boston",
+        "titleAr": "الفصل الأول: أول صباح في بوسطن",
+        "audio": "audio/novellas/nov4_ch1.mp3",
+        "paras": [
+          {
+            "en": "The alarm rings at five thirty in the morning. Karim opens his eyes and looks out the window of his small apartment in Boston. The sky is still dark blue, and the street is very quiet. Today is a big day. Today is Karim's <span class='voc' data-tip='first shift = أول وردية شغل'>first shift</span> at Sunny Street Bakery.",
+            "ar": "المنبه بيرن الساعة خمسة ونص الصبح. كريم بيفتح عينه ويبص من شباك شقته الصغيرة في بوسطن. السما لسه زرقا غامق، والشارع هادي جداً. النهارده يوم كبير. النهارده أول وردية شغل لكريم في مخبز شارع الشمس."
+          },
+          {
+            "en": "Karim puts on his clean white shirt, dark jeans, and comfortable black sneakers. He makes a quick cup of tea and checks his phone. It is six o'clock. The bakery is only a ten-minute walk from his building. He grabs his jacket, locks the door, and steps outside into the cool morning air.",
+            "ar": "كريم بيلبس قميصه الأبيض النظيف، وبنطلون جينز غامق، وكوتشي أسود مريح. بيعمل كوباية شاي سريعة ويبص في موبايله. الساعة ستة. المخبز على بُعد عشر دقايق مشي بس من عمارته. بياخد جاكيته، يقفل الباب، ويطلع للشارع في هوا الصبح البارد."
+          },
+          {
+            "en": "On Sunny Street, a warm yellow light shines through a big glass window. Above the door, a wooden sign says 'Sunny Street Bakery — Fresh Bread Every Day.' Even from the sidewalk, Karim can smell warm cinnamon, butter, and fresh coffee. He takes a deep breath and <span class='voc' data-tip='pushes open = يفتح بالدفع'>pushes open</span> the glass door.",
+            "ar": "في شارع الشمس، نور أصفر دافي بيلمع من شباك زجاج كبير. فوق الباب فيه يافطة خشب مكتوب عليها: 'مخبز شارع الشمس — عيش طازة كل يوم'. حتى من على الرصيف، كريم قادر يشم ريحة القرفة الدافية والزبدة والقهوة الطازة. بياخد نفس عميق ويزق الباب الزجاج ويدخل."
+          },
+          {
+            "en": "A small bell rings above his head. Behind the counter, a tall woman with gray hair and a bright red apron looks up and smiles. 'You must be Karim!' she says warmly. 'I am Martha, the owner. Welcome to the team! You are <span class='voc' data-tip='right on time = في الميعاد بالظبط'>right on time</span>.'",
+            "ar": "جرس صغير بيرن فوق راسه. ورا الكاونتر، ست طويلة شعرها رمادي ولابسة مريلة حمرا زاهية بتبص له وتبتسم. بتقوله بدفء: 'أكيد أنت كريم! أنا مارثا، صاحبة المخبز. أهلاً بيك في الفريق! أنت جاي في الميعاد بالظبط.'"
+          },
+          {
+            "en": "'Good morning, Martha. Thank you so much for this job,' Karim says with a big smile. Martha hands him a clean blue apron and points to the back kitchen. 'Put this on, wash your hands, and come meet Leo. He is our head baker, and he makes the best apple pie in Boston.'",
+            "ar": "كريم بيقولها بابتسامة كبيرة: 'صباح الخير يا مارثا. شكراً جداً على الشغل ده.' مارثا بتدّيله مريلة زرقا نظيفة وتشاور على المطبخ اللي جوه: 'البس دي، اغسل إيديك، وتعالى قابل ليو. ده الشيف الرئيسي عندنا، وبيعمل أحلى فطيرة تفاح في بوسطن كلها.'"
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "titleEn": "Chapter 2: The Busy Coffee Rush",
+        "titleAr": "الفصل الثاني: زحمة قهوة الصبح",
+        "audio": "audio/novellas/nov4_ch2.mp3",
+        "paras": [
+          {
+            "en": "At seven o'clock, Martha flips the sign on the front door from 'Closed' to 'Open.' For the first ten minutes, the bakery is quiet. Karim arranges the golden muffins and chocolate donuts on the glass shelves. He practices saying the prices out loud in clear English: 'Three dollars and fifty cents. Four dollars and twenty-five cents.'",
+            "ar": "الساعة سبعة، مارثا بتقلب اليافطة اللي على الباب من 'مغلق' لـ 'مفتوح'. في أول عشر دقايق المخبز بيكون هادي. كريم بيرص المافن الذهبي والدوناتس بالشوكولاتة على الرفوف الزجاج. وبيتمرن ينطق الأسعار بصوت عالي بإنجليزي واضح: 'تلاتة دولار ونص. أربعة دولار وربع.'"
+          },
+          {
+            "en": "Then, at seven fifteen, the front door opens—and it does not stop opening for two full hours! Teachers, nurses, college students, and office workers walk in one after another. Suddenly, there is a long line reaching all the way to the sidewalk. This is the famous <span class='voc' data-tip='morning rush = زحمة الصبح'>morning rush</span>.",
+            "ar": "وبعدين، الساعة سبعة وربع، الباب بيتفتح — ومبيبطلش يتفتح لمدة ساعتين كاملين! مدرسين، ممرضات، طلبة جامعة، وموظفين مكاتب بيدخلوا ورا بعض. فجأة، بقى فيه طابور طويل واصل لحد الرصيف. دي زحمة الصبح المشهورة."
+          },
+          {
+            "en": "A man in a dark suit steps up to the counter. He speaks very fast. 'Hey, can I get a large black coffee and a blueberry muffin to go? Make it quick, I have a train to catch!' Karim feels his heart beat fast, but he stays calm. 'Sure! One large black coffee and one blueberry muffin <span class='voc' data-tip='to go = تيك أواي / سفري'>to go</span>. Anything else?'",
+            "ar": "راجل لابس بدلة غامقة بيتقدم للكاونتر وبيتكلم بسرعة جداً: 'أهلاً، ممكن قهوة سادة كبيرة ومافن بالتوت سفري؟ بسرعة لو سمحت، ورايا قطر لازم ألحقه!' كريم بيحس قلبه بيدق بسرعة، بس بيفضل هادي ويرد: 'حاضر! قهوة سادة كبيرة ومافن بالتوت سفري. أي حاجة تانية؟'"
+          },
+          {
+            "en": "'That is all, thanks!' the man says, tapping his phone on the card reader. Karim pours the hot coffee, snaps the lid on tightly, and puts the muffin in a small paper bag. 'Here you go! Have a great day!' The man grabs the bag and smiles. 'Thanks, buddy! You saved my morning.'",
+            "ar": "الراجل بيقوله: 'بس كده، شكراً!' وبيمرر موبايله على جهاز الدفع. كريم بيصب القهوة السخنة، يقفل الغطا كويس، ويحط المافن في كيس ورق صغير: 'اتفضل! يومك سعيد!' الراجل بياخد الكيس ويبتسم: 'شكراً يا صاحبي! أنت أنقذت صباحي.'"
+          },
+          {
+            "en": "By nine thirty, the line is finally gone. Karim wipes the counter with a clean towel and laughs softly. His feet are a little tired, but he feels proud. He understood every single customer, and he did not <span class='voc' data-tip='mess up = يغلط / يبوظ حاجة'>mess up</span> a single order.",
+            "ar": "على الساعة تسعة ونص، الطابور أخيراً خلص. كريم بيمسح الكاونتر بفوطة نظيفة ويضحك بهدوء. رجليه تعبانة شوية، بس حاسس بفخر. فهم كل زبون لوحده، ومغلطش في ولا طلب واحد."
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "titleEn": "Chapter 3: The Secret Family Recipe",
+        "titleAr": "الفصل الثالث: وصفة العيلة السرية",
+        "audio": "audio/novellas/nov4_ch3.mp3",
+        "paras": [
+          {
+            "en": "On Wednesday afternoon, the bakery is slow because it is raining heavily outside. Raindrops tap softly against the front window. Karim sits at a small table near the kitchen, drinking a cup of warm milk and writing new English words in his little green notebook.",
+            "ar": "يوم الأربعاء بعد الضهر، الشغل في المخبز هادي لأن الدنيا بتمطر جامد بره. نقط المطر بتخبط بهدوء على الشباك الأمامي. كريم قاعد على ترابيزة صغيرة جنب المطبخ، بيشرب كوباية لبن دافي وبيكتب كلمات إنجليزي جديدة في كراسته الخضرا الصغيرة."
+          },
+          {
+            "en": "Leo, the head baker, walks out of the kitchen with flour on his nose. He sits across from Karim and laughs. 'What are you writing, Karim?' 'Words I heard today,' Karim explains. 'Like \"on the house\" and \"sold out.\" I want to speak natural American English.'",
+            "ar": "ليو، الشيف الرئيسي، بيطلع من المطبخ وعليه دقيق على مناخيره. بيقعد قدام كريم ويضحك: 'بتكتب إيه يا كريم؟' كريم بيشرحله: 'كلمات سمعتها النهارده. زي على حساب المحل وخلصت الكمية. عايز أتكلم إنجليزي أمريكي طبيعي.'"
+          },
+          {
+            "en": "'You are already doing awesome,' Leo says. Then he looks curious. 'Hey, tell me—what kind of sweet bread or pastry do people love in Egypt?' Karim's eyes light up immediately. 'In Egypt, we have something amazing called <span class='voc' data-tip='feteer = فطير مشلتت'>feteer</span>, and we also make warm honey and sesame cookies, and sweet basbousa with coconut and syrup!'",
+            "ar": "ليو بيقوله: 'أنت أصلاً شاطر جداً.' وبعدين بيسأله بفضول: 'قولي، إيه نوع المخبوزات أو الحلويات اللي الناس بتحبها في مصر؟' عيون كريم بتلمع على طول: 'في مصر عندنا حاجة تحفة اسمها فطير، وكمان بنعمل بسكوت بالعسل والسمسم، وبسبوسة حلوة بجوز الهند والشربات!'"
+          },
+          {
+            "en": "Martha walks over, holding a fresh tray of bread. She hears the word 'honey and sesame' and stops. 'Wait a minute,' Martha says. 'Next Saturday is the Boston Neighborhood Street Fair. Every shop on Sunny Street brings one special dish. Karim, would you like to <span class='voc' data-tip='try out = يجرب'>try out</span> a small Egyptian pastry for the fair?'",
+            "ar": "مارثا بتيجي ناحيتهم وهي شايلة صينية عيش طازة. بتسمع كلمة 'عسل وسمسم' وتقف: 'استنى لحظة! السبت الجاي هو مهرجان حي بوسطن السنوي. كل محل في شارع الشمس بيقدم طبق واحد مميز. يا كريم، تحب تجرب تعمل حلوى مصرية صغيرة للمهرجان؟'"
+          },
+          {
+            "en": "Karim cannot believe his ears. 'Really? You want me to bake my grandmother's honey sesame cookies for the street fair?' 'Absolutely!' Martha smiles. 'Let's test a small batch tomorrow afternoon. If Leo and I love them, we will put them on the Saturday menu!'",
+            "ar": "كريم مش مصدق ودانه: 'بجد؟ عايزاني أخبز بسكوت جدتي بالعسل والسمسم للمهرجان؟' مارثا بتبتسم: 'طبعاً! يلا نجرب صينية صغيرة بكرة بعد الضهر. لو أنا وليو حبيناها، هنحطها في منيو يوم السبت!'"
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "titleEn": "Chapter 4: Trouble on Friday Night",
+        "titleAr": "الفصل الرابع: مشكلة ليلة الجمعة",
+        "audio": "audio/novellas/nov4_ch4.mp3",
+        "paras": [
+          {
+            "en": "On Thursday, Karim bakes a test tray of his grandmother's golden honey sesame cookies. When they come out of the oven, the whole bakery smells incredible. Martha takes one bite and closes her eyes. 'Oh, my goodness! Crispy on the outside, soft on the inside! These are going to <span class='voc' data-tip='sell like hotcakes = تتباع بسرعة الصاروخ'>sell like hotcakes</span>!'",
+            "ar": "يوم الخميس، كريم بيخبز صينية تجربة من بسكوت جدته الذهبي بالعسل والسمسم. أول ما بتطلع من الفرن، ريحة المخبز كله بتبقى خرافية. مارثا بتاخد قطمة وتغمض عينها: 'يا إلهي! مقرمش من بره وطري من جوه! ده هيتباع بسرعة الصاروخ!'"
+          },
+          {
+            "en": "Everything seems perfect until Friday night at eight o'clock. Karim is at home making dinner when his phone rings. It is Martha, and her voice sounds worried. 'Karim, I am so sorry to call you late, but we have a big problem. Leo slipped on the wet stairs outside his house and hurt his ankle.'",
+            "ar": "كل حاجة كانت ماشية تمام لحد ليلة الجمعة الساعة تمانية. كريم في البيت بيعمل العشا وفجأة موبايله بيرن. دي مارثا، وصوتها قلقان جداً: 'يا كريم، آسفة إني بتصل متأخر، بس عندنا مشكلة كبيرة. ليو اتزحلق على السلم المبلول بره بيته وكاحله اتلوي.'"
+          },
+          {
+            "en": "'Oh no! Is Leo okay?' Karim asks immediately. 'He is fine—nothing is broken—but the doctor told him to rest his foot for three days,' Martha sighs. 'He cannot stand in the kitchen tomorrow. The street fair starts at nine in the morning, and I cannot bake two hundred cookies and fifty loaves of bread <span class='voc' data-tip='all by myself = لوحدي تماماً'>all by myself</span>.'",
+            "ar": "كريم بيسألها فوراً: 'يا ساتر! هل ليو بخير؟' مارثا بتتنهد: 'هو كويس، مفيش كسر، بس الدكتور قاله يريح رجله تلات أيام. مش هيقدر يقف في المطبخ بكرة. والمهرجان هيبدأ الساعة تسعة الصبح، وأنا مقدرش أخبز ميتين بسكوتة وخمسين رغيف عيش لوحدي تماماً.'"
+          },
+          {
+            "en": "Karim does not even think for two seconds. 'Martha, do not cancel the fair,' he says firmly. 'I will come to the bakery at four in the morning. You can handle the bread and apple pies, and I will bake all the honey sesame cookies and help you set up the front table.'",
+            "ar": "كريم مبيفكرش حتى ثانيتين وبيقول بحزم: 'يا مارثا، متلغيش المهرجان. أنا هاجي المخبز الساعة أربعة الفجر. أنتِ اعملي العيش وفطاير التفاح، وأنا هخبز كل بسكوت العسل والسمسم وأساعدك نجهز الترابيزة اللي بره.'"
+          },
+          {
+            "en": "Martha stays quiet for a second, and then she laughs with relief. 'Karim, you are a true lifesaver. Thank you so much. Get some sleep now—I will see you at four a.m., and I will bring extra strong coffee for both of us!'",
+            "ar": "مارثا بتسكت ثانية، وبعدين بتضحك براحة: 'يا كريم، أنت بجد منقذ. شكراً ليك جداً. نام لك شوية دلوقتي — هشوفك الساعة أربعة الفجر، وهجيب قهوة تقيلة زيادة لينا إحنا الاتنين!'"
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "titleEn": "Chapter 5: The Four A.M. Team",
+        "titleAr": "الفصل الخامس: فريق الساعة أربعة الفجر",
+        "audio": "audio/novellas/nov4_ch5.mp3",
+        "paras": [
+          {
+            "en": "At four in the morning on Saturday, the street is completely empty, but the kitchen of Sunny Street Bakery is full of energy. Two big ovens are already warm. Martha is rolling out pie dough on the wooden table while Karim measures flour, butter, golden honey, and toasted sesame seeds in a huge silver bowl.",
+            "ar": "الساعة أربعة الفجر يوم السبت، الشارع فاضي تماماً، لكن مطبخ مخبز شارع الشمس مليان طاقة. فرنين كبار سخنين بالفعل. مارثا بتفرد عجينة الفطاير على الترابيزة الخشب، وكريم بيوزن الدقيق والزبدة والعسل الذهبي والسمسم المحمص في بولة فضية كبيرة."
+          },
+          {
+            "en": "'How is the dough looking?' Martha calls out from across the kitchen. 'Smooth and soft, just like my grandmother taught me!' Karim replies. He shapes the cookies quickly, rolls each one in sesame seeds, and lines them up neatly on six big baking trays.",
+            "ar": "مارثا بتناديله من الناحية التانية في المطبخ: 'العجينة عاملة إيه؟' كريم بيرد: 'ناعمة وطرية، زي ما جدتي علمتني بالظبط!' بيشكّل البسكوت بسرعة، ويغمس كل واحدة في السمسم، ويرصهم بنظام على ست صواني خبز كبيرة."
+          },
+          {
+            "en": "At six thirty, a knock sounds on the back door. Karim opens it and sees Leo standing there on crutches, smiling wide! 'I know I cannot stand at the oven,' Leo jokes, 'but I can sit on a stool, fold the paper boxes, and be the official <span class='voc' data-tip='taste tester = متذوق الأكل الرسمي'>taste tester</span>!'",
+            "ar": "الساعة ستة ونص، فيه خبط على الباب الخلفي. كريم بيفتح ويلاقي ليو واقف على عكازين ومبتسم ابتسامة عريضة! ليو بيهزر: 'عارف إني مقدرش أقف قدام الفرن، بس أقدر أقعد على كرسي، أطبّق العلب الورق، وأبقى المتذوق الرسمي!'"
+          },
+          {
+            "en": "Working together, the three of them move like a real team. By eight thirty, the front sidewalk table is decorated with yellow flowers and a hand-painted sign that reads: 'Karim's Cairo Honey Sesame Cookies — Fresh from the Oven!'",
+            "ar": "وهم شغالين سوا، التلاتة بيتحركوا زي فريق حقيقي. على الساعة تمانية ونص، الترابيزة اللي على الرصيف بره اتزينت بورد أصفر ويافطة مرسومة بالإيد مكتوب عليها: 'بسكوت كريم القاهري بالعسل والسمسم — طالع طازة من الفرن!'"
+          },
+          {
+            "en": "Karim looks at the tall stacks of warm cookies, golden bread, and apple pies. His arms are tired and his shirt has white flour on it, but he has never felt happier in his new city. Outside, the sun rises brightly over Boston, and the first families begin to <span class='voc' data-tip='stroll down = يتمشوا بهدوء على طول'>stroll down</span> Sunny Street.",
+            "ar": "كريم بيبص على الرصات العالية من البسكوت الدافي والعيش الذهبي وفطاير التفاح. دراعاته تعبانة وقميصه عليه دقيق أبيض، بس عمره ما حس بسعادة أكبر من كده في مدينته الجديدة. بره، الشمس بتشرق بنورها فوق بوسطن، وأول العائلات بتبدأ تتمشى في شارع الشمس."
+          }
+        ]
+      },
+      {
+        "num": 6,
+        "titleEn": "Chapter 6: A New Home on Sunny Street",
+        "titleAr": "الفصل السادس: بيت جديد في شارع الشمس",
+        "audio": "audio/novellas/nov4_ch6.mp3",
+        "paras": [
+          {
+            "en": "By ten o'clock, Sunny Street is filled with music, laughter, and neighbors talking happily. In front of the bakery table, a crowd forms almost right away. A little girl tries a free sample of Karim's cookie, smiles with sesame seeds on her cheek, and pulls her dad's hand. 'Dad, we need a whole box of these!'",
+            "ar": "على الساعة عشرة، شارع الشمس اتملى ضحك وجيران بيتكلموا بسعادة. قدام ترابيزة المخبز، اتجمع زحام بسرعة جداً. بنت صغيرة بتدوق عينة مجانية من بسكوت كريم، وتبتسم وعلى خدها حبات سمسم، وتشد إيد باباها: 'يا بابا، لازم نشتري علبة كاملة من دول!'"
+          },
+          {
+            "en": "People ask Karim all kinds of friendly questions. 'Where is this recipe from?' 'Is it really made with honey?' 'Did you bake these yourself?' Karim answers every person with confidence and joy, telling them about Cairo, his grandmother's kitchen, and how much he loves living in Boston.",
+            "ar": "الناس بيسألوا كريم كل أنواع الأسئلة الودودة: 'الوصفة دي منين؟' 'فعلاً معمول بالعسل؟' 'أنت اللي خبزتهم بنفسك؟' كريم بيرد على كل شخص بثقة وفرحة، ويحكيلهم عن القاهرة ومطبخ جدته، وقد إيه هو مبسوط بالعيشة في بوسطن."
+          },
+          {
+            "en": "By one o'clock in the afternoon, every single tray is empty. Two hundred honey sesame cookies are completely <span class='voc' data-tip='sold out = خلصت بالكامل'>sold out</span>! Even the local neighborhood newspaper reporter stops by, takes a photo of Martha, Leo, and Karim in front of the bakery, and writes down Karim's name for Sunday's paper.",
+            "ar": "على الساعة واحدة الضهر، كل صينية بقت فاضية تماماً. ميتين بسكوتة بالعسل والسمسم خلصوا بالكامل! حتى صحفي جريدة الحي المحلية وقف عندهم، وصوّر مارثا وليو وكريم قدام المخبز، وكتب اسم كريم عشان ينزله في جريدة يوم الأحد."
+          },
+          {
+            "en": "After the fair ends, the three of them sit inside the quiet bakery, drinking cold lemonade and smiling. Martha places a small envelope on the table in front of Karim. 'This is a bonus for waking up at four a.m. and saving our fair,' she says. 'And starting next week, I want to put your Cairo cookies on our permanent menu every Friday and Saturday.'",
+            "ar": "بعد ما المهرجان يخلص، التلاتة بيقعدوا جوه المخبز الهادي يشربوا عصير ليمون بارد ويبتسموا. مارثا بتحط ظرف صغير على الترابيزة قدام كريم وتقوله: 'دي مكافأة عشان صحيت الساعة أربعة الفجر وأنقذت مهرجاننا. وابتداءً من الأسبوع الجاي، عايزة أحط بسكوت القاهرة بتاعك في المنيو الدائم بتاعنا كل جمعة وسبت.'"
+          },
+          {
+            "en": "That evening, Karim walks back to his apartment as the golden sun sets over the city. Just one week ago, Boston felt huge and unfamiliar. Now, he has a great job, real friends, and a warm place where everyone knows his name. Sunny Street truly feels <span class='voc' data-tip='like home = زي البيت'>like home</span>.",
+            "ar": "في المساء ده، كريم بيمشي راجع لشقته والشمس الذهبية بتغرب فوق المدينة. من أسبوع واحد بس، بوسطن كانت حاسة كبيرة وغريبة عليه. دلوقتي، بقى عنده شغل ممتاز، وصحاب حقيقيين، ومكان دافي الكل فيه عارف اسمه. شارع الشمس بقى فعلاً زي بيته."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "q": "كيف أنقذ كريم مهرجان الحي يوم السبت عندما أصيب ليو في كاحله؟",
+      "opts": [
+        "جاء المخبز الساعة 4 الفجر مع مارثا وخبز كل بسكوت العسل والسمسم المصري وساعد في تجهيز الترابيزة",
+        "اشترى بسكوت جاهز من سوبرماركت قريب وباعه في المهرجان",
+        "أقنع مارثا بتأجيل المهرجان للأسبوع القادم"
       ],
       "ans": 0
     }

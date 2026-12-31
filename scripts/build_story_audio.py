@@ -6,6 +6,7 @@ VOICE_MAP = {
     "A2": [("en-US-AndrewNeural", "-4%"), ("en-US-EmmaNeural", "-4%")],
     "B1": [("en-US-EmmaNeural", "+0%"), ("en-US-BrianNeural", "+0%")],
     "B2": [("en-US-BrianNeural", "+3%"), ("en-US-AvaNeural", "+3%")],
+    "A2-B1": [("en-US-AndrewNeural", "-4%"), ("en-US-AvaNeural", "-4%")],
     "B1-B2": [("en-US-AndrewNeural", "-2%"), ("en-US-BrianNeural", "-2%")],
 }
 
