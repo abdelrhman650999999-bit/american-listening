@@ -1,4 +1,4 @@
-const CACHE_NAME = "alp-cache-v9";
+const CACHE_NAME = "alp-cache-v1";
 const CORE_ASSETS = [
   "./",
   "./index.html",
