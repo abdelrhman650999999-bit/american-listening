@@ -372,7 +372,7 @@ window.PLATFORM_CONFIG = {
   function injectGlobalStyles() {
     if (document.getElementById("alpV42Styles")) return;
     var page = getPageName();
-    var isSubpage = ["challenge.html", "interview.html", "roleplay.html", "shadowing.html", "decoder.html", "cinema.html", "stories.html", "accent.html", "grammar.html", "reading.html", "placement.html", "certificate.html", "vault.html"].indexOf(page) !== -1;
+    var isSubpage = ["challenge.html", "interview.html", "roleplay.html", "shadowing.html", "decoder.html", "cinema.html", "stories.html", "podcast.html", "coach.html", "flashcards.html", "dictation.html", "accent.html", "grammar.html", "reading.html", "placement.html", "certificate.html", "vault.html"].indexOf(page) !== -1;
 
     var css = "";
     if (isSubpage) {
@@ -550,4 +550,77 @@ window.PLATFORM_CONFIG = {
     injectGlobalStyles();
     injectSubpageDock();
   }
+
+  function showGoldToast(msg) {
+    var old = document.getElementById("alpGoldToast");
+    if (old) old.remove();
+    var t = document.createElement("div");
+    t.id = "alpGoldToast";
+    t.style.cssText = "position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:99999;background:linear-gradient(135deg,#182442,#0a1020);color:#f8e3a1;border:1px solid rgba(212,175,55,0.65);border-radius:16px;padding:12px 18px;font-family:Cairo,sans-serif;font-size:13px;font-weight:900;box-shadow:0 16px 40px rgba(0,0,0,0.55);max-width:92vw;text-align:center;";
+    t.textContent = msg;
+    document.body.appendChild(t);
+    try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) {}
+    setTimeout(function () { if (t.parentNode) t.remove(); }, 3800);
+  }
+
+  function buildMagicSyncUrl() {
+    var dump = {};
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf("alp_") === 0) dump[k] = localStorage.getItem(k);
+    }
+    var jsonStr = JSON.stringify(dump);
+    var b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+    var base = location.origin + location.pathname.replace(/[^/]*$/, "index.html");
+    return base + "?sync=" + encodeURIComponent(b64);
+  }
+
+  function checkIncomingMagicSync() {
+    try {
+      var params = new URLSearchParams(location.search);
+      var raw = params.get("sync");
+      if (!raw) return;
+      var decoded = decodeURIComponent(escape(atob(raw)));
+      var obj = JSON.parse(decoded);
+      if (obj && typeof obj === "object") {
+        Object.keys(obj).forEach(function (k) {
+          if (k.indexOf("alp_") === 0) localStorage.setItem(k, obj[k]);
+        });
+        if (history.replaceState) {
+          history.replaceState(null, "", location.pathname);
+        }
+        window.dispatchEvent(new CustomEvent("alp:pro-unlocked"));
+        showGoldToast("✨ تم استعادة كل تقدّمك وعضوية PRO بنجاح!");
+      }
+    } catch (e) {}
+  }
+
+  var _origOpenBackup = openBackupModal;
+  openBackupModal = function () {
+    _origOpenBackup();
+    var card = document.querySelector("#alpBackupModal .alp-bm-card");
+    if (card && !document.getElementById("alpMagicSyncBtn")) {
+      var btn = document.createElement("button");
+      btn.id = "alpMagicSyncBtn";
+      btn.type = "button";
+      btn.style.cssText = "width:100%;margin-top:10px;padding:11px 14px;border-radius:13px;border:none;background:linear-gradient(135deg,#f3d27a,#bd8b18);color:#090d16;font-family:Cairo,sans-serif;font-size:13px;font-weight:900;cursor:pointer;";
+      btn.textContent = "🔗 نسخ رابط المزامنة السحرية (انقل حسابك لأي موبايل بضغطة)";
+      btn.onclick = function () {
+        var url = buildMagicSyncUrl();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            showGoldToast("🔗 تم نسخ رابط المزامنة السحرية! احفظه في رسائل واتساب لنفسك.");
+          }).catch(function () { prompt("انسخ رابط المزامنة السحرية:", url); });
+        } else {
+          prompt("انسخ رابط المزامنة السحرية:", url);
+        }
+      };
+      card.appendChild(btn);
+    }
+  };
+  window.ALP_BACKUP.openModal = openBackupModal;
+  window.ALP_BACKUP.buildMagicSyncUrl = buildMagicSyncUrl;
+  window.ALP_BACKUP.showToast = showGoldToast;
+  checkIncomingMagicSync();
+
 })();

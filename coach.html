@@ -260,6 +260,8 @@
         <div class="xray-words" id="xrayWords"></div>
         <div class="xray-tip" id="xrayTip"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" id="playMineBtn" style="display:none;border-color:rgba(56,189,248,0.5);color:#7dd3fc;">🎧 اسمع صوتك</button>
+          <button class="btn" id="abCompareBtn" style="display:none;border-color:rgba(212,175,55,0.5);color:#f8e3a1;">⚡ مقارنة A → B (الأمريكي ثم إنت)</button>
           <button class="btn gold" id="nextDrillBtn">الجملة التالية ⬅</button>
           <button class="btn emerald" id="downloadCertBtn">📸 تحميل كارت تقييم لكنتي (HD Story)</button>
         </div>
@@ -285,7 +287,7 @@
       ];
 
       let curIdx = 0, scores = {}, curAudio = null, recognition = null, isListening = false;
-      let startTime = 0, audioCtx = null, analyser = null, micStream = null, rafId = null;
+      let startTime = 0, audioCtx = null, analyser = null, micStream = null, rafId = null, mediaRec = null, recChunks = [], lastUserAudioUrl = null, userAudioObj = null;
 
       try { scores = JSON.parse(localStorage.getItem("alp_coach_scores") || "{}"); } catch (e) {}
 
@@ -380,6 +382,20 @@
       async function startVisualizer() {
         try {
           micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          try {
+            recChunks = [];
+            mediaRec = new MediaRecorder(micStream);
+            mediaRec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) recChunks.push(ev.data); };
+            mediaRec.onstop = () => {
+              if (recChunks.length) {
+                if (lastUserAudioUrl) URL.revokeObjectURL(lastUserAudioUrl);
+                lastUserAudioUrl = URL.createObjectURL(new Blob(recChunks, { type: "audio/webm" }));
+                document.getElementById("playMineBtn").style.display = "";
+                document.getElementById("abCompareBtn").style.display = "";
+              }
+            };
+            mediaRec.start();
+          } catch (re) {}
           const AC = window.AudioContext || window.webkitAudioContext;
           audioCtx = new AC();
           const src = audioCtx.createMediaStreamSource(micStream);
@@ -409,6 +425,7 @@
 
       function stopVisualizer() {
         if (rafId) cancelAnimationFrame(rafId);
+        if (mediaRec && mediaRec.state !== 'inactive') { try { mediaRec.stop(); } catch (e) {} }
         if (micStream) { micStream.getTracks().forEach((t) => t.stop()); micStream = null; }
         if (audioCtx) { audioCtx.close().catch(() => {}); audioCtx = null; }
         drawIdleWave();
@@ -598,6 +615,26 @@
         a.download = "American-Accent-Score.png";
         a.href = c.toDataURL("image/png");
         a.click();
+      };
+
+
+      document.getElementById("playMineBtn").onclick = () => {
+        if (!lastUserAudioUrl) return;
+        if (curAudio) curAudio.pause();
+        if (userAudioObj) userAudioObj.pause();
+        userAudioObj = new Audio(lastUserAudioUrl);
+        userAudioObj.play().catch(() => {});
+      };
+      document.getElementById("abCompareBtn").onclick = () => {
+        if (!lastUserAudioUrl) return;
+        if (curAudio) curAudio.pause();
+        if (userAudioObj) userAudioObj.pause();
+        curAudio = new Audio(DRILLS[curIdx].audio);
+        curAudio.onended = () => {
+          userAudioObj = new Audio(lastUserAudioUrl);
+          userAudioObj.play().catch(() => {});
+        };
+        curAudio.play().catch(() => {});
       };
 
       syncGate();
