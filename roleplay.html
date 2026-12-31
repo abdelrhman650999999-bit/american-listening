@@ -250,7 +250,7 @@
     (function () {
       const SCENARIOS = [
         {
-          id: 1, free: true, ico: "☕",
+          id: 1, free: false, ico: "☕",
           title: "قهوة في ستاربكس نيويورك",
           sub: "الطلب السريع واختصارات الشارع (Gotcha / Tap right there)",
           charName: "Chloe • باريستا نيويورك",
@@ -295,7 +295,7 @@
           ]
         },
         {
-          id: 2, free: true, ico: "📞",
+          id: 2, free: false, ico: "📞",
           title: "عميل أمريكي غاضب (كول سنتر)",
           sub: "امتصاص الغضب والتعاطف الاحترافي زي شركات أمريكا",
           charName: "Mark • عميل أمريكي متعصب",
@@ -706,6 +706,7 @@
       };
 
       renderLobby();
+      window.addEventListener("alp:pro-unlocked", () => location.reload());
     })();
   </script>
 </body>

@@ -99,7 +99,7 @@
   <main class="wrap">
     <!-- Intro -->
     <section class="stage" id="introView">
-      <div class="eyebrow">🔥 مجاني بالكامل • اختبر أذنك الأمريكية</div>
+      <div class="eyebrow">👑 حصري لأعضاء PRO • تحدي الأذن الأمريكية</div>
       <h1>هل أذنك بتفهم الأمريكان بالسرعة الحقيقية؟</h1>
       <p class="sub">5 مقاطع استوديو سريعة من الشارع الأمريكي (من A1 لحد B2) مع كشف «أشعة X» للربط السريع. في آخر 60 ثانية هتاخد بطاقة مستواك تشاركها ستوري وتتحدى بيها صحابك!</p>
       <div class="stats-mini">
@@ -378,6 +378,13 @@
       }
 
       document.getElementById("startBtn").onclick = () => {
+        const isPro = window.ALP_AUTH ? window.ALP_AUTH.isPro() : (localStorage.getItem("alp_vip_unlocked") === "true");
+        if (!isPro) {
+          if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) {
+            window.ALP_AUTH.openUpgradeModal("افتح تحدي الـ 60 ثانية + 200 قصة + 20 رواية وكل الاستوديوهات بـ 100 ج.م مدى الحياة.", () => document.getElementById("startBtn").click());
+          }
+          return;
+        }
         idx = 0; score = 0; combo = 0;
         introView.classList.add("hidden");
         resultView.classList.add("hidden");

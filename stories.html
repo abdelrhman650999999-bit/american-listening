@@ -3,175 +3,767 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>مكتبة القصص الأمريكية الصوتية (A1–B2) | أكاديمية الاستماع الأمريكي</title>
+  <title>مكتبة القصص والروايات الأمريكية (A1–B2) | أكاديمية الاستماع الأمريكي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #050811;
-      --card: rgba(15, 23, 42, 0.90);
-      --border: rgba(212, 175, 55, 0.26);
+      --surface: rgba(13, 20, 38, 0.88);
+      --surface-2: rgba(19, 29, 54, 0.92);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(212, 175, 55, 0.34);
       --gold: #d4af37;
-      --gold-l: #f6df96;
+      --gold-l: #f8e3a1;
+      --gold-d: #a67c15;
       --emerald: #10b981;
       --cyan: #38bdf8;
+      --violet: #a78bfa;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
       --text: #f8fafc;
       --muted: #94a3b8;
+      --shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
     }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
     body {
-      margin: 0; min-height: 100vh;
-      background: radial-gradient(circle at top right, rgba(212,175,55,0.12), transparent 45%),
-                  radial-gradient(circle at bottom left, rgba(56,189,248,0.10), transparent 45%),
-                  var(--bg);
-      color: var(--text); font-family: "Cairo", system-ui, sans-serif; padding-bottom: 100px;
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 88% 4%, rgba(212, 175, 55, 0.14), transparent 42%),
+        radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.09), transparent 38%),
+        radial-gradient(circle at 50% 96%, rgba(56, 189, 248, 0.08), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      padding-bottom: 112px;
+      -webkit-font-smoothing: antialiased;
     }
+
+    /* Sticky Glass Topbar */
     .topbar {
-      position: sticky; top: 0; z-index: 40;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 16px; background: rgba(5,8,17,0.9); backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(5, 8, 17, 0.86);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .back-btn {
-      text-decoration: none; color: var(--text); font-weight: 800; font-size: 13px;
-      padding: 7px 13px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 7px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.15s, border-color 0.15s;
     }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .back-btn:active { transform: scale(0.96); }
+    .tb-title {
+      font-weight: 900;
+      font-size: 14.5px;
+      letter-spacing: -0.1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .done-pill {
+      font-family: "Plus Jakarta Sans", "Cairo", sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.13);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      color: var(--gold-l);
+      white-space: nowrap;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    /* Flagship Luxury Hero */
     .hero {
-      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
-      padding: 16px; margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, rgba(18, 28, 52, 0.94), rgba(9, 14, 28, 0.96));
+      border: 1px solid var(--border-gold);
+      border-radius: 26px;
+      padding: 20px 18px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.09);
     }
-    .hero h1 { margin: 0 0 4px; font-size: 20px; font-weight: 900; color: var(--gold-l); }
-    .hero p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16%;
+      right: 16%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-l), transparent);
+      opacity: 0.7;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      color: var(--gold-l);
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.32;
+      background: linear-gradient(135deg, #ffffff 15%, var(--gold-l) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      margin: 0 0 14px;
+      font-size: 12.8px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
 
-    .lvl-tabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+    /* Hero Stats Ribbon */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .hstat {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 15px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .hstat-v {
+      font-family: "Plus Jakarta Sans", "Cairo", sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-l);
+      line-height: 1.2;
+    }
+    .hstat-l {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Luxury PRO Gate Banner */
+    .pro-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 16px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.17), rgba(16, 24, 44, 0.94));
+      border: 1px solid rgba(212, 175, 55, 0.48);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+    }
+    .pro-banner.unlocked {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(16, 24, 44, 0.94));
+      border-color: rgba(16, 185, 129, 0.42);
+    }
+    .pro-b-title {
+      font-size: 13.8px;
+      font-weight: 900;
+      color: var(--gold-l);
+      margin-bottom: 2px;
+    }
+    .pro-banner.unlocked .pro-b-title { color: #6ee7b7; }
+    .pro-b-sub {
+      font-size: 11.8px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .pro-cta {
+      border: none;
+      cursor: pointer;
+      padding: 10px 16px;
+      border-radius: 13px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #f3d27a, #c8941e);
+      color: #090d16;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.28);
+      white-space: nowrap;
+      transition: transform 0.15s;
+    }
+    .pro-cta:active { transform: scale(0.97); }
+
+    /* Filter Tabs */
+    .lvl-tabs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 2px 0 8px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .lvl-tabs::-webkit-scrollbar { display: none; }
     .ltab {
-      flex-shrink: 0; padding: 8px 14px; border-radius: 12px; cursor: pointer;
-      border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05);
-      color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 900;
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 13px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.2px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s;
     }
-    .ltab.active { background: linear-gradient(135deg, #e5c158, #b48619); color: #090d16; border-color: transparent; }
+    .ltab .t-cnt {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--muted);
+    }
+    .ltab.nov-tab {
+      border-color: rgba(212, 175, 55, 0.42);
+      color: var(--gold-l);
+      background: rgba(212, 175, 55, 0.09);
+    }
+    .ltab.active {
+      background: linear-gradient(135deg, #f1cf74, #bd8c19);
+      color: #080b14;
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.25);
+    }
+    .ltab.active .t-cnt {
+      background: rgba(8, 11, 20, 0.18);
+      color: #080b14;
+    }
 
+    /* Search & Counter */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
     .search-box {
-      width: 100%; padding: 10px 14px; border-radius: 14px; margin-bottom: 14px;
-      border: 1px solid rgba(255,255,255,0.14); background: rgba(15,23,42,0.8);
-      color: var(--text); font-family: inherit; font-size: 13px;
+      width: 100%;
+      padding: 12px 15px 12px 42px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.16s, box-shadow 0.16s;
+    }
+    .search-box:focus {
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+    }
+    .search-clear {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      font-size: 12px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear.show { display: inline-flex; }
+    .list-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 11px;
+      padding: 0 2px;
     }
 
-    .story-grid { display: grid; grid-template-columns: 1fr; gap: 11px; }
+    /* Story & Novella Cards */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
     .st-card {
-      background: var(--card); border: 1px solid rgba(255,255,255,0.10); border-radius: 20px;
-      padding: 15px; cursor: pointer; display: flex; align-items: center; gap: 13px;
-      transition: transform 0.16s, border-color 0.16s;
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 21px;
+      padding: 14px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
     }
     .st-card:active { transform: scale(0.985); }
-    .st-card.done { border-color: rgba(16,185,129,0.45); }
+    .st-card.novella-card {
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.11), rgba(13, 20, 38, 0.94) 55%);
+      border-color: rgba(212, 175, 55, 0.34);
+    }
+    .st-card.novella-card::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 14px;
+      bottom: 14px;
+      width: 3.5px;
+      border-radius: 4px 0 0 4px;
+      background: linear-gradient(180deg, var(--gold-l), var(--gold-d));
+    }
+    .st-card.done { border-color: rgba(16, 185, 129, 0.48); }
+
     .st-ico {
-      width: 54px; height: 54px; border-radius: 16px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center; font-size: 26px;
-      background: rgba(212,175,55,0.14); border: 1px solid rgba(212,175,55,0.32);
+      width: 56px;
+      height: 56px;
+      border-radius: 17px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.28);
     }
+    .st-ico.lvl-A1 { background: rgba(16, 185, 129, 0.13); border-color: rgba(16, 185, 129, 0.32); }
+    .st-ico.lvl-A2 { background: rgba(56, 189, 248, 0.13); border-color: rgba(56, 189, 248, 0.32); }
+    .st-ico.lvl-B1 { background: rgba(245, 158, 11, 0.13); border-color: rgba(245, 158, 11, 0.32); }
+    .st-ico.lvl-B2 { background: rgba(167, 139, 250, 0.14); border-color: rgba(167, 139, 250, 0.34); }
+    .st-ico.lvl-NOVELLA {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(180, 134, 25, 0.10));
+      border-color: rgba(212, 175, 55, 0.5);
+    }
+
     .st-body { flex: 1; min-width: 0; }
-    .st-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
-    .st-en { font-family: "Plus Jakarta Sans", sans-serif; font-size: 14.5px; font-weight: 800; direction: ltr; text-align: left; }
-    .st-ar { font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
-    .st-meta { display: flex; gap: 8px; font-size: 11px; font-weight: 800; color: var(--gold-l); flex-wrap: wrap; }
-    .badge {
-      font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 999px;
-      background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35);
+    .st-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
     }
-    .badge.pro { background: rgba(212,175,55,0.16); color: var(--gold-l); border-color: rgba(212,175,55,0.38); }
+    .st-en {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      direction: ltr;
+      text-align: left;
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .st-ar {
+      font-size: 12.6px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+    .st-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 10.8px;
+      font-weight: 800;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .meta-chip {
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+    .meta-chip.gold {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: rgba(212, 175, 55, 0.34);
+      color: var(--gold-l);
+    }
+
+    .badge {
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      white-space: nowrap;
+    }
+    .badge.pro {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(180, 134, 25, 0.12));
+      color: var(--gold-l);
+      border-color: rgba(212, 175, 55, 0.45);
+    }
     .hidden { display: none !important; }
 
-    /* Reader View */
+    /* Luxury Audible Reader View */
+    .reader-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 11px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rt-group { display: flex; align-items: center; gap: 6px; }
+
     .player-card {
-      background: linear-gradient(160deg, #101930, #070b15);
-      border: 1px solid var(--border); border-radius: 22px; padding: 16px;
-      margin-bottom: 14px; position: sticky; top: 58px; z-index: 30;
-      box-shadow: 0 18px 42px rgba(0,0,0,0.55);
+      background: linear-gradient(160deg, rgba(18, 29, 54, 0.96), rgba(8, 13, 25, 0.98));
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 16px;
+      margin-bottom: 14px;
+      position: sticky;
+      top: 56px;
+      z-index: 35;
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
     }
-    .p-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .p-title { font-size: 15px; font-weight: 900; color: var(--gold-l); }
-    .scrub-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; direction: ltr; }
-    .scrub-row input[type=range] { flex: 1; accent-color: #d4af37; }
-    .scrub-time { font-size: 11px; font-weight: 800; color: var(--muted); min-width: 34px; }
-    .p-ctrls { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .p-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .p-title-wrap { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .p-title {
+      font-size: 14.8px;
+      font-weight: 900;
+      color: var(--gold-l);
+      line-height: 1.35;
+    }
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 15px;
+      flex-shrink: 0;
+      opacity: 0.35;
+    }
+    .eq-bars span {
+      width: 3px;
+      height: 5px;
+      border-radius: 3px;
+      background: var(--gold-l);
+      transition: height 0.2s;
+    }
+    .eq-bars.playing { opacity: 1; }
+    .eq-bars.playing span:nth-child(1) { animation: eqBounce 0.65s infinite ease-in-out; }
+    .eq-bars.playing span:nth-child(2) { animation: eqBounce 0.48s infinite ease-in-out 0.14s; }
+    .eq-bars.playing span:nth-child(3) { animation: eqBounce 0.72s infinite ease-in-out 0.26s; }
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 15px; }
+    }
+
+    .scrub-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 11px;
+      direction: ltr;
+    }
+    .scrub-row input[type=range] {
+      flex: 1;
+      accent-color: #d4af37;
+      height: 5px;
+      cursor: pointer;
+    }
+    .scrub-time {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      min-width: 36px;
+      text-align: center;
+    }
+
+    .p-ctrls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
     .m-btn {
-      padding: 8px 13px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14);
-      background: rgba(255,255,255,0.06); color: var(--text);
-      font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s, background 0.14s, border-color 0.14s;
     }
-    .m-btn.primary { background: linear-gradient(135deg, #e5c158, #b48619); color: #090d16; border: none; padding: 9px 18px; font-size: 13.5px; }
-    .m-btn.on { border-color: var(--gold); color: var(--gold-l); background: rgba(212,175,55,0.16); }
+    .m-btn:active { transform: scale(0.96); }
+    .m-btn.primary {
+      background: linear-gradient(135deg, #f3d27a, #bd8b18);
+      color: #080c15;
+      border: none;
+      padding: 9px 19px;
+      font-size: 13.5px;
+      font-weight: 900;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.28);
+    }
+    .m-btn.on {
+      border-color: var(--gold);
+      color: var(--gold-l);
+      background: rgba(212, 175, 55, 0.16);
+    }
 
     .reader-card {
-      background: var(--card); border: 1px solid rgba(255,255,255,0.10); border-radius: 22px;
-      padding: 18px; margin-bottom: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
     }
-    .para-block { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .para-block {
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.075);
+    }
     .para-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
     .p-en {
-      font-family: "Plus Jakarta Sans", sans-serif; direction: ltr; text-align: left;
-      font-size: 15.5px; font-weight: 600; line-height: 1.75; margin-bottom: 8px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      direction: ltr;
+      text-align: left;
+      font-size: var(--reader-fs, 16px);
+      font-weight: 600;
+      line-height: 1.82;
+      margin-bottom: 9px;
+      color: var(--text);
     }
-    .p-ar { font-size: 13px; color: var(--muted); line-height: 1.7; }
+    .p-ar {
+      font-size: 13.4px;
+      color: var(--muted);
+      line-height: 1.78;
+      padding-right: 10px;
+      border-right: 2px solid rgba(212, 175, 55, 0.35);
+    }
     .voc {
-      background: rgba(212,175,55,0.22); color: #fde68a; padding: 1px 6px; border-radius: 7px;
-      border-bottom: 1px dashed var(--gold); cursor: pointer;
+      background: rgba(212, 175, 55, 0.2);
+      color: #fde68a;
+      padding: 1px 7px;
+      border-radius: 8px;
+      border-bottom: 1.5px dashed var(--gold);
+      cursor: pointer;
+      transition: background 0.15s;
     }
+    .voc:active { background: rgba(212, 175, 55, 0.38); }
     .voc-pop {
-      margin-bottom: 12px; padding: 11px 14px; border-radius: 13px;
-      background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.4);
-      font-size: 13px; font-weight: 800; color: #a7f3d0; display: none;
+      margin-bottom: 13px;
+      padding: 12px 15px;
+      border-radius: 15px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      font-size: 13.2px;
+      font-weight: 800;
+      color: #a7f3d0;
+      display: none;
     }
     .voc-pop.show { display: block; }
 
     .q-opt {
-      width: 100%; text-align: right; padding: 11px 13px; border-radius: 12px; margin-top: 8px;
-      border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); color: var(--text);
-      font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+      width: 100%;
+      text-align: right;
+      padding: 12px 14px;
+      border-radius: 14px;
+      margin-top: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.2px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
     }
-    .q-opt.ok { border-color: #10b981; background: rgba(16,185,129,0.2); color: #a7f3d0; }
-    .q-opt.bad { border-color: #f43f5e; background: rgba(244,63,94,0.18); color: #fecaca; }
+    .q-opt.ok { border-color: #10b981; background: rgba(16, 185, 129, 0.2); color: #a7f3d0; }
+    .q-opt.bad { border-color: #f43f5e; background: rgba(244, 63, 94, 0.18); color: #fecaca; }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    /* Native Light Theme Excellence */
+    html[data-theme="light"] {
+      --bg: #f6f1e7;
+      --surface: #ffffff;
+      --surface-2: #fcfaf5;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-gold: rgba(180, 134, 25, 0.35);
+      --gold-l: #8a6209;
+      --text: #111827;
+      --muted: #4b5563;
+      --shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="light"] .hero {
+      background: linear-gradient(155deg, #ffffff, #faf4e6) !important;
+    }
+    html[data-theme="light"] .hero h1 {
+      background: none !important;
+      -webkit-text-fill-color: #111827 !important;
+      color: #111827 !important;
+    }
+    html[data-theme="light"] .hstat {
+      background: #f7f2e8 !important;
+      border-color: rgba(180, 134, 25, 0.2) !important;
+    }
+    html[data-theme="light"] .pro-banner {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7) !important;
+      border-color: rgba(180, 134, 25, 0.45) !important;
+    }
+    html[data-theme="light"] .pro-banner.unlocked {
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5) !important;
+      border-color: rgba(16, 185, 129, 0.42) !important;
+    }
+    html[data-theme="light"] .pro-banner.unlocked .pro-b-title { color: #065f46 !important; }
+    html[data-theme="light"] .st-card { background: #ffffff !important; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06) !important; }
+    html[data-theme="light"] .st-card.novella-card { background: linear-gradient(145deg, #fffdf5, #ffffff 60%) !important; }
+    html[data-theme="light"] .player-card { background: linear-gradient(160deg, #ffffff, #faf4e6) !important; box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12) !important; }
+    html[data-theme="light"] .reader-card { background: #ffffff !important; }
+    html[data-theme="light"] .voc { background: rgba(217, 119, 6, 0.15) !important; color: #92400e !important; }
+    html[data-theme="light"] .voc-pop { background: #ecfdf5 !important; color: #065f46 !important; }
+    html[data-theme="light"] .meta-chip { background: #f3f4f6 !important; color: #374151 !important; border-color: rgba(15, 23, 42, 0.08) !important; }
+    html[data-theme="light"] .meta-chip.gold { background: #fef3c7 !important; color: #92400e !important; }
+    html[data-theme="light"] .badge.pro { background: #fef3c7 !important; color: #92400e !important; }
+    html[data-theme="light"] .ltab { background: #ffffff !important; color: #1f2937 !important; border-color: rgba(15, 23, 42, 0.12) !important; }
+    html[data-theme="light"] .ltab.active { background: linear-gradient(135deg, #d4a227, #a67812) !important; color: #ffffff !important; }
+    html[data-theme="light"] .ltab.active .t-cnt { background: rgba(255, 255, 255, 0.24) !important; color: #ffffff !important; }
+
+    @media (max-width: 440px) {
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      .hero h1 { font-size: 18.5px; }
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
     <a href="index.html" class="back-btn">⬅ الرئيسية</a>
-    <div style="font-weight:900;font-size:14px;">📚 مكتبة القصص الأمريكية</div>
-    <span class="back-btn" id="donePill">0 / 12</span>
+    <div class="tb-title">📚 مكتبة القصص والروايات</div>
+    <span class="done-pill" id="donePill" dir="ltr">0 / 220</span>
   </header>
 
   <main class="wrap">
     <section id="listView">
       <div class="hero">
-        <h1>قصص أمريكية كاملة بصوت استوديو (A1 → B2) 🎧</h1>
-        <p>قصص طويلة مشوّقة بنطق أمريكي طبيعي متدرّج حسب مستواك + ترجمة فورية لكل فقرة + كلمات ذهبية قابلة للضغط + اختبار فهم في آخر كل قصة.</p>
+        <div class="hero-eyebrow">👑 مكتبة PRO الصوتية • جودة استوديو</div>
+        <h1>200 قصة + 20 رواية أمريكية كاملة 🎧</h1>
+        <p>تجربة استماع أمريكي بمستوى Audible متدرّجة من A1 لحد B2 — نطق أمريكي طبيعي 100% مع ترجمة فورية لكل فقرة، كلمات ذهبية قابلة للضغط، واختبار فهم في نهاية كل عمل.</p>
+        <div class="hero-stats">
+          <div class="hstat"><div class="hstat-v" id="statStories">200</div><div class="hstat-l">قصة أمريكية</div></div>
+          <div class="hstat"><div class="hstat-v" id="statNovellas">20</div><div class="hstat-l">رواية كاملة</div></div>
+          <div class="hstat"><div class="hstat-v" id="statChapters">120</div><div class="hstat-l">فصل روايات</div></div>
+          <div class="hstat"><div class="hstat-v" dir="ltr">A1–B2</div><div class="hstat-l">4 مستويات</div></div>
+        </div>
+      </div>
+
+      <div class="pro-banner" id="proBanner">
+        <div>
+          <div class="pro-b-title" id="proBannerTitle">🔒 مكتبة القصص والروايات حصرية لأعضاء PRO</div>
+          <div class="pro-b-sub" id="proBannerSub">تصفّح الـ 220 عمل وافتح كل الصوتيات + الـ 160 درس والاستوديوهات بـ 100 ج.م مرة واحدة مدى الحياة.</div>
+        </div>
+        <button class="pro-cta" id="proBannerBtn">👑 فتح PRO الآن</button>
       </div>
 
       <div class="lvl-tabs" id="lvlTabs">
-        <button class="ltab active" data-lvl="ALL">الكل</button>
-        <button class="ltab" data-lvl="A1">A1 • مبتدئ</button>
-        <button class="ltab" data-lvl="A2">A2 • أساسي</button>
-        <button class="ltab" data-lvl="B1">B1 • متوسط</button>
-        <button class="ltab" data-lvl="B2">B2 • متقدم</button>
-        <button class="ltab" data-lvl="NOVELLA" style="border-color:rgba(212,175,55,0.5);color:#f6df96;">📖 روايات 30 دقيقة</button>
+        <button class="ltab active" data-lvl="ALL">الكل <span class="t-cnt" id="cntALL">220</span></button>
+        <button class="ltab nov-tab" data-lvl="NOVELLA">📖 الروايات <span class="t-cnt" id="cntNOVELLA">20</span></button>
+        <button class="ltab" data-lvl="A1">A1 • مبتدئ <span class="t-cnt" id="cntA1">50</span></button>
+        <button class="ltab" data-lvl="A2">A2 • أساسي <span class="t-cnt" id="cntA2">50</span></button>
+        <button class="ltab" data-lvl="B1">B1 • متوسط <span class="t-cnt" id="cntB1">50</span></button>
+        <button class="ltab" data-lvl="B2">B2 • متقدم <span class="t-cnt" id="cntB2">50</span></button>
       </div>
 
-      <input class="search-box" id="searchInput" type="search" placeholder="🔍 ابحث باسم القصة أو النوع (نيويورك، كول سنتر، غموض...)">
+      <div class="search-wrap">
+        <input class="search-box" id="searchInput" type="search" placeholder="🔍 ابحث باسم القصة أو الرواية أو النوع (نيويورك، غموض، سفر، عمل...)">
+        <button class="search-clear" id="searchClear" aria-label="مسح البحث">✕</button>
+      </div>
+      <div class="list-meta">
+        <span id="shownMeta">عرض 220 عمل صوتي</span>
+        <span id="proStatusMeta">🔒 وضع المعاينة — PRO</span>
+      </div>
+
       <div class="story-grid" id="storyGrid"></div>
     </section>
 
     <section id="readView" class="hidden">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
-        <button class="m-btn" id="backListBtn">↩ كل القصص</button>
-        <button class="m-btn on" id="toggleArBtn">🌍 إخفاء/إظهار الترجمة</button>
+      <div class="reader-toolbar">
+        <button class="m-btn" id="backListBtn">↩ كل المكتبة</button>
+        <div class="rt-group">
+          <button class="m-btn" id="fontDownBtn" aria-label="تصغير الخط">A-</button>
+          <button class="m-btn" id="fontUpBtn" aria-label="تكبير الخط">A+</button>
+          <button class="m-btn on" id="toggleArBtn">🌍 الترجمة</button>
+        </div>
       </div>
 
       <div class="player-card">
         <div class="p-head">
-          <div class="p-title" id="pTitle">Story Title</div>
+          <div class="p-title-wrap">
+            <div class="eq-bars" id="eqBars"><span></span><span></span><span></span></div>
+            <div class="p-title" id="pTitle">Story Title</div>
+          </div>
           <span class="badge" id="pLvl">A1</span>
         </div>
         <div id="chapterBar" class="lvl-tabs hidden" style="margin-bottom:8px;padding-bottom:2px;"></div>
@@ -182,7 +774,7 @@
         </div>
         <div class="p-ctrls">
           <button class="m-btn" id="rewBtn">⏪ 10ث</button>
-          <button class="m-btn primary" id="playBtn">▶ استمع للقصة</button>
+          <button class="m-btn primary" id="playBtn">▶ استمع الآن</button>
           <button class="m-btn" id="fwdBtn">10ث ⏩</button>
           <button class="m-btn" id="spdBtn">⚡ 1.0x</button>
           <button class="m-btn" id="autoNextBtn">⏭ تلقائي</button>
@@ -193,10 +785,10 @@
       <article class="reader-card" id="readerBody"></article>
 
       <section class="reader-card">
-        <div style="font-size:14px;font-weight:900;color:var(--gold-l);margin-bottom:6px;">🧠 اختبار فهم القصة (+50 XP)</div>
-        <div id="qText" style="font-size:13.5px;font-weight:800;margin-bottom:6px;"></div>
+        <div style="font-size:14.5px;font-weight:900;color:var(--gold-l);margin-bottom:6px;">🧠 اختبار فهم العمل (+50 XP)</div>
+        <div id="qText" style="font-size:13.8px;font-weight:800;margin-bottom:6px;line-height:1.6;"></div>
         <div id="qOpts"></div>
-        <div id="qFb" style="font-size:12.5px;font-weight:800;margin-top:10px;"></div>
+        <div id="qFb" style="font-size:12.8px;font-weight:800;margin-top:11px;"></div>
       </section>
     </section>
   </main>
@@ -208,18 +800,39 @@
     (function () {
       const BASE_STORIES = window.ALP_STORIES_DATA || [];
       const NOVELLAS = (window.ALP_NOVELLAS_DATA || []).map((n) => ({
-        id: n.id, level: "NOVELLA", realLevel: n.level, free: n.free, ico: n.ico,
-        genre: n.genre, dur: n.dur, titleEn: n.titleEn, titleAr: n.titleAr,
-        isNovella: true, chapters: n.chapters, quiz: n.quiz,
-        audio: n.chapters[0].audio, paras: n.chapters[0].paras
+        id: n.id,
+        level: "NOVELLA",
+        realLevel: n.level,
+        ico: n.ico,
+        genre: n.genre,
+        dur: n.dur,
+        titleEn: n.titleEn,
+        titleAr: n.titleAr,
+        isNovella: true,
+        chapters: n.chapters,
+        quiz: n.quiz,
+        audio: n.chapters[0].audio,
+        paras: n.chapters[0].paras
       }));
       const DATA = NOVELLAS.concat(BASE_STORIES);
+
+      const totalChapters = NOVELLAS.reduce((acc, n) => acc + (n.chapters ? n.chapters.length : 0), 0);
+      document.getElementById("statStories").textContent = String(BASE_STORIES.length);
+      document.getElementById("statNovellas").textContent = String(NOVELLAS.length);
+      document.getElementById("statChapters").textContent = String(totalChapters);
+      document.getElementById("cntALL").textContent = String(DATA.length);
+      document.getElementById("cntNOVELLA").textContent = String(NOVELLAS.length);
+      ["A1", "A2", "B1", "B2"].forEach((lv) => {
+        const el = document.getElementById("cnt" + lv);
+        if (el) el.textContent = String(BASE_STORIES.filter((s) => s.level === lv).length);
+      });
+
       let activeChapterIdx = 0;
       const chapterBar = document.getElementById("chapterBar");
       let doneIds = [];
       try { doneIds = JSON.parse(localStorage.getItem("alp_stories_done") || "[]"); } catch (e) {}
 
-      let activeLvl = "ALL", searchQ = "", curStoryIdx = 0, showAr = true, autoNext = false;
+      let activeLvl = "ALL", searchQ = "", curStoryIdx = 0, showAr = true, autoNext = false, readerFs = 16;
       const speeds = [0.75, 0.9, 1.0, 1.15];
       let spdIdx = 2;
       const audio = new Audio();
@@ -232,6 +845,21 @@
       const curT = document.getElementById("curT");
       const durT = document.getElementById("durT");
       const vocPop = document.getElementById("vocPop");
+      const eqBars = document.getElementById("eqBars");
+      const searchInput = document.getElementById("searchInput");
+      const searchClear = document.getElementById("searchClear");
+
+      const PRO_PITCH = "افتح مكتبة الـ 200 قصة + الـ 20 رواية (120 فصل) + الـ 160 درس وكل الاستوديوهات بـ 100 ج.م مدى الحياة.";
+
+      function checkPro() {
+        return window.ALP_AUTH ? window.ALP_AUTH.isPro() : (localStorage.getItem("alp_vip_unlocked") === "true");
+      }
+
+      function promptPro() {
+        if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) {
+          window.ALP_AUTH.openUpgradeModal(PRO_PITCH, renderList);
+        }
+      }
 
       function fmt(s) {
         if (!isFinite(s)) return "0:00";
@@ -239,49 +867,95 @@
         return m + ":" + String(sec).padStart(2, "0");
       }
 
+      function syncBanner(isPro) {
+        const banner = document.getElementById("proBanner");
+        const title = document.getElementById("proBannerTitle");
+        const sub = document.getElementById("proBannerSub");
+        const btn = document.getElementById("proBannerBtn");
+        const statusMeta = document.getElementById("proStatusMeta");
+        if (isPro) {
+          banner.classList.add("unlocked");
+          title.textContent = "👑 عضوية PRO مفعّلة — كل المكتبة مفتوحة لك";
+          sub.textContent = "استمتع بالـ 200 قصة والـ 20 رواية (120 فصل) بصوت استوديو أمريكي كامل.";
+          btn.style.display = "none";
+          statusMeta.textContent = "✨ مفتوح بالكامل (PRO)";
+          statusMeta.style.color = "#10b981";
+        } else {
+          banner.classList.remove("unlocked");
+          title.textContent = "🔒 مكتبة القصص والروايات حصرية لأعضاء PRO";
+          sub.textContent = "تصفّح الـ " + DATA.length + " عمل وافتح كل الصوتيات + الـ 160 درس والاستوديوهات بـ 100 ج.م مرة واحدة مدى الحياة.";
+          btn.style.display = "";
+          statusMeta.textContent = "🔒 حصري لأعضاء PRO";
+          statusMeta.style.color = "";
+        }
+      }
+
+      document.getElementById("proBannerBtn").onclick = promptPro;
+
       function renderList() {
         document.getElementById("donePill").textContent = doneIds.length + " / " + DATA.length;
-        const isPro = window.ALP_AUTH ? window.ALP_AUTH.isPro() : (localStorage.getItem("alp_vip_unlocked") === "true");
+        const isPro = checkPro();
+        syncBanner(isPro);
+
         const q = searchQ.trim().toLowerCase();
+        searchClear.classList.toggle("show", q.length > 0);
         const filtered = DATA.filter((st) => {
           if (activeLvl !== "ALL" && st.level !== activeLvl) return false;
-          if (q && !(st.titleEn.toLowerCase().includes(q) || st.titleAr.toLowerCase().includes(q) || st.genre.toLowerCase().includes(q))) return false;
+          if (q && !(st.titleEn.toLowerCase().includes(q) || st.titleAr.toLowerCase().includes(q) || st.genre.toLowerCase().includes(q) || (st.realLevel || "").toLowerCase().includes(q))) return false;
           return true;
         });
 
+        document.getElementById("shownMeta").textContent = "عرض " + filtered.length + " من " + DATA.length + " عمل صوتي";
         grid.innerHTML = "";
+
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="empty-state">🔍 لا توجد قصص أو روايات مطابقة لبحثك — جرّب كلمة أخرى.</div>';
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
         filtered.forEach((st) => {
           const isDone = doneIds.includes(st.id);
-          const locked = !st.free && !isPro;
+          const locked = !isPro;
           const card = document.createElement("div");
-          card.className = "st-card" + (isDone ? " done" : "");
+          card.className = "st-card" + (st.isNovella ? " novella-card" : "") + (isDone ? " done" : "");
+          const lvlLabel = st.isNovella ? (st.realLevel + " • 6 فصول") : st.level;
+          const badgeHtml = isDone
+            ? '<span class="badge">✅ مكتمل</span>'
+            : (locked ? '<span class="badge pro">🔒 PRO</span>' : '<span class="badge">▶ مفتوح</span>');
+
           card.innerHTML =
-            '<div class="st-ico">' + st.ico + '</div>' +
+            '<div class="st-ico lvl-' + st.level + '">' + st.ico + '</div>' +
             '<div class="st-body">' +
               '<div class="st-top">' +
-                '<div class="st-en">' + (locked ? "🔒 " : "") + st.titleEn + '</div>' +
-                '<span class="badge ' + (locked ? "pro" : "") + '">' + (isDone ? "✅ مقروءة" : (st.free ? "مجاني" : "PRO")) + '</span>' +
+                '<div class="st-en">' + st.titleEn + '</div>' +
+                badgeHtml +
               '</div>' +
               '<div class="st-ar">' + st.titleAr + '</div>' +
-              '<div class="st-meta"><span>🎯 ' + st.level + '</span><span>🏷️ ' + st.genre + '</span><span>⏱ ' + st.dur + '</span></div>' +
+              '<div class="st-meta">' +
+                '<span class="meta-chip' + (st.isNovella ? ' gold' : '') + '">' + (st.isNovella ? '📖 ' : '🎯 ') + lvlLabel + '</span>' +
+                '<span class="meta-chip">🏷️ ' + st.genre + '</span>' +
+                '<span class="meta-chip">⏱ ' + st.dur + '</span>' +
+              '</div>' +
             '</div>';
+
           card.onclick = () => {
-            if (locked) {
-              if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) {
-                window.ALP_AUTH.openUpgradeModal("افتح مكتبة القصص الأمريكية الكاملة + الـ 160 درس وكل الاستوديوهات بـ 100 ج.م مدى الحياة.", renderList);
-              }
+            if (!checkPro()) {
+              promptPro();
               return;
             }
             openStory(DATA.indexOf(st));
           };
-          grid.appendChild(card);
+          frag.appendChild(card);
         });
+        grid.appendChild(frag);
       }
 
-      function renderBody(st) {
+      function renderBody(contentObj) {
         vocPop.classList.remove("show");
         const body = document.getElementById("readerBody");
-        body.innerHTML = st.paras.map((p) =>
+        body.style.setProperty("--reader-fs", readerFs + "px");
+        body.innerHTML = contentObj.paras.map((p) =>
           '<div class="para-block">' +
             '<div class="p-en">' + p.en + '</div>' +
             (showAr ? '<div class="p-ar">' + p.ar + '</div>' : '') +
@@ -295,17 +969,31 @@
         });
       }
 
+      function getActiveContentObj() {
+        const st = DATA[curStoryIdx];
+        if (st && st.isNovella && st.chapters && st.chapters[activeChapterIdx]) {
+          return st.chapters[activeChapterIdx];
+        }
+        return st;
+      }
+
       function openStory(idx) {
+        if (!checkPro()) {
+          promptPro();
+          return;
+        }
         curStoryIdx = idx;
         const st = DATA[idx];
         audio.pause();
+        eqBars.classList.remove("playing");
         audio.src = st.audio;
         audio.playbackRate = speeds[spdIdx];
-        playBtn.textContent = "▶ استمع للقصة";
+        playBtn.textContent = "▶ استمع الآن";
         scrub.value = 0; curT.textContent = "0:00"; durT.textContent = st.dur;
 
         document.getElementById("pTitle").textContent = st.titleAr;
         document.getElementById("pLvl").textContent = (st.realLevel || st.level) + " • " + st.genre;
+
         if (st.isNovella && st.chapters) {
           activeChapterIdx = 0;
           chapterBar.classList.remove("hidden");
@@ -313,8 +1001,10 @@
             activeChapterIdx = ci;
             const ch = st.chapters[ci];
             audio.pause();
+            eqBars.classList.remove("playing");
             audio.src = ch.audio;
             audio.playbackRate = speeds[spdIdx];
+            scrub.value = 0; curT.textContent = "0:00";
             document.getElementById("pTitle").textContent = st.titleAr + " — " + ch.titleAr;
             renderBody(ch);
             chapterBar.innerHTML = st.chapters.map((c, idxC) =>
@@ -347,16 +1037,16 @@
             });
             const fb = document.getElementById("qFb");
             if (chosen === st.quiz.ans) {
-              fb.style.color = "#34d399";
-              fb.textContent = "🔥 ممتاز! فهمت القصة بنجاح (+50 XP)";
+              fb.style.color = "#10b981";
+              fb.textContent = "🔥 ممتاز! فهمت العمل بنجاح (+50 XP)";
               if (!doneIds.includes(st.id)) {
                 doneIds.push(st.id);
                 try { localStorage.setItem("alp_stories_done", JSON.stringify(doneIds)); } catch (e) {}
                 document.getElementById("donePill").textContent = doneIds.length + " / " + DATA.length;
               }
             } else {
-              fb.style.color = "#fda4af";
-              fb.textContent = "اسمع القصة تاني بـ 0.9x مع الترجمة وهتلقط التفاصيل فوراً.";
+              fb.style.color = "#f43f5e";
+              fb.textContent = "اسمع المقطع تاني بـ 0.9x مع الترجمة وهتلقط التفاصيل فوراً.";
             }
           };
         });
@@ -369,7 +1059,7 @@
           try {
             navigator.mediaSession.metadata = new MediaMetadata({
               title: st.titleEn,
-              artist: "American Listening Stories (" + st.level + ")",
+              artist: "American Listening Pro (" + (st.realLevel || st.level) + ")",
               album: "أكاديمية الاستماع الأمريكي"
             });
           } catch (e) {}
@@ -377,29 +1067,31 @@
       }
 
       playBtn.onclick = () => {
+        if (!checkPro()) { promptPro(); return; }
         if (audio.paused) audio.play().catch(() => {});
         else audio.pause();
       };
-      audio.onplay = () => { playBtn.textContent = "⏸ إيقاف مؤقت"; };
-      audio.onpause = () => { playBtn.textContent = "▶ استمع للقصة"; };
+      audio.onplay = () => { playBtn.textContent = "⏸ إيقاف مؤقت"; eqBars.classList.add("playing"); };
+      audio.onpause = () => { playBtn.textContent = "▶ استمع الآن"; eqBars.classList.remove("playing"); };
       audio.onloadedmetadata = () => { scrub.max = Math.floor(audio.duration || 100); durT.textContent = fmt(audio.duration); };
       audio.ontimeupdate = () => { scrub.value = Math.floor(audio.currentTime); curT.textContent = fmt(audio.currentTime); };
       audio.onended = () => {
+        eqBars.classList.remove("playing");
         const curSt = DATA[curStoryIdx];
         if (curSt && curSt.isNovella && curSt.chapters && activeChapterIdx < curSt.chapters.length - 1) {
           curSt._loadChapter(activeChapterIdx + 1, true);
           return;
         }
-        playBtn.textContent = "▶ إعادة القصة";
-        if (autoNext) {
-          const isPro = window.ALP_AUTH ? window.ALP_AUTH.isPro() : (localStorage.getItem("alp_vip_unlocked") === "true");
+        playBtn.textContent = "▶ إعادة التشغيل";
+        if (autoNext && checkPro()) {
           const next = curStoryIdx + 1;
-          if (next < DATA.length && (DATA[next].free || isPro)) {
+          if (next < DATA.length) {
             openStory(next);
             audio.play().catch(() => {});
           }
         }
       };
+
       scrub.oninput = () => { audio.currentTime = Number(scrub.value); };
       document.getElementById("rewBtn").onclick = () => { audio.currentTime = Math.max(0, audio.currentTime - 10); };
       document.getElementById("fwdBtn").onclick = () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10); };
@@ -412,28 +1104,44 @@
         autoNext = !autoNext;
         this.classList.toggle("on", autoNext);
       };
-      document.getElementById("toggleArBtn").onclick = () => {
+      document.getElementById("toggleArBtn").onclick = function () {
         showAr = !showAr;
-        renderBody(DATA[curStoryIdx]);
+        this.classList.toggle("on", showAr);
+        renderBody(getActiveContentObj());
+      };
+      document.getElementById("fontUpBtn").onclick = () => {
+        readerFs = Math.min(22, readerFs + 1.5);
+        document.getElementById("readerBody").style.setProperty("--reader-fs", readerFs + "px");
+      };
+      document.getElementById("fontDownBtn").onclick = () => {
+        readerFs = Math.max(13.5, readerFs - 1.5);
+        document.getElementById("readerBody").style.setProperty("--reader-fs", readerFs + "px");
       };
       document.getElementById("backListBtn").onclick = () => {
         audio.pause();
+        eqBars.classList.remove("playing");
         readView.classList.add("hidden");
         listView.classList.remove("hidden");
         renderList();
       };
-      document.querySelectorAll(".ltab").forEach((b) => {
+      document.querySelectorAll("#lvlTabs .ltab").forEach((b) => {
         b.onclick = () => {
-          document.querySelectorAll(".ltab").forEach(x => x.classList.remove("active"));
+          document.querySelectorAll("#lvlTabs .ltab").forEach((x) => x.classList.remove("active"));
           b.classList.add("active");
           activeLvl = b.dataset.lvl;
           renderList();
         };
       });
-      document.getElementById("searchInput").oninput = (e) => {
+      searchInput.oninput = (e) => {
         searchQ = e.target.value;
         renderList();
       };
+      searchClear.onclick = () => {
+        searchInput.value = "";
+        searchQ = "";
+        renderList();
+      };
+      window.addEventListener("alp:pro-unlocked", renderList);
 
       renderList();
     })();

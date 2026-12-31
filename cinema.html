@@ -163,7 +163,7 @@
     (function () {
       const SCENES = [
         {
-          id: 1, free: true, audio: "audio/cinema/scene_1.mp3",
+          id: 1, free: false, audio: "audio/cinema/scene_1.mp3",
           genre: "NEW YORK DRAMA • 2 ACTORS",
           title: "1. مفاجأة الكافيه (استقالة وبداية مشروع)",
           cast: "حوار أمريكي سريع بين Maya & Alex",
@@ -178,7 +178,7 @@
           ans: 0
         },
         {
-          id: 2, free: true, audio: "audio/cinema/scene_2.mp3",
+          id: 2, free: false, audio: "audio/cinema/scene_2.mp3",
           genre: "ACTION COMEDY • LAX AIRPORT",
           title: "2. سباق المطار قبل قفل البوابة",
           cast: "حوار سريع ومليء بالتوتر بين Chloe & Jake",
@@ -324,6 +324,7 @@
       }
 
       playBtn.onclick = () => {
+        if (!checkCinemaPro()) { window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal('افتح استوديو سينما هوليوود + 200 قصة + 20 رواية وكل الاستوديوهات بـ 100 ج.م مدى الحياة.', initCinema); return; }
         if (curAudio && !curAudio.paused) { stopAudio(); return; }
         stopAudio();
         const a = new Audio(SCENES[curIdx].audio);
@@ -359,7 +360,26 @@
         };
       });
 
-      selectScene(0);
+      function checkCinemaPro() {
+        return window.ALP_AUTH ? window.ALP_AUTH.isPro() : (localStorage.getItem("alp_vip_unlocked") === "true");
+      }
+      function initCinema() {
+        renderTabs();
+        if (checkCinemaPro()) {
+          selectScene(0);
+        } else {
+          const tEl = document.getElementById("sceneTitle");
+          if (tEl) tEl.textContent = "🔒 استوديو سينما هوليوود — حصري لأعضاء PRO";
+          const sb = document.getElementById("scriptBox");
+          if (sb) {
+            sb.innerHTML = '<div style="text-align:center;padding:28px 14px;"><div style="font-size:38px;margin-bottom:8px;">🎬🔒</div><div style="font-weight:900;font-size:15.5px;color:#f6df96;margin-bottom:6px;">افتح جميع مشاهد سينما هوليوود بـ PRO</div><div style="font-size:12.5px;color:#94a3b8;line-height:1.65;margin-bottom:16px;">4 مشاهد أفلام حقيقية بممثلين أمريكيين + 3 أوضاع ترجمة ذكية + تعبيرات الشارع.</div><button id="cinUnlockBtn" style="border:none;padding:12px 22px;border-radius:14px;background:linear-gradient(135deg,#f3d27a,#bd8b18);color:#090d16;font-family:inherit;font-weight:900;font-size:13.5px;cursor:pointer;">👑 فتح PRO الآن (100 ج.م مدى الحياة)</button></div>';
+            const btn = document.getElementById("cinUnlockBtn");
+            if (btn) btn.onclick = () => window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal("افتح استوديو سينما هوليوود + 200 قصة + 20 رواية وكل الاستوديوهات بـ 100 ج.م مدى الحياة.", initCinema);
+          }
+        }
+      }
+      window.addEventListener("alp:pro-unlocked", initCinema);
+      initCinema();
     })();
   </script>
 </body>

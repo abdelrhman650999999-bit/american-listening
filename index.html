@@ -349,6 +349,52 @@
     html[data-theme="light"] .bt-tag { background: rgba(180, 130, 20, 0.12); color: #8a6209; }
     .bt-title { font-size: 14px; font-weight: 900; line-height: 1.35; margin-bottom: 4px; }
     .bt-sub { font-size: 11px; color: var(--muted); line-height: 1.45; }
+  
+    /* v12.0 Ultra-Luxury PRO Badges & Flagship Polish */
+    .bt-tag.pro-lock, .tool-pill.pro-lock {
+      background: linear-gradient(135deg, rgba(212,175,55,0.22), rgba(180,134,25,0.12)) !important;
+      color: var(--gold-l) !important;
+      border: 1px solid rgba(212,175,55,0.48) !important;
+      font-weight: 900 !important;
+      box-shadow: 0 4px 12px rgba(212,175,55,0.14);
+    }
+    .bt-tag.pro-open, .tool-pill.pro-open {
+      background: rgba(16,185,129,0.18) !important;
+      color: #6ee7b7 !important;
+      border: 1px solid rgba(16,185,129,0.45) !important;
+      font-weight: 900 !important;
+    }
+    .flagship-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px !important;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.09);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .flagship-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 18%; right: 18%; height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(248,227,161,0.75), transparent);
+      opacity: 0.85;
+    }
+    .flagship-card:active { transform: scale(0.985); }
+    .bento-tile {
+      box-shadow: 0 10px 24px rgba(0,0,0,0.24), inset 0 1px 0 rgba(255,255,255,0.06);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .bento-tile:active { transform: scale(0.98); }
+    html[data-theme="light"] .bt-tag.pro-lock, html[data-theme="light"] .tool-pill.pro-lock {
+      background: #fef3c7 !important; color: #92400e !important; border-color: rgba(180,134,25,0.45) !important;
+    }
+    html[data-theme="light"] .bt-tag.pro-open, html[data-theme="light"] .tool-pill.pro-open {
+      background: #d1fae5 !important; color: #065f46 !important; border-color: rgba(16,185,129,0.45) !important;
+    }
+    html[data-theme="light"] .flagship-card {
+      background: linear-gradient(135deg, #ffffff, #faf4e6) !important;
+      box-shadow: 0 10px 24px rgba(15,23,42,0.08) !important;
+    }
+
   </style>
 </head>
 <body>
@@ -521,23 +567,23 @@
       </svg>
     </section>
 
-        <a href="stories.html" class="bento-tile" style="min-height:auto;flex-direction:row;align-items:center;gap:14px;margin-bottom:14px;background:linear-gradient(135deg,rgba(16,185,129,0.16),rgba(15,23,42,0.94));border-color:rgba(16,185,129,0.45);">
-      <div class="bt-ico em" style="width:52px;height:52px;font-size:26px;flex-shrink:0;">📚</div>
+        <a href="stories.html" class="bento-tile flagship-card" style="min-height:auto;flex-direction:row;align-items:center;gap:14px;margin-bottom:14px;background:linear-gradient(135deg,rgba(16,185,129,0.16),rgba(15,23,42,0.95) 60%,rgba(212,175,55,0.12));border-color:rgba(212,175,55,0.48);">
+      <div class="bt-ico em" style="width:54px;height:54px;font-size:27px;flex-shrink:0;">📚</div>
       <div style="flex:1;min-width:0;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px;">
-          <div class="bt-title" style="margin:0;font-size:15.5px;color:#6ee7b7;">مكتبة القصص الأمريكية الصوتية (A1–B2)</div>
-          <span class="bt-tag">الموسم 1 • Audible</span>
+          <div class="bt-title" style="margin:0;font-size:15.5px;color:#6ee7b7;">مكتبة القصص والروايات (200 قصة + 20 رواية)</div>
+          <span class="bt-tag pro-lock" data-state-for="stories">🔒 PRO</span>
         </div>
-        <div class="bt-sub" style="font-size:12px;">قصص طويلة كاملة بصوت أمريكي طبيعي لكل مستوى + ترجمة لكل فقرة + كلمات قابلة للضغط + اختبار فهم</div>
+        <div class="bt-sub" style="font-size:12px;">320 ملف صوتي أمريكي طبيعي (A1–B2) • 120 فصل روايات + ترجمة فورية وكلمات ذهبية واختبارات فهم</div>
       </div>
     </a>
 
-    <a href="cinema.html" class="bento-tile" style="min-height:auto;flex-direction:row;align-items:center;gap:14px;margin-bottom:14px;background:linear-gradient(135deg,rgba(212,175,55,0.16),rgba(15,23,42,0.94));border-color:rgba(212,175,55,0.45);">
-      <div class="bt-ico" style="width:52px;height:52px;font-size:26px;flex-shrink:0;">🎬</div>
+    <a href="cinema.html" class="bento-tile flagship-card" style="min-height:auto;flex-direction:row;align-items:center;gap:14px;margin-bottom:14px;background:linear-gradient(135deg,rgba(212,175,55,0.17),rgba(15,23,42,0.95));border-color:rgba(212,175,55,0.48);">
+      <div class="bt-ico" style="width:54px;height:54px;font-size:27px;flex-shrink:0;">🎬</div>
       <div style="flex:1;min-width:0;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px;">
           <div class="bt-title" style="margin:0;font-size:15.5px;color:var(--gold-l);">استوديو سينما هوليوود (مشاهد حوارية)</div>
-          <span class="bt-tag">ممثلين أمريكيين</span>
+          <span class="bt-tag pro-lock" data-state-for="cinema">🔒 PRO</span>
         </div>
         <div class="bt-sub" style="font-size:12px;">4 مشاهد أفلام حقيقية بين شخصين + 3 أوضاع ترجمة ذكية + تعبيرات الشارع القابلة للضغط</div>
       </div>
@@ -557,7 +603,7 @@
       <a href="shadowing.html" class="bento-tile">
         <div class="bt-top">
           <div class="bt-ico em">🎙️</div>
-          <span class="bt-tag">A/B لايف</span>
+          <span class="bt-tag pro-lock" data-state-for="shadowing">🔒 PRO</span>
         </div>
         <div>
           <div class="bt-title">استنساخ النبرة</div>
@@ -568,7 +614,7 @@
       <a href="roleplay.html" class="bento-tile">
         <div class="bt-top">
           <div class="bt-ico">🎭</div>
-          <span class="bt-tag" id="rpProg" dir="ltr">0 / 6</span>
+          <span class="bt-tag pro-lock" id="rpProg" data-state-for="roleplay">🔒 PRO</span>
         </div>
         <div>
           <div class="bt-title">محاكي المواقف</div>
@@ -579,7 +625,7 @@
       <a href="decoder.html" class="bento-tile">
         <div class="bt-top">
           <div class="bt-ico cy">🧩</div>
-          <span class="bt-tag">Ear IQ</span>
+          <span class="bt-tag pro-lock" data-state-for="decoder">🔒 PRO</span>
         </div>
         <div>
           <div class="bt-title">فك شفرة الشارع</div>
@@ -590,7 +636,7 @@
       <a href="challenge.html" class="bento-tile">
         <div class="bt-top">
           <div class="bt-ico">⚡</div>
-          <span class="bt-tag">60 ثانية</span>
+          <span class="bt-tag pro-lock" data-state-for="challenge">🔒 PRO</span>
         </div>
         <div>
           <div class="bt-title">تحدي الأذن</div>
@@ -605,7 +651,7 @@
         <div class="tool-body">
           <div class="tool-top">
             <div class="tool-title">مختبر إنترفيو الكول سنتر والشغل</div>
-            <span class="tool-pill" data-state-for="interview">3 أسئلة مجاناً</span>
+            <span class="tool-pill pro-lock" data-state-for="interview">🔒 PRO</span>
           </div>
           <div class="tool-sub">12 سؤال HR حقيقي بالصوت + إجابات نموذجية B2/C1 + تقييم نطقك بالمايك</div>
           <div class="prog-row">
@@ -1010,7 +1056,7 @@
           topBtn.classList.add("unlocked");
           topTxt.textContent = "عضو PRO";
           if (offer) offer.style.display = "none";
-          document.querySelectorAll("[data-state-for]").forEach((el) => { el.textContent = "مفتوح PRO"; });
+          document.querySelectorAll("[data-state-for]").forEach((el) => { el.textContent = "✨ مفتوح PRO"; el.classList.remove("pro-lock"); el.classList.add("pro-open"); });
           ["a1", "a2", "b1", "b2"].forEach((k) => {
             const tag = document.querySelector('[data-lvl-tag="' + k + '"]');
             const btn = document.getElementById(k + "Btn");
@@ -1025,7 +1071,7 @@
 
       function openPro() {
         if (AUTH && AUTH.openUpgradeModal) {
-          AUTH.openUpgradeModal("افتح الـ 160 درس + 12 سؤال إنترفيو كول سنتر + معمل اللهجة والقواعد والقراءة بـ 100 ج.م مدى الحياة.", syncProUI);
+          AUTH.openUpgradeModal("افتح الـ 200 قصة + الـ 20 رواية (120 فصل) + الـ 160 درس + السينما والمواقف والإنترفيو وكل الاستوديوهات بـ 100 ج.م مدى الحياة.", syncProUI);
         }
       }
       document.getElementById("vipTopBtn").onclick = () => { if (!(AUTH && AUTH.isPro())) openPro(); };

@@ -142,19 +142,19 @@
     (function () {
       const CLIPS = [
         {
-          id: 1, free: true, audio: "audio/shadow/sh_1.mp3",
+          id: 1, free: false, audio: "audio/shadow/sh_1.mp3",
           html: "I'm <mark>gonna</mark> <mark>grab a</mark> quick bite before the meeting starts.",
           ar: "هاكل حاجة سريعة قبل ما الاجتماع يبدأ.",
           tip: "🔥 سر النطق: 'going to' بتتخطف لـ gonna، و 'grab a' بتتلزق كأنها كلمة واحدة (gra-ba)."
         },
         {
-          id: 2, free: true, audio: "audio/shadow/sh_2.mp3",
+          id: 2, free: false, audio: "audio/shadow/sh_2.mp3",
           html: "Honestly, I <mark>didn't</mark> expect it to <mark>work out</mark> that fast!",
           ar: "بصراحة ما كنتش متوقع إنها تنجح بالسرعة دي!",
           tip: "🔥 سر النطق: الـ T في didn't بتتخطف، و 'work out' بتتسمع (wor-kout) بنبرة تعجب عالية على fast."
         },
         {
-          id: 3, free: true, audio: "audio/shadow/sh_3.mp3",
+          id: 3, free: false, audio: "audio/shadow/sh_3.mp3",
           html: "<mark>Wait a second</mark> — you're telling me you did <mark>all of this</mark> by yourself?",
           ar: "ثانية واحدة — إنت بتقولي إنك عملت كل ده لوحدك؟",
           tip: "🔥 سر النطق: 'Wait a' بتقلب Flap T (way-da)، و 'all of this' بتتخطف (all-a-this)."
@@ -298,6 +298,7 @@
       }
 
       playNativeBtn.onclick = () => {
+        if (!(window.ALP_AUTH ? window.ALP_AUTH.isPro() : localStorage.getItem("alp_vip_unlocked") === "true")) { window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal("افتح استوديو استنساخ النبرة + 200 قصة + 20 رواية وكل الاستوديوهات بـ 100 ج.م مدى الحياة.", () => location.reload()); return; }
         if (nativeAudio && !nativeAudio.paused) stopNative();
         else playNative();
       };
@@ -317,6 +318,7 @@
       }
 
       recBtn.onclick = async () => {
+        if (!(window.ALP_AUTH ? window.ALP_AUTH.isPro() : localStorage.getItem("alp_vip_unlocked") === "true")) { window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal("افتح استوديو استنساخ النبرة + 200 قصة + 20 رواية وكل الاستوديوهات بـ 100 ج.م مدى الحياة.", () => location.reload()); return; }
         if (mediaRec && mediaRec.state === "recording") {
           stopRecording();
           return;
@@ -390,6 +392,7 @@
       };
 
       selectClip(0);
+      window.addEventListener("alp:pro-unlocked", () => location.reload());
     })();
   </script>
 </body>

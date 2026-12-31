@@ -242,7 +242,7 @@
 
         QUESTIONS.forEach((item) => {
           const isDone = doneIds.includes(item.id);
-          const isLocked = !isPro && item.id > 3;
+          const isLocked = !isPro;
           const card = document.createElement("div");
           card.className = "card" + (isDone ? " done" : "");
 
@@ -306,7 +306,8 @@
             else doneIds = doneIds.filter(x => x !== item.id);
             localStorage.setItem("alp_interview_done", JSON.stringify(doneIds));
             updateProgress();
-            render();
+            window.addEventListener('alp:pro-unlocked', render);
+      render();
           };
           const recBtn = card.querySelector(".rec-ai");
           const aiRes = card.querySelector(".ai-res");

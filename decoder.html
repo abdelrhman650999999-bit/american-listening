@@ -155,7 +155,20 @@
       const fbBox = document.getElementById("fbBox");
       const nextBtn = document.getElementById("nextBtn");
 
+      function isProUser() {
+        return window.ALP_AUTH ? window.ALP_AUTH.isPro() : (localStorage.getItem("alp_vip_unlocked") === "true");
+      }
+      function openDecoderPro() {
+        if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) {
+          window.ALP_AUTH.openUpgradeModal("افتح تحدي فك شفرة الشارع (Ear IQ) + 200 قصة + 20 رواية وكل الاستوديوهات بـ 100 ج.م مدى الحياة.", () => {
+            const g = document.getElementById("proLockWall");
+            if (g) g.remove();
+            renderRound();
+          });
+        }
+      }
       function playClip(rate) {
+        if (!isProUser()) { openDecoderPro(); return; }
         if (curAudio) { curAudio.pause(); curAudio.currentTime = 0; }
         const a = new Audio(ROUNDS[idx].audio);
         a.playbackRate = rate || 1.0;
@@ -290,7 +303,18 @@
         renderRound();
       };
 
-      renderRound();
+      if (!isProUser()) {
+        const pv = document.getElementById("playView");
+        const wall = document.createElement("div");
+        wall.id = "proLockWall";
+        wall.style.cssText = "background:linear-gradient(150deg,rgba(212,175,55,0.16),rgba(13,20,38,0.96));border:1px solid rgba(212,175,55,0.48);border-radius:22px;padding:24px 18px;text-align:center;margin-bottom:14px;";
+        wall.innerHTML = '<div style="font-size:36px;margin-bottom:8px;">🧩🔒</div><div style="font-size:16px;font-weight:900;color:#f8e3a1;margin-bottom:6px;">فك شفرة الشارع (Ear IQ) — حصري لأعضاء PRO</div><div style="font-size:12.5px;color:#94a3b8;line-height:1.65;margin-bottom:16px;">اختبر سرعة أذنك مع 6 جمل شارع أمريكية سريعة واحصل على كارت Ear IQ الخاص بك.</div><button id="decUnlockBtn" style="border:none;padding:12px 22px;border-radius:14px;background:linear-gradient(135deg,#f3d27a,#bd8b18);color:#090d16;font-family:inherit;font-weight:900;font-size:13.5px;cursor:pointer;">👑 فتح PRO الآن (100 ج.م مدى الحياة)</button>';
+        pv.prepend(wall);
+        document.getElementById("decUnlockBtn").onclick = openDecoderPro;
+        window.addEventListener("alp:pro-unlocked", () => { const g = document.getElementById("proLockWall"); if (g) g.remove(); renderRound(); });
+      } else {
+        renderRound();
+      }
     })();
   </script>
 </body>
