@@ -486,6 +486,20 @@
     html[data-theme="light"] .ms-item { background: #f8f4eb !important; }
     html[data-theme="light"] .passport-btn { background: #fef3c7 !important; color: #92400e !important; }
 
+  
+    /* v18.3 Mobile Header Zero-Overlap Polish */
+    .brand { flex: 1 1 auto; min-width: 0; gap: 8px; }
+    .brand > div:not(.brand-mark) { min-width: 0; overflow: hidden; }
+    .brand-name { font-size: clamp(12px, 3.25vw, 14.5px); overflow: hidden; text-overflow: ellipsis; }
+    .brand-en { font-size: clamp(7.5px, 2vw, 9px); letter-spacing: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-actions { flex-shrink: 0; display: flex; align-items: center; gap: 5px; }
+    @media (max-width: 440px) {
+      .topbar { padding: 9px 10px; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+      .brand-mark img { width: 34px; height: 34px; }
+      .pill { padding: 5px 8px; font-size: 11px; }
+      .pill-ico-only { width: 32px; height: 32px; padding: 0; }
+    }
   </style>
 </head>
 <body>
@@ -498,7 +512,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-mark"><img src="icon.svg" alt="American Listening Pro" /></div>
+        <div class="brand-mark"><img src="icon-192.png.png" alt="American Listening Pro" /></div>
         <div>
           <div class="brand-name" id="brandAr">أكاديمية الاستماع الأمريكي</div>
           <span class="brand-en" id="brandEn">AMERICAN LISTENING PRO</span>

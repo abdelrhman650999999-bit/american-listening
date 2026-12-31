@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#030408" />
   <title>تحدي الـ 60 ثانية للأذن الأمريكية | American Listening Pro</title>
-  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/american-listening/icon-512.png.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
@@ -87,6 +87,21 @@
     .ear-rank { font-size: 20px; font-weight: 900; color: #fff; margin-bottom: 6px; }
     .ear-desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 18px; }
     .hidden { display: none !important; }
+  
+    /* v18.3 High-Contrast Light Mode Header Fix */
+    html[data-theme="light"] .top, body.light-mode .top, html.light-mode .top {
+      background: rgba(255, 252, 245, 0.94) !important;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.12) !important;
+    }
+    html[data-theme="light"] .back, body.light-mode .back, html.light-mode .back {
+      color: #0f172a !important;
+      background: #ffffff !important;
+      border: 1px solid rgba(15, 23, 42, 0.2) !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="light"] .brand-t, body.light-mode .brand-t, html.light-mode .brand-t {
+      color: #9a6b00 !important;
+    }
   </style>
 </head>
 <body>
