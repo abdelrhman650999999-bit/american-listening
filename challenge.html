@@ -162,7 +162,7 @@
       const ROUNDS = [
         {
           lvl: "A1 • تأسيس",
-          audio: "audio/accent/a_3.mp3",
+          audio: "audio/challenge/c_1.mp3",
           fallback: "I have a job interview at twenty past ten.",
           options: [
             "I have a job interview at twenty past ten.",
@@ -175,7 +175,7 @@
         },
         {
           lvl: "A2 • ربط الكلمات",
-          audio: "audio/accent/a_5.mp3",
+          audio: "audio/challenge/c_2.mp3",
           fallback: "Check it out and turn it off.",
           options: [
             "Take it down and turn it on.",
@@ -188,7 +188,7 @@
         },
         {
           lvl: "B1 • اختصارات الشارع",
-          audio: "audio/accent/a_6.mp3",
+          audio: "audio/challenge/c_3.mp3",
           fallback: "Let me tell you, I should have left earlier.",
           options: [
             "Leave me alone, I shouldn't have left early.",
@@ -201,7 +201,7 @@
         },
         {
           lvl: "B1+ • إدغام الأصوات",
-          audio: "audio/accent/a_9.mp3",
+          audio: "audio/challenge/c_4.mp3",
           fallback: "Did you see him? Could you call me later?",
           options: [
             "Did you see him? Could you call me later?",
@@ -214,7 +214,7 @@
         },
         {
           lvl: "B2 • سرعة البودكاست",
-          audio: "audio/accent/a_8.mp3",
+          audio: "audio/challenge/c_5.mp3",
           fallback: "What are you doing? Nothing much, just working.",
           options: [
             "Where are you going? Not too much, just walking.",
@@ -239,7 +239,6 @@
       const timerPill = document.getElementById("timerPill");
 
       function stopAudio() {
-        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         if (curAudio) { curAudio.pause(); curAudio.currentTime = 0; curAudio = null; }
         playClipBtn.classList.remove("playing");
         playClipBtn.textContent = "▶";
@@ -249,19 +248,11 @@
         stopAudio();
         playClipBtn.classList.add("playing");
         playClipBtn.textContent = "🔊";
-        const fallbackTTS = () => {
-          if (!("speechSynthesis" in window)) { stopAudio(); return; }
-          const u = new SpeechSynthesisUtterance(r.fallback);
-          u.lang = "en-US";
-          u.rate = 0.96;
-          u.onend = stopAudio;
-          window.speechSynthesis.speak(u);
-        };
         const a = new Audio(r.audio);
         curAudio = a;
         a.onended = stopAudio;
-        a.onerror = fallbackTTS;
-        a.play().catch(fallbackTTS);
+        a.onerror = stopAudio;
+        a.play().catch(stopAudio);
       }
 
       function startTimer() {

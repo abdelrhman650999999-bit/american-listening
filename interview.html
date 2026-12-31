@@ -182,17 +182,41 @@
       let doneIds = [];
       try { doneIds = JSON.parse(localStorage.getItem("alp_interview_done") || "[]"); } catch (e) {}
 
-      function speakUS(text, rate) {
-        if (!("speechSynthesis" in window)) return;
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = "en-US";
-        u.rate = rate || 0.94;
-        const voices = window.speechSynthesis.getVoices();
-        const us = voices.find(v => v.lang === "en-US" && /Google|Samantha|Aria|Jenny|Guy/i.test(v.name)) ||
-                   voices.find(v => v.lang && v.lang.startsWith("en-US"));
-        if (us) u.voice = us;
-        window.speechSynthesis.speak(u);
+      let currentAudio = null;
+      let activeBtn = null;
+      let activeBtnLabel = "";
+      let currentSpeed = 1.0;
+
+      function stopStudioAudio() {
+        if (currentAudio) {
+          currentAudio.pause();
+          currentAudio.currentTime = 0;
+          currentAudio = null;
+        }
+        if (activeBtn) {
+          activeBtn.textContent = activeBtnLabel;
+          activeBtn.classList.remove("listening");
+          activeBtn = null;
+          activeBtnLabel = "";
+        }
+      }
+
+      function playStudioAudio(src, btn, defaultLabel) {
+        if (activeBtn === btn && currentAudio && !currentAudio.paused) {
+          stopStudioAudio();
+          return;
+        }
+        stopStudioAudio();
+        const audio = new Audio(src);
+        audio.playbackRate = currentSpeed;
+        currentAudio = audio;
+        activeBtn = btn;
+        activeBtnLabel = defaultLabel;
+        btn.textContent = "⏸ إيقاف";
+        btn.classList.add("listening");
+        audio.onended = stopStudioAudio;
+        audio.onerror = stopStudioAudio;
+        audio.play().catch(stopStudioAudio);
       }
 
       function updateProgress() {
@@ -252,6 +276,7 @@
             <div class="btn-row">
               <button class="m-btn primary spk-q">🔊 اسمع السؤال</button>
               <button class="m-btn spk-a">🎧 اسمع الإجابة</button>
+              <button class="m-btn spd-btn">${currentSpeed === 1 ? "⚡ 1.0x" : "🐢 0.8x"}</button>
               <button class="m-btn ai rec-ai">🎤 قيّم إجابتي AI</button>
               <button class="m-btn ${isDone ? "done-ok" : ""} mark-done">${isDone ? "✓ تم التدريب" : "✓ علّم كمتقن"}</button>
             </div>
@@ -264,8 +289,18 @@
             <div class="ai-res"></div>
           `;
 
-          card.querySelector(".spk-q").onclick = () => speakUS(item.q, 0.94);
-          card.querySelector(".spk-a").onclick = () => speakUS(item.ans, 0.9);
+          const qBtn = card.querySelector(".spk-q");
+          const aBtn = card.querySelector(".spk-a");
+          const spdBtn = card.querySelector(".spd-btn");
+          qBtn.onclick = () => playStudioAudio("audio/interview/iq_" + item.id + ".mp3", qBtn, "🔊 اسمع السؤال");
+          aBtn.onclick = () => playStudioAudio("audio/interview/ia_" + item.id + ".mp3", aBtn, "🎧 اسمع الإجابة");
+          spdBtn.onclick = () => {
+            currentSpeed = currentSpeed === 1.0 ? 0.8 : 1.0;
+            if (currentAudio) currentAudio.playbackRate = currentSpeed;
+            document.querySelectorAll(".spd-btn").forEach(b => {
+              b.textContent = currentSpeed === 1.0 ? "⚡ 1.0x" : "🐢 0.8x";
+            });
+          };
           card.querySelector(".mark-done").onclick = () => {
             if (!doneIds.includes(item.id)) doneIds.push(item.id);
             else doneIds = doneIds.filter(x => x !== item.id);
