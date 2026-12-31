@@ -956,6 +956,84 @@
         }
       }
 
+
+      // Patch MP4 mvhd & tkhd duration atoms if Chrome MediaRecorder leaves duration=0 (fixes TikTok/Facebook "min 3 seconds" error!)
+      async function patchMp4Duration(blob, durSec) {
+        try {
+          const buf = await blob.arrayBuffer();
+          const dv = new DataView(buf);
+          const u8 = new Uint8Array(buf);
+          const len = buf.byteLength;
+
+          function readType(off) {
+            return String.fromCharCode(u8[off], u8[off+1], u8[off+2], u8[off+3]);
+          }
+          function findBox(start, end, name) {
+            let p = start;
+            while (p + 8 <= end) {
+              let sz = dv.getUint32(p);
+              const t = readType(p + 4);
+              if (sz === 0) sz = end - p;
+              if (sz < 8 || p + sz > end) break;
+              if (t === name) return { off: p, size: sz };
+              p += sz;
+            }
+            return null;
+          }
+
+          const moov = findBox(0, len, "moov");
+          if (!moov) return blob;
+          const mvhd = findBox(moov.off + 8, moov.off + moov.size, "mvhd");
+          if (!mvhd) return blob;
+
+          const ver = dv.getUint8(mvhd.off + 8);
+          let timescale = 1000;
+          if (ver === 0) {
+            timescale = dv.getUint32(mvhd.off + 20) || 1000;
+            const curD = dv.getUint32(mvhd.off + 24);
+            if (curD === 0 || curD === 0xFFFFFFFF) {
+              dv.setUint32(mvhd.off + 24, Math.max(1, Math.round(durSec * timescale)));
+            }
+          } else if (ver === 1) {
+            timescale = dv.getUint32(mvhd.off + 28) || 1000;
+            const curHi = dv.getUint32(mvhd.off + 32);
+            const curLo = dv.getUint32(mvhd.off + 36);
+            if (curHi === 0 && curLo === 0) {
+              const val = Math.max(1, Math.round(durSec * timescale));
+              dv.setUint32(mvhd.off + 32, Math.floor(val / 0x100000000));
+              dv.setUint32(mvhd.off + 36, val >>> 0);
+            }
+          }
+
+          // Also patch every trak -> tkhd duration if 0
+          let p = moov.off + 8;
+          const moovEnd = moov.off + moov.size;
+          while (p + 8 <= moovEnd) {
+            let sz = dv.getUint32(p);
+            const t = readType(p + 4);
+            if (sz === 0) sz = moovEnd - p;
+            if (sz < 8 || p + sz > moovEnd) break;
+            if (t === "trak") {
+              const tkhd = findBox(p + 8, p + sz, "tkhd");
+              if (tkhd) {
+                const tv = dv.getUint8(tkhd.off + 8);
+                if (tv === 0 && dv.getUint32(tkhd.off + 28) === 0) {
+                  dv.setUint32(tkhd.off + 28, Math.max(1, Math.round(durSec * timescale)));
+                } else if (tv === 1 && dv.getUint32(tkhd.off + 36) === 0 && dv.getUint32(tkhd.off + 40) === 0) {
+                  const val = Math.max(1, Math.round(durSec * timescale));
+                  dv.setUint32(tkhd.off + 36, Math.floor(val / 0x100000000));
+                  dv.setUint32(tkhd.off + 40, val >>> 0);
+                }
+              }
+            }
+            p += sz;
+          }
+          return new Blob([buf], { type: blob.type || "video/mp4" });
+        } catch (e) {
+          return blob;
+        }
+      }
+
       function stopPlayback() {
         isPlaying = false;
         if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
@@ -1063,9 +1141,12 @@
               activeRecorder = new MediaRecorder(combined);
             }
             activeRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
-            activeRecorder.onstop = () => {
+            activeRecorder.onstop = async () => {
               if (chunks.length) {
-                const blob = new Blob(chunks, { type: blobMime });
+                let blob = new Blob(chunks, { type: blobMime });
+                if (fileExt === "mp4") {
+                  blob = await patchMp4Duration(blob, totalReelDur);
+                }
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement("a");
                 a.href = url;
@@ -1076,10 +1157,11 @@
                 setTimeout(() => URL.revokeObjectURL(url), 5000);
                 markPosted(reel.id);
                 populateList();
-                statusBar.textContent = "✅ تم تصدير الريلز (" + fileExt.toUpperCase() + ") بنجاح! جاهز للنشر فوراً.";
+                statusBar.textContent = "✅ تم تصدير الريلز (" + fileExt.toUpperCase() + " • " + Math.round(totalReelDur) + "ث) بنجاح! جاهز للنشر فوراً.";
               }
             };
-            activeRecorder.start(250);
+            // Start WITHOUT timeslice so browser writes full non-fragmented duration header!
+            activeRecorder.start();
           }
 
           await audio.play();
