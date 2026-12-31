@@ -372,7 +372,7 @@ window.PLATFORM_CONFIG = {
   function injectGlobalStyles() {
     if (document.getElementById("alpV42Styles")) return;
     var page = getPageName();
-    var isSubpage = ["challenge.html", "interview.html", "accent.html", "grammar.html", "reading.html", "placement.html", "certificate.html", "vault.html"].indexOf(page) !== -1;
+    var isSubpage = ["challenge.html", "interview.html", "roleplay.html", "accent.html", "grammar.html", "reading.html", "placement.html", "certificate.html", "vault.html"].indexOf(page) !== -1;
 
     var css = "";
     if (isSubpage) {
@@ -516,7 +516,7 @@ window.PLATFORM_CONFIG = {
 
   function injectSubpageDock() {
     var page = getPageName();
-    var subpages = ["challenge.html", "interview.html", "accent.html", "grammar.html", "reading.html", "placement.html", "certificate.html", "vault.html"];
+    var subpages = ["challenge.html", "interview.html", "roleplay.html", "accent.html", "grammar.html", "reading.html", "placement.html", "certificate.html", "vault.html"];
     if (subpages.indexOf(page) === -1 || document.getElementById("alpSubDock")) return;
     var isLight = document.documentElement.getAttribute("data-theme") === "light";
     var nav = document.createElement("nav");

@@ -412,6 +412,19 @@
       <span dir="ltr">PRO STUDIO LABS</span>
     </div>
 
+        <!-- 30-Day Fluency Mission & Live XP Rank -->
+    <section class="mission-card" id="missionCard" style="background:var(--card);border:1px solid var(--border);border-radius:20px;padding:15px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:210px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
+          <span id="xpRankBadge" style="font-size:11px;font-weight:900;padding:3px 10px;border-radius:999px;background:rgba(212,175,55,0.16);color:var(--gold-l);border:1px solid rgba(212,175,55,0.35);">🥉 أذن جديدة</span>
+          <span id="xpTotalLbl" style="font-size:11.5px;font-weight:800;color:var(--muted);" dir="ltr">0 XP</span>
+          <span id="dayPlanLbl" style="font-size:11.5px;font-weight:900;color:var(--emerald);">اليوم 1 من 30</span>
+        </div>
+        <div id="dailyMissionTxt" style="font-size:13px;font-weight:800;line-height:1.5;">مهمة اليوم: اسمع أول درس A1 + جرّب موقف ستاربكس نيويورك</div>
+      </div>
+      <a id="dailyMissionBtn" href="roleplay.html" style="text-decoration:none;padding:9px 15px;border-radius:12px;background:linear-gradient(135deg,#e5c158,#b48619);color:#090d16;font-size:12.5px;font-weight:900;white-space:nowrap;">ابدأ مهمة اليوم ⬅</a>
+    </section>
+
     <section class="tools-grid">
       <a href="challenge.html" class="tool-card span-2 glow-gold">
         <div class="tool-ico ico-gold">⚡</div>
@@ -421,6 +434,21 @@
             <span class="tool-pill hot">مجاني • فيرال</span>
           </div>
           <div class="tool-sub">5 مقاطع حقيقية بالسرعة الطبيعية + كشف أشعة X + بطاقة نتيجة للمشاركة ستوري</div>
+        </div>
+      </a>
+
+            <a href="roleplay.html" class="tool-card span-2 glow-gold">
+        <div class="tool-ico ico-gold">🎭</div>
+        <div class="tool-body">
+          <div class="tool-top">
+            <div class="tool-title">محاكي المواقف الأمريكية الحية (Roleplay)</div>
+            <span class="tool-pill hot">جديد • 18 صوت حقيقي</span>
+          </div>
+          <div class="tool-sub">6 مواقف حقيقية (ستاربكس، عميل غاضب، مطار JFK، تفاوض راتب) بأصوات أمريكية طبيعية + رد بالمايك AI</div>
+          <div class="prog-row">
+            <div class="bar-bg"><div class="bar-fill bf-b2" id="rpBar"></div></div>
+            <span style="font-size:10.5px;font-weight:800;color:var(--gold-l);" id="rpProg" dir="ltr">0 / 6</span>
+          </div>
         </div>
       </a>
 
@@ -878,6 +906,52 @@
 
       syncProUI();
       updateProgressUI();
+    })();
+  </script>
+  <script>
+    (function () {
+      try {
+        var getArr = function (k) { try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch (e) { return []; } };
+        var a1 = getArr("alp_done_a1").length, a2 = getArr("alp_done_a2").length, b1 = getArr("alp_done_b1").length, b2 = getArr("alp_done_b2").length;
+        var intDone = getArr("alp_interview_done").length;
+        var rpDone = getArr("alp_roleplay_done").length;
+        var totalLessons = a1 + a2 + b1 + b2;
+        var xp = totalLessons * 30 + intDone * 40 + rpDone * 50;
+        var dayNum = Math.min(30, Math.max(1, Math.floor(totalLessons / 2) + 1));
+
+        var rank = "🥉 أذن جديدة (Fresh Ear)";
+        if (xp >= 1500) rank = "💎 أذن أمريكية أصلية (Native Master)";
+        else if (xp >= 600) rank = "🥇 جاهز للكول سنتر (Call Center Pro)";
+        else if (xp >= 150) rank = "🥈 فاهم الشارع (Street Listener)";
+
+        var rb = document.getElementById("xpRankBadge");
+        var xl = document.getElementById("xpTotalLbl");
+        var dl = document.getElementById("dayPlanLbl");
+        var mt = document.getElementById("dailyMissionTxt");
+        var mb = document.getElementById("dailyMissionBtn");
+        var rpb = document.getElementById("rpBar");
+        var rpp = document.getElementById("rpProg");
+
+        if (rb) rb.textContent = rank;
+        if (xl) xl.textContent = xp + " XP";
+        if (dl) dl.textContent = "اليوم " + dayNum + " من 30";
+        if (rpb) rpb.style.width = Math.round((rpDone / 6) * 100) + "%";
+        if (rpp) rpp.textContent = rpDone + " / 6";
+
+        if (mt && mb) {
+          if (rpDone === 0) {
+            mt.textContent = "مهمة اليوم " + dayNum + ": عيش أول موقف أمريكي حقيقي (ستاربكس نيويورك) واختبر أذنك!";
+            mb.href = "roleplay.html";
+          } else if (intDone === 0) {
+            mt.textContent = "مهمة اليوم " + dayNum + ": اتدرب على أول 3 أسئلة إنترفيو كول سنتر بأصوات طبيعية";
+            mb.href = "interview.html";
+          } else {
+            var nextLvl = a1 < 40 ? "a1.html" : (a2 < 40 ? "a2.html" : (b1 < 40 ? "b1.html" : "b2.html"));
+            mt.textContent = "مهمة اليوم " + dayNum + ": خلّص درسين استماع + جولة في محاكي المواقف عشان تحافظ على السلسلة 🔥";
+            mb.href = nextLvl;
+          }
+        }
+      } catch (e) {}
     })();
   </script>
 </body>

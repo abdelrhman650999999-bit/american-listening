@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>محاكي المواقف الأمريكية الحية | أكاديمية الاستماع الأمريكي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: rgba(15, 23, 42, 0.86);
+      --border: rgba(212, 175, 55, 0.24);
+      --gold: #d4af37;
+      --gold-l: #f6df96;
+      --emerald: #10b981;
+      --cyan: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, rgba(212,175,55,0.12), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(56,189,248,0.10), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      font-family: "Cairo", system-ui, sans-serif;
+      padding-bottom: 96px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(7, 11, 20, 0.86);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .back-btn {
+      text-decoration: none; color: var(--text); font-weight: 800; font-size: 13px;
+      padding: 7px 13px; border-radius: 12px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    }
+    .top-pill {
+      font-size: 12px; font-weight: 900; color: var(--gold-l);
+      background: rgba(212,175,55,0.14); border: 1px solid rgba(212,175,55,0.35);
+      padding: 5px 12px; border-radius: 999px;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; padding: 16px 14px; }
+    .hero {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 22px; padding: 18px; margin-bottom: 16px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 21px; font-weight: 900; color: var(--gold-l); }
+    .hero p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.65; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .sc-card {
+      background: var(--card); border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 20px; padding: 16px; cursor: pointer;
+      display: flex; align-items: center; gap: 14px;
+      transition: transform 0.18s, border-color 0.18s;
+      position: relative; overflow: hidden;
+    }
+    .sc-card:active { transform: scale(0.985); }
+    .sc-card.done { border-color: rgba(16,185,129,0.45); }
+    .sc-ico {
+      width: 54px; height: 54px; border-radius: 16px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; background: rgba(212,175,55,0.13); border: 1px solid rgba(212,175,55,0.3);
+    }
+    .sc-body { flex: 1; min-width: 0; }
+    .sc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
+    .sc-title { font-size: 15.5px; font-weight: 900; }
+    .sc-tag {
+      font-size: 10.5px; font-weight: 900; padding: 3px 9px; border-radius: 999px;
+      background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35);
+      white-space: nowrap;
+    }
+    .sc-tag.pro { background: rgba(212,175,55,0.16); color: var(--gold-l); border-color: rgba(212,175,55,0.38); }
+    .sc-sub { font-size: 12.5px; color: var(--muted); }
+    .hidden { display: none !important; }
+
+    /* Live Simulator View */
+    .sim-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 12px;
+    }
+    .turn-dots { display: flex; gap: 6px; }
+    .t-dot { width: 26px; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.15); }
+    .t-dot.on { background: var(--gold); }
+    .t-dot.done { background: var(--emerald); }
+
+    .speaker-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 22px; padding: 18px; margin-bottom: 14px;
+    }
+    .sp-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .sp-ava {
+      width: 50px; height: 50px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 24px;
+      background: linear-gradient(135deg, rgba(212,175,55,0.22), rgba(56,189,248,0.18));
+      border: 2px solid var(--gold);
+    }
+    .sp-name { font-size: 15px; font-weight: 900; color: var(--gold-l); }
+    .sp-role { font-size: 12px; color: var(--muted); }
+
+    .wave-bars {
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+      height: 36px; margin-bottom: 14px;
+    }
+    .wave-bars span {
+      width: 4px; height: 10px; border-radius: 999px;
+      background: var(--gold); opacity: 0.4; transition: height 0.15s;
+    }
+    .wave-bars.playing span {
+      opacity: 1;
+      animation: rpWave 0.65s ease-in-out infinite alternate;
+    }
+    .wave-bars.playing span:nth-child(2n) { animation-delay: 0.15s; }
+    .wave-bars.playing span:nth-child(3n) { animation-delay: 0.3s; }
+    @keyframes rpWave { from { height: 8px; } to { height: 32px; } }
+
+    .ctrl-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .m-btn {
+      padding: 9px 14px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06); color: var(--text);
+      font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .m-btn.primary { background: linear-gradient(135deg, #e5c158, #b48619); color: #090d16; border: none; }
+    .m-btn.ai { background: rgba(16,185,129,0.15); color: #6ee7b7; border-color: rgba(16,185,129,0.38); }
+
+    .xray-box {
+      background: rgba(2, 6, 23, 0.55); border: 1px dashed rgba(212,175,55,0.38);
+      border-radius: 14px; padding: 12px; display: none; margin-top: 8px;
+    }
+    .xray-box.show { display: block; }
+    .xray-en { font-family: "Plus Jakarta Sans", sans-serif; direction: ltr; text-align: left; font-size: 14.5px; font-weight: 700; margin-bottom: 5px; }
+    .xray-ar { font-size: 12.5px; color: var(--muted); }
+
+    .opt-list { display: flex; flex-direction: column; gap: 9px; margin-top: 12px; }
+    .opt {
+      width: 100%; text-align: left; direction: ltr;
+      font-family: "Plus Jakarta Sans", sans-serif; font-size: 13.5px; font-weight: 700;
+      padding: 13px 14px; border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(15, 23, 42, 0.85); color: var(--text); cursor: pointer;
+      transition: 0.16s;
+    }
+    .opt.correct { border-color: #10b981; background: rgba(16,185,129,0.18); color: #a7f3d0; }
+    .opt.wrong { border-color: #ef4444; background: rgba(239,68,68,0.16); color: #fecaca; }
+
+    .coach-box {
+      margin-top: 12px; padding: 13px; border-radius: 14px;
+      background: rgba(212,175,55,0.10); border: 1px solid rgba(212,175,55,0.32);
+      font-size: 13px; line-height: 1.65; display: none;
+    }
+    .coach-box.show { display: block; }
+    .next-btn {
+      width: 100%; margin-top: 12px; padding: 13px; border-radius: 14px;
+      background: linear-gradient(135deg, #e5c158, #b48619); color: #090d16;
+      border: none; font-family: inherit; font-size: 14.5px; font-weight: 900; cursor: pointer;
+      display: none;
+    }
+    .next-btn.show { display: block; }
+
+    .res-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 24px; padding: 24px 18px; text-align: center;
+    }
+    .grade-big {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 56px; font-weight: 900; color: var(--gold-l); line-height: 1; margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="back-btn">⬅ الرئيسية</a>
+    <div style="font-weight:900;font-size:14.5px;">🎭 محاكي المواقف الأمريكية</div>
+    <span class="top-pill" id="doneCount">0 / 6</span>
+  </header>
+
+  <main class="wrap">
+    <section id="lobbyView">
+      <div class="hero">
+        <h1>عيش الموقف كأنك في أمريكا دلوقتي 🇺🇸</h1>
+        <p>6 مواقف حقيقية بأصوات أمريكية طبيعية مختلفة لكل شخصية (باريستا، عميل غاضب، ضابط مطار، صيدلاني، مدير توظيف، شرطي). اسمع الأول من غير ما تقرأ، ورد بالاختيار الصح أو بصوتك بالمايك!</p>
+      </div>
+      <div class="grid" id="scGrid"></div>
+    </section>
+
+    <section id="simView" class="hidden">
+      <div class="sim-head">
+        <button class="m-btn" id="backLobbyBtn">↩ كل المواقف</button>
+        <div class="turn-dots" id="turnDots"></div>
+      </div>
+
+      <div class="speaker-card">
+        <div class="sp-row">
+          <div class="sp-ava" id="spAva">☕</div>
+          <div>
+            <div class="sp-name" id="spName">Barista</div>
+            <div class="sp-role" id="spRole">Starbucks NYC</div>
+          </div>
+        </div>
+
+        <div class="wave-bars" id="waveBars">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="ctrl-row">
+          <button class="m-btn primary" id="playTurnBtn">🔊 اسمع الشخصية</button>
+          <button class="m-btn" id="spdTurnBtn">⚡ 1.0x</button>
+          <button class="m-btn" id="xrayToggleBtn">👁️ النص والترجمة</button>
+          <button class="m-btn ai" id="micReplyBtn">🎤 رد بصوتك AI</button>
+        </div>
+
+        <div class="xray-box" id="xrayBox">
+          <div class="xray-en" id="xrayEn"></div>
+          <div class="xray-ar" id="xrayAr"></div>
+        </div>
+        <div id="micFeedback" style="font-size:12.5px;margin-top:8px;"></div>
+      </div>
+
+      <div style="font-size:13px;font-weight:800;margin-bottom:4px;">اختر الرد الأمريكي الطبيعي الأنسب:</div>
+      <div class="opt-list" id="optList"></div>
+      <div class="coach-box" id="coachBox"></div>
+      <button class="next-btn" id="nextTurnBtn">الجولة التالية ⬅</button>
+    </section>
+
+    <section id="resView" class="hidden">
+      <div class="res-card">
+        <div class="grade-big" id="resGrade">A+</div>
+        <h2 style="margin:0 0 8px;font-size:19px;" id="resTitle">أداء أمريكي عالمي! 🔥</h2>
+        <p style="margin:0 0 18px;font-size:13px;color:var(--muted);" id="resSub"></p>
+        <div class="ctrl-row" style="justify-content:center;">
+          <button class="m-btn primary" id="replayScBtn">🔄 إعادة الموقف</button>
+          <button class="m-btn" id="allScBtn">🎭 باقي المواقف</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const SCENARIOS = [
+        {
+          id: 1, free: true, ico: "☕",
+          title: "قهوة في ستاربكس نيويورك",
+          sub: "الطلب السريع واختصارات الشارع (Gotcha / Tap right there)",
+          charName: "Chloe • باريستا نيويورك",
+          charRole: "Starbucks Times Square",
+          turns: [
+            {
+              audio: "audio/roleplay/rp_1_1.mp3",
+              en: "Hey! Welcome in! What can I get started for you today?",
+              ar: "أهلاً! نورتنا! تحب أجهزلك إيه النهاردة؟",
+              opts: [
+                "Hi! Could I get a medium iced caramel latte, please?",
+                "Give me one cold coffee with sugar now.",
+                "I want to buy a beverage of coffee please."
+              ],
+              best: 0,
+              coach: "✨ الأمريكان في الكافيهات بيقولوا 'Could I get...' أو 'Can I do a...' بدل 'Give me' اللي بتبان ناشفة ومش مهذبة."
+            },
+            {
+              audio: "audio/roleplay/rp_1_2.mp3",
+              en: "Gotcha, an iced caramel latte. You want that regular milk or oat? And any whip on top?",
+              ar: "تمام، آيس كراميل لاتيه. تحبه بلبن عادي ولا شوفان؟ وعليه كريمة؟",
+              opts: [
+                "Regular milk is fine, and no whip, thanks!",
+                "I don't know what whip means, stop.",
+                "Yes, milk cow and no cream on the head."
+              ],
+              best: 0,
+              coach: "💡 كلمة 'Gotcha' معناها 'فهمتك/تمام'، و 'Whip' اختصار Whipped cream (كريمة مخفوقة)."
+            },
+            {
+              audio: "audio/roleplay/rp_1_3.mp3",
+              en: "Awesome, that'll be six forty-five. Just tap right there and we'll call your name at the bar!",
+              ar: "ممتاز، الحساب 6.45 دولار. مرّر الكارت هنا وهننادي اسمك عند البار!",
+              opts: [
+                "Sounds good, thank you so much!",
+                "Why six hundred forty-five dollars?!",
+                "Where is the bar? I don't drink alcohol."
+              ],
+              best: 0,
+              coach: "🔥 في أمريكا 'six forty-five' معناها $6.45، و 'at the bar' في الكافيه معناها كاونتر استلام القهوة!"
+            }
+          ]
+        },
+        {
+          id: 2, free: true, ico: "📞",
+          title: "عميل أمريكي غاضب (كول سنتر)",
+          sub: "امتصاص الغضب والتعاطف الاحترافي زي شركات أمريكا",
+          charName: "Mark • عميل أمريكي متعصب",
+          charRole: "US Tech Support Call",
+          turns: [
+            {
+              audio: "audio/roleplay/rp_2_1.mp3",
+              en: "Look, I've been waiting on hold for twenty minutes and my internet has been completely dead since last night!",
+              ar: "بص، أنا مستني على الهولد بقالي 20 دقيقة والإنترنت فاصل تماماً من إمبارح بالليل!",
+              opts: [
+                "I completely understand your frustration, and I'm really sorry for the long wait. Let's fix this right now.",
+                "Calm down sir, it's not my fault the line is busy.",
+                "Please wait another twenty minutes while I check."
+              ],
+              best: 0,
+              coach: "🏆 القاعدة الذهبية في الكول سنتر الأمريكي: أوعى تقول للعميل 'Calm down'! ابدأ فوراً بالتعاطف (Empathy) + الاعتذار + الفعل."
+            },
+            {
+              audio: "audio/roleplay/rp_2_2.mp3",
+              en: "I already restarted the router twice! I work from home and I have a huge client meeting in an hour. What are you gonna do about it?",
+              ar: "أنا بالفعل رسترْت الراوتر مرتين! بشتغل من البيت وعندي اجتماع مهم بعد ساعة. هتعمل إيه؟",
+              opts: [
+                "I'll run a remote line reset from my end right now and also add a service credit to your account.",
+                "Then restart it a third time please.",
+                "Maybe go to a coffee shop for your meeting."
+              ],
+              best: 0,
+              coach: "💼 جملة 'from my end' + 'service credit' بتحوّل العميل الغاضب لعميل راضي فوراً وبترفع تقييمك في الـ QA!"
+            },
+            {
+              audio: "audio/roleplay/rp_2_3.mp3",
+              en: "Alright, I appreciate you actually checking my line and crediting my account. Thanks for taking care of this quickly.",
+              ar: "تمام، أنا مقدّر إنك فعلاً فحصت الخط وعوّضت الحساب. شكراً على سرعة الحل.",
+              opts: [
+                "You're very welcome! Is there anything else I can help you with today?",
+                "Okay bye.",
+                "No problem, don't get angry next time."
+              ],
+              best: 0,
+              coach: "✨ قفلة المكالمة المثالية في كل الحسابات الأمريكية: 'Is there anything else I can help you with today?'."
+            }
+          ]
+        },
+        {
+          id: 3, free: false, ico: "✈️",
+          title: "مطار JFK — الجوازات الأمريكية",
+          sub: "أسئلة ضابط الجوازات الحاسمة والرد الواثق المختصر",
+          charName: "Officer Grant • جوازات مطار JFK",
+          charRole: "US Customs & Border Protection",
+          turns: [
+            {
+              audio: "audio/roleplay/rp_3_1.mp3",
+              en: "Good evening. Passport and boarding pass, please. What is the purpose of your visit to the United States?",
+              ar: "مساء الخير. الباسبور وبطاقة الصعود من فضلك. إيه غرض زيارتك لأمريكا؟",
+              opts: [
+                "Good evening, officer. I'm here for tourism and to visit a friend.",
+                "I don't know, maybe I will look for any job.",
+                "Here is my paper, I am very tired from the plane."
+              ],
+              best: 0,
+              coach: "🛂 في الجوازات الأمريكية: جاوب بوضوح واختصار وثقة، وما تذكرش تفاصيل مش مطلوب منك تقولها."
+            },
+            {
+              audio: "audio/roleplay/rp_3_2.mp3",
+              en: "How long are you planning to stay, and where will you be staying while you're in New York?",
+              ar: "ناوي تقعد قد إيه، وهتقيم فين طول وجودك في نيويورك؟",
+              opts: [
+                "For ten days. I'm staying at the Hilton Midtown — I have my booking confirmation right here.",
+                "Maybe two weeks or two months, I'm not sure.",
+                "Somewhere in the city, I will search later."
+              ],
+              best: 0,
+              coach: "📍 ذكر المدة المحددة + اسم الفندق + جاهزية الحجز بيدّي انطباع نظامي وموثوق 100%."
+            },
+            {
+              audio: "audio/roleplay/rp_3_3.mp3",
+              en: "Everything looks good. Right four fingers on the scanner, please. Welcome to the United States.",
+              ar: "كل حاجة تمام. حط الأربع صوابع اليمين على البصمة. أهلاً بك في أمريكا.",
+              opts: [
+                "Thank you very much, have a great evening!",
+                "Why do you need my fingers?",
+                "Can I go now quickly?"
+              ],
+              best: 0,
+              coach: "🇺🇸 رد قصير ومحترم بيقفل الموقف بشياكة!"
+            }
+          ]
+        },
+        {
+          id: 4, free: false, ico: "🏥",
+          title: "الصيدلية والطوارئ في أمريكا",
+          sub: "وصف الأعراض وفهم مصطلح Over-the-counter والجرعات",
+          charName: "Dr. Sarah • صيدلانية أمريكية",
+          charRole: "CVS Pharmacy Counter",
+          turns: [
+            {
+              audio: "audio/roleplay/rp_4_1.mp3",
+              en: "Hi there! Welcome to the pharmacy counter. Are you picking up a prescription or looking for something over the counter?",
+              ar: "أهلاً! جاي تصرف روشتة ولا بتدور على دواء بدون روشتة؟",
+              opts: [
+                "Hi! I'm looking for something over the counter for a sore throat and mild fever.",
+                "I want strong antibiotics right now without doctor.",
+                "My neck is broken and hot inside."
+              ],
+              best: 0,
+              coach: "💊 'Over the counter (OTC)' معناها أدوية بتتصرف من غير روشتة، و 'Sore throat' معناها التهاب الحلق."
+            },
+            {
+              audio: "audio/roleplay/rp_4_2.mp3",
+              en: "Got it, a sore throat and mild fever. Do you have any drug allergies, or are you currently taking any other medications?",
+              ar: "فهمتك. عندك أي حساسية من أدوية، أو بتاخد أدوية تانية حالياً؟",
+              opts: [
+                "No known drug allergies, and I'm not taking any other medications right now.",
+                "No, I don't do drugs!",
+                "Maybe yes, I forgot."
+              ],
+              best: 0,
+              coach: "⚠️ خلي بالك: 'Drug allergies' في الطب معناها حساسية أدوية، مش مخدرات!"
+            },
+            {
+              audio: "audio/roleplay/rp_4_3.mp3",
+              en: "Take two of these every six hours with food, and drink plenty of fluids. If it doesn't improve in three days, see a doctor.",
+              ar: "خد قرصين كل 6 ساعات مع الأكل، واشرب سوائل كتير. لو ما اتحسنتش خلال 3 أيام زور دكتور.",
+              opts: [
+                "Got it — two every six hours with food. Thank you so much for your help!",
+                "I will take six pills every two hours.",
+                "Okay, goodbye."
+              ],
+              best: 0,
+              coach: "✅ تكرار الجرعة للتأكيد (Read-back) عادة ذكية جداً عشان تتأكد إنك فهمت صح 100%."
+            }
+          ]
+        },
+        {
+          id: 5, free: false, ico: "💼",
+          title: "تفاوض على الراتب بالدولار",
+          sub: "إزاي ترفع عرض الشغل الريموت باحترافية ومن غير إحراج",
+          charName: "Rachel • مديرة التوظيف",
+          charRole: "US Remote Tech Company",
+          turns: [
+            {
+              audio: "audio/roleplay/rp_5_1.mp3",
+              en: "We'd love to bring you onto the team! Our initial offer for this remote role is two thousand dollars a month. How does that sound?",
+              ar: "يسعدنا تنضم لفريقنا! عرضنا المبدئي للوظيفة الريموت دي 2000 دولار شهرياً. إيه رأيك؟",
+              opts: [
+                "Thank you so much — I'm really excited about this role! Based on my experience, is there any flexibility on the compensation?",
+                "Two thousand is very cheap, give me four thousand.",
+                "Okay I accept anything immediately."
+              ],
+              best: 0,
+              coach: "💰 في التفاوض الأمريكي: ابدأ دايماً بالحماس والشكر، وبعدها اسأل بلطف عن 'flexibility on the compensation'."
+            },
+            {
+              audio: "audio/roleplay/rp_5_2.mp3",
+              en: "I hear you. What salary range did you have in mind, and what makes you feel that number fits your experience?",
+              ar: "فاهماك. إيه رينج الراتب اللي في بالك، وإيه اللي بيخليك شايف إن الرقم ده مناسب لخبرتك؟",
+              opts: [
+                "I was targeting around twenty-four hundred a month, given my bilingual communication skills and proven track record hitting KPIs.",
+                "Because prices are expensive in my country.",
+                "Just give me whatever you think is fair."
+              ],
+              best: 0,
+              coach: "🔥 دايماً اربط الرقم اللي بتطلبه بالقيمة اللي هتقدّمها للشركة (KPIs / Skills)، مش بظروفك الشخصية!"
+            },
+            {
+              audio: "audio/roleplay/rp_5_3.mp3",
+              en: "That's a fair case. Let me get approval for two thousand four hundred with a ninety-day performance review. Welcome aboard!",
+              ar: "كلام منطقي جداً. هاخد موافقة على 2400 دولار مع مراجعة أداء بعد 90 يوم. أهلاً بك في الفريق!",
+              opts: [
+                "That sounds fantastic! Thank you for making that happen — I can't wait to get started.",
+                "Only two thousand four hundred? Okay fine.",
+                "Send me the money first."
+              ],
+              best: 0,
+              coach: "🚀 مبروك! رفعت عرضك 20% بـ 3 جمل أمريكية احترافية جداً!"
+            }
+          ]
+        },
+        {
+          id: 6, free: false, ico: "🚗",
+          title: "مخالفة مرور مع شرطي أمريكي",
+          sub: "التعامل الهادي الذكي اللي يطلّعك بـ Verbal Warning",
+          charName: "Officer Miller • مرور كاليفورنيا",
+          charRole: "Highway Patrol Traffic Stop",
+          turns: [
+            {
+              audio: "audio/roleplay/rp_6_1.mp3",
+              en: "Good afternoon. License, registration, and proof of insurance, please. Do you know why I pulled you over today?",
+              ar: "مساء الخير. الرخصة والاستمارة والتأمين من فضلك. عارف أنا وقّفتك ليه النهاردة؟",
+              opts: [
+                "Good afternoon, officer. Here are my documents — I'm not completely sure, was I going a bit over the limit?",
+                "Why did you stop me?! Everybody was driving fast!",
+                "I am a tourist, you cannot give me a ticket."
+              ],
+              best: 0,
+              coach: "🚔 جملة 'pull someone over' معناها يوقّف عربية على جنب، والهدوء والاحترام هما مفتاح الموقف في أمريكا."
+            },
+            {
+              audio: "audio/roleplay/rp_6_2.mp3",
+              en: "You were doing fifty-two in a thirty-five zone back by the intersection. Is this a rental car?",
+              ar: "كنت ماشي 52 في منطقة سرعتها 35 عند التقاطع. دي عربية إيجار؟",
+              opts: [
+                "Yes officer, it's a rental. I apologize — I missed the speed limit sign when turning.",
+                "No way! Your radar is broken.",
+                "Fifty-two kilometers is very slow!"
+              ],
+              best: 0,
+              coach: "⚡ في أمريكا السرعة بالميل (MPH) مش بالكيلو — 52 ميل يعني حوالي 84 كم/ساعة!"
+            },
+            {
+              audio: "audio/roleplay/rp_6_3.mp3",
+              en: "Everything checks out. I'm just gonna let you off with a verbal warning today — please keep an eye on the speed limit signs.",
+              ar: "كل ورقك سليم. هكتفي بتحذير شفهي النهاردة — خلي بالك من لافتات السرعة.",
+              opts: [
+                "I really appreciate that, officer. I'll definitely watch the signs closely. Have a safe shift!",
+                "Great, see ya!",
+                "Thank God I didn't pay."
+              ],
+              best: 0,
+              coach: "✨ 'Let you off with a verbal warning' = يعفيك من المخالفة بتحذير شفهي فقط!"
+            }
+          ]
+        }
+      ];
+
+      let doneSc = [];
+      try { doneSc = JSON.parse(localStorage.getItem("alp_roleplay_done") || "[]"); } catch (e) {}
+
+      let activeSc = null, turnIdx = 0, hits = 0, answered = false, curAudio = null, curSpeed = 1.0;
+
+      const lobbyView = document.getElementById("lobbyView");
+      const simView = document.getElementById("simView");
+      const resView = document.getElementById("resView");
+      const waveBars = document.getElementById("waveBars");
+      const playTurnBtn = document.getElementById("playTurnBtn");
+      const spdTurnBtn = document.getElementById("spdTurnBtn");
+      const xrayBox = document.getElementById("xrayBox");
+      const optList = document.getElementById("optList");
+      const coachBox = document.getElementById("coachBox");
+      const nextTurnBtn = document.getElementById("nextTurnBtn");
+      const micFeedback = document.getElementById("micFeedback");
+
+      function stopAudio() {
+        if (curAudio) { curAudio.pause(); curAudio.currentTime = 0; curAudio = null; }
+        waveBars.classList.remove("playing");
+        playTurnBtn.textContent = "🔊 اسمع الشخصية";
+      }
+
+      function playTurnAudio(src) {
+        stopAudio();
+        const a = new Audio(src);
+        a.playbackRate = curSpeed;
+        curAudio = a;
+        waveBars.classList.add("playing");
+        playTurnBtn.textContent = "⏸ إيقاف";
+        a.onended = stopAudio;
+        a.onerror = stopAudio;
+        a.play().catch(stopAudio);
+      }
+
+      function renderLobby() {
+        document.getElementById("doneCount").textContent = doneSc.length + " / " + SCENARIOS.length;
+        const isPro = window.ALP_AUTH ? window.ALP_AUTH.isPro() : (localStorage.getItem("alp_vip_unlocked") === "true");
+        const grid = document.getElementById("scGrid");
+        grid.innerHTML = "";
+        SCENARIOS.forEach((sc) => {
+          const isDone = doneSc.includes(sc.id);
+          const locked = !sc.free && !isPro;
+          const card = document.createElement("div");
+          card.className = "sc-card" + (isDone ? " done" : "");
+          card.innerHTML =
+            '<div class="sc-ico">' + sc.ico + '</div>' +
+            '<div class="sc-body">' +
+              '<div class="sc-top">' +
+                '<div class="sc-title">' + (locked ? "🔒 " : "") + sc.title + '</div>' +
+                '<span class="sc-tag ' + (locked ? "pro" : "") + '">' + (isDone ? "✅ مكتمل" : (sc.free ? "مجاني" : "PRO")) + '</span>' +
+              '</div>' +
+              '<div class="sc-sub">' + sc.sub + '</div>' +
+            '</div>';
+          card.onclick = () => {
+            if (locked) {
+              if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) {
+                window.ALP_AUTH.openUpgradeModal("افتح جميع الـ 6 مواقف الأمريكية الحية + 160 درس استماع + مقابلات الكول سنتر بـ 100 ج.م مدى الحياة.", renderLobby);
+              }
+              return;
+            }
+            startScenario(sc);
+          };
+          grid.appendChild(card);
+        });
+      }
+
+      function startScenario(sc) {
+        activeSc = sc;
+        turnIdx = 0;
+        hits = 0;
+        lobbyView.classList.add("hidden");
+        resView.classList.add("hidden");
+        simView.classList.remove("hidden");
+        renderTurn();
+      }
+
+      function renderTurn() {
+        stopAudio();
+        answered = false;
+        const t = activeSc.turns[turnIdx];
+        document.getElementById("spAva").textContent = activeSc.ico;
+        document.getElementById("spName").textContent = activeSc.charName;
+        document.getElementById("spRole").textContent = activeSc.charRole + " • جولة " + (turnIdx + 1) + " من " + activeSc.turns.length;
+
+        const dots = document.getElementById("turnDots");
+        dots.innerHTML = activeSc.turns.map((_, i) =>
+          '<span class="t-dot ' + (i < turnIdx ? "done" : (i === turnIdx ? "on" : "")) + '"></span>'
+        ).join("");
+
+        xrayBox.classList.remove("show");
+        document.getElementById("xrayEn").textContent = t.en;
+        document.getElementById("xrayAr").textContent = t.ar;
+        coachBox.classList.remove("show");
+        nextTurnBtn.classList.remove("show");
+        micFeedback.innerHTML = "";
+
+        optList.innerHTML = t.opts.map((o, i) =>
+          '<button class="opt" data-i="' + i + '">' + o + '</button>'
+        ).join("");
+        optList.querySelectorAll(".opt").forEach((b) => {
+          b.onclick = () => selectOpt(parseInt(b.dataset.i, 10));
+        });
+
+        playTurnBtn.onclick = () => {
+          if (curAudio && !curAudio.paused) stopAudio();
+          else playTurnAudio(t.audio);
+        };
+        playTurnAudio(t.audio);
+      }
+
+      function selectOpt(choice) {
+        if (answered) return;
+        answered = true;
+        const t = activeSc.turns[turnIdx];
+        const btns = optList.querySelectorAll(".opt");
+        btns.forEach((b, i) => {
+          b.disabled = true;
+          if (i === t.best) b.classList.add("correct");
+          else if (i === choice) b.classList.add("wrong");
+        });
+        if (choice === t.best) hits++;
+        xrayBox.classList.add("show");
+        coachBox.textContent = t.coach;
+        coachBox.classList.add("show");
+        nextTurnBtn.textContent = turnIdx < activeSc.turns.length - 1 ? "الجولة التالية ⬅" : "اعرض تقييمي في الموقف 🏆";
+        nextTurnBtn.classList.add("show");
+      }
+
+      function finishScenario() {
+        stopAudio();
+        simView.classList.add("hidden");
+        resView.classList.remove("hidden");
+        if (!doneSc.includes(activeSc.id)) {
+          doneSc.push(activeSc.id);
+          try { localStorage.setItem("alp_roleplay_done", JSON.stringify(doneSc)); } catch (e) {}
+        }
+        const pct = Math.round((hits / activeSc.turns.length) * 100);
+        const grade = pct === 100 ? "A+" : (pct >= 66 ? "A" : "B+");
+        document.getElementById("resGrade").textContent = grade;
+        document.getElementById("resTitle").textContent = pct === 100 ? "أداء أمريكي عالمي! 🔥" : "ممتاز! أذنك بتتطور بسرعة 👏";
+        document.getElementById("resSub").textContent = "أنهيت موقف «" + activeSc.title + "» بنجاح (" + hits + " من " + activeSc.turns.length + " ردود أمريكية طبيعية) +50 XP!";
+        renderLobby();
+      }
+
+      document.getElementById("xrayToggleBtn").onclick = () => xrayBox.classList.toggle("show");
+      spdTurnBtn.onclick = () => {
+        curSpeed = curSpeed === 1.0 ? 0.8 : 1.0;
+        if (curAudio) curAudio.playbackRate = curSpeed;
+        spdTurnBtn.textContent = curSpeed === 1.0 ? "⚡ 1.0x" : "🐢 0.8x";
+      };
+      nextTurnBtn.onclick = () => {
+        if (turnIdx < activeSc.turns.length - 1) { turnIdx++; renderTurn(); }
+        else finishScenario();
+      };
+      document.getElementById("backLobbyBtn").onclick = () => { stopAudio(); simView.classList.add("hidden"); lobbyView.classList.remove("hidden"); };
+      document.getElementById("replayScBtn").onclick = () => startScenario(activeSc);
+      document.getElementById("allScBtn").onclick = () => { resView.classList.add("hidden"); lobbyView.classList.remove("hidden"); };
+
+      document.getElementById("micReplyBtn").onclick = () => {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          micFeedback.innerHTML = '<span style="color:#fbbf24;">⚠️ استخدم Chrome/Brave لتفعيل التقييم الصوتي بالمايك.</span>';
+          return;
+        }
+        stopAudio();
+        const t = activeSc.turns[turnIdx];
+        const target = t.opts[t.best];
+        const rec = new SR();
+        rec.lang = "en-US";
+        rec.interimResults = false;
+        micFeedback.innerHTML = '<span style="color:#38bdf8;font-weight:800;">🎙️ اتكلم الآن بالإنجليزي...</span>';
+        rec.onresult = (e) => {
+          const spoken = e.results[0][0].transcript;
+          const clean = (s) => s.toLowerCase().replace(/[^a-z0-9\s]/g, " ").trim().split(/\s+/).filter(Boolean);
+          const tw = clean(target), sw = new Set(clean(spoken));
+          let m = 0; tw.forEach(w => { if (sw.has(w)) m++; });
+          const score = tw.length ? Math.round((m / tw.length) * 100) : 0;
+          micFeedback.innerHTML = '<div style="color:#6ee7b7;font-weight:800;">🎤 نطقك: ' + score + '% تطابق مع الرد الطبيعي</div><div style="direction:ltr;text-align:left;color:#94a3b8;font-family:Plus Jakarta Sans,sans-serif;">"' + spoken + '"</div>';
+        };
+        rec.onerror = () => { micFeedback.innerHTML = '<span style="color:#fca5a5;">اسمح بإذن المايك وجرّب تاني.</span>'; };
+        try { rec.start(); } catch (e) {}
+      };
+
+      renderLobby();
+    })();
+  </script>
+</body>
+</html>

@@ -1118,3 +1118,171 @@
     } catch (e) {}
   };
 })();
+
+/* === ALP_V50_METRO_MODE === */
+(function () {
+  function initMetroMode() {
+    var audio = document.querySelector("audio");
+    if (!audio || document.getElementById("alpMetroFab")) return;
+
+    var repeatTarget = 1;
+    var repeatCount = 0;
+    var metroActive = false;
+
+    var css =
+      '#alpMetroFab { position: fixed; left: 14px; bottom: 84px; z-index: 950; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); background: rgba(12,17,29,0.92); color: #f6df96; font-family: "Cairo", system-ui, sans-serif; font-size: 12px; font-weight: 900; box-shadow: 0 10px 26px rgba(0,0,0,0.45); cursor: pointer; backdrop-filter: blur(12px); }\n' +
+      'html[data-theme="light"] #alpMetroFab { background: rgba(255,255,255,0.95); color: #8a6209; border-color: rgba(184,134,11,0.4); }\n' +
+      '#alpMetroOverlay { position: fixed; inset: 0; z-index: 100050; background: radial-gradient(circle at top, #131c31 0%, #050811 70%); color: #f8fafc; display: none; flex-direction: column; justify-content: space-between; padding: 20px 18px 28px; font-family: "Cairo", system-ui, sans-serif; direction: rtl; }\n' +
+      '#alpMetroOverlay.open { display: flex; }\n' +
+      '.mo-top { display: flex; justify-content: space-between; align-items: center; }\n' +
+      '.mo-badge { font-size: 12px; font-weight: 900; color: #f6df96; background: rgba(212,175,55,0.16); padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.35); }\n' +
+      '.mo-close { padding: 8px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.08); color: #fff; font-family: inherit; font-weight: 800; cursor: pointer; }\n' +
+      '.mo-center { text-align: center; padding: 12px 6px; }\n' +
+      '.mo-lesson { font-size: 16px; font-weight: 900; color: #94a3b8; margin-bottom: 14px; }\n' +
+      '.mo-line { font-family: "Plus Jakarta Sans", system-ui, sans-serif; direction: ltr; font-size: 22px; font-weight: 800; line-height: 1.5; color: #ffffff; min-height: 96px; display: flex; align-items: center; justify-content: center; padding: 16px; border-radius: 20px; background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.28); }\n' +
+      '.mo-big-ctrls { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 18px 0 14px; }\n' +
+      '.mo-cbtn { width: 62px; height: 62px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.08); color: #fff; font-size: 22px; cursor: pointer; }\n' +
+      '.mo-cbtn.play { width: 82px; height: 82px; font-size: 30px; background: linear-gradient(135deg, #e5c158, #b48619); color: #090d16; border: none; box-shadow: 0 12px 30px rgba(212,175,55,0.4); }\n' +
+      '.mo-pills { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }\n' +
+      '.mo-pill { padding: 9px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.07); color: #e2e8f0; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }\n';
+    var style = document.createElement("style");
+    style.textContent = css;
+    document.head.appendChild(style);
+
+    var fab = document.createElement("button");
+    fab.id = "alpMetroFab";
+    fab.type = "button";
+    fab.textContent = "🚗 وضع المواصلات";
+    document.body.appendChild(fab);
+
+    var ov = document.createElement("div");
+    ov.id = "alpMetroOverlay";
+    ov.innerHTML =
+      '<div class="mo-top">' +
+        '<span class="mo-badge">🚗 وضع المواصلات والاستماع التلقائي</span>' +
+        '<button type="button" class="mo-close" id="moClose">✕ خروج</button>' +
+      '</div>' +
+      '<div class="mo-center">' +
+        '<div class="mo-lesson" id="moLessonTitle">جاري التشغيل...</div>' +
+        '<div class="mo-line" id="moLiveLine">اضغط تشغيل للاستماع بدون لمس الشاشة</div>' +
+      '</div>' +
+      '<div>' +
+        '<div class="mo-big-ctrls">' +
+          '<button type="button" class="mo-cbtn" id="moPrev">⏮</button>' +
+          '<button type="button" class="mo-cbtn play" id="moPlay">▶</button>' +
+          '<button type="button" class="mo-cbtn" id="moNext">⏭</button>' +
+        '</div>' +
+        '<div class="mo-pills">' +
+          '<button type="button" class="mo-pill" id="moRepBtn">🔁 تكرار الدرس: 1x</button>' +
+          '<button type="button" class="mo-pill" id="moSpdBtn">⚡ السرعة: 1.0x</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(ov);
+
+    var moPlay = document.getElementById("moPlay");
+    var moLessonTitle = document.getElementById("moLessonTitle");
+    var moLiveLine = document.getElementById("moLiveLine");
+    var moRepBtn = document.getElementById("moRepBtn");
+    var moSpdBtn = document.getElementById("moSpdBtn");
+
+    function updateMediaSession() {
+      if (!("mediaSession" in navigator)) return;
+      var titleEl = document.getElementById("lessonTitle") || document.querySelector("h1, h2");
+      var title = titleEl ? titleEl.textContent.trim() : document.title;
+      moLessonTitle.textContent = title;
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: title,
+          artist: "أكاديمية الاستماع الأمريكي PRO",
+          album: "American Listening Studio"
+        });
+        navigator.mediaSession.setActionHandler("play", function () { audio.play().catch(function () {}); });
+        navigator.mediaSession.setActionHandler("pause", function () { audio.pause(); });
+        navigator.mediaSession.setActionHandler("previoustrack", function () {
+          var prev = document.getElementById("prevLessonBtn") || document.querySelector("[data-prev]");
+          if (prev) prev.click();
+        });
+        navigator.mediaSession.setActionHandler("nexttrack", function () {
+          var next = document.getElementById("nextLessonBtn") || document.querySelector("[data-next]");
+          if (next) next.click();
+        });
+      } catch (e) {}
+    }
+
+    function syncLine() {
+      if (!metroActive) return;
+      var active = document.querySelector(".line.active, .transcript-line.active, .kar-active");
+      if (active && active.textContent.trim()) {
+        moLiveLine.textContent = active.textContent.trim();
+      }
+      var titleEl = document.getElementById("lessonTitle");
+      if (titleEl) moLessonTitle.textContent = titleEl.textContent.trim();
+    }
+
+    fab.onclick = function () {
+      metroActive = true;
+      ov.classList.add("open");
+      updateMediaSession();
+      syncLine();
+      moPlay.textContent = audio.paused ? "▶" : "⏸";
+    };
+    document.getElementById("moClose").onclick = function () {
+      metroActive = false;
+      ov.classList.remove("open");
+    };
+    moPlay.onclick = function () {
+      if (audio.paused) audio.play().catch(function () {});
+      else audio.pause();
+    };
+    document.getElementById("moPrev").onclick = function () {
+      audio.currentTime = Math.max(0, audio.currentTime - 5);
+    };
+    document.getElementById("moNext").onclick = function () {
+      var nextBtn = document.getElementById("nextLessonBtn");
+      if (nextBtn) { nextBtn.click(); setTimeout(function () { audio.play().catch(function () {}); updateMediaSession(); }, 350); }
+      else { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 5); }
+    };
+    moRepBtn.onclick = function () {
+      repeatTarget = repeatTarget === 1 ? 2 : (repeatTarget === 2 ? 3 : 1);
+      repeatCount = 0;
+      moRepBtn.textContent = "🔁 تكرار الدرس: " + repeatTarget + "x";
+    };
+    var speeds = [0.8, 1.0, 1.15];
+    var spdIdx = 1;
+    moSpdBtn.onclick = function () {
+      spdIdx = (spdIdx + 1) % speeds.length;
+      audio.playbackRate = speeds[spdIdx];
+      moSpdBtn.textContent = "⚡ السرعة: " + speeds[spdIdx] + "x";
+    };
+
+    audio.addEventListener("play", function () {
+      moPlay.textContent = "⏸";
+      updateMediaSession();
+    });
+    audio.addEventListener("pause", function () {
+      moPlay.textContent = "▶";
+    });
+    audio.addEventListener("timeupdate", syncLine);
+    audio.addEventListener("ended", function () {
+      if (repeatTarget > 1 && repeatCount < repeatTarget - 1) {
+        repeatCount++;
+        audio.currentTime = 0;
+        audio.play().catch(function () {});
+        return;
+      }
+      repeatCount = 0;
+      if (metroActive) {
+        var nextBtn = document.getElementById("nextLessonBtn");
+        if (nextBtn) {
+          setTimeout(function () {
+            nextBtn.click();
+            setTimeout(function () { audio.play().catch(function () {}); updateMediaSession(); }, 400);
+          }, 900);
+        }
+      }
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initMetroMode);
+  else initMetroMode();
+})();
