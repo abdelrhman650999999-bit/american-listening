@@ -372,7 +372,7 @@ window.PLATFORM_CONFIG = {
   function injectGlobalStyles() {
     if (document.getElementById("alpV42Styles")) return;
     var page = getPageName();
-    var isSubpage = ["challenge.html", "interview.html", "roleplay.html", "shadowing.html", "decoder.html", "cinema.html", "stories.html", "podcast.html", "coach.html", "flashcards.html", "dictation.html", "reels.html", "accent.html", "grammar.html", "reading.html", "placement.html", "certificate.html", "vault.html"].indexOf(page) !== -1;
+    var isSubpage = ["challenge.html", "interview.html", "roleplay.html", "shadowing.html", "decoder.html", "cinema.html", "stories.html", "podcast.html", "coach.html", "flashcards.html", "dictation.html", "reels.html", "callcenter.html", "accent.html", "grammar.html", "reading.html", "placement.html", "certificate.html", "vault.html"].indexOf(page) !== -1;
 
     var css = "";
     if (isSubpage) {

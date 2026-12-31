@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>محاكي مكالمات الكول سنتر الأمريكية لايف | أكاديمية الاستماع الأمريكي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #040710;
+      --surface: rgba(13, 20, 38, 0.94);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(212, 175, 55, 0.44);
+      --gold: #d4af37;
+      --gold-l: #f8e3a1;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --cyan: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; min-height: 100vh;
+      background:
+        radial-gradient(circle at 82% 8%, rgba(16, 185, 129, 0.16), transparent 44%),
+        radial-gradient(circle at 14% 24%, rgba(212, 175, 55, 0.14), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Cairo", system-ui, sans-serif;
+      padding-bottom: 112px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 16px;
+      background: rgba(4, 7, 16, 0.88); backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .back-btn {
+      text-decoration: none; color: var(--text); font-weight: 800; font-size: 12.5px;
+      padding: 7px 13px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .tb-title { font-weight: 900; font-size: 14px; }
+    .qa-pill {
+      font-family: "Plus Jakarta Sans", "Cairo", sans-serif;
+      font-size: 11.5px; font-weight: 900; padding: 6px 11px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.42); color: #6ee7b7;
+    }
+
+    .wrap { max-width: 720px; margin: 0 auto; padding: 16px 14px; }
+
+    /* Call Queue Selector */
+    .call-tabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; scrollbar-width: none; }
+    .call-tabs::-webkit-scrollbar { display: none; }
+    .ctab {
+      flex-shrink: 0; padding: 8px 13px; border-radius: 12px; cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.13); background: rgba(255, 255, 255, 0.05);
+      color: var(--text); font-family: inherit; font-size: 12px; font-weight: 800;
+    }
+    .ctab.active { background: linear-gradient(135deg, #34d399, #059669); color: #04160f; border-color: transparent; }
+
+    /* Authentic Phone Call Screen */
+    .phone-screen {
+      position: relative; overflow: hidden;
+      background: linear-gradient(170deg, #0d182d, #060b16 70%);
+      border: 1px solid var(--border-gold); border-radius: 30px;
+      padding: 26px 20px 22px; text-align: center; margin-bottom: 14px;
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.58);
+    }
+    .call-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 11px; font-weight: 900; padding: 4px 12px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.48); color: #6ee7b7;
+      margin-bottom: 14px;
+    }
+    .caller-ava {
+      width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 38px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(16, 185, 129, 0.16));
+      border: 2px solid rgba(212, 175, 55, 0.55);
+    }
+    .caller-name { font-family: "Plus Jakarta Sans", sans-serif; font-size: 21px; font-weight: 800; color: #fff; margin-bottom: 3px; }
+    .caller-num { font-family: "Plus Jakarta Sans", sans-serif; direction: ltr; font-size: 13.5px; font-weight: 700; color: var(--gold-l); margin-bottom: 4px; }
+    .caller-loc { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 16px; }
+    .call-timer {
+      font-family: "Plus Jakarta Sans", sans-serif; direction: ltr;
+      font-size: 18px; font-weight: 800; color: #6ee7b7; margin-bottom: 16px;
+    }
+
+    .answer-btn {
+      width: 78px; height: 78px; border-radius: 50%; border: none; cursor: pointer;
+      background: linear-gradient(135deg, #34d399, #059669); color: #fff; font-size: 32px;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); animation: ringPulse 1.3s infinite;
+    }
+    @keyframes ringPulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+      70% { box-shadow: 0 0 0 24px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .hangup-btn {
+      width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer;
+      background: linear-gradient(135deg, #fb7185, #e11d48); color: #fff; font-size: 24px;
+    }
+    .mic-call-btn {
+      width: 72px; height: 72px; border-radius: 50%; border: none; cursor: pointer;
+      background: linear-gradient(135deg, #f3d27a, #bd8b18); color: #090d16; font-size: 28px;
+      box-shadow: 0 12px 28px rgba(212, 175, 55, 0.35);
+    }
+    .mic-call-btn.rec { background: linear-gradient(135deg, #fb7185, #e11d48); color: #fff; animation: ringPulse 1.1s infinite; }
+
+    .script-box {
+      text-align: right; background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 18px;
+      padding: 14px; margin: 14px 0;
+    }
+    .sc-en { font-family: "Plus Jakarta Sans", sans-serif; direction: ltr; text-align: left; font-size: 14.5px; font-weight: 700; line-height: 1.65; color: #f8fafc; margin-bottom: 6px; }
+    .sc-ar { font-size: 12.2px; color: var(--muted); line-height: 1.6; }
+
+    .agent-hint {
+      text-align: right; background: rgba(212, 175, 55, 0.11);
+      border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 18px;
+      padding: 13px 14px; margin-bottom: 14px;
+    }
+    .btn {
+      padding: 9px 14px; border-radius: 12px; cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.06);
+      color: var(--text); font-family: inherit; font-size: 12px; font-weight: 800;
+    }
+    .btn.gold { background: linear-gradient(135deg, #f3d27a, #bd8b18); color: #090d16; border: none; font-weight: 900; }
+
+    .qa-card {
+      background: var(--surface); border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 22px; padding: 16px; display: none; text-align: right;
+    }
+    .qa-card.show { display: block; }
+
+    .pro-wall {
+      background: linear-gradient(155deg, rgba(212, 175, 55, 0.16), rgba(13, 20, 38, 0.96));
+      border: 1px solid rgba(212, 175, 55, 0.5); border-radius: 24px;
+      padding: 28px 18px; text-align: center;
+    }
+    .hidden { display: none !important; }
+
+    html[data-theme="light"] {
+      --bg: #f6f1e7; --surface: #ffffff; --border: rgba(15, 23, 42, 0.1);
+      --border-gold: rgba(180, 134, 25, 0.36); --gold-l: #8a6209; --text: #111827; --muted: #4b5563;
+    }
+    html[data-theme="light"] .qa-card { background: #ffffff !important; }
+    html[data-theme="light"] .pro-wall { background: linear-gradient(155deg, #fffbeb, #fef3c7) !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="back-btn">⬅ الرئيسية</a>
+    <div class="tb-title">📞 محاكي كول سنتر أمريكا</div>
+    <span class="qa-pill" id="qaPill" dir="ltr">QA 0%</span>
+  </header>
+
+  <main class="wrap">
+    <section class="pro-wall hidden" id="proWall">
+      <div style="font-size:44px;margin-bottom:8px;">📞🔒</div>
+      <div style="font-size:17px;font-weight:900;color:var(--gold-l);margin-bottom:6px;">محاكي مكالمات الكول سنتر الأمريكية لايف — حصري PRO</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;">استقبل مكالمات حقيقية من عملاء أمريكيين غاضبين ومديري HR بأصوات استوديو طبيعية، ورد عليهم بالمايك مع تقييم فوري لجودة المكالمة (QA Score)!</div>
+      <button class="btn gold" id="unlockCallBtn" style="padding:12px 24px;font-size:14px;">👑 فتح PRO الآن (100 ج.م مدى الحياة)</button>
+    </section>
+
+    <div id="callBody">
+      <div class="call-tabs" id="callTabs"></div>
+
+      <section class="phone-screen">
+        <div class="call-badge" id="callBadge">📲 مكالمة واردة من الولايات المتحدة</div>
+        <div class="caller-ava" id="callerAva">🇺🇸</div>
+        <div class="caller-name" id="callerName">Michael Carter</div>
+        <div class="caller-num" id="callerNum">+1 (212) 555-0194</div>
+        <div class="caller-loc" id="callerLoc">New York, NY • Tech Support Escalation</div>
+
+        <div id="ringView">
+          <button class="answer-btn" id="answerBtn" aria-label="رد على المكالمة">📞</button>
+          <div style="font-size:12.5px;font-weight:800;color:#6ee7b7;margin-top:10px;">اضغط للرد على العميل الأمريكي فوراً</div>
+        </div>
+
+        <div id="activeView" class="hidden">
+          <div class="call-timer" id="callTimer">00:00</div>
+
+          <div style="display:flex;justify-content:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <button class="btn" id="replayCallerBtn">🔊 إعادة كلام المتصل</button>
+            <button class="btn" id="toggleScriptBtn">👁️ إظهار/إخفاء النص</button>
+          </div>
+
+          <div class="script-box" id="callerScriptBox">
+            <div style="font-size:11px;font-weight:900;color:#38bdf8;margin-bottom:4px;">🗣️ كلام المتصل الأمريكي:</div>
+            <div class="sc-en" id="callerEn"></div>
+            <div class="sc-ar" id="callerAr"></div>
+          </div>
+
+          <div class="agent-hint">
+            <div style="font-size:11px;font-weight:900;color:var(--gold-l);margin-bottom:4px;">🎯 ردك الاحترافي المقترح (اقرأه أو رد بأسلوبك في المايك):</div>
+            <div class="sc-en" id="agentModel" style="color:#fde68a;"></div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:center;gap:22px;margin-top:12px;">
+            <button class="mic-call-btn" id="speakAgentBtn" aria-label="رد بالمايك">🎙️</button>
+            <button class="hangup-btn" id="hangupBtn" aria-label="إنهاء المكالمة">📵</button>
+          </div>
+          <div id="agentHeard" style="margin-top:10px;font-family:'Plus Jakarta Sans',sans-serif;direction:ltr;font-size:13.5px;font-weight:700;color:#7dd3fc;min-height:20px;"></div>
+        </div>
+      </section>
+
+      <section class="qa-card" id="qaCard">
+        <div style="font-size:15px;font-weight:900;color:#6ee7b7;margin-bottom:6px;" id="qaTitle">✅ تقرير جودة المكالمة (Call Center QA)</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:12px;" id="qaDesc"></div>
+        <button class="btn gold" id="nextCallBtn">📲 استقبل المكالمة التالية ⬅</button>
+      </section>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const CALLS = [
+        { id: 1, tag: "عميل غاضب #1", ava: "😠", name: "David Miller", num: "+1 (212) 555-0194", loc: "New York, NY • Internet Outage", audio: "audio/roleplay/rp_2_1.mp3", en: "Look, I've been waiting on hold for twenty minutes and my internet has been completely dead since last night!", ar: "أنا مستني على الانتظار بقالي 20 دقيقة والإنترنت فاصل تماماً من إمبارح بالليل!", model: "I sincerely apologize for the long wait, Mr. Miller. I completely understand how frustrating this is, and I'm checking your connection right away." },
+        { id: 2, tag: "تصعيد فني #2", ava: "💼", name: "David Miller", num: "+1 (212) 555-0194", loc: "New York, NY • Work From Home Emergency", audio: "audio/roleplay/rp_2_2.mp3", en: "I already restarted the router twice! I work from home and I have a huge client meeting in an hour. What are you gonna do about it?", ar: "أنا رسترت الراوتر مرتين! بشتغل من البيت وعندي اجتماع مهم بعد ساعة، هتعمل إيه؟", model: "I hear you completely and I know how important your meeting is. Let me reset your signal from our end right now and apply a credit to your account." },
+        { id: 3, tag: "إغلاق راقي #3", ava: "😊", name: "David Miller", num: "+1 (212) 555-0194", loc: "New York, NY • Resolution & CSAT", audio: "audio/roleplay/rp_2_3.mp3", en: "Alright, I appreciate you actually checking my line and crediting my account. Thanks for taking care of this quickly.", ar: "تمام، أقدر إنك راجعت الخط وعملتلي رصيد تعويض، شكراً لسرعة الحل.", model: "You're very welcome, Mr. Miller! Is there anything else I can assist you with today? Thank you for calling and have a great meeting!" },
+        { id: 4, tag: "HR هاتفية #4", ava: "👩‍💼", name: "Sarah Jenkins (HR)", num: "+1 (312) 555-0148", loc: "Chicago, IL • Teleperformance US Account", audio: "audio/interview/iq_1.mp3", en: "Tell me a little bit about yourself.", ar: "احكيلي شوية عن نفسك.", model: "I'm a detail-oriented communicator who enjoys solving customer problems calmly and clearly with strong American English listening skills." },
+        { id: 5, tag: "HR هاتفية #5", ava: "👩‍💼", name: "Sarah Jenkins (HR)", num: "+1 (312) 555-0148", loc: "Chicago, IL • Customer Service Fit", audio: "audio/interview/iq_3.mp3", en: "How would you handle an angry or upset customer?", ar: "إزاي بتتعامل مع عميل غاضب أو متضايق؟", model: "First, I stay calm and listen without interrupting so the customer feels heard. Then I empathize sincerely and focus immediately on a clear solution." }
+      ];
+
+      let curIdx = 0, callSec = 0, timerId = null, curAudio = null, showScript = true, qaScores = {};
+      let recognition = null, isListening = false;
+      try { qaScores = JSON.parse(localStorage.getItem("alp_call_qa") || "{}"); } catch (e) {}
+
+      const proWall = document.getElementById("proWall");
+      const callBody = document.getElementById("callBody");
+      const ringView = document.getElementById("ringView");
+      const activeView = document.getElementById("activeView");
+      const qaCard = document.getElementById("qaCard");
+      const speakBtn = document.getElementById("speakAgentBtn");
+
+      function isPro() {
+        return window.ALP_AUTH ? window.ALP_AUTH.isPro() : (localStorage.getItem("alp_vip_unlocked") === "true");
+      }
+
+      function updateQaPill() {
+        const v = Object.values(qaScores);
+        const avg = v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : 0;
+        document.getElementById("qaPill").textContent = "QA " + avg + "%";
+      }
+
+      function renderTabs() {
+        const box = document.getElementById("callTabs");
+        box.innerHTML = "";
+        CALLS.forEach((c, i) => {
+          const b = document.createElement("button");
+          b.className = "ctab" + (i === curIdx ? " active" : "");
+          b.textContent = (qaScores[c.id] >= 70 ? "✅ " : "📞 ") + c.tag;
+          b.onclick = () => { endCall(); loadCall(i); };
+          box.appendChild(b);
+        });
+        updateQaPill();
+      }
+
+      function loadCall(i) {
+        curIdx = i;
+        const c = CALLS[i];
+        document.getElementById("callerAva").textContent = c.ava;
+        document.getElementById("callerName").textContent = c.name;
+        document.getElementById("callerNum").textContent = c.num;
+        document.getElementById("callerLoc").textContent = c.loc;
+        document.getElementById("callerEn").textContent = c.en;
+        document.getElementById("callerAr").textContent = c.ar;
+        document.getElementById("agentModel").textContent = c.model;
+        document.getElementById("agentHeard").textContent = "";
+        document.getElementById("callBadge").textContent = "📲 مكالمة واردة من الولايات المتحدة";
+        ringView.classList.remove("hidden");
+        activeView.classList.add("hidden");
+        qaCard.classList.remove("show");
+        renderTabs();
+      }
+
+      function playCaller() {
+        if (curAudio) { curAudio.pause(); curAudio.currentTime = 0; }
+        curAudio = new Audio(CALLS[curIdx].audio);
+        curAudio.play().catch(() => {});
+      }
+
+      function endCall() {
+        if (timerId) { clearInterval(timerId); timerId = null; }
+        if (curAudio) curAudio.pause();
+        if (recognition) { try { recognition.stop(); } catch (e) {} }
+        isListening = false;
+        speakBtn.classList.remove("rec");
+      }
+
+      document.getElementById("answerBtn").onclick = () => {
+        if (!isPro()) return;
+        try { if (navigator.vibrate) navigator.vibrate([120, 80, 120]); } catch (e) {}
+        callSec = 0;
+        document.getElementById("callTimer").textContent = "00:00";
+        document.getElementById("callBadge").textContent = "🟢 مكالمة جارية الآن • LIVE";
+        ringView.classList.add("hidden");
+        activeView.classList.remove("hidden");
+        timerId = setInterval(() => {
+          callSec++;
+          document.getElementById("callTimer").textContent =
+            String(Math.floor(callSec / 60)).padStart(2, "0") + ":" + String(callSec % 60).padStart(2, "0");
+        }, 1000);
+        playCaller();
+      };
+
+      document.getElementById("replayCallerBtn").onclick = playCaller;
+      document.getElementById("toggleScriptBtn").onclick = () => {
+        showScript = !showScript;
+        document.getElementById("callerScriptBox").classList.toggle("hidden", !showScript);
+      };
+      document.getElementById("hangupBtn").onclick = () => { endCall(); loadCall(curIdx); };
+
+      speakBtn.onclick = () => {
+        if (!isPro()) return;
+        if (isListening) { if (recognition) recognition.stop(); return; }
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          document.getElementById("agentHeard").textContent = "استخدم Chrome أو Brave لتفعيل الرد بالمايك.";
+          return;
+        }
+        if (curAudio) curAudio.pause();
+        recognition = new SR();
+        recognition.lang = "en-US";
+        recognition.interimResults = true;
+        let finalTxt = "";
+        isListening = true;
+        speakBtn.classList.add("rec");
+        document.getElementById("agentHeard").textContent = "🔴 تحدث الآن كموظف كول سنتر...";
+
+        recognition.onresult = (e) => {
+          let inter = "";
+          for (let i = e.resultIndex; i < e.results.length; i++) {
+            if (e.results[i].isFinal) finalTxt += e.results[i][0].transcript + " ";
+            else inter += e.results[i][0].transcript;
+          }
+          document.getElementById("agentHeard").textContent = (finalTxt + inter).trim();
+        };
+        recognition.onend = () => {
+          isListening = false;
+          speakBtn.classList.remove("rec");
+          const spoken = (finalTxt || document.getElementById("agentHeard").textContent || "").toLowerCase();
+          const words = spoken.replace(/[^a-z\s]/g, " ").split(/\s+/).filter(Boolean);
+          const politeKeys = ["sorry", "apologize", "understand", "happy", "help", "assist", "check", "welcome", "calm", "listen", "solution", "thank"];
+          const politeHits = politeKeys.filter((k) => words.includes(k)).length;
+          const score = Math.min(99, Math.max(45, 50 + Math.min(30, words.length * 2) + politeHits * 7));
+          qaScores[CALLS[curIdx].id] = Math.max(qaScores[CALLS[curIdx].id] || 0, score);
+          try { localStorage.setItem("alp_call_qa", JSON.stringify(qaScores)); } catch (e) {}
+          document.getElementById("qaTitle").textContent = "🏆 تقييم الجودة (Call Center QA): " + score + "%";
+          document.getElementById("qaDesc").textContent = score >= 85
+            ? "ممتاز جداً! نبرة مهذبة واحترافية وجاهز تماماً لأكونتات أمريكا وكندا."
+            : "جيد! حاول تستخدم كلمات تعاطف وحل سريع زي (apologize / understand / check right away) عشان ترفع تقييم الـ QA فوق 90%.";
+          qaCard.classList.add("show");
+          renderTabs();
+        };
+        try { recognition.start(); } catch (e) { isListening = false; speakBtn.classList.remove("rec"); }
+      };
+
+      document.getElementById("nextCallBtn").onclick = () => {
+        endCall();
+        loadCall((curIdx + 1) % CALLS.length);
+      };
+
+      function syncGate() {
+        if (isPro()) {
+          proWall.classList.add("hidden");
+          callBody.classList.remove("hidden");
+          loadCall(curIdx);
+        } else {
+          proWall.classList.remove("hidden");
+          callBody.classList.add("hidden");
+        }
+      }
+
+      document.getElementById("unlockCallBtn").onclick = () => {
+        if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) {
+          window.ALP_AUTH.openUpgradeModal("افتح محاكي مكالمات الكول سنتر الأمريكية + الـ 200 قصة + الـ 20 رواية وكل الاستوديوهات بـ 100 ج.م مدى الحياة.", syncGate);
+        }
+      };
+      window.addEventListener("alp:pro-unlocked", syncGate);
+      syncGate();
+    })();
+  </script>
+</body>
+</html>

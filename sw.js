@@ -1,4 +1,4 @@
-const CACHE_NAME = "alp-cache-v28";
+const CACHE_NAME = "alp-cache-v29";
 const AUDIO_CACHE = "alp-audio-v1";
 const CORE_ASSETS = [
   "./",
@@ -51,6 +51,7 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+self.addEventListener("fetch", (ev) => { if (ev.request.url.includes("/audio/")) { ev.respondWith(caches.open("alp-offline-audio-v1").then((c) => c.match(ev.request)).then((m) => m || fetch(ev.request))); return; } });
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 

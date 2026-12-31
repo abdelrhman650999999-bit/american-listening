@@ -801,6 +801,7 @@
         <button class="ltab" data-lvl="A2">A2 • أساسي <span class="t-cnt" id="cntA2">50</span></button>
         <button class="ltab" data-lvl="B1">B1 • متوسط <span class="t-cnt" id="cntB1">50</span></button>
         <button class="ltab" data-lvl="B2">B2 • متقدم <span class="t-cnt" id="cntB2">50</span></button>
+        <button class="ltab" data-lvl="OFFLINE" style="border-color:rgba(56,189,248,0.45);color:#7dd3fc;">✈️ الأوفلاين <span class="t-cnt" id="cntOFF">0</span></button>
       </div>
 
       <div class="search-wrap">
@@ -847,6 +848,7 @@
           <button class="m-btn" id="autoNextBtn">⏭ تلقائي</button>
           <button class="m-btn" id="sleepBtn">🌙 نوم</button>
           <button class="m-btn" id="carBtn">🚗 قيادة</button>
+          <button class="m-btn" id="offlineBtn">✈️ حفظ للأوفلاين</button>
         </div>
       </div>
 
@@ -915,7 +917,8 @@
 
       let activeChapterIdx = 0;
       const chapterBar = document.getElementById("chapterBar");
-      let doneIds = [];
+      let doneIds = [], offlineIds = [];
+      try { offlineIds = JSON.parse(localStorage.getItem("alp_offline_ids") || "[]"); } catch (e) {}
       try { doneIds = JSON.parse(localStorage.getItem("alp_stories_done") || "[]"); } catch (e) {}
 
       let activeLvl = "ALL", searchQ = "", curStoryIdx = 0, showAr = true, autoNext = false, readerFs = 16;
@@ -986,7 +989,7 @@
         const q = searchQ.trim().toLowerCase();
         searchClear.classList.toggle("show", q.length > 0);
         const filtered = DATA.filter((st) => {
-          if (activeLvl !== "ALL" && st.level !== activeLvl) return false;
+          if (activeLvl === "OFFLINE") { if (!offlineIds.includes(st.id)) return false; } else if (activeLvl !== "ALL" && st.level !== activeLvl) return false;
           if (q && !(st.titleEn.toLowerCase().includes(q) || st.titleAr.toLowerCase().includes(q) || st.genre.toLowerCase().includes(q) || (st.realLevel || "").toLowerCase().includes(q))) return false;
           return true;
         });
@@ -1021,7 +1024,7 @@
               '<div class="st-meta">' +
                 '<span class="meta-chip' + (st.isNovella ? ' gold' : '') + '">' + (st.isNovella ? '📖 ' : '🎯 ') + lvlLabel + '</span>' +
                 '<span class="meta-chip">🏷️ ' + st.genre + '</span>' +
-                '<span class="meta-chip">⏱ ' + st.dur + '</span>' +
+                '<span class="meta-chip">⏱ ' + st.dur + '</span>' + (offlineIds.includes(st.id) ? '<span class="meta-chip" style="color:#7dd3fc;border-color:rgba(56,189,248,0.4);">✈️ أوفلاين</span>' : '') +
               '</div>' +
             '</div>';
 
@@ -1391,6 +1394,56 @@
           }
         }
       };
+
+
+      // v18.0 True 1-Tap Offline Audio Saver (Cache API)
+      const offlineBtn = document.getElementById("offlineBtn");
+      function syncOfflineUI() {
+        const cntEl = document.getElementById("cntOFF");
+        if (cntEl) cntEl.textContent = String(offlineIds.length);
+        const stCur = DATA[curStoryIdx];
+        if (!offlineBtn || !stCur) return;
+        const saved = offlineIds.includes(stCur.id);
+        offlineBtn.classList.toggle("on", saved);
+        offlineBtn.textContent = saved ? "✅ محفوظ أوفلاين ✈️" : "✈️ حفظ للأوفلاين";
+      }
+      const _origOpenStory = openStory;
+      openStory = function (idx) {
+        _origOpenStory(idx);
+        syncOfflineUI();
+      };
+      if (offlineBtn) {
+        offlineBtn.onclick = async () => {
+          if (!checkPro()) { promptPro(); return; }
+          const stCur = DATA[curStoryIdx];
+          if (!stCur) return;
+          if (!("caches" in window)) {
+            offlineBtn.textContent = "⚠️ غير مدعوم في هذا المتصفح";
+            return;
+          }
+          const urls = (stCur.isNovella && stCur.chapters) ? stCur.chapters.map((c) => c.audio) : [stCur.audio];
+          offlineBtn.disabled = true;
+          try {
+            const cache = await caches.open("alp-offline-audio-v1");
+            for (let i = 0; i < urls.length; i++) {
+              offlineBtn.textContent = "⏳ جاري الحفظ (" + (i + 1) + "/" + urls.length + ")...";
+              await cache.add(urls[i]);
+            }
+            if (!offlineIds.includes(stCur.id)) {
+              offlineIds.push(stCur.id);
+              try { localStorage.setItem("alp_offline_ids", JSON.stringify(offlineIds)); } catch (e) {}
+            }
+            if (window.ALP_BACKUP && window.ALP_BACKUP.showToast) {
+              window.ALP_BACKUP.showToast("✈️ تم حفظ العمل بالكامل للاستماع بدون إنترنت!");
+            }
+          } catch (e) {
+            offlineBtn.textContent = "⚠️ تأكد من الاتصال وجرّب تاني";
+          }
+          offlineBtn.disabled = false;
+          syncOfflineUI();
+        };
+      }
+      syncOfflineUI();
 
       renderResumeCard();
 
