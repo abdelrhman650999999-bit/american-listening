@@ -1,0 +1,24 @@
+name: Generate Story Audio
+on:
+  push:
+    paths:
+      - 'stories-data.js'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-audio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install edge-tts
+      - run: python scripts/build_story_audio.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add audio/stories/
+          git diff --cached --quiet || git commit -m "Generate studio story MP3s [skip ci]"
+          git push
