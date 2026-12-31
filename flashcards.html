@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>بنك الكلمات الذهبية الذكي (Smart SRS) | أكاديمية الاستماع الأمريكي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050811;
+      --surface: rgba(13, 20, 38, 0.90);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(212, 175, 55, 0.40);
+      --gold: #d4af37;
+      --gold-l: #f8e3a1;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; min-height: 100vh;
+      background:
+        radial-gradient(circle at 86% 6%, rgba(212, 175, 55, 0.14), transparent 44%),
+        radial-gradient(circle at 12% 22%, rgba(16, 185, 129, 0.10), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Cairo", system-ui, sans-serif;
+      padding-bottom: 112px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 16px;
+      background: rgba(5, 8, 17, 0.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .back-btn {
+      text-decoration: none; color: var(--text); font-weight: 800; font-size: 12.5px;
+      padding: 7px 13px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .tb-title { font-weight: 900; font-size: 14px; }
+    .master-pill {
+      font-family: "Plus Jakarta Sans", "Cairo", sans-serif;
+      font-size: 11.5px; font-weight: 800; padding: 6px 11px; border-radius: 999px;
+      background: rgba(212, 175, 55, 0.15); border: 1px solid rgba(212, 175, 55, 0.4); color: var(--gold-l);
+    }
+
+    .wrap { max-width: 720px; margin: 0 auto; padding: 16px 14px; }
+    .hero {
+      position: relative; overflow: hidden;
+      background: linear-gradient(155deg, rgba(18, 28, 52, 0.95), rgba(8, 13, 25, 0.97));
+      border: 1px solid var(--border-gold); border-radius: 25px;
+      padding: 18px; margin-bottom: 14px;
+    }
+    .hero h1 { margin: 0 0 5px; font-size: 20px; font-weight: 900; color: var(--gold-l); }
+    .hero p { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .sbox {
+      background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px; padding: 10px 6px; text-align: center;
+    }
+    .sbox-v { font-family: "Plus Jakarta Sans", "Cairo", sans-serif; font-size: 17px; font-weight: 900; color: var(--gold-l); }
+    .sbox-l { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+
+    .tabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .ftab {
+      flex-shrink: 0; padding: 8px 13px; border-radius: 12px; cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.05);
+      color: var(--text); font-family: inherit; font-size: 12px; font-weight: 800;
+    }
+    .ftab.active { background: linear-gradient(135deg, #f3d27a, #bd8b18); color: #090d16; border-color: transparent; }
+
+    /* 3D Flip Card Stage */
+    .stage { perspective: 1200px; margin-bottom: 14px; }
+    .flip-card {
+      position: relative; width: 100%; min-height: 290px;
+      transform-style: preserve-3d; transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .flip-card.flipped { transform: rotateY(180deg); }
+    .face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      background: linear-gradient(160deg, rgba(19, 30, 56, 0.96), rgba(9, 14, 28, 0.98));
+      border: 1px solid var(--border-gold); border-radius: 26px; padding: 24px 20px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    }
+    .face.back { transform: rotateY(180deg); border-color: rgba(16, 185, 129, 0.48); }
+
+    .f-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .pill {
+      font-size: 11px; font-weight: 900; padding: 4px 10px; border-radius: 999px;
+      background: rgba(212, 175, 55, 0.16); border: 1px solid rgba(212, 175, 55, 0.4); color: var(--gold-l);
+    }
+    .f-main { text-align: center; padding: 18px 0; }
+    .word-en {
+      font-family: "Plus Jakarta Sans", sans-serif; direction: ltr;
+      font-size: 28px; font-weight: 800; color: var(--text); margin-bottom: 10px; line-height: 1.3;
+    }
+    .tap-hint { font-size: 12px; font-weight: 800; color: var(--muted); }
+    .word-ar { font-size: 19px; font-weight: 900; color: #6ee7b7; margin-bottom: 12px; line-height: 1.45; }
+    .ctx-en {
+      font-family: "Plus Jakarta Sans", sans-serif; direction: ltr; text-align: left;
+      font-size: 13.5px; font-weight: 600; color: var(--text); line-height: 1.65;
+      background: rgba(255, 255, 255, 0.05); border-radius: 14px; padding: 10px 13px;
+    }
+    .f-src { font-size: 11.5px; font-weight: 700; color: var(--muted); text-align: center; }
+
+    /* SRS Rating Controls */
+    .srs-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .srs-btn {
+      padding: 12px 8px; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.13);
+      font-family: inherit; font-size: 12.2px; font-weight: 900; cursor: pointer;
+      transition: transform 0.14s;
+    }
+    .srs-btn:active { transform: scale(0.96); }
+    .srs-btn.hard { background: rgba(244, 63, 94, 0.18); border-color: rgba(244, 63, 94, 0.48); color: #fecaca; }
+    .srs-btn.good { background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.48); color: #fde68a; }
+    .srs-btn.easy { background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.5); color: #a7f3d0; }
+
+    .pro-wall {
+      background: linear-gradient(155deg, rgba(212, 175, 55, 0.16), rgba(13, 20, 38, 0.96));
+      border: 1px solid rgba(212, 175, 55, 0.5); border-radius: 24px;
+      padding: 28px 18px; text-align: center; margin-bottom: 14px;
+    }
+    .btn-gold {
+      border: none; padding: 12px 24px; border-radius: 14px; cursor: pointer;
+      background: linear-gradient(135deg, #f3d27a, #bd8b18); color: #090d16;
+      font-family: inherit; font-weight: 900; font-size: 14px;
+    }
+    .hidden { display: none !important; }
+
+    html[data-theme="light"] {
+      --bg: #f6f1e7; --surface: #ffffff; --border: rgba(15, 23, 42, 0.1);
+      --border-gold: rgba(180, 134, 25, 0.36); --gold-l: #8a6209; --text: #111827; --muted: #4b5563;
+    }
+    html[data-theme="light"] .hero, html[data-theme="light"] .face { background: #ffffff !important; }
+    html[data-theme="light"] .ctx-en { background: #f3f4f6 !important; color: #111827 !important; }
+    html[data-theme="light"] .word-ar { color: #065f46 !important; }
+    html[data-theme="light"] .srs-btn.hard { color: #991b1b !important; }
+    html[data-theme="light"] .srs-btn.good { color: #92400e !important; }
+    html[data-theme="light"] .srs-btn.easy { color: #065f46 !important; }
+    html[data-theme="light"] .pro-wall { background: linear-gradient(155deg, #fffbeb, #fef3c7) !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="back-btn">⬅ الرئيسية</a>
+    <div class="tb-title">🧠 بنك الكلمات الذهبية (SRS)</div>
+    <span class="master-pill" id="masterPill" dir="ltr">0 متقن</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>بنك الكلمات الذهبية بالتكرار المتباعد 🧠</h1>
+      <p>مستخرج تلقائياً من الـ 200 قصة والـ 20 رواية + كلماتك المحفوظة من القراءة ومختبر النطق. اقلب الكارت وقيّم حفظك عشان النظام يرجّعلك الكلمات الصعبة قبل ما تنساها!</p>
+      <div class="stats-row">
+        <div class="sbox"><div class="sbox-v" id="stTotal">0</div><div class="sbox-l">تعبير أمريكي</div></div>
+        <div class="sbox"><div class="sbox-v" id="stMastered">0</div><div class="sbox-l">متقن تماماً</div></div>
+        <div class="sbox"><div class="sbox-v" id="stSaved">0</div><div class="sbox-l">محفوظاتك ⭐</div></div>
+      </div>
+    </section>
+
+    <section class="pro-wall hidden" id="proWall">
+      <div style="font-size:40px;margin-bottom:8px;">🧠🔒</div>
+      <div style="font-size:17px;font-weight:900;color:var(--gold-l);margin-bottom:6px;">بنك الكلمات الذكي (SRS) — حصري لأعضاء PRO</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;">احفظ وراجع أكثر من 350 تعبير أمريكي حي من الـ 200 قصة والـ 20 رواية بنظام التكرار المتباعد الذكي (3D Flashcards).</div>
+      <button class="btn-gold" id="unlockSrsBtn">👑 فتح PRO الآن (100 ج.م مدى الحياة)</button>
+    </section>
+
+    <div id="srsBody">
+      <div class="tabs" id="catTabs">
+        <button class="ftab active" data-cat="ALL">الكل</button>
+        <button class="ftab" data-cat="DUE">🔥 للمراجعة</button>
+        <button class="ftab" data-cat="SAVED">⭐ محفوظاتي</button>
+        <button class="ftab" data-cat="A1">A1</button>
+        <button class="ftab" data-cat="A2">A2</button>
+        <button class="ftab" data-cat="B1">B1</button>
+        <button class="ftab" data-cat="B2">B2</button>
+        <button class="ftab" data-cat="NOVELLA">📖 الروايات</button>
+      </div>
+
+      <div class="stage">
+        <div class="flip-card" id="flipCard">
+          <div class="face front">
+            <div class="f-top">
+              <span class="pill" id="cLvl">A1</span>
+              <span style="font-size:11.5px;font-weight:800;color:var(--muted);" id="cPos" dir="ltr">1 / 1</span>
+            </div>
+            <div class="f-main">
+              <div class="word-en" id="cEn">Loading...</div>
+              <div class="tap-hint">👆 اضغط على الكارت لمعرفة المعنى والسياق</div>
+            </div>
+            <div class="f-src" id="cSrc"></div>
+          </div>
+          <div class="face back">
+            <div class="f-top">
+              <span class="pill" id="cLvlBack">المعنى والسياق</span>
+              <span class="pill" style="background:rgba(16,185,129,0.16);border-color:rgba(16,185,129,0.4);color:#6ee7b7;" id="cBoxTag">صندوق 1</span>
+            </div>
+            <div class="f-main" style="padding:10px 0;">
+              <div class="word-ar" id="cAr"></div>
+              <div class="ctx-en" id="cCtx"></div>
+            </div>
+            <div class="f-src">قيّم حفظك تحت للانتقال للكارت التالي</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="srs-row">
+        <button class="srs-btn hard" id="rateHard">🔴 صعب (أعد قريباً)</button>
+        <button class="srs-btn good" id="rateGood">🟡 جيد (+يوم)</button>
+        <button class="srs-btn easy" id="rateEasy">🟢 متقن ✅</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="stories-data.js"></script>
+  <script src="novellas-data.js"></script>
+  <script>
+    (function () {
+      let srs = {}, saved = [];
+      try { srs = JSON.parse(localStorage.getItem("alp_srs_state") || "{}"); } catch (e) {}
+      try { saved = JSON.parse(localStorage.getItem("alp_saved_vocab") || "[]"); } catch (e) {}
+
+      const ALL_CARDS = [];
+      const seen = new Set();
+
+      function stripHtml(h) { return h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim(); }
+
+      function mineParas(paras, lvl, srcTitle) {
+        const re = /<span[^>]*class=['"]voc['"][^>]*data-tip=['"]([^'"]+)['"][^>]*>([^<]+)<\/span>/gi;
+        (paras || []).forEach((p) => {
+          let m;
+          while ((m = re.exec(p.en)) !== null) {
+            const en = m[2].trim();
+            const key = en.toLowerCase();
+            if (seen.has(key)) continue;
+            seen.add(key);
+            ALL_CARDS.push({
+              id: "v_" + key.replace(/[^a-z0-9]/g, "_"),
+              en: en,
+              tip: m[1].trim(),
+              level: lvl,
+              ctx: stripHtml(p.en),
+              src: srcTitle
+            });
+          }
+        });
+      }
+
+      saved.forEach((s) => {
+        const key = (s.en || "").toLowerCase();
+        if (!key || seen.has(key)) return;
+        seen.add(key);
+        ALL_CARDS.push({
+          id: s.id || ("sv_" + key),
+          en: s.en,
+          tip: s.tip || s.ar || s.en,
+          level: s.level || "SAVED",
+          ctx: s.ctx || "",
+          src: "⭐ محفوظاتك الشخصية",
+          isSaved: true
+        });
+      });
+
+      (window.ALP_NOVELLAS_DATA || []).forEach((n) => {
+        (n.chapters || []).forEach((ch) => mineParas(ch.paras, "NOVELLA", "📖 " + n.titleAr));
+      });
+      (window.ALP_STORIES_DATA || []).forEach((st) => {
+        mineParas(st.paras, st.level, "📚 " + st.titleAr);
+      });
+
+      let activeCat = "ALL", deck = [], ptr = 0;
+      const flipCard = document.getElementById("flipCard");
+      const proWall = document.getElementById("proWall");
+      const srsBody = document.getElementById("srsBody");
+
+      function isPro() {
+        return window.ALP_AUTH ? window.ALP_AUTH.isPro() : (localStorage.getItem("alp_vip_unlocked") === "true");
+      }
+
+      function updateStats() {
+        const mastered = Object.values(srs).filter((x) => x && x.box >= 3).length;
+        document.getElementById("stTotal").textContent = String(ALL_CARDS.length);
+        document.getElementById("stMastered").textContent = String(mastered);
+        document.getElementById("stSaved").textContent = String(saved.length);
+        document.getElementById("masterPill").textContent = mastered + " متقن";
+      }
+
+      function buildDeck() {
+        const now = Date.now();
+        deck = ALL_CARDS.filter((c) => {
+          if (activeCat === "SAVED") return c.isSaved || saved.some((s) => (s.en || "").toLowerCase() === c.en.toLowerCase());
+          if (activeCat === "DUE") return !srs[c.id] || (srs[c.id].due || 0) <= now;
+          if (activeCat !== "ALL") return c.level === activeCat;
+          return true;
+        });
+        ptr = 0;
+        renderCard();
+      }
+
+      function renderCard() {
+        flipCard.classList.remove("flipped");
+        updateStats();
+        if (!deck.length) {
+          document.getElementById("cEn").textContent = "🎉 أحسنت!";
+          document.getElementById("cSrc").textContent = "لا توجد كلمات متبقية في هذا القسم حالياً — جرّب قسماً آخر.";
+          document.getElementById("cPos").textContent = "0 / 0";
+          document.getElementById("cAr").textContent = "ممتاز!";
+          document.getElementById("cCtx").textContent = "";
+          return;
+        }
+        const c = deck[ptr % deck.length];
+        const st = srs[c.id] || { box: 1 };
+        document.getElementById("cLvl").textContent = c.level;
+        document.getElementById("cPos").textContent = ((ptr % deck.length) + 1) + " / " + deck.length;
+        document.getElementById("cEn").textContent = c.en;
+        document.getElementById("cSrc").textContent = c.src;
+        document.getElementById("cAr").textContent = c.tip;
+        document.getElementById("cCtx").textContent = c.ctx || "";
+        document.getElementById("cBoxTag").textContent = "مستوى الحفظ: " + st.box + " / 3";
+      }
+
+      function rate(level) {
+        if (!deck.length || !isPro()) return;
+        const c = deck[ptr % deck.length];
+        const day = 86400000;
+        if (level === 1) srs[c.id] = { box: 1, due: Date.now() + 600000 };
+        if (level === 2) srs[c.id] = { box: 2, due: Date.now() + day };
+        if (level === 3) srs[c.id] = { box: 3, due: Date.now() + day * 4 };
+        try { localStorage.setItem("alp_srs_state", JSON.stringify(srs)); } catch (e) {}
+        ptr++;
+        renderCard();
+      }
+
+      flipCard.onclick = () => flipCard.classList.toggle("flipped");
+      document.getElementById("rateHard").onclick = () => rate(1);
+      document.getElementById("rateGood").onclick = () => rate(2);
+      document.getElementById("rateEasy").onclick = () => rate(3);
+
+      document.querySelectorAll("#catTabs .ftab").forEach((b) => {
+        b.onclick = () => {
+          document.querySelectorAll("#catTabs .ftab").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          activeCat = b.dataset.cat;
+          buildDeck();
+        };
+      });
+
+      function syncGate() {
+        updateStats();
+        if (isPro()) {
+          proWall.classList.add("hidden");
+          srsBody.classList.remove("hidden");
+          buildDeck();
+        } else {
+          proWall.classList.remove("hidden");
+          srsBody.classList.add("hidden");
+        }
+      }
+
+      document.getElementById("unlockSrsBtn").onclick = () => {
+        if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) {
+          window.ALP_AUTH.openUpgradeModal("افتح بنك الكلمات الذكي (SRS) + مختبر النطق + 200 قصة + 20 رواية وكل الاستوديوهات بـ 100 ج.م مدى الحياة.", syncGate);
+        }
+      };
+      window.addEventListener("alp:pro-unlocked", syncGate);
+      syncGate();
+    })();
+  </script>
+</body>
+</html>

@@ -696,6 +696,37 @@
       .hero-stats { grid-template-columns: repeat(2, 1fr); }
       .hero h1 { font-size: 18.5px; }
     }
+  
+    /* v13.0 Audible Resume Card, Sleep Timer & Car Mode */
+    .resume-card {
+      display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 13px 16px; border-radius: 20px; margin-bottom: 13px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.15), rgba(13,20,38,0.95));
+      border: 1px solid rgba(56,189,248,0.42);
+    }
+    .resume-card.show { display: flex; }
+    .car-overlay {
+      position: fixed; inset: 0; z-index: 9999; display: none; flex-direction: column;
+      justify-content: space-between; padding: 26px 20px 34px;
+      background: radial-gradient(circle at top, #131f3b, #04070f 75%); color: #f8fafc;
+    }
+    .car-overlay.show { display: flex; }
+    .car-big-btn {
+      width: 108px; height: 108px; border-radius: 50%; border: none; cursor: pointer;
+      background: linear-gradient(135deg, #f3d27a, #bd8b18); color: #080c15;
+      font-size: 38px; font-weight: 900; box-shadow: 0 18px 42px rgba(212,175,55,0.36);
+    }
+    .car-skip-btn {
+      width: 72px; height: 72px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08);
+      color: #ffffff; font-size: 16px; font-weight: 900; cursor: pointer; font-family: inherit;
+    }
+    .voc-save-btn {
+      margin-top: 8px; display: inline-block; padding: 5px 11px; border-radius: 10px;
+      border: 1px solid rgba(212,175,55,0.5); background: rgba(212,175,55,0.18);
+      color: #fde68a; font-family: inherit; font-size: 11.5px; font-weight: 900; cursor: pointer;
+    }
+
   </style>
 </head>
 <body>
@@ -725,6 +756,14 @@
           <div class="pro-b-sub" id="proBannerSub">تصفّح الـ 220 عمل وافتح كل الصوتيات + الـ 160 درس والاستوديوهات بـ 100 ج.م مرة واحدة مدى الحياة.</div>
         </div>
         <button class="pro-cta" id="proBannerBtn">👑 فتح PRO الآن</button>
+      </div>
+
+            <div class="resume-card" id="resumeCard">
+        <div>
+          <div style="font-size:11px;font-weight:900;color:#38bdf8;">▶ أكمل من حيث توقفت</div>
+          <div id="resumeTitle" style="font-size:13.5px;font-weight:900;margin-top:2px;"></div>
+        </div>
+        <button class="pro-cta" id="resumeGoBtn" style="padding:8px 14px;font-size:12px;">استئناف الاستماع 🎧</button>
       </div>
 
       <div class="lvl-tabs" id="lvlTabs">
@@ -778,6 +817,8 @@
           <button class="m-btn" id="fwdBtn">10ث ⏩</button>
           <button class="m-btn" id="spdBtn">⚡ 1.0x</button>
           <button class="m-btn" id="autoNextBtn">⏭ تلقائي</button>
+          <button class="m-btn" id="sleepBtn">🌙 نوم</button>
+          <button class="m-btn" id="carBtn">🚗 قيادة</button>
         </div>
       </div>
 
@@ -792,6 +833,23 @@
       </section>
     </section>
   </main>
+
+    <div class="car-overlay" id="carOverlay">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:13px;font-weight:900;color:#f8e3a1;">🚗 وضع القيادة والاستماع المركز</span>
+      <button class="m-btn" id="carCloseBtn" style="padding:8px 14px;">✕ إغلاق</button>
+    </div>
+    <div style="text-align:center;padding:12px;">
+      <div id="carTitle" style="font-size:22px;font-weight:900;color:#f8e3a1;margin-bottom:8px;line-height:1.4;"></div>
+      <div id="carTime" dir="ltr" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;color:#94a3b8;">0:00 / 0:00</div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:22px;">
+      <button class="car-skip-btn" id="carRewBtn">⏪ 15</button>
+      <button class="car-big-btn" id="carPlayBtn">▶</button>
+      <button class="car-skip-btn" id="carFwdBtn">15 ⏩</button>
+    </div>
+    <div style="text-align:center;font-size:12px;color:#94a3b8;font-weight:700;">الشاشة مضاءة تلقائياً • أزرار كبيرة وآمنة أثناء القيادة</div>
+  </div>
 
   <script src="config.js"></script>
   <script src="stories-data.js"></script>
@@ -963,8 +1021,22 @@
         ).join("");
         body.querySelectorAll(".voc").forEach((v) => {
           v.onclick = () => {
-            vocPop.textContent = "💡 " + v.dataset.tip;
+            const wordEn = v.textContent.trim();
+            const tip = v.dataset.tip || "";
+            vocPop.innerHTML = '<div>💡 ' + tip + '</div><button class="voc-save-btn" id="saveVocBtn">⭐ احفظ في بنك الكلمات الذكي (SRS)</button>';
             vocPop.classList.add("show");
+            const sb = document.getElementById("saveVocBtn");
+            if (sb) sb.onclick = () => {
+              try {
+                const list = JSON.parse(localStorage.getItem("alp_saved_vocab") || "[]");
+                if (!list.some((x) => (x.en || "").toLowerCase() === wordEn.toLowerCase())) {
+                  const stCur = DATA[curStoryIdx];
+                  list.unshift({ id: "sv_" + Date.now(), en: wordEn, tip: tip, level: stCur ? (stCur.realLevel || stCur.level) : "B1", ctx: "" });
+                  localStorage.setItem("alp_saved_vocab", JSON.stringify(list));
+                }
+                sb.textContent = "✅ تم الحفظ في بنك الكلمات!";
+              } catch (e) {}
+            };
           };
         });
       }
@@ -1142,6 +1214,93 @@
         renderList();
       };
       window.addEventListener("alp:pro-unlocked", renderList);
+
+
+      // v13.0 Auto-Resume, Sleep Timer & Car Immersion Mode
+      const sleepModes = [0, 15, 30, -1];
+      let sleepIdx = 0, sleepEndAt = 0, wakeLockObj = null;
+      const sleepBtn = document.getElementById("sleepBtn");
+      const carOverlay = document.getElementById("carOverlay");
+      const carPlayBtn = document.getElementById("carPlayBtn");
+
+      function saveResumePoint() {
+        const stCur = DATA[curStoryIdx];
+        if (!stCur || !isFinite(audio.currentTime) || audio.currentTime < 2) return;
+        try {
+          localStorage.setItem("alp_last_listen", JSON.stringify({
+            id: stCur.id, ch: activeChapterIdx, t: Math.floor(audio.currentTime), titleAr: stCur.titleAr
+          }));
+        } catch (e) {}
+      }
+
+      function renderResumeCard() {
+        const rc = document.getElementById("resumeCard");
+        try {
+          const last = JSON.parse(localStorage.getItem("alp_last_listen") || "null");
+          if (last && last.id && checkPro()) {
+            const idxFound = DATA.findIndex((x) => x.id === last.id);
+            if (idxFound >= 0) {
+              document.getElementById("resumeTitle").textContent = last.titleAr + (DATA[idxFound].isNovella ? (" — فصل " + ((last.ch || 0) + 1)) : "") + " (" + fmt(last.t) + ")";
+              rc.classList.add("show");
+              document.getElementById("resumeGoBtn").onclick = () => {
+                openStory(idxFound);
+                if (DATA[idxFound].isNovella && DATA[idxFound]._loadChapter && last.ch > 0) {
+                  DATA[idxFound]._loadChapter(last.ch, false);
+                }
+                const seekOnce = () => { audio.currentTime = last.t || 0; audio.removeEventListener("loadedmetadata", seekOnce); };
+                audio.addEventListener("loadedmetadata", seekOnce);
+                audio.play().catch(() => {});
+              };
+              return;
+            }
+          }
+        } catch (e) {}
+        rc.classList.remove("show");
+      }
+
+      const origTimeUpdate = audio.ontimeupdate;
+      audio.ontimeupdate = () => {
+        if (origTimeUpdate) origTimeUpdate();
+        if (Math.floor(audio.currentTime) % 5 === 0) saveResumePoint();
+        if (carOverlay.classList.contains("show")) {
+          document.getElementById("carTime").textContent = fmt(audio.currentTime) + " / " + fmt(audio.duration);
+        }
+        if (sleepEndAt > 0 && Date.now() >= sleepEndAt) {
+          audio.pause(); sleepEndAt = 0; sleepIdx = 0;
+          sleepBtn.textContent = "🌙 نوم"; sleepBtn.classList.remove("on");
+        }
+      };
+
+      const origPlay = audio.onplay;
+      audio.onplay = () => { if (origPlay) origPlay(); carPlayBtn.textContent = "⏸"; };
+      const origPause = audio.onpause;
+      audio.onpause = () => { if (origPause) origPause(); carPlayBtn.textContent = "▶"; saveResumePoint(); };
+
+      sleepBtn.onclick = () => {
+        sleepIdx = (sleepIdx + 1) % sleepModes.length;
+        const m = sleepModes[sleepIdx];
+        if (m === 0) { sleepEndAt = 0; sleepBtn.textContent = "🌙 نوم"; sleepBtn.classList.remove("on"); }
+        else if (m > 0) { sleepEndAt = Date.now() + m * 60000; sleepBtn.textContent = "🌙 " + m + "د"; sleepBtn.classList.add("on"); }
+        else { sleepEndAt = 0; sleepBtn.textContent = "🌙 نهاية الفصل"; sleepBtn.classList.add("on"); }
+      };
+
+      document.getElementById("carBtn").onclick = async () => {
+        document.getElementById("carTitle").textContent = document.getElementById("pTitle").textContent;
+        document.getElementById("carTime").textContent = fmt(audio.currentTime) + " / " + fmt(audio.duration);
+        carPlayBtn.textContent = audio.paused ? "▶" : "⏸";
+        carOverlay.classList.add("show");
+        try { if (navigator.wakeLock) wakeLockObj = await navigator.wakeLock.request("screen"); } catch (e) {}
+      };
+      document.getElementById("carCloseBtn").onclick = () => {
+        carOverlay.classList.remove("show");
+        if (wakeLockObj) { wakeLockObj.release().catch(() => {}); wakeLockObj = null; }
+      };
+      carPlayBtn.onclick = () => playBtn.click();
+      document.getElementById("carRewBtn").onclick = () => { audio.currentTime = Math.max(0, audio.currentTime - 15); };
+      document.getElementById("carFwdBtn").onclick = () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15); };
+
+      window.addEventListener("alp:pro-unlocked", renderResumeCard);
+      renderResumeCard();
 
       renderList();
     })();

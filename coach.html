@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>مختبر النطق واللكنة الذكي (AI Accent X-Ray) | أكاديمية الاستماع الأمريكي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050811;
+      --surface: rgba(13, 20, 38, 0.90);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(212, 175, 55, 0.38);
+      --gold: #d4af37;
+      --gold-l: #f8e3a1;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --cyan: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; min-height: 100vh;
+      background:
+        radial-gradient(circle at 86% 6%, rgba(212, 175, 55, 0.16), transparent 44%),
+        radial-gradient(circle at 12% 24%, rgba(16, 185, 129, 0.10), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Cairo", system-ui, sans-serif;
+      padding-bottom: 112px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 16px;
+      background: rgba(5, 8, 17, 0.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .back-btn {
+      text-decoration: none; color: var(--text); font-weight: 800; font-size: 12.5px;
+      padding: 7px 13px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .tb-title { font-weight: 900; font-size: 14px; }
+    .score-pill {
+      font-family: "Plus Jakarta Sans", "Cairo", sans-serif;
+      font-size: 11.5px; font-weight: 800; padding: 6px 11px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7;
+    }
+
+    .wrap { max-width: 720px; margin: 0 auto; padding: 16px 14px; }
+
+    .hero {
+      position: relative; overflow: hidden;
+      background: linear-gradient(155deg, rgba(18, 28, 52, 0.95), rgba(8, 13, 25, 0.97));
+      border: 1px solid var(--border-gold); border-radius: 25px;
+      padding: 18px; margin-bottom: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.44);
+    }
+    .hero::before {
+      content: ""; position: absolute; top: 0; left: 18%; right: 18%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-l), transparent);
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 10.5px; font-weight: 900; padding: 4px 11px; border-radius: 999px;
+      background: rgba(212, 175, 55, 0.16); border: 1px solid rgba(212, 175, 55, 0.4); color: var(--gold-l);
+      margin-bottom: 8px;
+    }
+    .hero h1 { margin: 0 0 5px; font-size: 20px; font-weight: 900; color: var(--gold-l); }
+    .hero p { margin: 0; font-size: 12.6px; color: var(--muted); line-height: 1.65; }
+
+    /* Drill Selector */
+    .drill-tabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; scrollbar-width: none; }
+    .drill-tabs::-webkit-scrollbar { display: none; }
+    .dtab {
+      flex-shrink: 0; padding: 8px 13px; border-radius: 12px; cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.05);
+      color: var(--text); font-family: inherit; font-size: 12px; font-weight: 800;
+    }
+    .dtab.active { background: linear-gradient(135deg, #f3d27a, #bd8b18); color: #090d16; border-color: transparent; }
+    .dtab.done { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
+
+    /* Cockpit Card */
+    .cockpit {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 18px; margin-bottom: 14px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+    }
+    .drill-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 11px; font-weight: 900; padding: 4px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.36); color: var(--cyan);
+    }
+    .target-en {
+      font-family: "Plus Jakarta Sans", sans-serif; direction: ltr; text-align: left;
+      font-size: 19px; font-weight: 800; line-height: 1.55; margin-bottom: 8px; color: var(--text);
+    }
+    .street-line {
+      font-family: "Plus Jakarta Sans", sans-serif; direction: ltr; text-align: left;
+      font-size: 13px; font-weight: 700; color: var(--gold-l);
+      background: rgba(212, 175, 55, 0.10); border: 1px solid rgba(212, 175, 55, 0.25);
+      padding: 8px 12px; border-radius: 12px; margin-bottom: 8px;
+    }
+    .target-ar { font-size: 13px; color: var(--muted); line-height: 1.65; margin-bottom: 14px; }
+
+    .audio-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .btn {
+      padding: 10px 15px; border-radius: 13px; cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.13); background: rgba(255, 255, 255, 0.06);
+      color: var(--text); font-family: inherit; font-size: 12.8px; font-weight: 800;
+      transition: transform 0.14s;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn.gold { background: linear-gradient(135deg, #f3d27a, #bd8b18); color: #090d16; border: none; font-weight: 900; }
+    .btn.emerald { background: linear-gradient(135deg, #34d399, #059669); color: #051610; border: none; font-weight: 900; }
+
+    /* Live Mic & Waveform Arena */
+    .mic-arena {
+      background: rgba(6, 10, 22, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 20px; padding: 16px; text-align: center;
+    }
+    #waveCanvas {
+      width: 100%; height: 74px; display: block; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03); margin-bottom: 14px;
+    }
+    .mic-btn {
+      width: 78px; height: 78px; border-radius: 50%; border: none; cursor: pointer;
+      font-size: 30px; display: inline-flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #f3d27a, #bd8b18); color: #090d16;
+      box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.5), 0 12px 28px rgba(212, 175, 55, 0.32);
+      transition: transform 0.15s;
+    }
+    .mic-btn.listening {
+      background: linear-gradient(135deg, #fb7185, #e11d48); color: #ffffff;
+      animation: micPulse 1.2s infinite;
+    }
+    @keyframes micPulse {
+      0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); }
+      70% { box-shadow: 0 0 0 22px rgba(244, 63, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+    }
+    .mic-status { font-size: 12.5px; font-weight: 800; color: var(--muted); margin-top: 10px; }
+    .live-heard {
+      margin-top: 10px; font-family: "Plus Jakarta Sans", sans-serif; direction: ltr;
+      font-size: 14px; font-weight: 700; color: var(--cyan); min-height: 22px;
+    }
+
+    /* Word-by-Word X-Ray Result */
+    .xray-card {
+      background: var(--surface); border: 1px solid var(--border-gold);
+      border-radius: 24px; padding: 18px; margin-bottom: 14px; display: none;
+    }
+    .xray-card.show { display: block; }
+    .metrics-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 14px; }
+    .mbox {
+      background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 15px; padding: 11px 8px; text-align: center;
+    }
+    .mbox-v { font-family: "Plus Jakarta Sans", "Cairo", sans-serif; font-size: 19px; font-weight: 900; color: var(--gold-l); }
+    .mbox-l { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+
+    .xray-words {
+      display: flex; flex-wrap: wrap; gap: 7px; direction: ltr; justify-content: flex-start;
+      padding: 12px; border-radius: 16px; background: rgba(0, 0, 0, 0.25); margin-bottom: 12px;
+    }
+    .xw {
+      font-family: "Plus Jakarta Sans", sans-serif; font-size: 14.5px; font-weight: 800;
+      padding: 5px 10px; border-radius: 10px; cursor: pointer;
+    }
+    .xw.ok { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+    .xw.close { background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .xw.miss { background: rgba(244, 63, 94, 0.2); color: #fecaca; border: 1px solid rgba(244, 63, 94, 0.48); }
+    .xray-tip { font-size: 12.5px; font-weight: 800; color: var(--muted); line-height: 1.65; margin-bottom: 12px; }
+
+    /* PRO Wall */
+    .pro-wall {
+      background: linear-gradient(155deg, rgba(212, 175, 55, 0.16), rgba(13, 20, 38, 0.96));
+      border: 1px solid rgba(212, 175, 55, 0.5); border-radius: 24px;
+      padding: 28px 18px; text-align: center; margin-bottom: 14px;
+    }
+    .hidden { display: none !important; }
+
+    /* Light Theme */
+    html[data-theme="light"] {
+      --bg: #f6f1e7; --surface: #ffffff; --border: rgba(15, 23, 42, 0.1);
+      --border-gold: rgba(180, 134, 25, 0.36); --gold-l: #8a6209; --text: #111827; --muted: #4b5563;
+    }
+    html[data-theme="light"] .hero, html[data-theme="light"] .cockpit, html[data-theme="light"] .xray-card { background: #ffffff !important; }
+    html[data-theme="light"] .mic-arena { background: #f8f4eb !important; }
+    html[data-theme="light"] .xray-words { background: #f3f4f6 !important; }
+    html[data-theme="light"] .xw.ok { color: #065f46 !important; }
+    html[data-theme="light"] .xw.close { color: #92400e !important; }
+    html[data-theme="light"] .xw.miss { color: #991b1b !important; }
+    html[data-theme="light"] .pro-wall { background: linear-gradient(155deg, #fffbeb, #fef3c7) !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="back-btn">⬅ الرئيسية</a>
+    <div class="tb-title">🎙️ مختبر النطق واللكنة الذكي</div>
+    <span class="score-pill" id="avgPill" dir="ltr">0% AVG</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">👑 PRO AI ACCENT LAB • تحليل كلمة بكلمة</div>
+      <h1>مدرب النطق واللكنة الأمريكية المباشر 🎙️</h1>
+      <p>اسمع الجملة بصوت استوديو أمريكي طبيعي، انطقها في المايك، وشوف موجة صوتك لايف + تحليل **أشعة X لكل كلمة** (صح / قريبة / ناقصة) مع سرعتك الحقيقية (WPM) وشهادة نطق للستوري!</p>
+    </section>
+
+    <section class="pro-wall hidden" id="proWall">
+      <div style="font-size:40px;margin-bottom:8px;">🎙️🔒</div>
+      <div style="font-size:17px;font-weight:900;color:var(--gold-l);margin-bottom:6px;">مختبر النطق واللكنة الذكي — حصري لأعضاء PRO</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;">درّب لسانك على اللكنة الأمريكية مع تحليل فوري كلمة بكلمة + موجة صوت حية + كارت شهادة نطق HD، بجانب الـ 200 قصة والـ 20 رواية والـ 160 درس.</div>
+      <button class="btn gold" id="unlockCoachBtn" style="padding:12px 24px;font-size:14px;">👑 فتح PRO الآن (100 ج.م مدى الحياة)</button>
+    </section>
+
+    <div id="labBody">
+      <div class="drill-tabs" id="drillTabs"></div>
+
+      <section class="cockpit">
+        <div class="drill-meta">
+          <span class="tag" id="drillLvl">A2 • الشارع الأمريكي</span>
+          <span style="font-size:11.5px;font-weight:800;color:var(--muted);" id="drillCounter" dir="ltr">1 / 11</span>
+        </div>
+        <div class="target-en" id="targetEn"></div>
+        <div class="street-line" id="streetLine"></div>
+        <div class="target-ar" id="targetAr"></div>
+
+        <div class="audio-row">
+          <button class="btn gold" id="play1xBtn">🔊 اسمع بالسرعة الطبيعية (1.0x)</button>
+          <button class="btn" id="playSlowBtn">🐢 اسمع ببطء (0.8x)</button>
+        </div>
+
+        <div class="mic-arena">
+          <canvas id="waveCanvas" width="600" height="74"></canvas>
+          <button class="mic-btn" id="micBtn" aria-label="ابدأ التحدث">🎙️</button>
+          <div class="mic-status" id="micStatus">اضغط على المايك وانطق الجملة بصوت واضح</div>
+          <div class="live-heard" id="liveHeard"></div>
+        </div>
+      </section>
+
+      <section class="xray-card" id="xrayCard">
+        <div style="font-size:14.5px;font-weight:900;color:var(--gold-l);margin-bottom:10px;">🔬 تحليل أشعة X لنطقك (اضغط على أي كلمة حمراء لحفظها في بنك الكلمات):</div>
+        <div class="metrics-row">
+          <div class="mbox"><div class="mbox-v" id="accVal" dir="ltr">0%</div><div class="mbox-l">دقة النطق</div></div>
+          <div class="mbox"><div class="mbox-v" id="wpmVal" dir="ltr">0</div><div class="mbox-l">كلمة/دقيقة</div></div>
+          <div class="mbox"><div class="mbox-v" id="rankVal">—</div><div class="mbox-l">تقييم الأداء</div></div>
+        </div>
+        <div class="xray-words" id="xrayWords"></div>
+        <div class="xray-tip" id="xrayTip"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn gold" id="nextDrillBtn">الجملة التالية ⬅</button>
+          <button class="btn emerald" id="downloadCertBtn">📸 تحميل كارت تقييم لكنتي (HD Story)</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const DRILLS = [
+        { id: 1, lvl: "A2 • الشارع الأمريكي", audio: "audio/shadow/sh_1.mp3", en: "I'm gonna grab a quick bite before the meeting starts.", street: "🗣️ I'm gonna grab-a quick bite b'fore the meeding starts.", ar: "هاكل حاجة سريعة قبل ما الاجتماع يبدأ." },
+        { id: 2, lvl: "A2 • محادثة يومية", audio: "audio/shadow/sh_2.mp3", en: "Honestly, I didn't expect it to work out that fast!", street: "🗣️ Hones'ly, I didn' expect-it ta work-out that fast!", ar: "بصراحة ما كنتش متوقع إنها تنجح بالسرعة دي!" },
+        { id: 3, lvl: "B1 • ربط سريع", audio: "audio/shadow/sh_3.mp3", en: "Wait a second, you're telling me you did all of this by yourself?", street: "🗣️ Waida second — ya tellin' me ya did all-a-this by yerself?", ar: "ثانية واحدة — إنت بتقولي إنك عملت كل ده لوحدك؟" },
+        { id: 4, lvl: "B1 • شغل وتعاون", audio: "audio/shadow/sh_4.mp3", en: "Let me know if you need a hand with anything this week.", street: "🗣️ Lemme know if ya need-a hand with anything this week.", ar: "عرفني لو محتاج أي مساعدة الأسبوع ده." },
+        { id: 5, lvl: "B2 • تحفيز وطلاقة", audio: "audio/shadow/sh_5.mp3", en: "At the end of the day, consistency beats talent every single time.", street: "🗣️ At the end-a the day, consistency beats talen' every single time.", ar: "في نهاية اليوم، الاستمرارية بتغلب الموهبة في كل مرة." },
+        { id: 6, lvl: "B2 • إنترفيو احترافي", audio: "audio/shadow/sh_6.mp3", en: "Could you walk me through how you handled that situation?", street: "🗣️ Couldja walk me through how ya handled that situation?", ar: "ممكن تشرحلي خطوة بخطوة إزاي اتعاملت مع الموقف ده؟" },
+        { id: 7, lvl: "A1 • حذف الـ T", audio: "audio/challenge/c_1.mp3", en: "I have a job interview at twenty past ten.", street: "🗣️ I have a job innerview at twenny past ten.", ar: "عندي مقابلة شغل الساعة عشرة وتلت." },
+        { id: 8, lvl: "A2 • ربط الحروف", audio: "audio/challenge/c_2.mp3", en: "Check it out and turn it off.", street: "🗣️ Che-ki-dout an' tur-ni-doff.", ar: "بص على ده واقفله." },
+        { id: 9, lvl: "B1 • اختصارات الشارع", audio: "audio/challenge/c_3.mp3", en: "Let me tell you, I should have left earlier.", street: "🗣️ Lemme tell ya, I shoulda left earlier.", ar: "خليني أقولك، كان المفروض أمشي بدري." },
+        { id: 10, lvl: "B1 • دمج الأصوات", audio: "audio/challenge/c_4.mp3", en: "Did you see him? Could you call me later?", street: "🗣️ Didja see 'im? Couldja call me lader?", ar: "شفته؟ ممكن تكلمني بعدين؟" },
+        { id: 11, lvl: "B2 • سرعة طبيعية", audio: "audio/challenge/c_5.mp3", en: "What are you doing? Nothing much, just working.", street: "🗣️ Whatcha doin'? Nothin' much, just workin'.", ar: "بتعمل إيه؟ مفيش جديد، شغال بس." }
+      ];
+
+      let curIdx = 0, scores = {}, curAudio = null, recognition = null, isListening = false;
+      let startTime = 0, audioCtx = null, analyser = null, micStream = null, rafId = null;
+
+      try { scores = JSON.parse(localStorage.getItem("alp_coach_scores") || "{}"); } catch (e) {}
+
+      const proWall = document.getElementById("proWall");
+      const labBody = document.getElementById("labBody");
+      const drillTabs = document.getElementById("drillTabs");
+      const micBtn = document.getElementById("micBtn");
+      const micStatus = document.getElementById("micStatus");
+      const liveHeard = document.getElementById("liveHeard");
+      const xrayCard = document.getElementById("xrayCard");
+      const canvas = document.getElementById("waveCanvas");
+      const ctx = canvas.getContext("2d");
+
+      function isPro() {
+        return window.ALP_AUTH ? window.ALP_AUTH.isPro() : (localStorage.getItem("alp_vip_unlocked") === "true");
+      }
+
+      function syncGate() {
+        if (isPro()) {
+          proWall.classList.add("hidden");
+          labBody.classList.remove("hidden");
+          renderTabs();
+          loadDrill(curIdx);
+        } else {
+          proWall.classList.remove("hidden");
+          labBody.classList.add("hidden");
+        }
+      }
+
+      document.getElementById("unlockCoachBtn").onclick = () => {
+        if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) {
+          window.ALP_AUTH.openUpgradeModal("افتح مختبر النطق واللكنة الذكي + 200 قصة + 20 رواية وكل الاستوديوهات بـ 100 ج.م مدى الحياة.", syncGate);
+        }
+      };
+      window.addEventListener("alp:pro-unlocked", syncGate);
+
+      function updateAvg() {
+        const vals = Object.values(scores);
+        const avg = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : 0;
+        document.getElementById("avgPill").textContent = avg + "% AVG";
+        return avg;
+      }
+
+      function renderTabs() {
+        drillTabs.innerHTML = "";
+        DRILLS.forEach((d, i) => {
+          const b = document.createElement("button");
+          b.className = "dtab" + (i === curIdx ? " active" : "") + (scores[d.id] >= 75 ? " done" : "");
+          b.textContent = (scores[d.id] >= 75 ? "✅ " : "") + "جملة " + d.id;
+          b.onclick = () => { stopMic(); loadDrill(i); };
+          drillTabs.appendChild(b);
+        });
+        updateAvg();
+      }
+
+      function loadDrill(i) {
+        curIdx = i;
+        const d = DRILLS[i];
+        document.getElementById("drillLvl").textContent = d.lvl;
+        document.getElementById("drillCounter").textContent = (i + 1) + " / " + DRILLS.length;
+        document.getElementById("targetEn").textContent = d.en;
+        document.getElementById("streetLine").textContent = d.street;
+        document.getElementById("targetAr").textContent = d.ar;
+        liveHeard.textContent = "";
+        micStatus.textContent = "اضغط على المايك وانطق الجملة بصوت واضح";
+        xrayCard.classList.remove("show");
+        drawIdleWave();
+        renderTabs();
+      }
+
+      function playNative(rate) {
+        if (!isPro()) return;
+        if (curAudio) { curAudio.pause(); curAudio.currentTime = 0; }
+        curAudio = new Audio(DRILLS[curIdx].audio);
+        curAudio.playbackRate = rate;
+        curAudio.play().catch(() => {});
+      }
+
+      document.getElementById("play1xBtn").onclick = () => playNative(1.0);
+      document.getElementById("playSlowBtn").onclick = () => playNative(0.8);
+
+      function drawIdleWave() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const bars = 40, gap = canvas.width / bars;
+        for (let i = 0; i < bars; i++) {
+          const h = 8 + Math.sin(i * 0.45) * 4;
+          ctx.fillStyle = "rgba(212, 175, 55, 0.32)";
+          ctx.fillRect(i * gap + 3, (canvas.height - h) / 2, gap - 6, h);
+        }
+      }
+
+      async function startVisualizer() {
+        try {
+          micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+          const src = audioCtx.createMediaStreamSource(micStream);
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 128;
+          src.connect(analyser);
+          const data = new Uint8Array(analyser.frequencyBinCount);
+          const loop = () => {
+            if (!isListening) return;
+            analyser.getByteFrequencyData(data);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const bars = 40, gap = canvas.width / bars;
+            for (let i = 0; i < bars; i++) {
+              const v = data[i % data.length] || 0;
+              const h = Math.max(6, (v / 255) * (canvas.height - 8));
+              const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+              grad.addColorStop(0, "#f8e3a1");
+              grad.addColorStop(1, "#10b981");
+              ctx.fillStyle = grad;
+              ctx.fillRect(i * gap + 3, (canvas.height - h) / 2, gap - 6, h);
+            }
+            rafId = requestAnimationFrame(loop);
+          };
+          loop();
+        } catch (e) { drawIdleWave(); }
+      }
+
+      function stopVisualizer() {
+        if (rafId) cancelAnimationFrame(rafId);
+        if (micStream) { micStream.getTracks().forEach((t) => t.stop()); micStream = null; }
+        if (audioCtx) { audioCtx.close().catch(() => {}); audioCtx = null; }
+        drawIdleWave();
+      }
+
+      function cleanWords(str) {
+        return str.toLowerCase().replace(/[^a-z0-9'\s]/g, " ").split(/\s+/).filter(Boolean);
+      }
+
+      function editDist(a, b) {
+        const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+        for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+        for (let i = 1; i <= a.length; i++) {
+          for (let j = 1; j <= b.length; j++) {
+            dp[i][j] = a[i - 1] === b[j - 1]
+              ? dp[i - 1][j - 1]
+              : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+          }
+        }
+        return dp[a.length][b.length];
+      }
+
+      function saveWeakWord(word) {
+        try {
+          const list = JSON.parse(localStorage.getItem("alp_saved_vocab") || "[]");
+          if (!list.some((x) => x.en.toLowerCase() === word.toLowerCase())) {
+            list.unshift({
+              id: "coach_" + Date.now(),
+              en: word,
+              tip: word + " — كلمة للتدريب من مختبر النطق",
+              level: DRILLS[curIdx].lvl.split(" ")[0] || "B1",
+              ctx: DRILLS[curIdx].en,
+              ar: DRILLS[curIdx].ar
+            });
+            localStorage.setItem("alp_saved_vocab", JSON.stringify(list));
+          }
+        } catch (e) {}
+      }
+
+      function evaluate(transcript) {
+        const targetRaw = DRILLS[curIdx].en.split(/\s+/);
+        const target = cleanWords(DRILLS[curIdx].en);
+        const spoken = cleanWords(transcript);
+        const elapsedSec = Math.max(1.2, (Date.now() - startTime) / 1000);
+        const wpm = Math.round((spoken.length / elapsedSec) * 60);
+
+        let pts = 0;
+        const box = document.getElementById("xrayWords");
+        box.innerHTML = "";
+        targetRaw.forEach((raw, idx) => {
+          const cw = cleanWords(raw)[0] || "";
+          let cls = "miss";
+          if (spoken.includes(cw)) {
+            cls = "ok"; pts += 1;
+          } else if (spoken.some((sw) => editDist(sw, cw) <= Math.max(1, Math.floor(cw.length * 0.34)))) {
+            cls = "close"; pts += 0.65;
+          }
+          const span = document.createElement("span");
+          span.className = "xw " + cls;
+          span.textContent = raw;
+          if (cls === "miss") {
+            span.title = "اضغط لحفظها في بنك الكلمات";
+            span.onclick = () => {
+              saveWeakWord(cw || raw);
+              span.textContent = "⭐ " + raw;
+            };
+          }
+          box.appendChild(span);
+        });
+
+        const acc = Math.min(100, Math.round((pts / Math.max(1, target.length)) * 100));
+        scores[DRILLS[curIdx].id] = Math.max(scores[DRILLS[curIdx].id] || 0, acc);
+        try { localStorage.setItem("alp_coach_scores", JSON.stringify(scores)); } catch (e) {}
+
+        document.getElementById("accVal").textContent = acc + "%";
+        document.getElementById("wpmVal").textContent = String(wpm);
+        const rank = acc >= 90 ? "🔥 Native C1" : (acc >= 75 ? "⭐ Fluent B2" : (acc >= 55 ? "👍 Good B1" : "🎯 تدريب تاني"));
+        document.getElementById("rankVal").textContent = rank;
+        document.getElementById("xrayTip").textContent = acc >= 85
+          ? "نطق أمريكي ممتاز وإيقاع طبيعي! جرب الجملة اللي بعدها أو نزّل شهادة نطقك للستوري."
+          : "اضغط على أي كلمة حمراء لحفظها في بنك الكلمات الذكي، واسمع المقطع بـ 0.8x وجرّب تاني.";
+
+        xrayCard.classList.add("show");
+        renderTabs();
+      }
+
+      function stopMic() {
+        isListening = false;
+        micBtn.classList.remove("listening");
+        if (recognition) { try { recognition.stop(); } catch (e) {} }
+        stopVisualizer();
+      }
+
+      micBtn.onclick = () => {
+        if (!isPro()) return;
+        if (isListening) { stopMic(); return; }
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          micStatus.textContent = "⚠️ متصفحك لا يدعم التعرف على الصوت — افتح التطبيق على Brave أو Chrome.";
+          return;
+        }
+        if (curAudio) curAudio.pause();
+        recognition = new SR();
+        recognition.lang = "en-US";
+        recognition.interimResults = true;
+        recognition.maxAlternatives = 1;
+        let finalText = "";
+        isListening = true;
+        startTime = Date.now();
+        micBtn.classList.add("listening");
+        micStatus.textContent = "🔴 جاري الاستماع... انطق الجملة الآن";
+        liveHeard.textContent = "...";
+        startVisualizer();
+
+        recognition.onresult = (e) => {
+          let interim = "";
+          for (let i = e.resultIndex; i < e.results.length; i++) {
+            const t = e.results[i][0].transcript;
+            if (e.results[i].isFinal) finalText += t + " ";
+            else interim += t;
+          }
+          liveHeard.textContent = (finalText + interim).trim();
+        };
+        recognition.onerror = () => {
+          micStatus.textContent = "حصل انقطاع في المايك — اضغط وجرّب تاني بصوت واضح.";
+          stopMic();
+        };
+        recognition.onend = () => {
+          const out = (finalText || liveHeard.textContent || "").replace("...", "").trim();
+          stopMic();
+          if (out) {
+            micStatus.textContent = "✅ تم التحليل بنجاح!";
+            evaluate(out);
+          } else {
+            micStatus.textContent = "لم يتم التقاط صوت — قرّب المايك وجرّب تاني.";
+          }
+        };
+        try { recognition.start(); } catch (e) { stopMic(); }
+      };
+
+      document.getElementById("nextDrillBtn").onclick = () => {
+        loadDrill((curIdx + 1) % DRILLS.length);
+      };
+
+      document.getElementById("downloadCertBtn").onclick = () => {
+        const c = document.createElement("canvas");
+        c.width = 1080; c.height = 1350;
+        const g = c.getContext("2d");
+        const bg = g.createLinearGradient(0, 0, 1080, 1350);
+        bg.addColorStop(0, "#050811"); bg.addColorStop(0.55, "#0f172a"); bg.addColorStop(1, "#070b16");
+        g.fillStyle = bg; g.fillRect(0, 0, 1080, 1350);
+
+        g.strokeStyle = "#d4af37"; g.lineWidth = 6;
+        g.strokeRect(48, 48, 984, 1254);
+
+        g.fillStyle = "#f8e3a1"; g.textAlign = "center";
+        g.font = "900 44px Cairo, sans-serif";
+        g.fillText("AMERICAN LISTENING PRO", 540, 150);
+        g.fillStyle = "#94a3b8"; g.font = "700 32px Cairo, sans-serif";
+        g.fillText("AI ACCENT X-RAY REPORT CARD", 540, 210);
+
+        const avg = updateAvg();
+        const curAcc = document.getElementById("accVal").textContent;
+        const curWpm = document.getElementById("wpmVal").textContent;
+
+        g.beginPath(); g.arc(540, 480, 185, 0, Math.PI * 2);
+        g.strokeStyle = "rgba(212,175,55,0.28)"; g.lineWidth = 22; g.stroke();
+        g.beginPath(); g.arc(540, 480, 185, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * (parseInt(curAcc, 10) || avg) / 100));
+        g.strokeStyle = "#10b981"; g.lineWidth = 22; g.stroke();
+
+        g.fillStyle = "#ffffff"; g.font = "900 110px Plus Jakarta Sans, sans-serif";
+        g.fillText(curAcc || (avg + "%"), 540, 510);
+        g.fillStyle = "#6ee7b7"; g.font = "800 34px Cairo, sans-serif";
+        g.fillText("دقة النطق الأمريكي", 540, 575);
+
+        g.fillStyle = "#f8e3a1"; g.font = "900 48px Cairo, sans-serif";
+        g.fillText(document.getElementById("rankVal").textContent, 540, 770);
+
+        g.fillStyle = "#cbd5e1"; g.font = "700 34px Cairo, sans-serif";
+        g.fillText("السرعة: " + curWpm + " كلمة/دقيقة  •  المتوسط العام: " + avg + "%", 540, 860);
+        g.fillText("الجمل المكتملة: " + Object.keys(scores).length + " / " + DRILLS.length, 540, 930);
+
+        g.fillStyle = "#d4af37"; g.font = "800 30px Cairo, sans-serif";
+        g.fillText("أكاديمية الاستماع الأمريكي • American Listening Pro", 540, 1210);
+
+        const a = document.createElement("a");
+        a.download = "American-Accent-Score.png";
+        a.href = c.toDataURL("image/png");
+        a.click();
+      };
+
+      syncGate();
+    })();
+  </script>
+</body>
+</html>
