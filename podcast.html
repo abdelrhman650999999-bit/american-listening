@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>راديو البث الأمريكي 24/7 (Immersion Radio) | أكاديمية الاستماع الأمريكي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #040710;
+      --surface: rgba(13, 20, 38, 0.92);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(212, 175, 55, 0.42);
+      --gold: #d4af37;
+      --gold-l: #f8e3a1;
+      --emerald: #10b981;
+      --cyan: #38bdf8;
+      --rose: #f43f5e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; min-height: 100vh;
+      background:
+        radial-gradient(circle at 85% 5%, rgba(212, 175, 55, 0.16), transparent 44%),
+        radial-gradient(circle at 12% 20%, rgba(56, 189, 248, 0.11), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Cairo", system-ui, sans-serif;
+      padding-bottom: 112px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 16px;
+      background: rgba(4, 7, 16, 0.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .back-btn {
+      text-decoration: none; color: var(--text); font-weight: 800; font-size: 12.5px;
+      padding: 7px 13px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .tb-title { font-weight: 900; font-size: 14px; }
+    .min-pill {
+      font-size: 11px; font-weight: 900; padding: 6px 11px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7;
+      white-space: nowrap;
+    }
+
+    .wrap { max-width: 740px; margin: 0 auto; padding: 16px 14px; }
+
+    /* Station Selector Grid */
+    .stations { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 14px; }
+    .st-btn {
+      text-align: right; padding: 13px 14px; border-radius: 18px; cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.11); background: var(--surface);
+      color: var(--text); font-family: inherit; transition: all 0.16s;
+    }
+    .st-btn.active {
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.2), rgba(13, 20, 38, 0.96));
+      border-color: rgba(212, 175, 55, 0.58);
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.18);
+    }
+    .st-t { font-size: 13.5px; font-weight: 900; color: var(--gold-l); margin-bottom: 2px; }
+    .st-s { font-size: 11px; font-weight: 700; color: var(--muted); }
+
+    /* Radio Deck */
+    .deck {
+      position: relative; overflow: hidden;
+      background: linear-gradient(160deg, rgba(19, 30, 58, 0.97), rgba(7, 11, 22, 0.99));
+      border: 1px solid var(--border-gold); border-radius: 28px; padding: 20px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 11px; font-weight: 900; padding: 4px 11px; border-radius: 999px;
+      background: rgba(244, 63, 94, 0.16); border: 1px solid rgba(244, 63, 94, 0.45); color: #fda4af;
+      margin-bottom: 12px;
+    }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #f43f5e; animation: pulseDot 1.3s infinite; }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.75); } }
+
+    .now-en {
+      font-family: "Plus Jakarta Sans", sans-serif; direction: ltr; text-align: left;
+      font-size: 19px; font-weight: 800; color: var(--text); margin-bottom: 3px; line-height: 1.35;
+    }
+    .now-ar { font-size: 13.5px; font-weight: 800; color: var(--gold-l); margin-bottom: 14px; }
+
+    #specCanvas {
+      width: 100%; height: 88px; display: block; border-radius: 16px;
+      background: rgba(0, 0, 0, 0.28); margin-bottom: 14px;
+    }
+
+    .scrub-row { display: flex; align-items: center; gap: 9px; margin-bottom: 14px; direction: ltr; }
+    .scrub-row input[type=range] { flex: 1; accent-color: #d4af37; }
+    .tm { font-family: "Plus Jakarta Sans", sans-serif; font-size: 11px; font-weight: 800; color: var(--muted); min-width: 36px; text-align: center; }
+
+    .ctrl-main { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 12px; }
+    .c-btn {
+      width: 48px; height: 48px; border-radius: 50%; cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.06);
+      color: var(--text); font-size: 18px; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .c-btn.play {
+      width: 68px; height: 68px; font-size: 26px; border: none;
+      background: linear-gradient(135deg, #f3d27a, #bd8b18); color: #080c15;
+      box-shadow: 0 12px 28px rgba(212, 175, 55, 0.35);
+    }
+    .ctrl-sub { display: flex; justify-content: center; gap: 7px; flex-wrap: wrap; }
+    .pill-btn {
+      padding: 7px 12px; border-radius: 11px; cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.05);
+      color: var(--text); font-family: inherit; font-size: 11.8px; font-weight: 800;
+    }
+    .pill-btn.on { border-color: var(--gold); color: var(--gold-l); background: rgba(212, 175, 55, 0.16); }
+
+    /* Live Teleprompter Script */
+    .script-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 18px; margin-bottom: 14px;
+    }
+    .p-en { font-family: "Plus Jakarta Sans", sans-serif; direction: ltr; text-align: left; font-size: 15px; font-weight: 600; line-height: 1.75; margin-bottom: 6px; }
+    .p-ar { font-size: 12.8px; color: var(--muted); line-height: 1.7; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+    .p-ar:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .voc { background: rgba(212, 175, 55, 0.2); color: #fde68a; padding: 1px 6px; border-radius: 7px; }
+
+    .pro-wall {
+      background: linear-gradient(155deg, rgba(212, 175, 55, 0.16), rgba(13, 20, 38, 0.96));
+      border: 1px solid rgba(212, 175, 55, 0.5); border-radius: 24px;
+      padding: 28px 18px; text-align: center;
+    }
+    .btn-gold {
+      border: none; padding: 12px 24px; border-radius: 14px; cursor: pointer;
+      background: linear-gradient(135deg, #f3d27a, #bd8b18); color: #090d16;
+      font-family: inherit; font-weight: 900; font-size: 14px;
+    }
+    .hidden { display: none !important; }
+
+    html[data-theme="light"] {
+      --bg: #f6f1e7; --surface: #ffffff; --border: rgba(15, 23, 42, 0.1);
+      --border-gold: rgba(180, 134, 25, 0.36); --gold-l: #8a6209; --text: #111827; --muted: #4b5563;
+    }
+    html[data-theme="light"] .deck, html[data-theme="light"] .script-card, html[data-theme="light"] .st-btn { background: #ffffff !important; }
+    html[data-theme="light"] .pro-wall { background: linear-gradient(155deg, #fffbeb, #fef3c7) !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="back-btn">⬅ الرئيسية</a>
+    <div class="tb-title">📻 البث الأمريكي 24/7</div>
+    <span class="min-pill" id="minPill">🔥 0 دقيقة اليوم</span>
+  </header>
+
+  <main class="wrap">
+    <section class="pro-wall hidden" id="proWall">
+      <div style="font-size:42px;margin-bottom:8px;">📻🔒</div>
+      <div style="font-size:17px;font-weight:900;color:var(--gold-l);margin-bottom:6px;">محطة البث الأمريكي 24/7 — حصرية لأعضاء PRO</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;">4 محطات راديو أمريكي متواصلة بدون توقف من الـ 320 حلقة (200 قصة + 120 فصل روايات) مع نص مباشر + تحكم من شاشة القفل + عداد دقائق الانغماس اليومي.</div>
+      <button class="btn-gold" id="unlockRadioBtn">👑 فتح PRO الآن (100 ج.م مدى الحياة)</button>
+    </section>
+
+    <div id="radioBody">
+      <div class="stations" id="stationsGrid">
+        <button class="st-btn active" data-st="A1"><div class="st-t">🟢 محطة التأسيس A1</div><div class="st-s">50 حلقة أمريكي واضح</div></button>
+        <button class="st-btn" data-st="A2"><div class="st-t">🔵 محطة الحياة A2</div><div class="st-s">50 حلقة يومية طبيعية</div></button>
+        <button class="st-btn" data-st="B1"><div class="st-t">🟡 محطة الطلاقة B1</div><div class="st-s">50 حلقة سرعة طبيعية</div></button>
+        <button class="st-btn" data-st="ELITE"><div class="st-t">👑 محطة النخبة والروايات</div><div class="st-s">170 حلقة B2 + 20 رواية</div></button>
+      </div>
+
+      <section class="deck">
+        <div class="live-badge"><span class="live-dot"></span><span id="stationLbl">ON AIR • محطة التأسيس A1</span></div>
+        <div class="now-en" id="nowEn">Ready to stream...</div>
+        <div class="now-ar" id="nowAr">اضغط تشغيل لبدء البث الأمريكي المتواصل</div>
+
+        <canvas id="specCanvas" width="640" height="88"></canvas>
+
+        <div class="scrub-row">
+          <span class="tm" id="curT">0:00</span>
+          <input type="range" id="scrub" min="0" max="100" value="0">
+          <span class="tm" id="durT">0:00</span>
+        </div>
+
+        <div class="ctrl-main">
+          <button class="c-btn" id="prevBtn" aria-label="السابق">⏮</button>
+          <button class="c-btn play" id="playBtn" aria-label="تشغيل">▶</button>
+          <button class="c-btn" id="nextBtn" aria-label="التالي">⏭</button>
+        </div>
+
+        <div class="ctrl-sub">
+          <button class="pill-btn" id="spdBtn">⚡ 1.0x</button>
+          <button class="pill-btn on" id="shufBtn">🔀 عشوائي</button>
+          <button class="pill-btn on" id="subBtn">📜 النص المباشر</button>
+          <button class="pill-btn" id="sleepBtn">🌙 نوم</button>
+        </div>
+      </section>
+
+      <section class="script-card" id="scriptCard">
+        <div style="font-size:12.5px;font-weight:900;color:var(--gold-l);margin-bottom:10px;">📜 النص المباشر للحلقة الحالية:</div>
+        <div id="scriptBody"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="stories-data.js"></script>
+  <script src="novellas-data.js"></script>
+  <script>
+    (function () {
+      const STORIES = window.ALP_STORIES_DATA || [];
+      const NOVELLA_TRACKS = [];
+      (window.ALP_NOVELLAS_DATA || []).forEach((n) => {
+        (n.chapters || []).forEach((ch) => {
+          NOVELLA_TRACKS.push({
+            id: n.id + "_c" + ch.num,
+            level: "ELITE",
+            titleEn: n.titleEn + " — Ch. " + ch.num,
+            titleAr: n.titleAr + " — " + ch.titleAr,
+            audio: ch.audio,
+            paras: ch.paras
+          });
+        });
+      });
+
+      const STATIONS = {
+        A1: { name: "محطة التأسيس A1", tracks: STORIES.filter((s) => s.level === "A1") },
+        A2: { name: "محطة الحياة A2", tracks: STORIES.filter((s) => s.level === "A2") },
+        B1: { name: "محطة الطلاقة B1", tracks: STORIES.filter((s) => s.level === "B1") },
+        ELITE: { name: "محطة النخبة والروايات", tracks: NOVELLA_TRACKS.concat(STORIES.filter((s) => s.level === "B2")) }
+      };
+
+      let curStation = "A1", queue = [], qIdx = 0, shuffleOn = true, showSub = true;
+      const speeds = [0.8, 0.9, 1.0, 1.15];
+      let spdIdx = 2, sleepModes = [0, 15, 30], sleepIdx = 0, sleepEndAt = 0;
+      let listenedSec = 0;
+      const todayKey = "alp_radio_min_" + new Date().toISOString().slice(0, 10);
+      try { listenedSec = parseInt(localStorage.getItem(todayKey) || "0", 10) || 0; } catch (e) {}
+
+      const audio = new Audio();
+      const canvas = document.getElementById("specCanvas");
+      const ctx = canvas.getContext("2d");
+      const playBtn = document.getElementById("playBtn");
+      const scrub = document.getElementById("scrub");
+      const proWall = document.getElementById("proWall");
+      const radioBody = document.getElementById("radioBody");
+      let animPhase = 0;
+
+      function isPro() {
+        return window.ALP_AUTH ? window.ALP_AUTH.isPro() : (localStorage.getItem("alp_vip_unlocked") === "true");
+      }
+
+      function fmt(s) {
+        if (!isFinite(s)) return "0:00";
+        return Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+      }
+
+      function updateMinPill() {
+        document.getElementById("minPill").textContent = "🔥 " + Math.floor(listenedSec / 60) + " دقيقة اليوم";
+      }
+
+      function buildQueue(stKey) {
+        curStation = stKey;
+        const arr = (STATIONS[stKey].tracks || []).slice();
+        if (shuffleOn) {
+          for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+          }
+        }
+        queue = arr;
+        qIdx = 0;
+        document.getElementById("stationLbl").textContent = "ON AIR • " + STATIONS[stKey].name;
+      }
+
+      function loadTrack(idx, autoplay) {
+        if (!queue.length) return;
+        qIdx = (idx + queue.length) % queue.length;
+        const t = queue[qIdx];
+        audio.src = t.audio;
+        audio.playbackRate = speeds[spdIdx];
+        document.getElementById("nowEn").textContent = t.titleEn;
+        document.getElementById("nowAr").textContent = t.titleAr;
+        document.getElementById("scriptBody").innerHTML = (t.paras || []).map((p) =>
+          '<div class="p-en">' + p.en + '</div><div class="p-ar">' + p.ar + '</div>'
+        ).join("");
+
+        if ("mediaSession" in navigator) {
+          try {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: t.titleEn,
+              artist: STATIONS[curStation].name,
+              album: "American Listening Radio 24/7"
+            });
+            navigator.mediaSession.setActionHandler("nexttrack", () => loadTrack(qIdx + 1, true));
+            navigator.mediaSession.setActionHandler("previoustrack", () => loadTrack(qIdx - 1, true));
+          } catch (e) {}
+        }
+        if (autoplay) audio.play().catch(() => {});
+      }
+
+      function drawSpec() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const bars = 44, gap = canvas.width / bars;
+        const active = !audio.paused;
+        if (active) animPhase += 0.14;
+        for (let i = 0; i < bars; i++) {
+          const wave = active
+            ? (0.28 + 0.72 * Math.abs(Math.sin(animPhase + i * 0.38) * Math.cos(animPhase * 0.6 + i * 0.17)))
+            : 0.12;
+          const h = Math.max(6, wave * (canvas.height - 14));
+          const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+          grad.addColorStop(0, "#f8e3a1");
+          grad.addColorStop(1, "#10b981");
+          ctx.fillStyle = active ? grad : "rgba(212,175,55,0.28)";
+          ctx.fillRect(i * gap + 3, (canvas.height - h) / 2, gap - 6, h);
+        }
+        requestAnimationFrame(drawSpec);
+      }
+
+      setInterval(() => {
+        if (!audio.paused) {
+          listenedSec++;
+          if (listenedSec % 15 === 0) {
+            try { localStorage.setItem(todayKey, String(listenedSec)); } catch (e) {}
+            updateMinPill();
+          }
+          if (sleepEndAt > 0 && Date.now() >= sleepEndAt) {
+            audio.pause(); sleepEndAt = 0; sleepIdx = 0;
+            const sb = document.getElementById("sleepBtn");
+            sb.textContent = "🌙 نوم"; sb.classList.remove("on");
+          }
+        }
+      }, 1000);
+
+      audio.onplay = () => { playBtn.textContent = "⏸"; };
+      audio.onpause = () => { playBtn.textContent = "▶"; };
+      audio.onloadedmetadata = () => { scrub.max = Math.floor(audio.duration || 100); document.getElementById("durT").textContent = fmt(audio.duration); };
+      audio.ontimeupdate = () => { scrub.value = Math.floor(audio.currentTime); document.getElementById("curT").textContent = fmt(audio.currentTime); };
+      audio.onended = () => loadTrack(qIdx + 1, true);
+      scrub.oninput = () => { audio.currentTime = Number(scrub.value); };
+
+      playBtn.onclick = () => {
+        if (!isPro()) return;
+        if (!audio.src) loadTrack(0, true);
+        else if (audio.paused) audio.play().catch(() => {});
+        else audio.pause();
+      };
+      document.getElementById("nextBtn").onclick = () => loadTrack(qIdx + 1, true);
+      document.getElementById("prevBtn").onclick = () => loadTrack(qIdx - 1, true);
+      document.getElementById("spdBtn").onclick = function () {
+        spdIdx = (spdIdx + 1) % speeds.length;
+        audio.playbackRate = speeds[spdIdx];
+        this.textContent = "⚡ " + speeds[spdIdx] + "x";
+      };
+      document.getElementById("shufBtn").onclick = function () {
+        shuffleOn = !shuffleOn;
+        this.classList.toggle("on", shuffleOn);
+        buildQueue(curStation);
+      };
+      document.getElementById("subBtn").onclick = function () {
+        showSub = !showSub;
+        this.classList.toggle("on", showSub);
+        document.getElementById("scriptCard").classList.toggle("hidden", !showSub);
+      };
+      document.getElementById("sleepBtn").onclick = function () {
+        sleepIdx = (sleepIdx + 1) % sleepModes.length;
+        const m = sleepModes[sleepIdx];
+        if (m === 0) { sleepEndAt = 0; this.textContent = "🌙 نوم"; this.classList.remove("on"); }
+        else { sleepEndAt = Date.now() + m * 60000; this.textContent = "🌙 " + m + "د"; this.classList.add("on"); }
+      };
+
+      document.querySelectorAll("#stationsGrid .st-btn").forEach((b) => {
+        b.onclick = () => {
+          document.querySelectorAll("#stationsGrid .st-btn").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          buildQueue(b.dataset.st);
+          loadTrack(0, true);
+        };
+      });
+
+      function syncGate() {
+        updateMinPill();
+        if (isPro()) {
+          proWall.classList.add("hidden");
+          radioBody.classList.remove("hidden");
+          if (!queue.length) { buildQueue("A1"); loadTrack(0, false); }
+        } else {
+          proWall.classList.remove("hidden");
+          radioBody.classList.add("hidden");
+        }
+      }
+
+      document.getElementById("unlockRadioBtn").onclick = () => {
+        if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) {
+          window.ALP_AUTH.openUpgradeModal("افتح محطة البث الأمريكي 24/7 + الـ 200 قصة + الـ 20 رواية وكل الاستوديوهات بـ 100 ج.م مدى الحياة.", syncGate);
+        }
+      };
+      window.addEventListener("alp:pro-unlocked", syncGate);
+
+      drawSpec();
+      syncGate();
+    })();
+  </script>
+</body>
+</html>

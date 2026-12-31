@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>مختبر الإملاء الصوتي العبقري (Pro Dictation) | أكاديمية الاستماع الأمريكي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050811;
+      --surface: rgba(13, 20, 38, 0.92);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(212, 175, 55, 0.42);
+      --gold: #d4af37;
+      --gold-l: #f8e3a1;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --cyan: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; min-height: 100vh;
+      background:
+        radial-gradient(circle at 86% 6%, rgba(16, 185, 129, 0.14), transparent 44%),
+        radial-gradient(circle at 12% 20%, rgba(212, 175, 55, 0.14), transparent 44%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Cairo", system-ui, sans-serif;
+      padding-bottom: 112px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 16px;
+      background: rgba(5, 8, 17, 0.88); backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .back-btn {
+      text-decoration: none; color: var(--text); font-weight: 800; font-size: 12.5px;
+      padding: 7px 13px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .tb-title { font-weight: 900; font-size: 14px; }
+    .xp-pill {
+      font-family: "Plus Jakarta Sans", "Cairo", sans-serif;
+      font-size: 11.5px; font-weight: 900; padding: 6px 11px; border-radius: 999px;
+      background: rgba(212, 175, 55, 0.16); border: 1px solid rgba(212, 175, 55, 0.4); color: var(--gold-l);
+    }
+
+    .wrap { max-width: 720px; margin: 0 auto; padding: 16px 14px; }
+    .hero {
+      background: linear-gradient(155deg, rgba(18, 28, 52, 0.95), rgba(8, 13, 25, 0.97));
+      border: 1px solid var(--border-gold); border-radius: 25px;
+      padding: 18px; margin-bottom: 14px;
+    }
+    .hero h1 { margin: 0 0 5px; font-size: 20px; font-weight: 900; color: var(--gold-l); }
+    .hero p { margin: 0; font-size: 12.6px; color: var(--muted); line-height: 1.65; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 18px; margin-bottom: 14px;
+    }
+    .hud { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+    .tag { font-size: 11px; font-weight: 900; padding: 4px 10px; border-radius: 999px; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.36); color: var(--cyan); }
+
+    .audio-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .btn {
+      padding: 10px 14px; border-radius: 13px; cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.13); background: rgba(255, 255, 255, 0.06);
+      color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 800;
+    }
+    .btn.gold { background: linear-gradient(135deg, #f3d27a, #bd8b18); color: #090d16; border: none; font-weight: 900; }
+    .btn.emerald { background: linear-gradient(135deg, #34d399, #059669); color: #051610; border: none; font-weight: 900; }
+    .btn.on { border-color: var(--gold); color: var(--gold-l); background: rgba(212, 175, 55, 0.18); }
+
+    .dict-input {
+      width: 100%; min-height: 92px; padding: 14px; border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(5, 9, 20, 0.72);
+      color: var(--text); font-family: "Plus Jakarta Sans", sans-serif; direction: ltr; text-align: left;
+      font-size: 16px; font-weight: 700; line-height: 1.6; resize: vertical; outline: none; margin-bottom: 12px;
+    }
+    .dict-input:focus { border-color: var(--gold); }
+
+    .hint-line {
+      font-family: "Plus Jakarta Sans", sans-serif; direction: ltr; text-align: left;
+      font-size: 13.5px; font-weight: 700; color: var(--gold-l); margin-bottom: 12px; min-height: 20px;
+    }
+
+    .diff-box {
+      display: none; margin-top: 14px; padding: 15px; border-radius: 18px;
+      background: rgba(0, 0, 0, 0.28); border: 1px solid var(--border-gold);
+    }
+    .diff-box.show { display: block; }
+    .diff-words { display: flex; flex-wrap: wrap; gap: 6px; direction: ltr; margin-bottom: 10px; }
+    .dw { font-family: "Plus Jakarta Sans", sans-serif; font-size: 14.5px; font-weight: 800; padding: 4px 9px; border-radius: 9px; }
+    .dw.ok { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+    .dw.miss { background: rgba(244, 63, 94, 0.2); color: #fecaca; border: 1px solid rgba(244, 63, 94, 0.48); }
+
+    .pro-wall {
+      background: linear-gradient(155deg, rgba(212, 175, 55, 0.16), rgba(13, 20, 38, 0.96));
+      border: 1px solid rgba(212, 175, 55, 0.5); border-radius: 24px;
+      padding: 28px 18px; text-align: center;
+    }
+    .hidden { display: none !important; }
+
+    html[data-theme="light"] {
+      --bg: #f6f1e7; --surface: #ffffff; --border: rgba(15, 23, 42, 0.1);
+      --border-gold: rgba(180, 134, 25, 0.36); --gold-l: #8a6209; --text: #111827; --muted: #4b5563;
+    }
+    html[data-theme="light"] .hero, html[data-theme="light"] .card { background: #ffffff !important; }
+    html[data-theme="light"] .dict-input { background: #f8f5ef !important; color: #111827 !important; }
+    html[data-theme="light"] .diff-box { background: #f8f5ef !important; }
+    html[data-theme="light"] .dw.ok { color: #065f46 !important; }
+    html[data-theme="light"] .dw.miss { color: #991b1b !important; }
+    html[data-theme="light"] .pro-wall { background: linear-gradient(155deg, #fffbeb, #fef3c7) !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="back-btn">⬅ الرئيسية</a>
+    <div class="tb-title">⌨️ الإملاء الصوتي العبقري</div>
+    <span class="xp-pill" id="xpPill" dir="ltr">0 XP</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>مختبر الإملاء الصوتي العبقري (Blind Dictation) ⌨️</h1>
+      <p>أقوى تمرين علمي لفتح الأذن الأمريكية في العالم: اسمع المقطع السريع واكتب اللي سمعته بدون أي مساعدة، وشوف التحليل الدقيق كلمة بكلمة مع التكرار التلقائي A-B!</p>
+    </section>
+
+    <section class="pro-wall hidden" id="proWall">
+      <div style="font-size:42px;margin-bottom:8px;">⌨️🔒</div>
+      <div style="font-size:17px;font-weight:900;color:var(--gold-l);margin-bottom:6px;">مختبر الإملاء الصوتي العبقري — حصري لأعضاء PRO</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;">درّب أذنك على التقاط كل حرف في الكلام الأمريكي السريع مع تصحيح فوري بالأشعة + وضع المجهر البطيء 0.75x + حفظ الكلمات الصعبة تلقائياً.</div>
+      <button class="btn gold" id="unlockDictBtn" style="padding:12px 24px;font-size:14px;">👑 فتح PRO الآن (100 ج.م مدى الحياة)</button>
+    </section>
+
+    <section class="card" id="dictBody">
+      <div class="hud">
+        <span class="tag" id="dLvl">A1 • إملاء سريع</span>
+        <span style="font-size:12px;font-weight:900;color:var(--muted);" id="dProg" dir="ltr">1 / 11</span>
+      </div>
+
+      <div class="audio-row">
+        <button class="btn gold" id="play1x">▶ اسمع (1.0x)</button>
+        <button class="btn" id="playSlow">🔬 مجهر (0.75x)</button>
+        <button class="btn" id="loopBtn">🔁 تكرار مستمر</button>
+        <button class="btn" id="hintBtn">💡 كشف كلمة</button>
+      </div>
+
+      <div class="hint-line" id="hintLine"></div>
+      <textarea class="dict-input" id="dictInput" placeholder="Type exactly what you hear in English..."></textarea>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn emerald" id="checkBtn">🔬 تحقق من إجابتي</button>
+        <button class="btn" id="nextBtn">الجملة التالية ⬅</button>
+      </div>
+
+      <div class="diff-box" id="diffBox">
+        <div id="diffScore" style="font-size:15px;font-weight:900;color:var(--gold-l);margin-bottom:8px;"></div>
+        <div class="diff-words" id="diffWords"></div>
+        <div id="diffAr" style="font-size:13px;color:var(--muted);line-height:1.65;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const ITEMS = [
+        { lvl: "A1 • حذف الـ T", audio: "audio/challenge/c_1.mp3", en: "I have a job interview at twenty past ten.", ar: "عندي مقابلة شغل الساعة عشرة وتلت." },
+        { lvl: "A2 • ربط الحروف", audio: "audio/challenge/c_2.mp3", en: "Check it out and turn it off.", ar: "بص على ده واقفله." },
+        { lvl: "A2 • الشارع الأمريكي", audio: "audio/shadow/sh_1.mp3", en: "I'm gonna grab a quick bite before the meeting starts.", ar: "هاكل حاجة سريعة قبل ما الاجتماع يبدأ." },
+        { lvl: "A2 • محادثة طبيعية", audio: "audio/shadow/sh_2.mp3", en: "Honestly, I didn't expect it to work out that fast!", ar: "بصراحة ما كنتش متوقع إنها تنجح بالسرعة دي!" },
+        { lvl: "B1 • اختصارات سريعة", audio: "audio/challenge/c_3.mp3", en: "Let me tell you, I should have left earlier.", ar: "خليني أقولك، كان المفروض أمشي بدري." },
+        { lvl: "B1 • دمج الأصوات", audio: "audio/challenge/c_4.mp3", en: "Did you see him? Could you call me later?", ar: "شفته؟ ممكن تكلمني بعدين؟" },
+        { lvl: "B1 • ربط سريع", audio: "audio/shadow/sh_3.mp3", en: "Wait a second, you're telling me you did all of this by yourself?", ar: "ثانية واحدة — إنت بتقولي إنك عملت كل ده لوحدك؟" },
+        { lvl: "B1 • شغل وتعاون", audio: "audio/shadow/sh_4.mp3", en: "Let me know if you need a hand with anything this week.", ar: "عرفني لو محتاج أي مساعدة الأسبوع ده." },
+        { lvl: "B2 • سرعة طبيعية", audio: "audio/challenge/c_5.mp3", en: "What are you doing? Nothing much, just working.", ar: "بتعمل إيه؟ مفيش جديد، شغال بس." },
+        { lvl: "B2 • طلاقة", audio: "audio/shadow/sh_5.mp3", en: "At the end of the day, consistency beats talent every single time.", ar: "في نهاية اليوم، الاستمرارية بتغلب الموهبة في كل مرة." },
+        { lvl: "B2 • إنترفيو احترافي", audio: "audio/shadow/sh_6.mp3", en: "Could you walk me through how you handled that situation?", ar: "ممكن تشرحلي خطوة بخطوة إزاي اتعاملت مع الموقف ده؟" }
+      ];
+
+      let idx = 0, hintCount = 0, loopOn = false, xp = 0, curAudio = null;
+      try { xp = parseInt(localStorage.getItem("alp_dict_xp") || "0", 10) || 0; } catch (e) {}
+
+      const proWall = document.getElementById("proWall");
+      const dictBody = document.getElementById("dictBody");
+      const dictInput = document.getElementById("dictInput");
+      const hintLine = document.getElementById("hintLine");
+      const diffBox = document.getElementById("diffBox");
+
+      function isPro() {
+        return window.ALP_AUTH ? window.ALP_AUTH.isPro() : (localStorage.getItem("alp_vip_unlocked") === "true");
+      }
+
+      function norm(s) {
+        return s.toLowerCase().replace(/[^a-z0-9'\s]/g, " ").split(/\s+/).filter(Boolean);
+      }
+
+      function play(rate) {
+        if (!isPro()) return;
+        if (curAudio) { curAudio.pause(); curAudio.currentTime = 0; }
+        curAudio = new Audio(ITEMS[idx].audio);
+        curAudio.playbackRate = rate;
+        curAudio.loop = loopOn;
+        curAudio.play().catch(() => {});
+      }
+
+      function loadItem(i) {
+        idx = (i + ITEMS.length) % ITEMS.length;
+        hintCount = 0;
+        if (curAudio) curAudio.pause();
+        document.getElementById("dLvl").textContent = ITEMS[idx].lvl;
+        document.getElementById("dProg").textContent = (idx + 1) + " / " + ITEMS.length;
+        document.getElementById("xpPill").textContent = xp + " XP";
+        dictInput.value = "";
+        hintLine.textContent = "";
+        diffBox.classList.remove("show");
+      }
+
+      document.getElementById("play1x").onclick = () => play(1.0);
+      document.getElementById("playSlow").onclick = () => play(0.75);
+      document.getElementById("loopBtn").onclick = function () {
+        loopOn = !loopOn;
+        this.classList.toggle("on", loopOn);
+        if (curAudio) curAudio.loop = loopOn;
+      };
+      document.getElementById("hintBtn").onclick = () => {
+        const words = ITEMS[idx].en.split(/\s+/);
+        hintCount = Math.min(words.length, hintCount + 1);
+        hintLine.textContent = "💡 " + words.slice(0, hintCount).join(" ") + (hintCount < words.length ? " ..." : "");
+      };
+
+      document.getElementById("checkBtn").onclick = () => {
+        const targetRaw = ITEMS[idx].en.split(/\s+/);
+        const typed = norm(dictInput.value);
+        let hits = 0;
+        const dw = document.getElementById("diffWords");
+        dw.innerHTML = "";
+        targetRaw.forEach((raw) => {
+          const clean = norm(raw)[0] || "";
+          const ok = typed.includes(clean);
+          if (ok) hits++;
+          const sp = document.createElement("span");
+          sp.className = "dw " + (ok ? "ok" : "miss");
+          sp.textContent = raw;
+          dw.appendChild(sp);
+        });
+        const pct = Math.round((hits / Math.max(1, targetRaw.length)) * 100);
+        const gained = pct >= 90 ? 40 : (pct >= 70 ? 25 : 10);
+        xp += gained;
+        try { localStorage.setItem("alp_dict_xp", String(xp)); } catch (e) {}
+        document.getElementById("xpPill").textContent = xp + " XP";
+        document.getElementById("diffScore").textContent = "🎯 دقتك: " + pct + "% (+" + gained + " XP)";
+        document.getElementById("diffAr").textContent = "المعنى: " + ITEMS[idx].ar;
+        diffBox.classList.add("show");
+      };
+
+      document.getElementById("nextBtn").onclick = () => loadItem(idx + 1);
+
+      function syncGate() {
+        if (isPro()) {
+          proWall.classList.add("hidden");
+          dictBody.classList.remove("hidden");
+          loadItem(idx);
+        } else {
+          proWall.classList.remove("hidden");
+          dictBody.classList.add("hidden");
+        }
+      }
+
+      document.getElementById("unlockDictBtn").onclick = () => {
+        if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) {
+          window.ALP_AUTH.openUpgradeModal("افتح مختبر الإملاء الصوتي العبقري + الـ 200 قصة + الـ 20 رواية وكل الاستوديوهات بـ 100 ج.م مدى الحياة.", syncGate);
+        }
+      };
+      window.addEventListener("alp:pro-unlocked", syncGate);
+      syncGate();
+    })();
+  </script>
+</body>
+</html>
