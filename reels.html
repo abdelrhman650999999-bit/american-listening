@@ -262,6 +262,13 @@
 
     <!-- Duration, Hook, CTA & Theme Controls -->
     <section class="card">
+            <div class="lbl"><span>🔥 أسلوب الريلز (التحدي الأعلى في المشاهدات والتعليقات)</span></div>
+      <div class="chip-grid" id="modeGrid" style="grid-template-columns: repeat(3, 1fr); margin-bottom:12px;">
+        <button type="button" class="chip active" data-mode="CHALLENGE">🔥 تحدي ثم كشف</button>
+        <button type="button" class="chip" data-mode="KARAOKE">⚡ كاريوكي كامل</button>
+        <button type="button" class="chip" data-mode="EN_ONLY">🇺🇸 إنجليزي فقط</button>
+      </div>
+
       <div class="lbl"><span>2️⃣ مدة الريلز (الأفضل للخوارزميات 20–25ث)</span></div>
       <div class="chip-grid" id="durGrid" style="margin-bottom:12px;">
         <button type="button" class="chip" data-dur="15">15 ثانية</button>
@@ -411,6 +418,7 @@
       let filtered = ALL_REELS.slice();
       let curIdx = 0;
       let targetDur = 22;
+      let reelMode = "CHALLENGE";
       let themeIdx = 0;
       let isPlaying = false;
       let isExporting = false;
@@ -484,7 +492,10 @@
         const r = getCurrentReel();
         if (!r) return;
         const voc = (r.cards && r.cards[0] && r.cards[0].voc) ? ("\n✨ تعبير اليوم: " + r.cards[0].voc) : "";
-        const cap =
+        const modeHook = reelMode === "CHALLENGE"
+          ? "🔥 تحدي أول 8 ثواني بدون ترجمة! اكتب في الكومنتات فهمت كام % قبل الكشف 👇\n"
+          : (reelMode === "EN_ONLY" ? "🇺🇸 تحدي المتقدمين (إنجليزي فقط بدون ترجمة)! فهمت القصة؟ 👇\n" : "");
+        const cap = modeHook + 
           getActiveHook(r) + "\n\n" +
           "🎧 القصة: " + r.titleAr + " (" + r.titleEn + ")" + voc + "\n" +
           "💬 اكتب في الكومنتات فهمت كام % من أول مرة؟\n\n" +
@@ -683,6 +694,74 @@
           g.fill();
         }
 
+        const blindDur = reelMode === "CHALLENGE" ? Math.min(8.5, contentDur * 0.40) : 0;
+        const isBlindPhase = reelMode === "CHALLENGE" && isPlaying && elapsedSec < blindDur;
+
+        if (isBlindPhase) {
+          const secsLeft = Math.max(1, Math.ceil(blindDur - elapsedSec));
+          const blindPct = Math.min(1, elapsedSec / Math.max(0.1, blindDur));
+
+          // Glowing Countdown Ring inside Subtitle Card
+          const cx = W / 2, cy = 620, cr = 96;
+          g.save();
+          g.beginPath();
+          g.arc(cx, cy, cr, 0, Math.PI * 2);
+          g.strokeStyle = "rgba(255,255,255,0.12)";
+          g.lineWidth = 12;
+          g.stroke();
+
+          g.beginPath();
+          g.arc(cx, cy, cr, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - blindPct));
+          g.strokeStyle = th.accent;
+          g.lineWidth = 12;
+          g.lineCap = "round";
+          g.stroke();
+
+          g.font = "900 72px 'Plus Jakarta Sans', sans-serif";
+          g.fillStyle = "#ffffff";
+          g.textAlign = "center";
+          g.textBaseline = "middle";
+          g.fillText(String(secsLeft), cx, cy - 4);
+          g.font = "800 20px Cairo, sans-serif";
+          g.fillStyle = th.accent;
+          g.fillText("ثانية للكشف", cx, cy + 44);
+
+          g.direction = "rtl";
+          g.font = "900 34px Cairo, sans-serif";
+          g.fillStyle = "#ffffff";
+          g.fillText("🎧 ركّز في الصوت بدون ترجمة!", W / 2, 778);
+
+          g.font = "700 24px Cairo, sans-serif";
+          g.fillStyle = "#cbd5e1";
+          g.fillText("النص الإنجليزي والترجمة هيظهروا بعد لحظات...", W / 2, 830);
+
+          roundRect(g, 118, 882, W - 236, 54, 27);
+          g.fillStyle = "rgba(212,175,55,0.18)";
+          g.fill();
+          g.strokeStyle = "rgba(212,175,55,0.55)";
+          g.lineWidth = 1.5;
+          g.stroke();
+          g.font = "800 22px Cairo, sans-serif";
+          g.fillStyle = "#f8e3a1";
+          g.fillText("💬 اكتب في الكومنتات فهمت كام %؟", W / 2, 910);
+          g.restore();
+        } else {
+        // Reveal flash pill in CHALLENGE mode
+        if (reelMode === "CHALLENGE") {
+          g.save();
+          roundRect(g, 200, 472, W - 400, 34, 17);
+          g.fillStyle = "rgba(16,185,129,0.22)";
+          g.fill();
+          g.strokeStyle = "rgba(16,185,129,0.55)";
+          g.lineWidth = 1.2;
+          g.stroke();
+          g.font = "800 18px Cairo, sans-serif";
+          g.fillStyle = "#6ee7b7";
+          g.textAlign = "center";
+          g.textBaseline = "middle";
+          g.fillText("✨ الكشف الكامل • قارن اللي سمعته", W / 2, 489);
+          g.restore();
+        }
         // English Karaoke Text (word-by-word gold highlight!)
         g.direction = "ltr";
         g.font = "800 33px 'Plus Jakarta Sans', sans-serif";
@@ -715,7 +794,8 @@
         g.lineTo(W - 110, divY);
         g.stroke();
 
-        // Arabic Translation
+        // Arabic Translation (hidden in EN_ONLY advanced mode)
+        if (reelMode !== "EN_ONLY") {
         g.direction = "rtl";
         g.font = "800 28px Cairo, sans-serif";
         g.fillStyle = "#e2e8f0";
@@ -725,6 +805,7 @@
           g.fillText(ln, W / 2, divY + 46 + ai * 42);
         });
 
+        }
         // Golden Vocabulary Pill (if present in paragraph)
         if (card.voc) {
           const vocY = 918;
@@ -737,6 +818,7 @@
           g.font = "800 20px Cairo, sans-serif";
           g.fillStyle = "#f8e3a1";
           g.fillText("✨ " + card.voc.slice(0, 44), W / 2, vocY + 24);
+        }
         }
         g.restore();
 
@@ -1008,6 +1090,16 @@
         clipSel.value = String(curIdx);
         updateMetaAndFrame();
       };
+
+      document.getElementById("modeGrid").addEventListener("click", (e) => {
+        const c = e.target.closest(".chip");
+        if (!c) return;
+        document.querySelectorAll("#modeGrid .chip").forEach(b => b.classList.remove("active"));
+        c.classList.add("active");
+        reelMode = c.dataset.mode || "CHALLENGE";
+        updateCaptionBox();
+        if (!isPlaying) drawFrame(0, 0, null);
+      });
 
       document.getElementById("durGrid").addEventListener("click", (e) => {
         const c = e.target.closest(".chip");
