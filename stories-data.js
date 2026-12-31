@@ -2166,5 +2166,1525 @@ window.ALP_STORIES_DATA = [
       ],
       "ans": 0
     }
+  },
+  {
+    "id": "a1_16",
+    "level": "A1",
+    "free": false,
+    "ico": "💈",
+    "genre": "حياة يومية • بروكلين",
+    "dur": "1:15",
+    "titleEn": "A Haircut on Saturday Morning",
+    "titleAr": "حلاقة صباح السبت في بروكلين",
+    "audio": "audio/stories/a1_16.mp3",
+    "paras": [
+      {
+        "en": "On Saturday morning, Omar walks into a small barbershop near his house in Brooklyn. The shop smells like clean soap, and two men are chatting happily about last night's basketball game.",
+        "ar": "صباح يوم السبت، عمر بيدخل محل حلاقة صغير جنب بيته في بروكلين. ريحة المحل صابون نظيف، واتنين رجالة بيدردشوا بسعادة عن ماتش السلة بتاع إمبارح."
+      },
+      {
+        "en": "A friendly barber named Tony waves him over to chair number two. 'Morning, buddy! How do you want it today?' Omar smiles and says clearly, 'Just a <span class='voc' data-tip='trim = تهذيب خفيف'>trim</span> on top, and short on the sides, please.'",
+        "ar": "حلاق ودود اسمه توني بيشاورله على الكرسي رقم اتنين: 'صباح الخير يا صاحبي! تحب نحلق إزاي النهارده؟' عمر بيبتسم ويقول بوضوح: 'بس تهذيب خفيف من فوق، وقصير من الجناب لو سمحت.'"
+      },
+      {
+        "en": "Tony works fast and carefully with his scissors and clippers. Twenty minutes later, he holds up a round mirror behind Omar's head so he can check the back. 'Looks <span class='voc' data-tip='sharp = أنيق ومظبوط جداً'>sharp</span>!' Omar says.",
+        "ar": "توني بيشتغل بسرعة ودقة بالمقص والماكينة. بعد عشرين دقيقة، بيرفع مراية مدورة ورا راس عمر عشان يشوف الضهر. عمر بيقول: 'شكلها أنيق ومظبوط جداً!'"
+      },
+      {
+        "en": "Omar pays twenty-five dollars plus a five-dollar tip and walks out feeling fresh and confident. Even a simple haircut is a great way to practice real everyday English.",
+        "ar": "عمر بيدفع 25 دولار مع 5 دولار بقشيش وبيخرج حاسس بالانتعاش والثقة. حتى حلاقة بسيطة بتبقى فرصة ممتازة لممارسة الإنجليزي اليومي الحقيقي."
+      }
+    ],
+    "quiz": {
+      "q": "عمر طلب من الحلاق توني يحلقله إزاي؟",
+      "opts": [
+        "تهذيب خفيف من فوق وقصير من الجناب",
+        "يحلق شعره كله على الزيرو",
+        "يصبغ شعره باللون الأشقر"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a1_17",
+    "level": "A1",
+    "free": false,
+    "ico": "🍓",
+    "genre": "أسواق المزارعين • كاليفورنيا",
+    "dur": "1:15",
+    "titleEn": "Fresh Strawberries at the Farmers Market",
+    "titleAr": "فراولة طازة في سوق المزارعين",
+    "audio": "audio/stories/a1_17.mp3",
+    "paras": [
+      {
+        "en": "Every Sunday morning, the main square in San Diego turns into a colorful outdoor <span class='voc' data-tip='farmers market = سوق المزارعين الأسبوعي'>farmers market</span>. Local farmers set up white tents filled with apples, honey, warm bread, and bright flowers.",
+        "ar": "كل يوم أحد الصبح، الميدان الرئيسي في سان دييجو بيتحول لسوق مزارعين مفتوح ومليان ألوان. المزارعين المحليين بينصبوا خيم بيضا مليانة تفاح وعسل وعيش دافي وورد."
+      },
+      {
+        "en": "Lina stops at a wooden stand overflowing with huge red strawberries. The farmer hands her a tiny paper cup with one berry inside. 'Go ahead, try a <span class='voc' data-tip='free sample = عينة مجانية للتذوق'>free sample</span>! We picked them at sunrise.'",
+        "ar": "لينا بتقف عند ترابيزة خشب مليانة فراولة حمرا كبيرة. المزارع بيديها كوباية ورق صغيرة فيها فراولاية: 'اتفضلي، جربي عينة مجانية! قطفناهم وقت الشروق.'"
+      },
+      {
+        "en": "Lina takes a bite, and her eyes light up—it is the sweetest strawberry she has ever tasted. 'How much for two baskets?' she asks. 'Six dollars for one, or ten dollars for two,' the farmer smiles.",
+        "ar": "لينا بتاخد قطمة وعينها بتلمع — دي أحلى وأسكر فراولة دقتها في حياتها. بتسأله: 'بكام السلتين؟' المزارع بيبتسم: 'الواحدة بـ 6 دولار، والاتنين بـ 10 دولار.'"
+      },
+      {
+        "en": "Lina buys two baskets and a jar of wildflower honey. She walks back toward the ocean, happy to have fresh fruit for breakfast all week.",
+        "ar": "لينا بتشتري سلتين وبرطمان عسل زهور برية، وبتمشي راجعة ناحية المحيط وهي مبسوطة إن عندها فاكهة طازة للفطار طول الأسبوع."
+      }
+    ],
+    "quiz": {
+      "q": "لينا دفعت كام في سلتين الفراولة؟",
+      "opts": [
+        "عشرة دولار",
+        "ستة دولار",
+        "اتناشر دولار"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a1_18",
+    "level": "A1",
+    "free": false,
+    "ico": "💊",
+    "genre": "صيدلية وصحة • أمريكا",
+    "dur": "1:15",
+    "titleEn": "A Warm Tea for a Cold Day",
+    "titleAr": "دواء البرد وشاي بالليمون من الصيدلية",
+    "audio": "audio/stories/a1_18.mp3",
+    "paras": [
+      {
+        "en": "On Wednesday morning, Rami wakes up with a stuffy nose and a mild sore throat. It is not a bad fever, just a common winter cold, so he puts on a warm scarf and walks to the corner <span class='voc' data-tip='pharmacy = صيدلية'>pharmacy</span>.",
+        "ar": "صباح يوم الأربعاء، رامي بيصحى وعنده زكام والتهاب حلق خفيف. مفيش سخونية جامدة، مجرد برد شتا عادي، فبيلبس كوفية دافية ويمشي للصيدلية اللي على الناصية."
+      },
+      {
+        "en": "He walks up to the pharmacist behind the counter. 'Excuse me, I have a small cold and a sore throat. What do you recommend?' The pharmacist nods kindly and walks him to aisle three.",
+        "ar": "بيروح للصيدلي ورا الكاونتر: 'لو سمحت، عندي برد خفيف وزوري بيوجعني. تنصحني بإيه؟' الصيدلي بيهز راسه بلطف وياخده للممر رقم تلاتة."
+      },
+      {
+        "en": "'These honey-lemon throat drops work wonders,' the pharmacist says. 'Drink plenty of warm water, rest tonight, and you will <span class='voc' data-tip='feel much better = تحس بتحسن كبير'>feel much better</span> by Friday.'",
+        "ar": "'أقراص الاستحلاب دي بالعسل والليمون مفعولها رائع،' الصيدلي بيقوله: 'اشرب مية دافية كتير، وارتاح الليلة، وهتحس بتحسن كبير على يوم الجمعة.'"
+      },
+      {
+        "en": "Rami buys the throat drops, a box of tissues, and a pack of chamomile tea. Back in his warm apartment, he rests under a blanket and feels grateful for the pharmacist's helpful advice.",
+        "ar": "رامي بيشتري أقراص الاستحلاب، وعلبة مناديل، وباكو شاي بابونج. وبيرجع شقته الدافية يرتاح تحت البطانية وهو ممتن لنصيحة الصيدلي المفيدة."
+      }
+    ],
+    "quiz": {
+      "q": "الصيدلي نصح رامي بإيه عشان يخف من البرد؟",
+      "opts": [
+        "أقراص استحلاب بالعسل والليمون وشرب مية دافية والراحة",
+        "يخرج يجري في الجو البارد",
+        "يشرب مية ساقعة بالتلج"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a1_19",
+    "level": "A1",
+    "free": false,
+    "ico": "🚌",
+    "genre": "مواصلات يومية • بوسطن",
+    "dur": "1:15",
+    "titleEn": "The Seat by the Window",
+    "titleAr": "الكرسي اللي جنب الشباك في الأتوبيس",
+    "audio": "audio/stories/a1_19.mp3",
+    "paras": [
+      {
+        "en": "Every weekday morning, Mona takes the number 66 bus to her office in Boston. She loves sitting by the window so she can watch the red brick buildings and busy coffee shops pass by.",
+        "ar": "كل صباح في أيام الشغل، منى بتركب أتوبيس رقم 66 لمكتبها في بوسطن. بتحب تقعد جنب الشباك عشان تتفرج على المباني الطوب الحمرا والكافيهات الزحمة وهي بتعدي."
+      },
+      {
+        "en": "On Thursday, the bus is completely full. At the third stop, an older gentleman carrying two heavy grocery bags steps on and looks around slowly for an empty seat.",
+        "ar": "يوم الخميس، الأتوبيس كان مليان على آخره. في المحطة التالتة، راجل كبير في السن شايل شنطتين خضار تقال طلع وبص حواليه ببطء بيدور على كرسي فاضي."
+      },
+      {
+        "en": "Mona immediately stands up and smiles. 'Please, <span class='voc' data-tip='have a seat = اتفضل اقعد'>have a seat</span> right here!' The man looks relieved and sits down carefully. 'Thank you so much, young lady. That is very kind of you.'",
+        "ar": "منى قامت فوراً وابتسمت: 'لو سمحت، اتفضل اقعد هنا!' الراجل ارتاح وقعد بحرص: 'شكراً جداً يا بنتي. ده ذوق كبير منك.'"
+      },
+      {
+        "en": "During the rest of the ride, they chat about the autumn leaves turning orange in the park. Standing for ten minutes felt easy—and starting the day with a good deed made Mona smile all morning.",
+        "ar": "وخلال باقي المشوار، دردشوا عن ورق شجر الخريف اللي بقى لونه برتقالي في الحديقة. الوقوف عشر دقايق كان سهل جداً — وبداية اليوم بعمل طيب خلت منى مبتسمة طول الصبح."
+      }
+    ],
+    "quiz": {
+      "q": "منى عملت إيه لما شافت راجل كبير شايل شنط تقيلة في الأتوبيس؟",
+      "opts": [
+        "قامت من مكانها فوراً وقعدته جنب الشباك",
+        "عملت نفسها نايمة",
+        "نزلت من الأتوبيس"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a1_20",
+    "level": "A1",
+    "free": false,
+    "ico": "🎂",
+    "genre": "حياة الجيران • شيكاغو",
+    "dur": "1:18",
+    "titleEn": "A Birthday Cake for Our Neighbor",
+    "titleAr": "تورتة عيد ميلاد لجارنا الطيب",
+    "audio": "audio/stories/a1_20.mp3",
+    "paras": [
+      {
+        "en": "Mr. Clark lives in apartment 2A right below Youssef in Chicago. He is seventy-five years old, always waters Youssef's plants when Youssef travels, and tells the funniest stories about the old days.",
+        "ar": "مستر كلارك ساكن في شقة 2A تحت يوسف على طول في شيكاغو. عنده 75 سنة، ودايماً بيسقي زرع يوسف لما يسافر، وبيحكي ألذ قصص عن زمان."
+      },
+      {
+        "en": "On Tuesday, Youssef learns that Friday is Mr. Clark's birthday. He decides to plan a tiny <span class='voc' data-tip='surprise = مفاجأة'>surprise</span>. He buys a small vanilla cake with chocolate frosting and seven colorful candles from the bakery.",
+        "ar": "يوم التلات، يوسف عرف إن يوم الجمعة عيد ميلاد مستر كلارك. قرر يعمل له مفاجأة صغيرة. اشترى تورتة فانيليا صغيرة عليها شوكولاتة وسبع شمعات ملونة من المخبز."
+      },
+      {
+        "en": "On Friday evening, Youssef and two other neighbors knock gently on Mr. Clark's door. When he opens it, they all smile and sing 'Happy Birthday!' Mr. Clark laughs so hard his eyes fill with happy tears.",
+        "ar": "مساء يوم الجمعة، يوسف واتنين من الجيران خبطوا بهدوء على باب مستر كلارك. أول ما فتح، كلهم ابتسموا وغنوله 'هابي بيرثداي!' مستر كلارك ضحك من قلبه وعينه دمّعت من الفرحة."
+      },
+      {
+        "en": "'Come on in, everybody! I will put the kettle on!' Mr. Clark says warmly. They spend the whole evening eating cake and laughing—proving that good neighbors feel just like <span class='voc' data-tip='family = عيلة'>family</span>.",
+        "ar": "'اتفضلوا ادخلوا يا جماعة! هولّع على الشاي!' مستر كلارك قال بدفء. قضوا السهرة كلها بياكلوا تورتة ويضحكوا — وأثبتوا إن الجيران الطيبين بيكونوا زي العيلة بالظبط."
+      }
+    ],
+    "quiz": {
+      "q": "ليه يوسف والجيران جابوا تورتة لمستر كلارك يوم الجمعة؟",
+      "opts": [
+        "عشان يفاجئوه في عيد ميلاده لأنه جار طيب بيساعدهم دايماً",
+        "عشان كسب مسابقة في الحي",
+        "عشان كان بيعزل من العمارة"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a1_21",
+    "level": "A1",
+    "free": false,
+    "ico": "📱",
+    "genre": "مواقف يومية • أمريكا",
+    "dur": "1:15",
+    "titleEn": "Low Battery at the Train Station",
+    "titleAr": "البطارية فضيت في محطة القطر",
+    "audio": "audio/stories/a1_21.mp3",
+    "paras": [
+      {
+        "en": "Ali is waiting at Grand Central Station in New York for his evening train home. He pulls out his phone to check his digital train ticket—and sees the battery is at one percent!",
+        "ar": "علي مستني في محطة جراند سنترال في نيويورك القطر اللي هيروح بيه البيت. بيطلع موبايله عشان يجهز تذكرة القطر الإلكترونية — ويلاقي البطارية 1% بس!"
+      },
+      {
+        "en": "Before he can even lower the screen brightness, the phone turns completely black. Ali has his charging cable in his backpack, but he does not see a single <span class='voc' data-tip='outlet = فيشة كهرباء'>outlet</span> near the benches.",
+        "ar": "وقبل ما يلحق حتى يوطي إضاءة الشاشة، الموبايل فصل تماماً. علي معاه كابل الشحن في شنطته، بس مش شايف ولا فيشة كهربا جنب الكراسي."
+      },
+      {
+        "en": "He walks quickly to a tiny coffee stand inside the station. 'Excuse me,' Ali asks politely, 'my phone just died and my train ticket is on it. Could I <span class='voc' data-tip='plug it in = أوصله في الشاحن'>plug it in</span> for five minutes?'",
+        "ar": "مشى بسرعة لكشك قهوة صغير جوه المحطة: 'لو سمحت، موبايلي فصل شحن وتذكرة القطر عليه. ممكن أوصله في الشاحن خمس دقايق؟'"
+      },
+      {
+        "en": "The barista smiles and points to a charger behind the counter. 'No problem at all! Pass it over.' Five minutes later, Ali's phone hits twelve percent, he buys a hot chocolate to say thanks, and catches his train right on time.",
+        "ar": "الباريستا ابتسم وشاور على شاحن ورا الكاونتر: 'مفيش أي مشكلة! هاته.' بعد خمس دقايق الموبايل وصل 12%، علي اشترى هوت شوكليت عشان يشكره، ولحق قطره في الميعاد بالظبط."
+      }
+    ],
+    "quiz": {
+      "q": "مين اللي ساعد علي يشحن موبايله في المحطة؟",
+      "opts": [
+        "الباريستا في كشك القهوة جوه المحطة",
+        "سواق القطر",
+        "ظابط الأمن بره المحطة"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a1_22",
+    "level": "A1",
+    "free": false,
+    "ico": "🌮",
+    "genre": "أكل الشارع • تكساس",
+    "dur": "1:15",
+    "titleEn": "Taco Tuesday in Dallas",
+    "titleAr": "يوم التاكو التلات في دالاس",
+    "audio": "audio/stories/a1_22.mp3",
+    "paras": [
+      {
+        "en": "At noon on Tuesday, Hana's American coworkers in Dallas gather near the elevator smiling. 'Ready for <span class='voc' data-tip='Taco Tuesday = تقليد أمريكي لأكل التاكو يوم التلات'>Taco Tuesday</span>, Hana?' her teammate Josh asks.",
+        "ar": "الضهر يوم التلات، زمايل هنا الأمريكيين في دالاس اتجمعوا جنب الأسانسير مبتسمين. زميلها جوش سألها: 'جاهزة ليوم التاكو يا هنا؟'"
+      },
+      {
+        "en": "They walk two blocks to a bright orange food truck parked under a big oak tree. The menu is simple: grilled chicken tacos, beef tacos, or veggie tacos—just two dollars each on Tuesdays.",
+        "ar": "مشوا شارعين لحد عربية أكل لونها برتقالي زاهي واقفة تحت شجرة بلوط كبيرة. المنيو بسيط: تاكو فراخ مشوية، أو لحمة، أو خضار — بـ 2 دولار بس للواحد يوم التلات."
+      },
+      {
+        "en": "Hana orders two grilled chicken tacos with fresh lime and mild salsa. When the cook asks, 'Do you want <span class='voc' data-tip='spicy = حار / شطة'>spicy</span> sauce?' Hana laughs and says, 'Just a little bit, please!'",
+        "ar": "هنا طلبت اتنين تاكو فراخ مشوية مع ليمون طازة وصلصة خفيفة. ولما الطباخ سألها: 'تحبي صوص حار؟' هنا ضحكت وقالت: 'حاجة بسيطة بس لو سمحت!'"
+      },
+      {
+        "en": "Sitting together at a wooden picnic table in the warm Texas sunshine, Hana takes a bite and nods happily. Taco Tuesday is officially her new favorite workday of the week.",
+        "ar": "وهم قاعدين سوا على ترابيزة خشب في شمس تكساس الدافية، هنا أخدت قطمة وهزت راسها بسعادة. يوم التاكو بقى رسمياً يوم الشغل المفضل عندها في الأسبوع."
+      }
+    ],
+    "quiz": {
+      "q": "إيه سعر التاكو الواحد يوم التلات في عربية الأكل بدالاس؟",
+      "opts": [
+        "اتنين دولار",
+        "عشرة دولار",
+        "مجاني تماماً"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a1_23",
+    "level": "A1",
+    "free": false,
+    "ico": "⛸️",
+    "genre": "شتاء أمريكا • نيويورك",
+    "dur": "1:18",
+    "titleEn": "First Time on the Ice Rink",
+    "titleAr": "أول مرة أتزلج على الجليد في نيويورك",
+    "audio": "audio/stories/a1_23.mp3",
+    "paras": [
+      {
+        "en": "In December, Central Park opens its famous outdoor ice-skating rink surrounded by tall snowy trees and city skyscrapers. Tarek has never been ice skating in his life, so he feels both excited and a little nervous.",
+        "ar": "في ديسمبر، سنترال بارك بتفتح حلبة التزلج المفتوحة المشهورة وحواليها أشجار عليها تلج وناطحات سحاب. طارق عمره ما اتزلج على الجليد في حياته، فحاسس بحماس وتوتر شوية."
+      },
+      {
+        "en": "He rents a pair of size ten skates, ties the laces tightly, and steps carefully onto the shiny white ice. For the first five minutes, he holds tightly onto the blue wall around the edge so he does not <span class='voc' data-tip='slip = يتزحلق ويقع'>slip</span>.",
+        "ar": "بيأجر حذاء تزلج مقاس 10، يربط الرباط كويس، ويخطي بحرص على الجليد الأبيض اللامع. في أول خمس دقايق، ماسك جامد في الحاجز الأزرق اللي حوالين الحلبة عشان ميتزحلقش."
+      },
+      {
+        "en": "A friendly rink guard skates over smoothly. 'Bend your knees slightly and take tiny steps like a penguin!' he advises. Tarek tries it, lets go of the wall, and glides ten whole feet before laughing and landing softly on his coat.",
+        "ar": "مشرف حلبة ودود بيتزلج ناحيته بسلاسة وينصحه: 'اتني ركبك شوية وخطي خطوات صغيرة زي البطريق!' طارق جرب، ساب الحاجز، واتزحلق مسافة حلوة قبل ما يضحك ويقع بهدوء على الجاكيت."
+      },
+      {
+        "en": "Half an hour later, Tarek is gliding around the whole rink with a giant grin on his face. Falling twice was totally <span class='voc' data-tip='worth it = تستاهل التجربة'>worth it</span>!",
+        "ar": "بعد نص ساعة، طارق بقى بيتزلج حوالين الحلبة كلها بابتسامة عريضة. إنه وقع مرتين كانت حاجة تستاهل التجربة مية في المية!"
+      }
+    ],
+    "quiz": {
+      "q": "مشرف الحلبة نصح طارق يعمل إيه عشان يتوازن على الجليد؟",
+      "opts": [
+        "يتني ركبه شوية وياخد خطوات صغيرة زي البطريق",
+        "يجري بأقصى سرعة على الجليد",
+        "يفضل ماسك في الحاجز طول الوقت"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a1_24",
+    "level": "A1",
+    "free": false,
+    "ico": "🪴",
+    "genre": "حياة الشقة • أمريكا",
+    "dur": "1:15",
+    "titleEn": "A Little Green Plant for My Desk",
+    "titleAr": "زرعة خضرا صغيرة لمكتب المذاكرة",
+    "audio": "audio/stories/a1_24.mp3",
+    "paras": [
+      {
+        "en": "Nadia's new desk near her apartment window feels a little plain, so on Saturday afternoon she visits a cozy neighborhood <span class='voc' data-tip='plant shop = محل نباتات ومشتل'>plant shop</span> filled with hanging vines and tiny ceramic pots.",
+        "ar": "مكتب نادية الجديد جنب شباك شقتها شكله سادة شوية، فبعد ضهر السبت بتزور محل نباتات دافي في الحي مليان نباتات متسلقة وأصص فخار صغيرة."
+      },
+      {
+        "en": "'I am looking for a small plant that is very easy to take care of,' Nadia tells the shopkeeper. 'I sometimes forget to water things!' The woman laughs warmly and picks up a cute green snake plant.",
+        "ar": "'بدور على نبات صغير سهل جداً في العناية بيه،' نادية بتقول لصاحبة المحل: 'أحياناً بنسى أسقي الزرع!' الست بتضحك بدفء وتمسك نبات جلد النمر الأخضر الصغير."
+      },
+      {
+        "en": "'This little guy is practically unbreakable,' the shopkeeper says. 'Just give it a little sunlight and water it <span class='voc' data-tip='once every two weeks = مرة كل أسبوعين'>once every two weeks</span>.'",
+        "ar": "'الصغير ده عملياً مبيموتش بسهولة،' صاحبة المحل بتقولها: 'اديله شوية شمس واسقيه مرة واحدة كل أسبوعين بس.'"
+      },
+      {
+        "en": "Nadia puts the plant right beside her laptop at home. Every time she studies English at her desk, the bright green leaves make her whole room feel alive and peaceful.",
+        "ar": "نادية بتحط الزرعة جنب اللابتوب في البيت. وكل ما تذاكر إنجليزي على مكتبها، الورق الأخضر الزاهي بيخلي الأوضة كلها فيها حياة وهدوء."
+      }
+    ],
+    "quiz": {
+      "q": "نادية محتاجة تسقي النبات الجديد كل قد إيه؟",
+      "opts": [
+        "مرة كل أسبوعين",
+        "تلات مرات في اليوم",
+        "كل ليلة قبل النوم"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a1_25",
+    "level": "A1",
+    "free": false,
+    "ico": "🍳",
+    "genre": "فطار أمريكي • أمريكا",
+    "dur": "1:18",
+    "titleEn": "Sunday Pancakes with Maple Syrup",
+    "titleAr": "بان كيك يوم الأحد بشراب القيقب",
+    "audio": "audio/stories/a1_25.mp3",
+    "paras": [
+      {
+        "en": "On a sunny Sunday morning in Vermont, Karim tries a classic American breakfast for the very first time at a small family diner. The waiter brings out a tall stack of three fluffy golden <span class='voc' data-tip='pancakes = فطائر البان كيك الأمريكية'>pancakes</span> with melting butter on top.",
+        "ar": "في صباح أحد مشمس في ولاية فيرمونت، كريم بيجرب الفطار الأمريكي الكلاسيكي لأول مرة في مطعم عائلي صغير. الجرسون بيجيب طبق عليه تلات فطاير بان كيك هشة وذهبية وفوقها زبدة سايحة."
+      },
+      {
+        "en": "Beside the plate sits a small glass pitcher filled with warm, dark amber maple syrup made right in Vermont. Karim pours a generous swirl over the stack and takes his first bite.",
+        "ar": "جنب الطبق فيه إبريق زجاج صغير مليان شراب قيقب دافي معمول في فيرمونت نفسها. كريم بيصب منه شوية حلوين على البان كيك وياخد أول قطمة."
+      },
+      {
+        "en": "'Whoa—that tastes completely different from regular sugar syrup!' Karim says with a smile. The waiter nods proudly. 'Real Vermont maple syrup comes straight from maple trees every spring—nothing <span class='voc' data-tip='beats = يتفوق على'>beats</span> it!'",
+        "ar": "'يا سلام — ده طعمه مختلف تماماً عن الشربات العادي!' كريم بيقول بابتسامة. الجرسون بيهز راسه بفخر: 'شراب القيقب الأصلي بتاع فيرمونت بييجي مباشرة من شجر القيقب كل ربيع — مفيش حاجة تتفوق عليه!'"
+      },
+      {
+        "en": "Karim finishes every last bite with a cup of hot coffee and even buys a small bottle of maple syrup at the counter to bring home to his family.",
+        "ar": "كريم بيخلص آخر قطمة مع كوباية قهوة سخنة، وكمان بيشتري إزازة صغيرة من شراب القيقب من عند الكاونتر عشان ياخدها هدية لعيلته."
+      }
+    ],
+    "quiz": {
+      "q": "شراب القيقب الأصلي اللي داقه كريم في فيرمونت بييجي منين؟",
+      "opts": [
+        "مباشرة من شجر القيقب كل ربيع",
+        "من قصب السكر",
+        "من عسل النحل"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a2_16",
+    "level": "A2",
+    "free": false,
+    "ico": "📦",
+    "genre": "حياة يومية • أمريكا",
+    "dur": "1:28",
+    "titleEn": "The Package Delivered to the Wrong Door",
+    "titleAr": "الطرد اللي وصل لباب الجيران بالغلط",
+    "audio": "audio/stories/a2_16.mp3",
+    "paras": [
+      {
+        "en": "When Sami checked his phone at work, he saw a delivery alert: 'Your package was left at your front door!' Excited to open his new wireless headphones, he hurried home—only to find his front porch completely empty.",
+        "ar": "لما سامي بص في موبايله في الشغل، لقى إشعار توصيل: 'تم ترك طردك أمام باب منزلك!' اتحمس يفتح سماعاته اللاسلكية الجديدة ورجع البيت بسرعة — لكنه لقى قدام الباب فاضي تماماً."
+      },
+      {
+        "en": "He zoomed in closely on the delivery confirmation photo in the app. The box was sitting on a dark green welcome mat next to a red brick wall—but Sami's welcome mat was brown, and his building was gray!",
+        "ar": "كبّر صورة تأكيد التوصيل في التطبيق. الكرتونة كانت محطوطة على دواسة خضرا غامقة جنب حيطة طوب أحمر — بس دواسة سامي بني، وعمارته لونها رمادي!"
+      },
+      {
+        "en": "Sami walked half a block down the street to the building with a similar house number—248 instead of 284—and spotted the exact green mat. Before he could even knock, the door opened and a friendly neighbor stepped out holding the box. 'Are you Sami? I was just about to <span class='voc' data-tip='drop this off = أوصلها لحد عندك'>drop this off</span> at your place!'",
+        "ar": "سامي مشى نص شارع للعمارة اللي رقمها شبه رقمه — 248 بدل 284 — وشاف نفس الدواسة الخضرا. وقبل ما يخبط حتى، الباب اتفتح وجار ودود طلع شايل الكرتونة: 'أنت سامي؟ كنت لسه نازل أوصلهالك لحد عندك!'"
+      },
+      {
+        "en": "They both laughed about how often delivery drivers mix up 248 and 284. Sami walked back with his new headphones and a brand-new friend just down the street.",
+        "ar": "الاتنين ضحكوا على قد إيه سواقين التوصيل بيلخبطوا بين 248 و 284. سامي رجع بسماعاته الجديدة ومعاه صاحب جديد في نفس الشارع."
+      }
+    ],
+    "quiz": {
+      "q": "إزاي سامي عرف مكان الطرد بتاعه اللي اتسلم بالغلط؟",
+      "opts": [
+        "كبّر صورة التوصيل ولاحظ لون الدواسة والحيطة وراح للعمارة اللي رقمها 248 بدل 284",
+        "اتصل بالشرطة",
+        "اشترى سماعة جديدة بدلها"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a2_17",
+    "level": "A2",
+    "free": false,
+    "ico": "📚",
+    "genre": "مواقف مكتبة • بوسطن",
+    "dur": "1:28",
+    "titleEn": "The Overdue Library Book Mystery",
+    "titleAr": "لغز كتاب المكتبة المتأخر في بوسطن",
+    "audio": "audio/stories/a2_17.mp3",
+    "paras": [
+      {
+        "en": "Dina loved borrowing audiobooks and novels from the Boston Public Library, and she always returned them on time. So she was shocked when an email arrived saying she had a book three weeks <span class='voc' data-tip='overdue = متأخر عن ميعاد تسليمه'>overdue</span>.",
+        "ar": "دينا بتحب تستعير كتب صوتية وروايات من مكتبة بوسطن العامة، ودايماً بترجعهم في الميعاد. فاتفاجئت لما جالها إيميل بيقول إن عندها كتاب متأخر تلات أسابيع."
+      },
+      {
+        "en": "She searched every shelf, under her bed, and inside her backpack, but the mystery novel was nowhere to be found. Feeling embarrassed, she walked to the library desk to explain and pay the replacement fee.",
+        "ar": "دورت على كل رف، وتحت السرير، وجوه شنطة ضهرها، بس الرواية ملهاش أثر. راحت مكتب المكتبة وهي محرجة عشان تشرح وتدفع غرامة البديل."
+      },
+      {
+        "en": "The librarian smiled calmly and checked the computer. 'Wait a second,' she said, walking into the back sorting room. Two minutes later, she returned holding the exact book! 'It slipped behind our return drop-box without getting scanned!'",
+        "ar": "أمينة المكتبة ابتسمت بهدوء وبصت في الكمبيوتر: 'استني ثانية،' ودخلت أوضة الفرز اللي جوه. بعد دقيقتين رجعت وهي شايلة نفس الكتاب! 'وقع ورا صندوق الإرجاع من غير ما يتعمله سكان!'"
+      },
+      {
+        "en": "She cleared the notice from Dina's account in one click. 'Always ask before you panic,' the librarian winked. Dina walked out laughing with relief—and borrowed two more books right away.",
+        "ar": "مسحت المخالفة من حساب دينا بضغطة واحدة وغمزتلها: 'دايماً اسألي قبل ما تقلقي.' دينا خرجت بتضحك براحة — واستعارت كتابين جداد على طول."
+      }
+    ],
+    "quiz": {
+      "q": "الكتاب اللي كان ظاهر إنه متأخر على دينا طلع فين في الآخر؟",
+      "opts": [
+        "كان وقع ورا صندوق الإرجاع في المكتبة من غير ما يتعمله سكان",
+        "كان تحت سريرها في البيت",
+        "صاحبتها كانت استلفته ونسيت ترجعه"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a2_18",
+    "level": "A2",
+    "free": false,
+    "ico": "🚗",
+    "genre": "مواقف يومية • أمريكا",
+    "dur": "1:28",
+    "titleEn": "Parallel Parking Under Pressure",
+    "titleAr": "الركنة الموازية تحت ضغط الزحمة",
+    "audio": "audio/stories/a2_18.mp3",
+    "paras": [
+      {
+        "en": "Passing the written driving test in California was easy for Khaled, but <span class='voc' data-tip='parallel parking = الركنة الموازية بين عربيتين'>parallel parking</span> on a busy downtown street made his palms sweat every single time.",
+        "ar": "النجاح في اختبار القيادة النظري في كاليفورنيا كان سهل لخالد، لكن الركنة الموازية في شارع زحمة وسط البلد كانت بتخلي إيده تعرق في كل مرة."
+      },
+      {
+        "en": "One Saturday evening, he finally spotted the only open parking space near a popular restaurant—right between a shiny black SUV and a white sedan, with three impatient cars waiting behind him.",
+        "ar": "مساء سبت، أخيراً لقى المكان الوحيد الفاضي قدام مطعم مشهور — بين عربية SUV سودا لامعة وعربية بيضا، ووراه تلات عربيات مستعجلين."
+      },
+      {
+        "en": "Khaled took a slow breath, turned on his blinker, and remembered his instructor's three-step rule: line up the mirrors, turn the wheel all the way right, and swing back left smoothly. On the very first try, the car slid cleanly straight along the curb.",
+        "ar": "خالد أخد نفس بطيء، شغّل الإشارة، وافتكر قاعدة المدرب من 3 خطوات: ساوي المرايات، اكسر الدركسيون للآخر يمين، وارجع اعدل شمال بسلاسة. من أول محاولة، العربية دخلت مظبوطة تماماً بمحاذاة الرصيف."
+      },
+      {
+        "en": "A waiter standing outside the restaurant actually gave him a quick thumbs-up and laughed, 'Ten out of ten!' Khaled stepped out beaming—his biggest driving fear had finally <span class='voc' data-tip='vanished = اختفى تماماً'>vanished</span>.",
+        "ar": "جرسون كان واقف بره المطعم رفعله صباعه بالإعجاب وضحك: 'عشرة من عشرة!' خالد نزل وهو مبسوط جداً — أكبر خوف ليه في السواقة اختفى للأبد."
+      }
+    ],
+    "quiz": {
+      "q": "إيه اللي ساعد خالد يركن صح من أول محاولة تحت ضغط العربيات اللي وراه؟",
+      "opts": [
+        "أخد نفس هادي وطبق قاعدة المدرب من 3 خطوات بدقة",
+        "نزل وخلى الجرسون يركنله العربية",
+        "ساب المكان ومشى يدور على جراج"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a2_19",
+    "level": "A2",
+    "free": false,
+    "ico": "🏟️",
+    "genre": "حياة الجامعة • أمريكا",
+    "dur": "1:28",
+    "titleEn": "Volunteering at the Food Bank",
+    "titleAr": "يوم تطوع في بنك الطعام الأمريكي",
+    "audio": "audio/stories/a2_19.mp3",
+    "paras": [
+      {
+        "en": "To meet new people in Denver, Mariam signed up for a Saturday morning shift at a local community <span class='voc' data-tip='food bank = بنك طعام خيري'>food bank</span>. She arrived at eight thirty and joined a lively group of twenty volunteers wearing bright blue aprons.",
+        "ar": "عشان تتعرف على ناس جديدة في دنفر، مريم سجلت في وردية صباح السبت في بنك طعام خيري محلي. وصلت الساعة تمانية ونص وانضمت لمجموعة نشيطة من عشرين متطوع لابسين مرايل زرقا."
+      },
+      {
+        "en": "Their job was simple but fast-paced: pack fresh apples, rice, pasta, and canned soup into family boxes to be delivered across the city. Mariam worked alongside a retired teacher named Barbara and two college students.",
+        "ar": "شغلهم كان بسيط بس سريع: تعبئة تفاح طازة ورز ومكرونة وشوربة في كراتين عائلية تتوزع في المدينة. مريم اشتغلت جنب مدرسة متقاعدة اسمها باربرا وطالبين جامعة."
+      },
+      {
+        "en": "While packing boxes, they chatted non-stop about favorite recipes, travel stories, and funny hometown memories. Mariam spoke more natural English in three hours than she had all month—without feeling nervous for a single second.",
+        "ar": "وهم بيعبّوا الكراتين، اتكلموا من غير توقف عن أكلاتهم المفضلة وقصص السفر وذكريات بلادهم. مريم اتكلمت إنجليزي طبيعي في تلات ساعات أكتر من اللي اتكلمته طول الشهر — ومن غير أي توتر."
+      },
+      {
+        "en": "By noon, the team had packed four hundred family boxes. Before leaving, Barbara invited Mariam to join their weekly walking club—proving that helping others is also the fastest way to <span class='voc' data-tip='make real friends = تكوّن صحاب حقيقيين'>make real friends</span>.",
+        "ar": "على الضهر، الفريق كان عبّى 400 كرتونة عائلية. وقبل ما تمشي، باربرا عزمت مريم تنضم لنادي المشي الأسبوعي بتاعهم — وأثبتت إن مساعدة الناس هي كمان أسرع طريقة تكون بيها صحاب حقيقيين."
+      }
+    ],
+    "quiz": {
+      "q": "إيه المكسب الشخصي اللي حققته مريم بجانب مساعدة الأسر في بنك الطعام؟",
+      "opts": [
+        "اتكلمت إنجليزي طبيعي لمدة 3 ساعات وكونت صداقات جديدة بدون توتر",
+        "أخدت راتب مالي كبير",
+        "كسبت تذكرة سفر"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a2_20",
+    "level": "A2",
+    "free": false,
+    "ico": "🍳",
+    "genre": "حياة يومية • أمريكا",
+    "dur": "1:30",
+    "titleEn": "The Potluck Dinner Surprise",
+    "titleAr": "عزومة البوتلاك اللي خطفت الأنظار",
+    "audio": "audio/stories/a2_20.mp3",
+    "paras": [
+      {
+        "en": "When Hany's office in Austin announced an international <span class='voc' data-tip='potluck = عزومة كل واحد يجيب فيها طبق من بيته'>potluck</span> lunch, everyone was invited to bring one homemade dish from their family or culture to share in the break room.",
+        "ar": "لما مكتب هاني في أوستن أعلن عن غدا 'بوتلاك' عالمي، الكل كان مدعو يجيب طبق بيتي واحد من ثقافته أو عيلته عشان يتشاركوه في أوضة الاستراحة."
+      },
+      {
+        "en": "Hany worried at first—what if his coworkers did not like spices? Still, he spent Thursday night cooking a huge golden tray of Egyptian koshari, packing the crispy fried onions and garlicky tomato sauce in separate jars so everything stayed fresh.",
+        "ar": "هاني قلق في الأول — لو زمايله محبتش التوابل؟ ومع ذلك، قضى ليلة الخميس يطبخ صينية كشري مصري ضخمة، وحط البصل المقرمش والصلصة بالتوم في برطمانات لوحدها عشان كل حاجة تفضل طازة."
+      },
+      {
+        "en": "At lunch, tables were covered with tacos, Korean noodles, Italian pasta, and barbecue sliders. Hany set down his koshari and showed everyone how to layer the rice, lentils, sauce, and crunchy onions on top.",
+        "ar": "وقت الغدا، الترابيزات كانت مليانة تاكو، ونودلز كوري، ومكرونة إيطالي. هاني حط الكشري وورّى الكل إزاي يحطوا الرز والعدس والصلصة والبصل المقرمش فوق الوش."
+      },
+      {
+        "en": "Twenty minutes later, Hany's tray was the very first one completely <span class='voc' data-tip='wiped clean = اتلحست تماماً / خلصت على آخرها'>wiped clean</span>! Five coworkers asked him to email the recipe immediately—and two asked when he was opening a restaurant.",
+        "ar": "بعد عشرين دقيقة، صينية هاني كانت أول صينية في الأوضة تخلص على آخرها! خمسة من زمايله طلبوا منه يبعتلهم الوصفة بالإيميل فوراً — واتنين سألوه هيفتح مطعم إمتى."
+      }
+    ],
+    "quiz": {
+      "q": "إيه الطبق اللي هاني جابه في عزومة المكتب وخلص أول طبق؟",
+      "opts": [
+        "كشري مصري مع البصل المقرمش والصلصة",
+        "بيتزا بالجبنة",
+        "ساندوتشات برجر"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a2_21",
+    "level": "A2",
+    "free": false,
+    "ico": "🌨️",
+    "genre": "طقس أمريكا • شيكاغو",
+    "dur": "1:28",
+    "titleEn": "My First Real Snow Day",
+    "titleAr": "أول يوم عاصفة تلج حقيقية في شيكاغو",
+    "audio": "audio/stories/a2_21.mp3",
+    "paras": [
+      {
+        "en": "Laila had seen snow in movies, of course, but waking up in Chicago to find twelve inches of fresh white snow covering every car and sidewalk felt like stepping onto another planet.",
+        "ar": "ليلى شافت التلج في الأفلام طبعاً، بس إنها تصحى في شيكاغو تلاقي 30 سنتيمتر تلج أبيض طازة مغطي كل عربية ورصيف كان إحساس إنها دخلت كوكب تاني."
+      },
+      {
+        "en": "At seven a.m., her university sent a text alert: 'All morning classes canceled due to the winter storm—enjoy your <span class='voc' data-tip='snow day = يوم إجازة بسبب التلج'>snow day</span>!' Outside, the usually noisy city was strangely, magically silent.",
+        "ar": "الساعة سبعة الصبح، جامعتها بعتت رسالة تنبيه: 'تم إلغاء جميع محاضرات الصباح بسبب العاصفة التلجية — استمتعوا بيوم التلج!' بره، المدينة اللي عادة كلها دوشة كانت هادية بشكل سحري وغريب."
+      },
+      {
+        "en": "Laila bundled up in two sweaters, boots, and gloves, and headed downstairs to help her neighbors shovel a narrow path along the front steps. Her nose turned pink from the cold, yet she could not stop laughing as snowflakes landed on her eyelashes.",
+        "ar": "ليلى لبست بلوفرين وبوت وجوانتي، ونزلت تساعد جيرانها يزيحوا التلج عشان يفتحوا ممر قدام السلم. مناخيرها احمرت من البرد، بس مبطلتش ضحك وندف التلج بتنزل على رموشها."
+      },
+      {
+        "en": "Afterward, everyone warmed up inside with mugs of rich hot cocoa. Cold as Chicago winters could be, Laila decided her first real snow day was a memory she would <span class='voc' data-tip='cherish = تعتز بيها طول عمرها'>cherish</span> forever.",
+        "ar": "وبعدها، الكل اتدفى جوه بكوبايات هوت شوكليت سخنة. ومهما كان شتا شيكاغو برد، ليلى قررت إن أول يوم تلج حقيقي ليها ذكرى هتعتز بيها طول عمرها."
+      }
+    ],
+    "quiz": {
+      "q": "إيه اللي عملته ليلى لما الجامعة ألغت المحاضرات بسبب التلج؟",
+      "opts": [
+        "لبست تقيل ونزلت تساعد جيرانها يفتحوا ممر في التلج وبعدها شربوا هوت شوكليت",
+        "سافرت لولاية تانية في نفس اليوم",
+        "فضلت نايمة طول اليوم"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a2_22",
+    "level": "A2",
+    "free": false,
+    "ico": "🔧",
+    "genre": "حياة مستقلة • أمريكا",
+    "dur": "1:28",
+    "titleEn": "Fixing the Leaky Kitchen Sink",
+    "titleAr": "إصلاح حنفية المطبخ اللي بتنقط بنفسي",
+    "audio": "audio/stories/a2_22.mp3",
+    "paras": [
+      {
+        "en": "Drip... drip... drip. All Saturday night, the kitchen faucet in Kareem's apartment leaked softly into the metal sink. Waiting until Monday for a plumber meant two sleepless nights and wasted water.",
+        "ar": "تك... تك... تك. طول ليلة السبت، حنفية المطبخ في شقة كريم كانت بتنقط في الحوض المعدن. الانتظار ليوم الإثنين عشان السباك معناه ليلتين من غير نوم ومية بتتهدر."
+      },
+      {
+        "en": "On Sunday morning, Kareem watched a short five-minute repair video online, turned off the water valve under the sink, and walked to the neighborhood <span class='voc' data-tip='hardware store = محل أدوات سباكة ونجارة'>hardware store</span> with the old rubber washer in his pocket.",
+        "ar": "صباح يوم الأحد، كريم اتفرج على فيديو صيانة قصير مدته خمس دقايق أونلاين، قفل محبس المية تحت الحوض، وراح محل الأدوات اللي في الحي ومعاه الجلدة القديمة في جيبه."
+      },
+      {
+        "en": "The clerk took one look at the worn rubber ring and handed him a brand-new pack for two dollars and fifty cents. 'Easy fix!' the clerk smiled. 'Just make sure you tighten the nut gently so you don't crack it.'",
+        "ar": "الموظف بص بصة واحدة على الجلدة المتآكلة وناوله كيس جديد بـ 2 دولار ونص وابتسم: 'تصليحة سهلة! بس اربط الصامولة بالراحة عشان متتشقش.'"
+      },
+      {
+        "en": "Twenty minutes later, Kareem turned the water back on—and heard pure silence. Not a single drop! Fixing something with his own two hands gave him a huge <span class='voc' data-tip='boost of confidence = دفعة ثقة كبيرة'>boost of confidence</span>.",
+        "ar": "بعد عشرين دقيقة، كريم فتح محبس المية تاني — وسمع هدوء تام. ولا نقطة واحدة! إنه صلّح حاجة بإيديه الاتنين ادّاه دفعة ثقة ضخمة."
+      }
+    ],
+    "quiz": {
+      "q": "تصليح الحنفية كلّف كريم كام لما عملها بنفسه؟",
+      "opts": [
+        "اتنين دولار ونص بس تمن الجلدة الجديدة",
+        "مية دولار",
+        "خمسين دولار"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a2_23",
+    "level": "A2",
+    "free": false,
+    "ico": "🛶",
+    "genre": "طبيعة أمريكا • تكساس",
+    "dur": "1:28",
+    "titleEn": "Kayaking on Lady Bird Lake",
+    "titleAr": "التجديف بالكاياك في بحيرة أوستن",
+    "audio": "audio/stories/a2_23.mp3",
+    "paras": [
+      {
+        "en": "Every warm weekend in Austin, hundreds of locals rent bright yellow kayaks and paddle calmly across Lady Bird Lake right in front of the downtown skyline. Sara decided it was finally time to try it.",
+        "ar": "كل ويك إند دافي في أوستن، مئات السكان بيأجروا قوارب كاياك صفرا ويجدفوا بهدوء في بحيرة ليدي بيرد قدام أبراج وسط البلد. سارة قررت إن جه الوقت تجربها."
+      },
+      {
+        "en": "At the wooden dock, the rental guide handed her a life jacket and a double-sided paddle. 'Keep your shoulders relaxed, dip left, then right—and don't worry, this lake is super <span class='voc' data-tip='calm = هادئة بدون أمواج'>calm</span>!'",
+        "ar": "عند الرصيف الخشب، المرشد ادّالها سترة نجاة ومجداف بجهتين: 'ريّحي كتافك، جدّفي شمال وبعدين يمين — ومتقلقيش، البحيرة دي هادية جداً!'"
+      },
+      {
+        "en": "For the first five minutes, Sara accidentally spun in two funny circles before figuring out the rhythm. Soon, she was gliding smoothly under shady willow trees while tiny green turtles sunbathed on wooden logs nearby.",
+        "ar": "في أول خمس دقايق، سارة لفّت بالغلط دايرتين يضحكوا قبل ما تلقط الإيقاع. وبسرعة، بقت بتنساب بسلاسة تحت أشجار الصفصاف والسلحفاة الخضرا الصغيرة بتتشمس على جذوع الخشب جنبها."
+      },
+      {
+        "en": "Watching the golden sunlight sparkle on the water with the tall glass towers behind her, Sara smiled—it was the most peaceful two hours she had spent all year.",
+        "ar": "وهي بتتفرج على نور الشمس الذهبي بيلمع على المية والأبراج الزجاج العالية وراها، سارة ابتسمت — دول كانوا أهدى ساعتين قضتهم طول السنة."
+      }
+    ],
+    "quiz": {
+      "q": "إيه اللي شافته سارة وهي بتجدف في البحيرة تحت الأشجار؟",
+      "opts": [
+        "سلاحف خضرا صغيرة بتتشمس على جذوع الخشب",
+        "دلافين بتقفز في المية",
+        "بطاريق على الجليد"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a2_24",
+    "level": "A2",
+    "free": false,
+    "ico": "🎸",
+    "genre": "ثقافة وموسيقى • ناشفيل",
+    "dur": "1:30",
+    "titleEn": "A Weekend in Music City",
+    "titleAr": "ويك إند في ناشفيل مدينة الموسيقى",
+    "audio": "audio/stories/a2_24.mp3",
+    "paras": [
+      {
+        "en": "During a three-day holiday weekend, Omar drove south to Nashville, Tennessee—a city famous around the world as 'Music City.' Even before he reached his hotel, he could hear acoustic guitars drifting out of open café doors.",
+        "ar": "في إجازة تلات أيام، عمر ساق جنوباً لناشفيل بولاية تينيسي — المدينة المشهورة عالمياً باسم 'مدينة الموسيقى'. حتى قبل ما يوصل الفندق، كان سامع صوت الجيتار طالع من أبواب الكافيهات المفتوحة."
+      },
+      {
+        "en": "On Saturday night, he visited a cozy little listening room where songwriters sit on wooden stools and tell the real stories behind the lyrics they wrote before performing them <span class='voc' data-tip='unplugged = بدون مؤثرات كهربائية / لايف بسيط'>unplugged</span>.",
+        "ar": "ليلة السبت، زار قاعة استماع صغيرة دافية، فيها كتّاب الأغاني بيقعدوا على كراسي خشب ويحكوا القصص الحقيقية ورا الكلمات اللي كتبوها قبل ما يأدوها بشكل بسيط وطبيعي."
+      },
+      {
+        "en": "Listening to a songwriter explain how a single conversation with his grandfather inspired a famous chorus gave Omar goosebumps. Because the writers spoke slowly and clearly in warm Southern accents, Omar caught almost every word.",
+        "ar": "وهو بيسمع كاتب بيشرح إزاي محادثة واحدة مع جده ألهمته جملة مشهورة، عمر حس بقشعريرة. ولأنهم بيتكلموا بهدوء ووضوح بلكنة جنوبية دافية، عمر فهم تقريباً كل كلمة."
+      },
+      {
+        "en": "Walking back down Broadway under the glowing neon signs, Omar realized that traveling across different American states was the best classroom for training his ear to every <span class='voc' data-tip='regional accent = لهجة إقليمية'>regional accent</span>.",
+        "ar": "وهو راجع في شارع برودواي تحت أنوار النيون، عمر أدرك إن السفر بين الولايات الأمريكية المختلفة هو أحسن فصل دراسي لتدريب ودنه على كل اللهجات الإقليمية."
+      }
+    ],
+    "quiz": {
+      "q": "إيه اللي عجب عمر أوي في قاعة الاستماع الصغيرة في ناشفيل؟",
+      "opts": [
+        "إن كتّاب الأغاني بيحكوا القصص الحقيقية ورا كلماتهم بلهجة جنوبية واضحة ودافية",
+        "إن التذاكر كانت بتوزع أكل مجاني",
+        "إن القاعة كانت بتعرض أفلام قديمة"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "a2_25",
+    "level": "A2",
+    "free": false,
+    "ico": "📱",
+    "genre": "حياة رقمية • أمريكا",
+    "dur": "1:28",
+    "titleEn": "Selling My Old Laptop Safely",
+    "titleAr": "بيع اللابتوب القديم بأمان في أمريكا",
+    "audio": "audio/stories/a2_25.mp3",
+    "paras": [
+      {
+        "en": "After upgrading to a faster laptop for his coding classes, Tarek decided to sell his three-year-old laptop on a local online marketplace in Seattle. Within two hours, four buyers sent messages.",
+        "ar": "بعد ما اشترى لابتوب أسرع لكورسات البرمجة، طارق قرر يبيع لابتوبه القديم اللي عمره 3 سنين على موقع بيع محلي في سياتل. في خلال ساعتين، أربعة مشترين بعتوله رسائل."
+      },
+      {
+        "en": "One message looked suspicious right away—a stranger offered fifty dollars extra if Tarek would ship it before receiving payment. Remembering his friend's advice against online <span class='voc' data-tip='scams = عمليات نصب'>scams</span>, Tarek blocked the account immediately.",
+        "ar": "رسالة واحدة كان شكلها مريب على طول — شخص غريب عرض يدفع 50 دولار زيادة لو طارق شحنه قبل ما يستلم الفلوس. طارق افتكر نصيحة صاحبه ضد النصب أونلاين، وعمل بلوك للحساب فوراً."
+      },
+      {
+        "en": "Instead, he replied to a polite university student named Emma and suggested meeting in broad daylight inside a busy coffee shop right next to the police station's safe-exchange zone.",
+        "ar": "بدل كده، رد على طالبة جامعة محترمة اسمها إيما واقترح يتقابلوا في عز النهار جوه كافيه زحمة جنب منطقة التبادل الآمن عند قسم الشرطة."
+      },
+      {
+        "en": "Emma inspected the laptop, tested the keyboard and battery, and handed Tarek three hundred dollars in cash. Both walked away smiling—proving that a little <span class='voc' data-tip='common sense = حس سليم وحرص'>common sense</span> makes local selling smooth and stress-free.",
+        "ar": "إيما فحصت اللابتوب وجربت الكيبورد والبطارية، وادّت لطارق 300 دولار كاش. الاتنين مشوا مبتسمين — وأثبتوا إن شوية حرص وحس سليم بيخلوا البيع المحلي سهل ومن غير قلق."
+      }
+    ],
+    "quiz": {
+      "q": "ليه طارق عمل بلوك لأول مشتري عرض يدفع 50 دولار زيادة؟",
+      "opts": [
+        "لأنه طلب شحن اللابتوب قبل الدفع وده أسلوب نصب معروف أونلاين",
+        "لأنه كان عايز يشتري بالتقسيط",
+        "لأنه سأل أسئلة كتير عن البطارية"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b1_16",
+    "level": "B1",
+    "free": false,
+    "ico": "🏥",
+    "genre": "حياة أمريكا • رعاية صحية",
+    "dur": "1:35",
+    "titleEn": "Decoding My First American Medical Bill",
+    "titleAr": "فك شفرة أول فاتورة طبية أمريكية",
+    "audio": "audio/stories/b1_16.mp3",
+    "paras": [
+      {
+        "en": "After a quick fifteen-minute urgent care visit for a sprained wrist in Boston, Rami opened a white envelope three weeks later and nearly dropped his coffee: the hospital bill read $780.",
+        "ar": "بعد زيارة سريعة لعيادة الطوارئ لمدة ربع ساعة بسبب التواء في معصمه في بوسطن، رامي فتح ظرف أبيض بعد تلات أسابيع وكان هيوقع القهوة من إيده: فاتورة المستشفى كانت 780 دولار."
+      },
+      {
+        "en": "Before paying a single dollar, he called his American coworker Sarah, who immediately asked, 'Did you request an <span class='voc' data-tip='itemized bill = فاتورة مفصلة بند ببند'>itemized bill</span>? And did they run it through your health insurance properly?'",
+        "ar": "قبل ما يدفع دولار واحد، كلم زميلته الأمريكية سارة، اللي سألته فوراً: 'هل طلبت فاتورة مفصلة بند ببند؟ وهل مرروها على التأمين الصحي بتاعك صح؟'"
+      },
+      {
+        "en": "Rami phoned the hospital billing department politely and asked for a line-by-line review. Sure enough, the clerk noticed two major errors: the clinic had typed one wrong digit in his insurance ID, and had accidentally billed him twice for the same X-ray.",
+        "ar": "رامي اتصل بقسم الفواتير في المستشفى بأدب وطلب مراجعة بند ببند. وفعلاً، الموظف اكتشف غلطتين كبار: العيادة كانت كاتبة رقم غلط في كارت التأمين، وحسبتله نفس الأشعة مرتين بالغلط."
+      },
+      {
+        "en": "Ten days later, a corrected statement arrived in the mail: total due, thirty-five dollars. Rami learned a golden rule of living in the United States—never pay a surprising medical bill without politely asking to <span class='voc' data-tip='double-check the coding = مراجعة أكواد الفاتورة'>double-check the coding</span>.",
+        "ar": "بعد عشر أيام، وصلته الفاتورة المصححة في البريد: الإجمالي المطلوب 35 دولار بس. رامي اتعلم قاعدة ذهبية للعيش في أمريكا — عمرك ما تدفع فاتورة طبية صادمة من غير ما تطلب مراجعة بنودها بأدب."
+      }
+    ],
+    "quiz": {
+      "q": "إيه السبب إن فاتورة رامي نزلت من 780 دولار لـ 35 دولار بس؟",
+      "opts": [
+        "طلب مراجعة مفصلة فاكتشفوا غلط في رقم التأمين وتكرار حساب الأشعة مرتين",
+        "المستشفى عملتله خصم عشوائي",
+        "دفعها بالتقسيط على سنتين"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b1_17",
+    "level": "B1",
+    "free": false,
+    "ico": "🚗",
+    "genre": "مواقف سفر • كاليفورنيا",
+    "dur": "1:35",
+    "titleEn": "The Highway 1 Fog That Stopped Time",
+    "titleAr": "ضباب طريق كاليفورنيا الساحلي اللي وقّف الزمن",
+    "audio": "audio/stories/b1_17.mp3",
+    "paras": [
+      {
+        "en": "Driving south along California's legendary Pacific Coast Highway had been on Mona's bucket list for years. On Saturday morning, the cliffs towered dramatically above the deep blue ocean under a spotless sky.",
+        "ar": "السواقة جنوباً على طريق ساحل المحيط الهادي الأسطوري في كاليفورنيا كانت في قائمة أحلام منى من سنين. صباح السبت، الجروف الصخرية كانت شامخة فوق المحيط الأزرق تحت سما صافية تماماً."
+      },
+      {
+        "en": "Then, just south of Big Sur, a thick silver wall of coastal fog rolled in off the ocean in less than five minutes. Visibility dropped so sharply that Mona could barely see two car lengths ahead.",
+        "ar": "وفجأة، جنوب بيج سور بشوية، حيط فضي سميك من الضباب الساحلي زحف من المحيط في أقل من خمس دقايق. الرؤية قلت بشدة لدرجة إن منى بالعافية شايفة مسافة عربيتين قدامها."
+      },
+      {
+        "en": "Instead of rushing to keep her hotel check-in schedule, she flipped on her low-beam headlights, eased onto a scenic <span class='voc' data-tip='turnout = استراحة جانبية على الطريق'>turnout</span>, and waited patiently with a thermos of hot tea.",
+        "ar": "بدل ما تستعجل عشان تلحق ميعاد الفندق، شغّلت النور الواطي، ركنت في استراحة جانبية على الطريق، واستنت بصبر ومعاها ترمس شاي سخن."
+      },
+      {
+        "en": "Forty minutes later, the afternoon breeze lifted the fog like a theater curtain, revealing a breathtaking golden sunset over the waves—reminding her that on a road trip, <span class='voc' data-tip='safety beats schedule = الأمان أهم من المواعيد'>safety beats schedule</span> every time.",
+        "ar": "بعد أربعين دقيقة، نسيم العصر رفع الضباب زي ستارة مسرح، وكشف عن غروب ذهبي يخطف الأنفاس فوق الأمواج — وفكّرها إن في السفر بالعربية، الأمان دايماً أهم من المواعيد."
+      }
+    ],
+    "quiz": {
+      "q": "منى اتصرفت إزاي لما الضباب الكثيف غطى الطريق الساحلي فجأة؟",
+      "opts": [
+        "ركنت بأمان في استراحة جانبية واستنت لحد ما الضباب يترفع",
+        "زودت السرعة عشان تخرج من الضباب بسرعة",
+        "لفت ورجعت لسان فرانسيسكو"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b1_18",
+    "level": "B1",
+    "free": false,
+    "ico": "🎤",
+    "genre": "تطوير ذاتي • أمريكا",
+    "dur": "1:35",
+    "titleEn": "Three Minutes at Toastmasters",
+    "titleAr": "تلات دقايق على المسرح في نادي الخطابة",
+    "audio": "audio/stories/b1_18.mp3",
+    "paras": [
+      {
+        "en": "Even though Adel read English articles effortlessly, his throat always tightened whenever he had to speak up in big company meetings. Determined to break that barrier, he joined a local <span class='voc' data-tip='Toastmasters = نادي عالمي لتدريب الخطابة والتحدث أمام الجمهور'>Toastmasters</span> club in Chicago.",
+        "ar": "رغم إن عادل بيقرأ مقالات إنجليزي بسهولة، زوره كان دايماً بيتقفل أول ما يحتاج يتكلم في اجتماعات الشركة الكبيرة. قرر يكسر الحاجز ده، فاشترك في نادي 'توستماسترز' للخطابة في شيكاغو."
+      },
+      {
+        "en": "At his very first meeting, the host called his name for 'Table Topics'—a classic two-minute impromptu speaking exercise where you draw a random question out of a bowl.",
+        "ar": "في أول اجتماع ليه، المقدم نادى اسمه لفقرة 'التحدث الارتجالي' — تمرين كلاسيكي مدته دقيقتين بتسحب فيه سؤال عشوائي وتتكلم عنه فوراً."
+      },
+      {
+        "en": "Adel's card asked: 'What is one skill every adult should learn?' His hands shook for the first ten seconds, yet he smiled, made eye contact with three friendly faces in the room, and spoke passionately about learning to cook simple healthy meals.",
+        "ar": "الورقة اللي سحبها عادل سألت: 'إيه المهارة الواحدة اللي لازم كل بالغ يتعلمها؟' إيديه اترعشت أول عشر ثواني، بس ابتسم، بص في عين تلات وشوش ودودة في القاعة، واتكلم بحماس عن تعلم طبخ وجبات صحية بسيطة."
+      },
+      {
+        "en": "When the green timing light flashed at two minutes, the whole room applauded warmly. Adel walked back to his chair realizing that public speaking is not a rare talent—it is simply a <span class='voc' data-tip='muscle = عضلة بتقوى بالتمرين'>muscle</span> that grows stronger every time you stand up.",
+        "ar": "ولما اللمبة الخضرا نورت عند الدقيقتين، القاعة كلها صفقتله بحرارة. عادل رجع لكرسيه وهو مدرك إن التحدث قدام الجمهور مش موهبة نادرة — دي مجرد عضلة بتقوى كل مرة تقف وتجرب."
+      }
+    ],
+    "quiz": {
+      "q": "إيه التمرين اللي شارك فيه عادل في أول جلسة في نادي الخطابة؟",
+      "opts": [
+        "التحدث الارتجالي لمدة دقيقتين عن سؤال عشوائي سحبه من الوعاء",
+        "إلقاء خطبة مكتوبة مدتها ساعة",
+        "ترجمة مقال من العربي للإنجليزي"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b1_19",
+    "level": "B1",
+    "free": false,
+    "ico": "🎸",
+    "genre": "حياة مجتمعية • أوستن",
+    "dur": "1:35",
+    "titleEn": "The Neighborhood Tool Library",
+    "titleAr": "مكتبة استعارة الأدوات والعدد في أوستن",
+    "audio": "audio/stories/b1_19.mp3",
+    "paras": [
+      {
+        "en": "When Youssef wanted to build a simple wooden bookshelf for his apartment in Austin, he was stunned to see that buying a power drill, a circular saw, and clamps would cost nearly three hundred dollars—for a single afternoon project.",
+        "ar": "لما يوسف حب يعمل رف كتب خشب بسيط لشقته في أوستن، اتصدم لما لقى إن شراء شنيور كهربا ومنشار ومشابك هيكلفه حوالي 300 دولار — لمشروع هياخد عصر واحد بس."
+      },
+      {
+        "en": "Luckily, his neighbor told him about a hidden community gem: the Austin Tool Library. Just like borrowing a book from a regular library, members pay a tiny yearly fee and can <span class='voc' data-tip='check out = يستعير رسمياً'>check out</span> almost any tool for a full week.",
+        "ar": "لحسن الحظ، جاره قاله على كنز مجتمعي مخفي: 'مكتبة أدوات أوستن'. زي ما بتستعير كتاب من مكتبة عادية، الأعضاء بيدفعوا اشتراك سنوي رمزي ويقدروا يستعيروا أي عدة تقريباً لمدة أسبوع كامل."
+      },
+      {
+        "en": "Youssef signed up on Saturday morning, borrowed a cordless drill, a level, and a sander, and even got five minutes of free safety tips from the retired carpenter volunteering behind the counter.",
+        "ar": "يوسف اشترك صباح السبت، واستعار شنيور لاسلكي وميزان مية وصنفرة، وكمان أخد خمس دقايق نصايح أمان مجانية من نجار متقاعد متطوع ورا الكاونتر."
+      },
+      {
+        "en": "By Sunday evening, his sturdy handmade bookshelf stood proudly against his living room wall. Returning the clean tools on Monday, Youssef loved how smart sharing communities save both money and <span class='voc' data-tip='clutter = كركبة وزحمة أغراض'>clutter</span>.",
+        "ar": "على مساء يوم الأحد، رف الكتب الخشب المتين اللي عمله بإيده كان واقف بفخر في الصالة. وهو بيرجّع العدة نظيفة يوم الإثنين، يوسف عجبه جداً إزاي فكرة المشاركة المجتمعية بتوفر فلوس وكركبة في البيت."
+      }
+    ],
+    "quiz": {
+      "q": "إزاي يوسف بنى رف الكتب من غير ما يدفع 300 دولار في شراء العدة؟",
+      "opts": [
+        "استعار الشنيور والأدوات لمدة أسبوع من مكتبة الأدوات المحلية في أوستن",
+        "اشترى رف جاهز من السوق",
+        "استلف فلوس من البنك"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b1_20",
+    "level": "B1",
+    "free": false,
+    "ico": "🥗",
+    "genre": "صحة وحياة • أمريكا",
+    "dur": "1:35",
+    "titleEn": "Sunday Meal Prep That Saved My Week",
+    "titleAr": "تجهيز أكل الأسبوع يوم الأحد اللي أنقذ ميزانيتي",
+    "audio": "audio/stories/b1_20.mp3",
+    "paras": [
+      {
+        "en": "During her first three months working full-time in New York, Salma realized she was spending nearly four hundred dollars a month on rushed takeout lunches and late-night delivery apps—and still feeling sluggish every afternoon.",
+        "ar": "في أول تلات شهور شغل بدوام كامل في نيويورك، سلمى اكتشفت إنها بتصرف حوالي 400 دولار شهرياً على أكل تيك أواي مستعجل وتطبيقات دليفري بالليل — وبرضه بتحس بخمول كل عصر."
+      },
+      {
+        "en": "One Sunday, she decided to test the American habit of <span class='voc' data-tip='meal prepping = تجهيز وجبات الأسبوع مسبقاً'>meal prepping</span>. She bought chicken breasts, roasted vegetables, brown rice, hummus, and five glass containers, spending just forty-five dollars total.",
+        "ar": "في يوم أحد، قررت تجرب العادة الأمريكية في تجهيز وجبات الأسبوع مسبقاً. اشترت صدور فراخ وخضار مشوي ورز بني وحمص وخمس علب زجاج، وصرفت 45 دولار بس في المجموع."
+      },
+      {
+        "en": "While listening to two episodes of her favorite American history podcast, she cooked and packed five colorful, balanced lunches in ninety minutes flat.",
+        "ar": "وهي بتسمع حلقتين من بودكاست التاريخ الأمريكي المفضل عندها، طبخت وعبّت خمس وجبات غدا ملونة ومتوازنة في ساعة ونص بالظبط."
+      },
+      {
+        "en": "All week long, instead of waiting in noisy twenty-minute lunch lines, Salma heated her fresh lunch in two minutes and enjoyed a calm walk in the park. By the end of the month, she had saved over two hundred and fifty dollars—and had way more <span class='voc' data-tip='steady energy = طاقة ثابتة ومستقرة'>steady energy</span>.",
+        "ar": "طول الأسبوع، بدل ما تقف عشرين دقيقة في طوابير المطاعم الزحمة، سلمى كانت بتسخن غداها الطازة في دقيقتين وتتمشى بهدوء في الحديقة. وفي آخر الشهر، وفرت أكتر من 250 دولار وبقت طاقتها ثابتة طول اليوم."
+      }
+    ],
+    "quiz": {
+      "q": "سلمى استغلت وقت الطبخ يوم الأحد في إيه كمان؟",
+      "opts": [
+        "سمعت حلقتين من بودكاست التاريخ الأمريكي المفضل عندها",
+        "اتفرجت على 3 أفلام",
+        "عملت مكالمات شغل"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b1_21",
+    "level": "B1",
+    "free": false,
+    "ico": "🚂",
+    "genre": "سفر بالقطار • شرق أمريكا",
+    "dur": "1:35",
+    "titleEn": "Amtrak Along the Hudson River",
+    "titleAr": "رحلة القطار على ضفاف نهر هدسون",
+    "audio": "audio/stories/b1_21.mp3",
+    "paras": [
+      {
+        "en": "Whenever Mostafa had to travel between New York City and Washington, D.C., he used to fly—spending hours in airport security lines and sitting in cramped middle seats.",
+        "ar": "كل ما مصطفى كان بيحتاج يسافر بين نيويورك وواشنطن العاصمة، كان متعود يسافر بالطيارة — ويضيع ساعات في طوابير أمن المطار ويقعد في كراسي ضيقة."
+      },
+      {
+        "en": "One autumn Friday, a colleague suggested taking the Amtrak train instead. Mostafa booked a quiet-car window seat, arrived at Penn Station ten minutes before departure, and walked straight onto the train with zero stress.",
+        "ar": "في يوم جمعة خريفي، زميله اقترح عليه يركب قطر 'أمتراك' بدل الطيارة. مصطفى حجز كرسي جنب الشباك في العربة الهادية، وصل المحطة قبل القيام بعشر دقايق، وركب القطر على طول من غير أي توتر."
+      },
+      {
+        "en": "As the train glided smoothly along the shimmering water and fiery red autumn trees, Mostafa opened his laptop, caught up on two hours of deep reading, and sipped a fresh coffee from the café car.",
+        "ar": "والقطر ماشي بسلاسة جنب المية اللامعة وأشجار الخريف الحمرا، مصطفى فتح اللابتوب، قرأ بتركيز ساعتين، وشرب قهوة طازة من عربة الكافيه."
+      },
+      {
+        "en": "Three hours later, he stepped out right in the heart of Washington, D.C.—completely rested and ahead of schedule. Sometimes the smarter way to travel isn't the fastest machine in the sky, but the one that lets you <span class='voc' data-tip='actually enjoy the journey = تستمتع بالرحلة نفسها'>actually enjoy the journey</span>.",
+        "ar": "بعد تلات ساعات، نزل في قلب واشنطن العاصمة — مرتاح تماماً وقبل ميعاده. أحياناً أذكى طريقة للسفر مش أسرع طيارة في السما، لكن الوسيلة اللي تخليك فعلاً تستمتع بالرحلة نفسها."
+      }
+    ],
+    "quiz": {
+      "q": "إيه الميزة اللي خليت مصطفى يفضل القطار عن الطيارة بين نيويورك وواشنطن؟",
+      "opts": [
+        "ركب بدون طوابير مطار وقدر يقرأ براحته ووصل قلب العاصمة مرتاح",
+        "القطار كان أسرع من الطيارة بكتير",
+        "التذكرة كانت مجانية"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b1_22",
+    "level": "B1",
+    "free": false,
+    "ico": "🎭",
+    "genre": "ثقافة ومسرح • نيويورك",
+    "dur": "1:35",
+    "titleEn": "Winning the Broadway Ticket Lottery",
+    "titleAr": "الفوز في سحب تذاكر مسرح برودواي بـ 40 دولار",
+    "audio": "audio/stories/b1_22.mp3",
+    "paras": [
+      {
+        "en": "Front-row seats at a hit Broadway musical in New York regularly cost over three hundred dollars—way outside Nour's student budget. Still, her roommate told her a famous local secret: the daily online <span class='voc' data-tip='ticket lottery = سحب يومي على تذاكر مخفضة'>ticket lottery</span>.",
+        "ar": "كراسي الصف الأول في مسرحيات برودواي المشهورة في نيويورك بتعدي 300 دولار — وده فوق ميزانية نور كطالبة بكتير. بس زميلتها قالتلها على سر محلي مشهور: السحب اليومي أونلاين على تذاكر مخفضة."
+      },
+      {
+        "en": "Every morning for three weeks, Nour spent thirty seconds entering the free digital drawing for a popular historic musical. Twenty days in a row, the email said, 'Sorry, try again tomorrow!'",
+        "ar": "كل صباح لمدة تلات أسابيع، نور كانت بتقضي 30 ثانية تسجل في السحب المجاني لمسرحية تاريخية مشهورة. عشرين يوم ورا بعض، الإيميل كان بيقول: 'آسفين، جربي تاني بكرة!'"
+      },
+      {
+        "en": "Then, on a rainy Wednesday at noon, her phone buzzed: 'CONGRATULATIONS! You won two orchestra seats for tonight's show—$40 each!' Nour almost jumped out of her chair and called her best friend immediately.",
+        "ar": "وفجأة، يوم أربع ممطر الضهر، موبايلها رن: 'مبروك! كسبتي تذكرتين صفوف أمامية لعرض الليلة — 40 دولار للتذكرة!' نور كانت هتنط من على الكرسي وكلمت أعز صاحبتها فوراً."
+      },
+      {
+        "en": "Sitting just four rows from the live stage as the spotlight hit the actors, Nour beamed from ear to ear. Persistence costs thirty seconds a day—and sometimes pays off with a <span class='voc' data-tip='once-in-a-lifetime night = ليلة لا تتكرر في العمر'>once-in-a-lifetime night</span>.",
+        "ar": "وهي قاعدة في الصف الرابع قدام المسرح والأنوار بتسلط على الممثلين، نور كانت طايرة من الفرحة. الاستمرار بيكلف 30 ثانية في اليوم — وأحياناً بيكافئك بليلة متتنسيش طول العمر."
+      }
+    ],
+    "quiz": {
+      "q": "إزاي نور قدرت تحضر مسرحية برودواي في الصفوف الأمامية بـ 40 دولار بس؟",
+      "opts": [
+        "استمرت تسجل كل يوم لمدة 3 أسابيع في السحب اليومي أونلاين لحد ما كسبت",
+        "اشترت تذكرة من السوق السوداء",
+        "اشتغلت في المسرح"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b1_23",
+    "level": "B1",
+    "free": false,
+    "ico": "📱",
+    "genre": "حياة رقمية • أمريكا",
+    "dur": "1:35",
+    "titleEn": "The Stranger Who Returned My Wallet",
+    "titleAr": "الغريب اللي رجّعلي محفظتي في وسط مانهاتن",
+    "audio": "audio/stories/b1_23.mp3",
+    "paras": [
+      {
+        "en": "Stepping off a crowded bus in Midtown Manhattan, Sherif patted his back pocket and felt an instant wave of panic: his leather wallet—holding his driver's license, bank cards, and sixty dollars in cash—was gone.",
+        "ar": "وهو نازل من أتوبيس زحمة في وسط مانهاتن، شريف حسس على جيبه الخلفي وحس بموجة رعب فورية: محفظته الجلد — اللي فيها رخصة السواقة وكروت البنك و60 دولار كاش — اختفت."
+      },
+      {
+        "en": "He retraced his steps for three blocks, checking every sidewalk and trash bin, with no luck. Heart sinking, he walked home to start the painful process of canceling every single card.",
+        "ar": "رجع يمشي تلات شوارع يدور على كل رصيف، من غير أي فايدة. رجع البيت وهو حزين عشان يبدأ رحلة إلغاء كل الكروت المتعبة."
+      },
+      {
+        "en": "Just as he picked up his phone to call his bank, a message request popped up on LinkedIn from a bike courier named Carlos: 'Hey Sherif! I found your wallet near 42nd Street. Everything is untouched—where can I meet you to hand it over?'",
+        "ar": "وأول ما مسك موبايله عشان يكلم البنك، وصلته رسالة على لينكدإن من عامل توصيل بالعجلة اسمه كارلوس: 'أهلاً شريف! لقيت محفظتك جنب شارع 42. كل حاجة فيها زي ما هي — نتقابل فين عشان أسلمهالك؟'"
+      },
+      {
+        "en": "Thirty minutes later, Carlos handed over the wallet with every single dollar still inside and refused to take a reward. Sherif insisted on buying him lunch—leaving with a renewed <span class='voc' data-tip='faith in people = ثقة متجددة في طيبة الناس'>faith in people</span> even in the busiest city on earth.",
+        "ar": "بعد نص ساعة، كارلوس سلّمه المحفظة وكل دولار فيها زي ما هو ورفض ياخد أي مكافأة. شريف أصر يعزمه على الغدا — ورجع بثقة متجددة في طيبة الناس حتى في أزحم مدينة على وجه الأرض."
+      }
+    ],
+    "quiz": {
+      "q": "إزاي كارلوس قدر يوصل لشريف عشان يرجّعله محفظته؟",
+      "opts": [
+        "بعتله رسالة على لينكدإن بعد ما شاف اسمه في المحفظة",
+        "سلّمها في البنك",
+        "بعتها بالبريد لبيته"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b1_24",
+    "level": "B1",
+    "free": false,
+    "ico": "🌤️",
+    "genre": "مواقف عمل • أمريكا",
+    "dur": "1:35",
+    "titleEn": "Asking for a Raise the Right Way",
+    "titleAr": "إزاي طلبت زيادة مرتب بالطريقة الأمريكية الصح",
+    "audio": "audio/stories/b1_24.mp3",
+    "paras": [
+      {
+        "en": "For two full years at a software company in Seattle, Ziad worked quietly, solved complex customer bugs, and trained three junior teammates—assuming his manager would eventually notice and offer a raise on his own.",
+        "ar": "لمدة سنتين كاملين في شركة برمجيات في سياتل، زياد كان بيشتغل في هدوء، بيحل مشاكل معقدة للعملاء، وبيدرّب تلاتة زمايل جداد — وهو مفترض إن مديره هيلاحظ لوحده ويعرض عليه زيادة."
+      },
+      {
+        "en": "When his annual review came around with only a tiny standard increase, Ziad felt frustrated. A senior mentor gave him blunt advice: 'In American corporate culture, managers are busy—you have to <span class='voc' data-tip='advocate for yourself = تدافع عن قيمتك وتعرض إنجازاتك'>advocate for yourself</span> with clear numbers.'",
+        "ar": "ولما جه التقييم السنوي بزيادة روتينية صغيرة، زياد اتضايق. موجه خبير ادّاله نصيحة صريحة: 'في ثقافة الشركات الأمريكية، المديرين مشغولين — لازم تعرض قيمتك بنفسك بأرقام واضحة.'"
+      },
+      {
+        "en": "Ziad spent a weekend building a crisp one-page 'Impact Sheet': reducing support tickets by twenty-eight percent, cutting onboarding time in half, and leading two key product launches. He then booked a calm thirty-minute meeting with his director.",
+        "ar": "زياد قضى الويك إند يعمل ورقة إنجازات منظمة من صفحة واحدة: تقليل مشاكل الدعم بنسبة 28%، وتقليل وقت تدريب الجداد للنص، وقيادة إطلاقين مهمين. وبعدها حجز اجتماع هادي لمدة نص ساعة مع مديره."
+      },
+      {
+        "en": "Walking through the concrete data calmly—without complaining or comparing himself to coworkers—worked like magic. Two weeks later, Ziad received a twelve percent raise and a promotion to Senior Engineer.",
+        "ar": "عرض الأرقام الملموسة بهدوء — من غير شكوى ولا مقارنة بزمايله — جاب نتيجة سحرية. بعد أسبوعين، زياد أخد زيادة 12% وترقية لمهندس أول."
+      }
+    ],
+    "quiz": {
+      "q": "إيه الأسلوب اللي نجح مع زياد عشان ياخد زيادة 12% وترقية؟",
+      "opts": [
+        "جهّز صفحة إنجازات بأرقام ملموسة وناقشها مع مديره بهدوء بدون شكوى",
+        "هدد المدير إنه هيستقيل لو مزودش مرتبه",
+        "قارن مرتبه بمرتبات زمايله في المكتب"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b1_25",
+    "level": "B1",
+    "free": false,
+    "ico": "🌅",
+    "genre": "إلهام وحياة • أريزونا",
+    "dur": "1:35",
+    "titleEn": "Sunrise at the Grand Canyon",
+    "titleAr": "شروق الشمس فوق الأخدود العظيم",
+    "audio": "audio/stories/b1_25.mp3",
+    "paras": [
+      {
+        "en": "Waking up at four fifteen in the morning on vacation sounded crazy to Hany, yet the park ranger at the Grand Canyon had sworn one thing: 'Seeing the canyon at noon is nice—seeing it at sunrise is unforgettable.'",
+        "ar": "الصحيان الساعة 4 وربع الفجر في الإجازة كان يبان جنون لهاني، لكن حارس حديقة الأخدود العظيم حلفله على حاجة واحدة: 'شوفان الأخدود الضهر حلو — بس شوفانه وقت الشروق حاجة متتنسيش.'"
+      },
+      {
+        "en": "Shivering slightly in his fleece jacket, Hany walked out to Mather Point while the sky was still dark indigo. Dozens of travelers stood along the stone rim speaking in hushed whispers, as if standing inside a giant cathedral.",
+        "ar": "وهو بيرتعش شوية في جاكيته، هاني مشى لنقطة المشاهدة والسما لسه كحلي غامق. عشرات المسافرين كانوا واقفين على الحافة الحجرية بيتكلموا بهمس، كأنهم في مكان مهيب."
+      },
+      {
+        "en": "Then the first thin beam of gold hit the far canyon wall. Minute by minute, the mile-deep rock layers shifted from deep purple to fiery orange, terracotta red, and warm sunlit gold.",
+        "ar": "وبعدين أول شعاع ذهبي رفيع لمس الحيطة البعيدة للأخدود. دقيقة ورا دقيقة، طبقات الصخور العميقة اتحولت من بنفسجي غامق لبرتقالي ناري وأحمر طوبي وذهبي دافي."
+      },
+      {
+        "en": "No phone camera could capture a tenth of the scale, so Hany slipped his phone back into his pocket and simply stood there in awe—grateful he had dragged himself out of bed to witness nature's greatest <span class='voc' data-tip='masterpiece = تحفة فنية رائعة'>masterpiece</span>.",
+        "ar": "ولا كاميرا موبايل تقدر تلقط عُشر العظمة دي، فهاني حط موبايله في جيبه ووقف يتأمل بانبهار — ممتن إنه غصب نفسه يصحى بدري عشان يشوف أعظم تحفة طبيعية."
+      }
+    ],
+    "quiz": {
+      "q": "ليه هاني حط موبايله في جيبه وبطّل يصور وقت الشروق؟",
+      "opts": [
+        "لأن كاميرا الموبايل مش قادرة تنقل عظمة المنظر فقرر يعيش اللحظة بعينه",
+        "لأن بطارية موبايله خلصت",
+        "لأن التصوير ممنوع في المكان"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b2_16",
+    "level": "B2",
+    "free": false,
+    "ico": "📉",
+    "genre": "تحليل مالي • وول ستريت",
+    "dur": "1:42",
+    "titleEn": "The Metric That Fooled the Investors",
+    "titleAr": "المؤشر الخادع اللي ضلّل المستثمرين",
+    "audio": "audio/stories/b2_16.mp3",
+    "paras": [
+      {
+        "en": "When a flashy e-commerce startup pitched its Series B round in New York, its headline slide looked intoxicating: 'One Million Registered Users—Up 300% Year-over-Year!' Most analysts in the room leaned forward excitedly.",
+        "ar": "لما شركة تجارة إلكترونية ناشئة عرضت جولة التمويل بتاعتها في نيويورك، الشريحة الأولى كانت مبهرة: 'مليون مستخدم مسجل — نمو 300% في سنة!' أغلب المحللين في القاعة اتحمسوا جداً."
+      },
+      {
+        "en": "Only one quiet associate in the back row—Nadia—raised her hand and asked a single surgical question: 'Of those one million sign-ups, how many placed a second order without a fifty-percent promo code?'",
+        "ar": "محللة واحدة هادية في الصف الأخير — نادية — رفعت إيدها وسألت سؤال جراحي واحد: 'من المليون مستخدم دول، كام واحد عمل طلب تاني من غير كود خصم 50%؟'"
+      },
+      {
+        "en": "The founder's confident smile froze for a fraction of a second. When the underlying cohort spreadsheet was finally opened, the truth was stark: ninety-two percent of users vanished the moment the heavy discounts stopped. The company wasn't building loyalty; it was literally <span class='voc' data-tip='buying revenue at a loss = بتشتري مبيعات بخسارة'>buying revenue at a loss</span>.",
+        "ar": "ابتسامة المؤسس الواثقة اتجمدت لجزء من الثانية. ولما اتفتح شيت البيانات الحقيقي، الحقيقة كانت صادمة: 92% من المستخدمين بيختفوا أول ما الخصومات الضخمة تقف. الشركة مكنتش بتبني ولاء؛ كانت حرفياً بتشتري مبيعات بخسارة."
+      },
+      {
+        "en": "Nadia's firm passed on the deal—and fourteen months later, the startup folded quietly. In investing and strategy alike, <span class='voc' data-tip='vanity metrics = أرقام استعراضية خادعة'>vanity metrics</span> win applause in pitch decks, but retention is the only number that pays the rent.",
+        "ar": "شركة نادية رفضت الصفقة — وبعد 14 شهر، الشركة الناشئة أفلست بهدوء. في الاستثمار والاستراتيجية، الأرقام الاستعراضية بتجيب تصفيق في العروض، لكن الاستمرارية والولاء هما الرقم الوحيد اللي بيعيش."
+      }
+    ],
+    "quiz": {
+      "q": "إيه الحقيقة اللي كشفها سؤال نادية عن المليون مستخدم؟",
+      "opts": [
+        "إن 92% من المستخدمين بيختفوا أول ما أكواد الخصم الضخمة تقف",
+        "إن التطبيق مفيهوش مستخدمين أصلاً",
+        "إن الموقع بيتعرض لاختراق"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b2_17",
+    "level": "B2",
+    "free": false,
+    "ico": "🏥",
+    "genre": "تصميم أنظمة • بوسطن",
+    "dur": "1:42",
+    "titleEn": "The Checklist That Cut Hospital Errors in Half",
+    "titleAr": "قائمة المراجعة البسيطة اللي خفّضت أخطاء المستشفى للنص",
+    "audio": "audio/stories/b2_17.mp3",
+    "paras": [
+      {
+        "en": "When a prestigious surgical department in Boston tried to reduce post-operative infections, administrators initially assumed the answer required millions of dollars in new robotic monitoring equipment.",
+        "ar": "لما قسم جراحة مرموق في بوسطن حاول يقلل عدوى ما بعد العمليات، الإدارة افترضت في الأول إن الحل محتاج ملايين الدولارات في أجهزة مراقبة روبوتية جديدة."
+      },
+      {
+        "en": "Before signing the purchase order, a veteran trauma nurse named Clara proposed a humbling alternative: a simple five-item laminated checklist taped to every operating room cart—verifying handwashing, sterile drapes, and antibiotic timing out loud before the first incision.",
+        "ar": "قبل ما يمضوا أمر الشراء، ممرضة طوارئ خبيرة اسمها كلارا اقترحت بديل متواضع: قائمة مراجعة بسيطة من 5 بنود متغلفة وملزوقة على كل عربة عمليات — بتأكد غسل الإيدين والتعقيم وميعاد المضاد الحيوي بصوت عالي قبل بداية الجراحة."
+      },
+      {
+        "en": "At first, several senior surgeons scoffed, insisting that seasoned doctors didn't need elementary reminders. Yet the real breakthrough wasn't the paper itself—it was empowering any nurse in the room to <span class='voc' data-tip='halt the procedure = يوقف الإجراء فوراً'>halt the procedure</span> if a single step was skipped.",
+        "ar": "في الأول، كذا جراح كبير سخروا وقالوا إن الدكاترة الكبار مش محتاجين تذكير بدائي. لكن الاختراق الحقيقي مكنش الورقة نفسها — كان منح أي ممرضة في الأوضة سلطة إنها توقف الإجراء لو خطوة واحدة اتفوتت."
+      },
+      {
+        "en": "Within six months, preventable infections plummeted by fifty-four percent without spending a dime on hardware. Even world-class experts are human under pressure—and smart systems beat <span class='voc' data-tip='heroic memory = الاعتماد على الذاكرة الفردية'>heroic memory</span> every single time.",
+        "ar": "في خلال ست شهور، العدوى القابلة للتجنب انخفضت بنسبة 54% من غير ما يصرفوا دولار على أجهزة جديدة. حتى أكبر الخبراء بشر تحت الضغط — والأنظمة الذكية دايماً بتغلب الاعتماد على الذاكرة."
+      }
+    ],
+    "quiz": {
+      "q": "إيه العنصر الحقيقي اللي خلى قائمة المراجعة البسيطة تنجح في المستشفى؟",
+      "opts": [
+        "منح أي ممرضة في غرفة العمليات سلطة إيقاف الإجراء لو خطوة واحدة اتفوتت",
+        "تغريم الدكاترة مالياً",
+        "شراء أجهزة روبوتية بملايين الدولارات"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b2_18",
+    "level": "B2",
+    "free": false,
+    "ico": "🌍",
+    "genre": "مفاوضات دولية • أمريكا",
+    "dur": "1:42",
+    "titleEn": "Lost in Translation Across Two Cultures",
+    "titleAr": "سوء الفهم الثقافي اللي كان هيضيع صفقة بمليون دولار",
+    "audio": "audio/stories/b2_18.mp3",
+    "paras": [
+      {
+        "en": "During high-stakes software negotiations in Chicago, American sales director Mark felt frustrated after his third call with a Japanese manufacturing client. Every time Mark asked for a firm launch date, the client replied warmly, 'That will require very careful consideration.'",
+        "ar": "أثناء مفاوضات برمجيات ضخمة في شيكاغو، مدير المبيعات الأمريكي مارك كان محبط بعد تالت مكالمة مع عميل تصنيع ياباني. كل ما مارك يطلب ميعاد إطلاق نهائي، العميل يرد بلطف: 'ده هيحتاج تفكير عميق جداً.'"
+      },
+      {
+        "en": "Mark assumed the client was stalling or disinterested, and he was ready to push aggressively for a blunt 'yes or no'—a move that would have killed the relationship on the spot.",
+        "ar": "مارك افترض إن العميل بيماطل أو مش مهتم، وكان جاهز يضغط بعنف عشان ياخد 'أيوه أو لأ' صريحة — ودي خطوة كانت هتقتل العلاقة في لحظتها."
+      },
+      {
+        "en": "Fortunately, his bilingual advisor Kenji pulled him aside before the call. 'In direct American business culture, hesitation looks like weakness,' Kenji explained. 'In high-context cultures, \"careful consideration\" is actually a polite signal that one specific technical requirement is worrying their engineers—without embarrassing you publicly.'",
+        "ar": "لحسن الحظ، مستشاره كينجي أخده على جنب قبل المكالمة وقاله: 'في ثقافة البزنس الأمريكية المباشرة، التردد بيبان ضعف. لكن في الثقافات غير المباشرة، جملة تفكير عميق هي إشارة مهذبة إن فيه شرط تقني معين مقلق مهندسينهم — من غير ما يحرجوك قدام الكل.'"
+      },
+      {
+        "en": "Armed with that insight, Mark shifted from pushing to curious listening—asking gently which integration step needed extra engineering support. Within forty-eight hours, the technical bottleneck surfaced, got resolved, and the contract was signed. True fluency isn't just vocabulary; it is <span class='voc' data-tip='cultural intelligence = الذكاء الثقافي'>cultural intelligence</span>.",
+        "ar": "وبالمعلومة دي، مارك غيّر أسلوبه من الضغط للاستماع الفضولي — وسأل بهدوء إيه خطوة الربط اللي محتاجة دعم هندسي إضافي. في خلال 48 ساعة، المشكلة ظهرت واتحلت والعقد اتمضى. الطلاقة الحقيقية مش بس كلمات — دي ذكاء ثقافي."
+      }
+    ],
+    "quiz": {
+      "q": "إيه اللي كان يقصده العميل الياباني بجملة 'ده هيحتاج تفكير عميق جداً'؟",
+      "opts": [
+        "إشارة مهذبة إن فيه مشكلة تقنية محددة مقلقة مهندسينهم بدون إحراج مارك",
+        "رفض نهائي للصفقة",
+        "إنه مش فاهم كلام مارك"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b2_19",
+    "level": "B2",
+    "free": false,
+    "ico": "⚡",
+    "genre": "إدارة وقت وقيادة • أمريكا",
+    "dur": "1:42",
+    "titleEn": "The CEO Who Deleted Every Recurring Meeting",
+    "titleAr": "المدير التنفيذي اللي مسح كل الاجتماعات الأسبوعية بضغطة زر",
+    "audio": "audio/stories/b2_19.mp3",
+    "paras": [
+      {
+        "en": "By mid-year, engineers at a fast-growing cloud company in Austin were spending nearly twenty-two hours a week sitting in status meetings—leaving barely enough uninterrupted time to actually write and ship code.",
+        "ar": "في نص السنة، المهندسين في شركة سحابية سريعة النمو في أوستن كانوا بيقضوا حوالي 22 ساعة في الأسبوع قاعدين في اجتماعات متابعة — فمبقاش فيه وقت متواصل كفاية يكتبوا فيه كود فعلياً."
+      },
+      {
+        "en": "Instead of publishing another polite memo asking people to 'keep meetings shorter,' the CEO declared a radical Calendar Reset: every recurring meeting with more than three attendees was automatically deleted on Friday afternoon.",
+        "ar": "بدل ما يبعت إيميل مهذب تاني يطلب فيه 'تقصير الاجتماعات'، الرئيس التنفيذي أعلن إعادة ضبط جذرية للتقويم: كل اجتماع متكرر فيه أكتر من تلات أشخاص اتمسح تلقائياً عصر يوم الجمعة."
+      },
+      {
+        "en": "The rule was simple: teams had to wait two full weeks before re-adding any meeting—and only if it had a written agenda, a clear decision owner, and couldn't be replaced by a five-minute written update.",
+        "ar": "القاعدة كانت بسيطة: الفرق لازم تستنى أسبوعين كاملين قبل ما ترجّع أي اجتماع — وبشرط يكون ليه أجندة مكتوبة، وصاحب قرار واضح، ومينفعش يتعوض بملخص مكتوب في خمس دقايق."
+      },
+      {
+        "en": "To everyone's astonishment, over sixty percent of the deleted meetings were never missed and never restored. Product velocity jumped immediately, proving that organizations accumulate <span class='voc' data-tip='calendar debt = ديون اجتماعات متراكمة بلا فائدة'>calendar debt</span> just as easily as technical debt.",
+        "ar": "ولدهشة الجميع، أكتر من 60% من الاجتماعات اللي اتمسحت محدش افتقدها ولا رجّعها تاني. سرعة إنتاج المنتج قفزت فوراً، وأثبتت إن الشركات بتراكم 'ديون اجتماعات' بنفس سهولة الديون التقنية."
+      }
+    ],
+    "quiz": {
+      "q": "إيه النتيجة اللي حصلت بعد ما الشركة مسحت كل الاجتماعات المتكررة لمدة أسبوعين؟",
+      "opts": [
+        "أكتر من 60% من الاجتماعات محدش رجّعها وسرعة الإنتاج زادت فوراً",
+        "الشغل وقف تماماً واضطروا يرجعوا كل الاجتماعات",
+        "الموظفين اشتكوا من قلة التواصل"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b2_20",
+    "level": "B2",
+    "free": false,
+    "ico": "🏙️",
+    "genre": "تصميم مدن • أمريكا",
+    "dur": "1:42",
+    "titleEn": "Why the Abandoned Railroad Became New York's Favorite Park",
+    "titleAr": "إزاي سكة حديد مهجورة بقت أجمل حديقة معلقة في نيويورك",
+    "audio": "audio/stories/b2_20.mp3",
+    "paras": [
+      {
+        "en": "For nearly twenty years, an elevated steel freight railway stretching along Manhattan's West Side sat rusted, weed-covered, and completely forgotten. City officials repeatedly drafted demolition orders to tear it down for good.",
+        "ar": "لمدة قريبة من عشرين سنة، خط سكة حديد معلق من الصلب على الجانب الغربي لمانهاتن كان مصدي ومغطى بالأعشاب ومنسي تماماً. مسؤولو المدينة طلعوا قرارات هدم متكررة عشان يزيلوه للأبد."
+      },
+      {
+        "en": "Then two neighborhood residents—neither of them architects—climbed up onto the forgotten tracks and saw something breathtaking: wild native flowers blooming naturally through the gravel, framed by sweeping views of the Hudson River.",
+        "ar": "وبعدين اتنين من سكان الحي — ولا واحد فيهم مهندس معماري — طلعوا فوق القضبان المنسية وشافوا منظر يخطف الأنفاس: زهور برية طبيعية طالعة وسط الزلط، ووراها إطلالة ساحرة على نهر هدسون."
+      },
+      {
+        "en": "Instead of fighting the city with angry protests, they formed a nonprofit called Friends of the High Line, commissioned stunning visual renderings, and demonstrated that preserving the structure as an elevated public park would actually generate far more <span class='voc' data-tip='economic revitalization = انتعاش اقتصادي للمنطقة'>economic revitalization</span> than demolishing it.",
+        "ar": "بدل ما يتخانقوا مع المدينة بمظاهرات غاضبة، أسسوا مبادرة أهلية، وعملوا تصورات بصرية مبهرة، وأثبتوا إن تحويل السكة الحديد لحديقة عامة معلقة هيجيب انتعاش اقتصادي للمنطقة أكبر بكتير من هدمها."
+      },
+      {
+        "en": "Today, the High Line welcomes millions of visitors every year and has inspired similar urban renewal projects worldwide—a lasting tribute to people who look at a rusted eyesore and imagine a <span class='voc' data-tip='living landmark = معلم حي نابض بالحياة'>living landmark</span>.",
+        "ar": "النهارده، حديقة 'هاي لاين' بتستقبل ملايين الزوار كل سنة وألهمت مشاريع تطوير مدن مشابهة حول العالم — شهادة حية على الناس اللي بتبص لخردة مصدية وتتخيلها معلم نابض بالحياة."
+      }
+    ],
+    "quiz": {
+      "q": "إزاي اتنين من السكان أقنعوا مدينة نيويورك بعدم هدم سكة الحديد القديمة؟",
+      "opts": [
+        "قدّموا تصورات بصرية وأثبتوا إن تحويلها لحديقة معلقة هيحقق انتعاش اقتصادي أكبر من الهدم",
+        "اشتروا السكة الحديد بفلوسهم الخاصة",
+        "رفعوا قضية دولية"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b2_21",
+    "level": "B2",
+    "free": false,
+    "ico": "🧠",
+    "genre": "علم نفس وقرارات • أمريكا",
+    "dur": "1:42",
+    "titleEn": "The Sunk-Cost Trap in Software Engineering",
+    "titleAr": "فخ التكلفة الغارقة اللي كلّف فريقاً ستة شهور",
+    "audio": "audio/stories/b2_21.mp3",
+    "paras": [
+      {
+        "en": "Nine months into building a custom internal analytics engine, Omar's engineering team in San Francisco hit an ugly truth: an off-the-shelf open-source tool released that spring already solved ninety percent of their requirements faster and with zero maintenance.",
+        "ar": "بعد تسع شهور من بناء محرك تحليلات داخلي مخصص، فريق عمر الهندسي في سان فرانسيسكو اصطدم بحقيقة صعبة: أداة مفتوحة المصدر نزلت الربيع ده بتحل 90% من احتياجاتهم أسرع ومن غير صيانة."
+      },
+      {
+        "en": "Yet during the architecture debate, nobody wanted to pull the plug. 'We have already invested nine months of senior engineering hours!' one lead protested. 'Throwing all that code away now would feel like a total waste!'",
+        "ar": "لكن وقت النقاش التقني، محدش كان عايز يوقف المشروع. قائد فريق اعترض: 'إحنا استثمرنا بالفعل 9 شهور من شغل مهندسين كبار! رمي كل الكود ده دلوقتي هيكون خسارة كاملة!'"
+      },
+      {
+        "en": "Omar quietly drew a vertical line down the middle of the whiteboard. 'Those nine months are already gone whether we keep this code or delete it,' he explained calmly. 'The only question that matters today is: if we were starting fresh tomorrow morning, would we spend the next two years maintaining this—or adopt the open-source tool in two weeks?'",
+        "ar": "عمر رسم بهدوء خط عمودي في نص السبورة وقال: 'التسع شهور دول راحوا بالفعل سواء احتفظنا بالكود أو مسحناه. السؤال الوحيد المهم النهارده: لو بنبدأ من الصفر بكرة الصبح، هنقضي سنتين نعمل صيانة لده — ولا نركّب الأداة الجاهزة في أسبوعين؟'"
+      },
+      {
+        "en": "The room went silent, and within ten minutes the vote was unanimous. Recognizing the <span class='voc' data-tip='sunk-cost fallacy = مغالطة التكلفة الغارقة'>sunk-cost fallacy</span> takes real ego strength—because the bravest line of code an engineer ever writes is sometimes the one they delete.",
+        "ar": "القاعة سكتت، وفي عشر دقايق التصويت كان بالإجماع. التغلب على مغالطة التكلفة الغارقة بيحتاج قوة نفسية حقيقية — لأن أشجع سطر كود بيكتبه المهندس أحياناً هو السطر اللي بيمسحه."
+      }
+    ],
+    "quiz": {
+      "q": "إيه السؤال اللي سأله عمر عشان يخرج الفريق من فخ التكلفة الغارقة؟",
+      "opts": [
+        "لو بنبدأ من الصفر بكرة الصبح، هل هنختار نكمل في ده سنتين ولا نستخدم الأداة الجاهزة في أسبوعين؟",
+        "مين اللي اقترح المشروع ده من تسع شهور؟",
+        "كام تكلفة السيرفرات في الشهر؟"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b2_22",
+    "level": "B2",
+    "free": false,
+    "ico": "📚",
+    "genre": "تعليم ومستقبل • أمريكا",
+    "dur": "1:42",
+    "titleEn": "The Professor Who Graded Process Over Perfection",
+    "titleAr": "الأستاذ الجامعي اللي بيقيّم طريقة التفكير مش بس النتيجة",
+    "audio": "audio/stories/b2_22.mp3",
+    "paras": [
+      {
+        "en": "In an era when any student can generate a polished essay in ten seconds with a single prompt, Professor Grant at a university in Michigan noticed something troubling: his students' papers looked grammatically flawless, yet nobody could defend their own arguments in class.",
+        "ar": "في عصر أي طالب يقدر يكتب فيه مقال منمّق في عشر ثواني، بروفيسور جرانت في جامعة بميشيجان لاحظ حاجة مقلقة: أبحاث طلبته لغوياً خالية من الأخطاء، لكن ولا واحد قادر يدافع عن حججه في المحاضرة."
+      },
+      {
+        "en": "Rather than banning modern tools or acting like a detective, Grant redesigned his entire semester around live intellectual ownership. Students could research freely with any tool they liked—but half of every grade came from a five-minute <span class='voc' data-tip='oral defense = مناقشة شفهية مباشرة'>oral defense</span> and a messy revision journal.",
+        "ar": "بدل ما يمنع الأدوات الحديثة أو يشتغل زي المحقق، جرانت أعاد تصميم الترم كله حوالين الملكية الفكرية الحقيقية. الطلبة يبحثوا براحتهم بأي أداة، لكن نص الدرجة على مناقشة شفهية 5 دقايق ودفتر مسودات."
+      },
+      {
+        "en": "During those five-minute conversations, Grant asked simple follow-ups: 'Why did you reject the opposite study? What evidence changed your mind halfway through?' Students who had outsourced their thinking froze immediately, while curious learners lit up.",
+        "ar": "في المحادثات دي، جرانت كان بيسأل أسئلة بسيطة: 'ليه رفضت الدراسة المعارضة؟ إيه الدليل اللي غيّر رأيك في النص؟' الطلبة اللي اعتمدوا على النسخ اتجمدوا فوراً، بينما اللي فاهمين أبدعوا."
+      },
+      {
+        "en": "By finals week, classroom debates were sharper and livelier than Grant had seen in twenty years—proving that technology doesn't kill real learning when educators reward <span class='voc' data-tip='genuine comprehension = الفهم الحقيقي العميق'>genuine comprehension</span> over polished surface text.",
+        "ar": "وعلى أسبوع الامتحانات، نقاشات الفصل كانت أعمق وأنشط من أي وقت شافه جرانت في عشرين سنة — وأثبت إن التكنولوجيا مبتقتلش التعلم لما التعليم يكافئ الفهم الحقيقي مش مجرد نص متلمّع."
+      }
+    ],
+    "quiz": {
+      "q": "إزاي بروفيسور جرانت اتعامل مع استخدام الطلبة للأدوات الحديثة في الأبحاث؟",
+      "opts": [
+        "سمح بالبحث بحرية لكنه خصص نص الدرجة لمناقشة شفهية 5 دقايق تثبت الفهم الحقيقي",
+        "منع استخدام الكمبيوتر والإنترنت في الجامعة",
+        "ألغى الأبحاث والامتحانات نهائياً"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b2_23",
+    "level": "B2",
+    "free": false,
+    "ico": "🛳️",
+    "genre": "سلاسل إمداد • أمريكا",
+    "dur": "1:42",
+    "titleEn": "How One Delayed Container Taught Us Resilience",
+    "titleAr": "إزاي حاوية شحن متأخرة علّمت شركتنا المرونة",
+    "audio": "audio/stories/b2_23.mp3",
+    "paras": [
+      {
+        "en": "For five straight years, Tariq's hardware company in Denver relied on a single overseas factory for one tiny custom brass sensor costing less than two dollars. Because the supplier was cheap and reliable, nobody saw a reason to qualify a backup.",
+        "ar": "لمدة خمس سنين متواصلة، شركة طارق للأجهزة في دنفر اعتمدت على مصنع واحد خارجي عشان حساس نحاسي صغير تمنه أقل من دولارين. ولأن المورد رخيص ومنتظم، محدش شاف داعي يجهز بديل."
+      },
+      {
+        "en": "Then a severe typhoon shut down the port for three weeks right before the holiday retail season. Four thousand finished smart thermostats sat completely unshippable in Denver—all waiting on one two-dollar component stuck at sea.",
+        "ar": "وفجأة، إعصار قوي قفل المينا تلات أسابيع قبل موسم الأعياد مباشرة. أربع آلاف جهاز جاهز في دنفر وقف شحنهم بالكامل — كلهم مستنيين قطعة بـ 2 دولار محبوسة في البحر."
+      },
+      {
+        "en": "Over a frantic forty-eight-hour sprint, Tariq's team tracked down a small machine shop in Ohio that could mill a compatible sensor—at triple the unit price. Paying that steep premium hurt their quarterly margin, yet it saved their flagship retail contract worth two million dollars.",
+        "ar": "في 48 ساعة مجنونة، فريق طارق وصل لورشة دقيقة في أوهايو تقدر تصنع حساس متوافق — بتلات أضعاف السعر. دفع الفرق ده أثر على هامش الربح الربع سنوي، لكنه أنقذ عقد بيع رئيسي بقيمة 2 مليون دولار."
+      },
+      {
+        "en": "The next quarter, Tariq established a strict 'dual-source' rule for every critical part. Lean efficiency looks brilliant on sunny days, he told his board, until a single <span class='voc' data-tip='point of failure = نقطة ضعف قاتلة'>point of failure</span> reminds you that resilience is never wasted money.",
+        "ar": "في الربع اللي بعده، طارق حط قاعدة صارمة: 'مصدرين توريد' لكل قطعة أساسية. وقال لمجلس الإدارة: التوفير الشديد شكله حلو في الأيام الصافية، لحد ما نقطة ضعف واحدة تفكّرك إن المرونة والبديل عمرهم ما كانوا فلوس ضايعة."
+      }
+    ],
+    "quiz": {
+      "q": "إيه القاعدة اللي طبقها طارق في شركته بعد أزمة الحساس المتأخر؟",
+      "opts": [
+        "قاعدة وجود مصدرين توريد لكل قطعة أساسية لتجنب توقف الإنتاج",
+        "إغلاق المصنع في دنفر",
+        "رفع سعر المنتج لتلات أضعاف للأبد"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b2_24",
+    "level": "B2",
+    "free": false,
+    "ico": "🗞️",
+    "genre": "إعلام وصحافة • أمريكا",
+    "dur": "1:42",
+    "titleEn": "The Headline That Waited Twelve Hours",
+    "titleAr": "الخبر العاجل اللي الصحفية أجّلته 12 ساعة",
+    "audio": "audio/stories/b2_24.mp3",
+    "paras": [
+      {
+        "en": "In modern digital newsrooms, speed is treated like oxygen. At nine p.m., investigative reporter Hannah received a leaked document suggesting a local city contractor had overcharged taxpayers by four million dollars—a career-defining scoop.",
+        "ar": "في غرف الأخبار الرقمية الحديثة، السرعة بتتعامل زي الأكسجين. الساعة تسعة بالليل، الصحفية الاستقصائية هانا وصلتها وثيقة مسربة بتقول إن مقاول محلي سرق 4 مليون دولار من دافعي الضرائب — سبق صحفي يصنع مجدها."
+      },
+      {
+        "en": "Two rival blogs were already posting breathless rumors online, and her editor urged her to publish an immediate breaking alert before midnight. Yet one tiny discrepancy in the spreadsheet bothered Hannah: the fiscal year column didn't match the city's public ledger.",
+        "ar": "موقعين منافسين كانوا بدأوا ينشروا إشاعات مثيرة، ورئيس تحريرها ضغط عليها تنشر خبر عاجل قبل نص الليل. لكن تناقض صغير في جدول الأرقام كان مقلق هانا: عمود السنة المالية مش متطابق مع السجل العام للمدينة."
+      },
+      {
+        "en": "She stood her ground and insisted on waiting until morning to verify the original invoices with the city auditor. By nine a.m., the truth was crystal clear: the leaked document had been selectively cropped—two million had actually been refunded months earlier, and the real story was a much deeper bidding loophole involving a different agency.",
+        "ar": "تمسكت بموقفها وأصرت تستنى للصبح تتأكد من الفواتير الأصلية مع المراجع المالي. الساعة تسعة الصبح الحقيقة بانت: الوثيقة المسربة كانت مقصوصة عمداً — فيه 2 مليون اتردوا أصلاً، والقصة الحقيقية كانت ثغرة مناقصات أعمق في جهة تانية."
+      },
+      {
+        "en": "The rival blogs had to issue humiliating retractions that afternoon, while Hannah's verified investigation won the state journalism award. Being first gets clicks for an hour, she wrote in her notebook, but being <span class='voc' data-tip='rigorously right = دقيقاً وموثقاً بالكامل'>rigorously right</span> builds a reputation that lasts a lifetime.",
+        "ar": "المواقع المنافسة اضطرت تنشر اعتذار محرج عصر اليوم ده، بينما تحقيق هانا الموثق كسب جائزة الصحافة على مستوى الولاية. إنك تكون الأول بيجيب نقرات لمدة ساعة، بس إنك تكون دقيق وموثق بيبني سمعة تعيش العمر كله."
+      }
+    ],
+    "quiz": {
+      "q": "ليه هانا رفضت تنشر السبق الصحفي قبل نص الليل رغم ضغط رئيس التحرير؟",
+      "opts": [
+        "لاحظت تناقض في السنة المالية وأصرت تتأكد من الفواتير الأصلية الصبح فاكتشفت إن الوثيقة مقصوصة عمداً",
+        "نسيت اللابتوب بتاعها في البيت",
+        "كانت خايفة من المقاول"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "b2_25",
+    "level": "B2",
+    "free": false,
+    "ico": "🌟",
+    "genre": "قيادة ومجتمع • أمريكا",
+    "dur": "1:45",
+    "titleEn": "The Mentor Who Never Gave Advice",
+    "titleAr": "الموجّه العبقري اللي عمره ما ادّى نصيحة جاهزة",
+    "audio": "audio/stories/b2_25.mp3",
+    "paras": [
+      {
+        "en": "When Karim was promoted to lead his first cross-functional product team in Seattle, he eagerly asked Arthur—a legendary retired VP—to be his executive mentor, expecting a goldmine of ready-made formulas and sharp answers.",
+        "ar": "لما كريم اترقى لقيادة أول فريق منتج متعدد التخصصات في سياتل، طلب بحماس من آرثر — نائب رئيس متقاعد أسطوري — يكون موجّهه، وهو متوقع كنز من الوصفات الجاهزة والإجابات السريعة."
+      },
+      {
+        "en": "Instead, during their very first coffee chat, Karim laid out a thorny conflict between his design and engineering leads and waited for Arthur's verdict. Arthur simply took a slow sip of espresso and asked, 'What do you think each of them is genuinely afraid of losing?'",
+        "ar": "بدل كده، في أول قعدة قهوة، كريم عرض عليه خلاف شائك بين فريق التصميم وفريق الهندسة واستنى حكم آرثر. آرثر شرب رشفة إسبرسو بهدوء وسأله: 'في رأيك، كل واحد فيهم خايف يخسر إيه بجد؟'"
+      },
+      {
+        "en": "Month after month, Arthur followed the exact same discipline—never handing down orders, only asking piercing, calm questions that forced Karim to examine his own blind spots, test his assumptions, and hear the truth in his own voice.",
+        "ar": "شهر ورا شهر، آرثر التزم بنفس الأسلوب بالظبط — عمره ما ادّى أوامر، بس بيسأل أسئلة هادية وثاقبة تجبر كريم يكتشف النقط العمياء بتاعته، ويختبر افتراضاته، ويسمع الحقيقة بصوته هو."
+      },
+      {
+        "en": "A year later, Karim thanked him warmly. 'If I had solved your problems for you,' Arthur smiled, 'you would only have learned how to call me whenever things got tough. Real leadership isn't borrowing someone else's compass—it is learning how to <span class='voc' data-tip='calibrate your own = تضبط بوصلتك الشخصية'>calibrate your own</span>.'",
+        "ar": "بعد سنة، كريم شكره بحرارة. آرثر ابتسم وقاله: 'لو كنت حليتلك مشاكلك بنفسي، كنت هتتعلم بس إزاي تتصل بيا كل ما الدنيا تصعب. القيادة الحقيقية مش إنك تستلف بوصلة غيرك — إنك تتعلم إزاي تضبط بوصلتك بنفسك.'"
+      }
+    ],
+    "quiz": {
+      "q": "إيه السبب إن آرثر كان دايماً بيجاوب على كريم بأسئلة بدل ما يديله حلول جاهزة؟",
+      "opts": [
+        "عشان يعلّمه يفكر ويكتشف الحلول ويضبط بوصلته القيادية بنفسه بدل الاعتماد على غيره",
+        "لأنه مكنش عارف إجابة المشاكل",
+        "لأنه مكنش عايز يساعده"
+      ],
+      "ans": 0
+    }
   }
 ];
