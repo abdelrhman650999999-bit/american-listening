@@ -272,6 +272,83 @@
     .dock-ico { font-size: 17px; line-height: 1.1; }
 
     footer { text-align: center; margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted); }
+    /* ALP_V70_ROYAL */
+
+    /* === v7.0 ROYAL COUTURE POLISH === */
+    @keyframes alpFadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes alpGoldShimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .hero, .mission-card, .bento-4, .tools-grid, .levels-grid, .offer-card {
+      animation: alpFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .mission-card { animation-delay: 0.06s; }
+    .bento-4 { animation-delay: 0.12s; }
+    .tools-grid { animation-delay: 0.18s; }
+
+    .btn-primary, #dailyMissionBtn {
+      background: linear-gradient(110deg, #c99a26 0%, #f7e3a1 45%, #d4af37 65%, #b38314 100%) !important;
+      background-size: 220% auto !important;
+      animation: alpGoldShimmer 5.5s linear infinite;
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.28), inset 0 1px 0 rgba(255,255,255,0.45) !important;
+    }
+
+    .idiom-ribbon {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 15px; border-radius: 16px; margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(212,175,55,0.11), rgba(56,189,248,0.06));
+      border: 1px solid rgba(212,175,55,0.28);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    html[data-theme="light"] .idiom-ribbon {
+      background: linear-gradient(135deg, #fffdf8, #f7efe0);
+      border-color: rgba(180,130,20,0.28);
+    }
+    .idiom-en {
+      font-family: "Plus Jakarta Sans", sans-serif; direction: ltr;
+      font-size: 13px; font-weight: 800; color: var(--gold-l);
+    }
+    html[data-theme="light"] .idiom-en { color: #8a6209; }
+    .idiom-ar { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+
+    .bento-4 {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; margin-bottom: 14px;
+    }
+    .bento-tile {
+      position: relative; overflow: hidden; text-decoration: none; color: inherit;
+      background: linear-gradient(160deg, rgba(20, 29, 50, 0.92), rgba(10, 15, 28, 0.94));
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      border-radius: 22px; padding: 15px 14px;
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 146px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s;
+    }
+    .bento-tile:active { transform: scale(0.975); }
+    .bento-tile:hover { border-color: rgba(246, 223, 150, 0.55); }
+    html[data-theme="light"] .bento-tile {
+      background: linear-gradient(160deg, #ffffff, #faf5eb);
+      border-color: rgba(180, 130, 20, 0.22);
+      box-shadow: 0 12px 26px rgba(20, 25, 40, 0.07), inset 0 1px 0 #ffffff;
+    }
+    .bt-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .bt-ico {
+      width: 42px; height: 42px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center; font-size: 21px;
+      background: rgba(212, 175, 55, 0.14); border: 1px solid rgba(212, 175, 55, 0.32);
+    }
+    .bt-ico.em { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.34); }
+    .bt-ico.cy { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.34); }
+    .bt-tag {
+      font-size: 9.5px; font-weight: 900; padding: 3px 8px; border-radius: 999px;
+      background: rgba(212, 175, 55, 0.16); color: var(--gold-l); border: 1px solid rgba(212, 175, 55, 0.34);
+    }
+    html[data-theme="light"] .bt-tag { background: rgba(180, 130, 20, 0.12); color: #8a6209; }
+    .bt-title { font-size: 14px; font-weight: 900; line-height: 1.35; margin-bottom: 4px; }
+    .bt-sub { font-size: 11px; color: var(--muted); line-height: 1.45; }
   </style>
 </head>
 <body>
@@ -425,55 +502,63 @@
       <a id="dailyMissionBtn" href="roleplay.html" style="text-decoration:none;padding:9px 15px;border-radius:12px;background:linear-gradient(135deg,#e5c158,#b48619);color:#090d16;font-size:12.5px;font-weight:900;white-space:nowrap;">ابدأ مهمة اليوم ⬅</a>
     </section>
 
+    <!-- Daily American Street Idiom Ribbon -->
+    <div class="idiom-ribbon" id="idiomRibbon">
+      <div>
+        <div style="font-size:10px;font-weight:900;color:var(--emerald);margin-bottom:2px;">✨ تعبير الشارع الأمريكي لليوم</div>
+        <div class="idiom-ar" id="idiomAr">تجيبها في الجون / كلامك في الصميم</div>
+      </div>
+      <div class="idiom-en" id="idiomEn">"Hit the nail on the head"</div>
+    </div>
+
+    <!-- 2x2 Royal Interactive Studios Bento -->
+    <section class="bento-4" aria-label="الاستوديوهات التفاعلية">
+      <a href="shadowing.html" class="bento-tile">
+        <div class="bt-top">
+          <div class="bt-ico em">🎙️</div>
+          <span class="bt-tag">A/B لايف</span>
+        </div>
+        <div>
+          <div class="bt-title">استنساخ النبرة</div>
+          <div class="bt-sub">سجّل صوتك وقارن موجتك بالأمريكي فوراً</div>
+        </div>
+      </a>
+
+      <a href="roleplay.html" class="bento-tile">
+        <div class="bt-top">
+          <div class="bt-ico">🎭</div>
+          <span class="bt-tag" id="rpProg" dir="ltr">0 / 6</span>
+        </div>
+        <div>
+          <div class="bt-title">محاكي المواقف</div>
+          <div class="bt-sub">6 مواقف حقيقية بـ 18 صوت أمريكي بشري</div>
+        </div>
+      </a>
+
+      <a href="decoder.html" class="bento-tile">
+        <div class="bt-top">
+          <div class="bt-ico cy">🧩</div>
+          <span class="bt-tag">Ear IQ</span>
+        </div>
+        <div>
+          <div class="bt-title">فك شفرة الشارع</div>
+          <div class="bt-sub">رتّب الكلام السريع واطبع كارت ذكاء أذنك</div>
+        </div>
+      </a>
+
+      <a href="challenge.html" class="bento-tile">
+        <div class="bt-top">
+          <div class="bt-ico">⚡</div>
+          <span class="bt-tag">60 ثانية</span>
+        </div>
+        <div>
+          <div class="bt-title">تحدي الأذن</div>
+          <div class="bt-sub">5 مقاطع سريعة + أشعة X + كارت ستوري</div>
+        </div>
+      </a>
+    </section>
+
     <section class="tools-grid">
-      <a href="challenge.html" class="tool-card span-2 glow-gold">
-        <div class="tool-ico ico-gold">⚡</div>
-        <div class="tool-body">
-          <div class="tool-top">
-            <div class="tool-title">تحدي الـ 60 ثانية للأذن الأمريكية</div>
-            <span class="tool-pill hot">مجاني • فيرال</span>
-          </div>
-          <div class="tool-sub">5 مقاطع حقيقية بالسرعة الطبيعية + كشف أشعة X + بطاقة نتيجة للمشاركة ستوري</div>
-        </div>
-      </a>
-
-                  <a href="shadowing.html" class="tool-card span-2 glow-emerald">
-        <div class="tool-ico ico-emerald">🎙️</div>
-        <div class="tool-body">
-          <div class="tool-top">
-            <div class="tool-title">استوديو استنساخ النبرة A/B (Shadowing)</div>
-            <span class="tool-pill hot">إبداع • موجتين لايف</span>
-          </div>
-          <div class="tool-sub">سجّل صوتك الحقيقي وشوف موجتك جنب الأمريكي وقارن صوتك بيه فوراً A/B زي ELSA</div>
-        </div>
-      </a>
-
-      <a href="decoder.html" class="tool-card span-2 glow-cyan">
-        <div class="tool-ico ico-cyan">🧩</div>
-        <div class="tool-body">
-          <div class="tool-top">
-            <div class="tool-title">لعبة فك شفرة الشارع (Ear IQ)</div>
-            <span class="tool-pill hot">مجاني • 9:16 ستوري</span>
-          </div>
-          <div class="tool-sub">رتّب كلمات الشارع السريع قبل ما قلوبك تخلص + كارت ذكاء أذنك Ear IQ للمشاركة</div>
-        </div>
-      </a>
-
-      <a href="roleplay.html" class="tool-card span-2 glow-gold">
-        <div class="tool-ico ico-gold">🎭</div>
-        <div class="tool-body">
-          <div class="tool-top">
-            <div class="tool-title">محاكي المواقف الأمريكية الحية (Roleplay)</div>
-            <span class="tool-pill hot">جديد • 18 صوت حقيقي</span>
-          </div>
-          <div class="tool-sub">6 مواقف حقيقية (ستاربكس، عميل غاضب، مطار JFK، تفاوض راتب) بأصوات أمريكية طبيعية + رد بالمايك AI</div>
-          <div class="prog-row">
-            <div class="bar-bg"><div class="bar-fill bf-b2" id="rpBar"></div></div>
-            <span style="font-size:10.5px;font-weight:800;color:var(--gold-l);" id="rpProg" dir="ltr">0 / 6</span>
-          </div>
-        </div>
-      </a>
-
       <a href="interview.html" class="tool-card span-2 glow-emerald" data-pro-tool="interview">
         <div class="tool-ico ico-emerald">💼</div>
         <div class="tool-body">
@@ -974,6 +1059,29 @@
           }
         }
       } catch (e) {}
+    })();
+  </script>
+  <script>
+    (function () {
+      var idioms = [
+        ["Hit the nail on the head", "تجيبها في الجون / كلامك في الصميم"],
+        ["Cut to the chase", "هات من الآخر وادخل في الموضوع"],
+        ["On the same page", "متفقين وفاهمين بعض كويس"],
+        ["Piece of cake", "سهلة جداً زي شربة المية"],
+        ["Break a leg!", "بالتوفيق! (تتقال قبل الإنترفيو أو الامتحان)"],
+        ["Call it a day", "كفاية شغل لحد كده النهاردة"],
+        ["Under the weather", "تعبان شوية / واخد برد"],
+        ["No strings attached", "من غير أي شروط أو التزامات"],
+        ["Keep me posted", "خليني في الصورة وبلغني بالجديد"],
+        ["Play it by ear", "نشوف الظروف وقتها ونقرر"]
+      ];
+      var dayIdx = Math.floor(Date.now() / 86400000) % idioms.length;
+      var en = document.getElementById("idiomEn");
+      var ar = document.getElementById("idiomAr");
+      if (en && ar) {
+        en.textContent = '"' + idioms[dayIdx][0] + '"';
+        ar.textContent = idioms[dayIdx][1];
+      }
     })();
   </script>
 </body>
