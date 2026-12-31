@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>استوديو استنساخ النبرة A/B | أكاديمية الاستماع الأمريكي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060913;
+      --card: rgba(15, 23, 42, 0.88);
+      --border: rgba(212, 175, 55, 0.28);
+      --gold: #d4af37;
+      --gold-l: #f6df96;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; min-height: 100vh;
+      background: radial-gradient(circle at top right, rgba(212,175,55,0.14), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(16,185,129,0.12), transparent 45%),
+                  var(--bg);
+      color: var(--text); font-family: "Cairo", system-ui, sans-serif; padding-bottom: 96px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; background: rgba(6, 9, 19, 0.88); backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .back-btn {
+      text-decoration: none; color: var(--text); font-weight: 800; font-size: 13px;
+      padding: 7px 13px; border-radius: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    }
+    .wrap { max-width: 680px; margin: 0 auto; padding: 14px; }
+    .hero {
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+      padding: 16px; margin-bottom: 14px;
+    }
+    .hero h1 { margin: 0 0 4px; font-size: 20px; font-weight: 900; color: var(--gold-l); }
+    .hero p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+    .pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
+    .pill-item {
+      flex-shrink: 0; padding: 8px 13px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05);
+      color: var(--text); font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .pill-item.active { background: linear-gradient(135deg, #e5c158, #b48619); color: #090d16; border-color: transparent; }
+
+    .studio-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+      padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .en-line {
+      font-family: "Plus Jakarta Sans", sans-serif; direction: ltr; text-align: left;
+      font-size: 19px; font-weight: 800; line-height: 1.5; margin-bottom: 8px;
+    }
+    .en-line mark {
+      background: rgba(212,175,55,0.22); color: #fde68a; padding: 1px 6px; border-radius: 7px;
+    }
+    .ar-line { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .tip-line {
+      font-size: 12px; color: #6ee7b7; background: rgba(16,185,129,0.10);
+      border: 1px solid rgba(16,185,129,0.28); padding: 9px 12px; border-radius: 12px; margin-bottom: 14px;
+    }
+
+    .wave-panel {
+      background: #050811; border: 1px solid rgba(255,255,255,0.10); border-radius: 16px;
+      padding: 10px 12px; margin-bottom: 12px;
+    }
+    .wave-lbl { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; margin-bottom: 6px; }
+    canvas { width: 100%; height: 64px; display: block; border-radius: 10px; }
+
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 10px; }
+    .m-btn {
+      padding: 12px 10px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06); color: var(--text);
+      font-family: inherit; font-size: 13px; font-weight: 900; cursor: pointer;
+    }
+    .m-btn.primary { background: linear-gradient(135deg, #e5c158, #b48619); color: #090d16; border: none; }
+    .m-btn.rec { background: rgba(244,63,94,0.16); color: #fda4af; border-color: rgba(244,63,94,0.45); }
+    .m-btn.rec.live { background: #f43f5e; color: #fff; animation: pulseRec 1s infinite; }
+    .m-btn.ab { background: rgba(16,185,129,0.18); color: #6ee7b7; border-color: rgba(16,185,129,0.45); grid-column: span 2; }
+    .m-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    @keyframes pulseRec { 0%,100% { transform: scale(1); } 50% { transform: scale(0.97); } }
+    .status-txt { text-align: center; font-size: 12px; font-weight: 800; color: var(--gold-l); margin-top: 10px; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="back-btn">⬅ الرئيسية</a>
+    <div style="font-weight:900;font-size:14px;">🎙️ استوديو استنساخ النبرة A/B</div>
+    <button class="back-btn" id="spdBtn" type="button">⚡ 1.0x</button>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>سجّل صوتك وقارنه بالأمريكي فوراً 🎧</h1>
+      <p>اسمع الجملة الأمريكية، اضغط تسجيل وقلّد نفس الإيقاع، وبعدها اضغط <strong>«قارن صوتي بالأمريكي»</strong> عشان تسمع الأمريكي وبعده صوتك إنت مباشرةً وتشوف الموجتين مع بعض!</p>
+    </section>
+
+    <div class="pills" id="clipPills"></div>
+
+    <section class="studio-card">
+      <div class="en-line" id="enLine"></div>
+      <div class="ar-line" id="arLine"></div>
+      <div class="tip-line" id="tipLine"></div>
+
+      <div class="wave-panel">
+        <div class="wave-lbl">
+          <span style="color:#f6df96;">🟡 موجة المتحدث الأمريكي الأصلي</span>
+          <span id="nativeState" style="color:#94a3b8;">جاهز</span>
+        </div>
+        <canvas id="nativeCanvas" width="600" height="128"></canvas>
+      </div>
+
+      <div class="wave-panel">
+        <div class="wave-lbl">
+          <span style="color:#34d399;">🟢 موجة صوتك إنت الحقيقي</span>
+          <span id="userState" style="color:#94a3b8;">اضغط تسجيل</span>
+        </div>
+        <canvas id="userCanvas" width="600" height="128"></canvas>
+      </div>
+
+      <div class="btn-grid">
+        <button class="m-btn primary" id="playNativeBtn">🔊 1. اسمع الأمريكي</button>
+        <button class="m-btn rec" id="recBtn">🎙️ 2. سجّل صوتك</button>
+        <button class="m-btn ab" id="compareBtn" disabled>⚖️ 3. قارن صوتي بالأمريكي (A/B متتالي)</button>
+      </div>
+      <div class="status-txt" id="statusTxt"></div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const CLIPS = [
+        {
+          id: 1, free: true, audio: "audio/shadow/sh_1.mp3",
+          html: "I'm <mark>gonna</mark> <mark>grab a</mark> quick bite before the meeting starts.",
+          ar: "هاكل حاجة سريعة قبل ما الاجتماع يبدأ.",
+          tip: "🔥 سر النطق: 'going to' بتتخطف لـ gonna، و 'grab a' بتتلزق كأنها كلمة واحدة (gra-ba)."
+        },
+        {
+          id: 2, free: true, audio: "audio/shadow/sh_2.mp3",
+          html: "Honestly, I <mark>didn't</mark> expect it to <mark>work out</mark> that fast!",
+          ar: "بصراحة ما كنتش متوقع إنها تنجح بالسرعة دي!",
+          tip: "🔥 سر النطق: الـ T في didn't بتتخطف، و 'work out' بتتسمع (wor-kout) بنبرة تعجب عالية على fast."
+        },
+        {
+          id: 3, free: true, audio: "audio/shadow/sh_3.mp3",
+          html: "<mark>Wait a second</mark> — you're telling me you did <mark>all of this</mark> by yourself?",
+          ar: "ثانية واحدة — إنت بتقولي إنك عملت كل ده لوحدك؟",
+          tip: "🔥 سر النطق: 'Wait a' بتقلب Flap T (way-da)، و 'all of this' بتتخطف (all-a-this)."
+        },
+        {
+          id: 4, free: false, audio: "audio/shadow/sh_4.mp3",
+          html: "<mark>Let me know</mark> if you <mark>need a hand</mark> with anything this week.",
+          ar: "عرفني لو محتاج أي مساعدة الأسبوع ده.",
+          tip: "🔥 سر النطق: 'Let me' ← Lemme، و 'need a hand' تعبير أمريكي أصيل معناها تحتاج مساعدة."
+        },
+        {
+          id: 5, free: false, audio: "audio/shadow/sh_5.mp3",
+          html: "At the <mark>end of the day</mark>, consistency beats talent <mark>every single time</mark>.",
+          ar: "في نهاية اليوم، الاستمرارية بتغلب الموهبة في كل مرة.",
+          tip: "🔥 سر النطق: شدّد صوتك (Stress) على consistency و beats و talent."
+        },
+        {
+          id: 6, free: false, audio: "audio/shadow/sh_6.mp3",
+          html: "<mark>Could you</mark> <mark>walk me through</mark> how you handled that situation?",
+          ar: "ممكن تشرحلي خطوة بخطوة إزاي اتعاملت مع الموقف ده؟",
+          tip: "🔥 سر النطق: 'Could you' بتقلب (Could-ja) — وده من أشهر أسئلة الإنترفيو!"
+        },
+        {
+          id: 7, free: false, audio: "audio/shadow/sh_7.mp3",
+          html: "I've <mark>been meaning to</mark> call you all week, things have just been crazy!",
+          ar: "كنت ناوي أكلمك طول الأسبوع، بس الدنيا كانت زحمة جداً!",
+          tip: "🔥 سر النطق: 'meaning to' بتتسمع (meanin-ta) بسرعة وانسيابية."
+        },
+        {
+          id: 8, free: false, audio: "audio/shadow/sh_8.mp3",
+          html: "<mark>No worries</mark> at all — take your time and <mark>hit me up</mark> when you're ready.",
+          ar: "ولا يهمك خالص — خد وقتك وكلمني أول ما تكون جاهز.",
+          tip: "🔥 سر النطق: 'hit me up' أشهر جملة شارع أمريكي معناها 'ابعتلي / كلمني'."
+        }
+      ];
+
+      let activeIdx = 0, speed = 1.0, nativeAudio = null, userAudioUrl = null;
+      let mediaRec = null, chunks = [], recStream = null, audioCtx = null, analyser = null, rafUser = null, rafNative = null;
+
+      const pillsEl = document.getElementById("clipPills");
+      const nativeCanvas = document.getElementById("nativeCanvas");
+      const userCanvas = document.getElementById("userCanvas");
+      const nCtx = nativeCanvas.getContext("2d");
+      const uCtx = userCanvas.getContext("2d");
+      const playNativeBtn = document.getElementById("playNativeBtn");
+      const recBtn = document.getElementById("recBtn");
+      const compareBtn = document.getElementById("compareBtn");
+      const statusTxt = document.getElementById("statusTxt");
+      const nativeState = document.getElementById("nativeState");
+      const userState = document.getElementById("userState");
+
+      function drawIdle(ctx, canvas, color) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.globalAlpha = 0.35;
+        ctx.beginPath();
+        ctx.moveTo(0, canvas.height / 2);
+        ctx.lineTo(canvas.width, canvas.height / 2);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+
+      function animateNativeWave(active) {
+        cancelAnimationFrame(rafNative);
+        if (!active) { drawIdle(nCtx, nativeCanvas, "#d4af37"); return; }
+        let phase = 0;
+        function loop() {
+          nCtx.clearRect(0, 0, nativeCanvas.width, nativeCanvas.height);
+          const bars = 46;
+          const bw = nativeCanvas.width / bars;
+          for (let i = 0; i < bars; i++) {
+            const h = 14 + Math.abs(Math.sin(phase + i * 0.42) * Math.cos(phase * 0.7 + i * 0.19)) * 88;
+            nCtx.fillStyle = "#f6df96";
+            nCtx.fillRect(i * bw + 3, (nativeCanvas.height - h) / 2, bw - 6, h);
+          }
+          phase += 0.12;
+          rafNative = requestAnimationFrame(loop);
+        }
+        loop();
+      }
+
+      function stopNative() {
+        if (nativeAudio) { nativeAudio.pause(); nativeAudio.currentTime = 0; nativeAudio = null; }
+        animateNativeWave(false);
+        nativeState.textContent = "جاهز";
+        playNativeBtn.textContent = "🔊 1. اسمع الأمريكي";
+      }
+
+      function renderPills() {
+        const isPro = window.ALP_AUTH ? window.ALP_AUTH.isPro() : (localStorage.getItem("alp_vip_unlocked") === "true");
+        pillsEl.innerHTML = "";
+        CLIPS.forEach((c, i) => {
+          const locked = !c.free && !isPro;
+          const b = document.createElement("button");
+          b.className = "pill-item" + (i === activeIdx ? " active" : "");
+          b.textContent = (locked ? "🔒 " : "") + "جملة " + c.id;
+          b.onclick = () => {
+            if (locked) {
+              if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) {
+                window.ALP_AUTH.openUpgradeModal("افتح جميع جمل استوديو استنساخ النبرة الـ 8 + كل المستويات بـ 100 ج.م مدى الحياة.", renderPills);
+              }
+              return;
+            }
+            selectClip(i);
+          };
+          pillsEl.appendChild(b);
+        });
+      }
+
+      function selectClip(i) {
+        stopNative();
+        activeIdx = i;
+        userAudioUrl = null;
+        compareBtn.disabled = true;
+        userState.textContent = "اضغط تسجيل";
+        statusTxt.textContent = "";
+        const c = CLIPS[i];
+        document.getElementById("enLine").innerHTML = c.html;
+        document.getElementById("arLine").textContent = c.ar;
+        document.getElementById("tipLine").textContent = c.tip;
+        drawIdle(nCtx, nativeCanvas, "#d4af37");
+        drawIdle(uCtx, userCanvas, "#10b981");
+        renderPills();
+      }
+
+      function playNative(onEnd) {
+        stopNative();
+        const a = new Audio(CLIPS[activeIdx].audio);
+        a.playbackRate = speed;
+        nativeAudio = a;
+        nativeState.textContent = "🔊 شغال الآن...";
+        playNativeBtn.textContent = "⏸ إيقاف";
+        animateNativeWave(true);
+        a.onended = () => {
+          stopNative();
+          if (onEnd) onEnd();
+        };
+        a.onerror = stopNative;
+        a.play().catch(stopNative);
+      }
+
+      playNativeBtn.onclick = () => {
+        if (nativeAudio && !nativeAudio.paused) stopNative();
+        else playNative();
+      };
+
+      document.getElementById("spdBtn").onclick = function () {
+        speed = speed === 1.0 ? 0.75 : 1.0;
+        this.textContent = speed === 1.0 ? "⚡ 1.0x" : "🐢 0.75x";
+        if (nativeAudio) nativeAudio.playbackRate = speed;
+      };
+
+      function stopRecording() {
+        if (mediaRec && mediaRec.state !== "inactive") mediaRec.stop();
+        if (recStream) { recStream.getTracks().forEach(t => t.stop()); recStream = null; }
+        cancelAnimationFrame(rafUser);
+        recBtn.classList.remove("live");
+        recBtn.textContent = "🎙️ 2. سجّل صوتك";
+      }
+
+      recBtn.onclick = async () => {
+        if (mediaRec && mediaRec.state === "recording") {
+          stopRecording();
+          return;
+        }
+        stopNative();
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          statusTxt.textContent = "⚠️ المتصفح لا يدعم تسجيل الصوت — جرّب Chrome أو Brave.";
+          return;
+        }
+        try {
+          recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          chunks = [];
+          mediaRec = new MediaRecorder(recStream);
+          mediaRec.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+          mediaRec.onstop = () => {
+            const blob = new Blob(chunks, { type: mediaRec.mimeType || "audio/webm" });
+            if (userAudioUrl) URL.revokeObjectURL(userAudioUrl);
+            userAudioUrl = URL.createObjectURL(blob);
+            compareBtn.disabled = false;
+            userState.textContent = "✅ تم حفظ صوتك — جاهز للمقارنة!";
+            statusTxt.textContent = "🔥 ممتاز! اضغط الآن «قارن صوتي بالأمريكي» واسمع الفرق بأذنك.";
+          };
+
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const src = audioCtx.createMediaStreamSource(recStream);
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 128;
+          src.connect(analyser);
+          const dataArr = new Uint8Array(analyser.frequencyBinCount);
+
+          function drawLiveUser() {
+            analyser.getByteFrequencyData(dataArr);
+            uCtx.clearRect(0, 0, userCanvas.width, userCanvas.height);
+            const bars = 40;
+            const bw = userCanvas.width / bars;
+            for (let i = 0; i < bars; i++) {
+              const v = dataArr[i] || 0;
+              const h = Math.max(8, (v / 255) * 108);
+              uCtx.fillStyle = "#34d399";
+              uCtx.fillRect(i * bw + 3, (userCanvas.height - h) / 2, bw - 6, h);
+            }
+            rafUser = requestAnimationFrame(drawLiveUser);
+          }
+          drawLiveUser();
+
+          mediaRec.start();
+          recBtn.classList.add("live");
+          recBtn.textContent = "⏹ إيقاف التسجيل";
+          userState.textContent = "🔴 جاري تسجيل صوتك...";
+          statusTxt.textContent = "اتكلم بنفس إيقاع الأمريكي واضغط إيقاف لما تخلص.";
+        } catch (err) {
+          statusTxt.textContent = "⚠️ اسمح بإذن الميكروفون عشان تسجّل صوتك وتقارنه.";
+        }
+      };
+
+      compareBtn.onclick = () => {
+        if (!userAudioUrl) return;
+        statusTxt.textContent = "🟡 أولاً: المتحدث الأمريكي الأصلي...";
+        playNative(() => {
+          setTimeout(() => {
+            statusTxt.textContent = "🟢 ثانياً: صوتك إنت الحقيقي — ركّز في الإيقاع!";
+            userState.textContent = "🔊 جاري تشغيل صوتك...";
+            const ua = new Audio(userAudioUrl);
+            ua.onended = () => {
+              userState.textContent = "✅ انتهت المقارنة";
+              statusTxt.textContent = "💡 جرّب تسجّل تاني لحد ما نبرتك تتطابق مع الأمريكي!";
+            };
+            ua.play().catch(() => {});
+          }, 420);
+        });
+      };
+
+      selectClip(0);
+    })();
+  </script>
+</body>
+</html>
