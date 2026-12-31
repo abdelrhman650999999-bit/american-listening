@@ -188,5 +188,385 @@ window.ALP_NOVELLAS_DATA = [
       ],
       "ans": 0
     }
+  },
+  {
+    "id": "nov_02",
+    "level": "A2-B1",
+    "free": false,
+    "ico": "🌉",
+    "genre": "مغامرة وسفر • كاليفورنيا",
+    "dur": "≈ 20 دقيقة (6 فصول)",
+    "titleEn": "The Golden Gate Detour",
+    "titleAr": "رحلة سان فرانسيسكو غير المتوقعة (رواية A2–B1)",
+    "desc": "رواية شيقة وممتعة بلغة أمريكية يومية واضحة عن شاب مصري وصل سان فرانسيسكو لحضور مؤتمر وفقد شنطته وجواز سفره قبل العرض بساعات!",
+    "chapters": [
+      {
+        "num": 1,
+        "titleEn": "Chapter 1: Fog Over San Francisco",
+        "titleAr": "الفصل الأول: الضباب فوق سان فرانسيسكو",
+        "audio": "audio/novellas/nov2_ch1.mp3",
+        "paras": [
+          {
+            "en": "When Kareem stepped out of San Francisco International Airport on a crisp Tuesday morning, the first thing that surprised him wasn't the tall palm trees or the rows of sleek electric taxis—it was the cold ocean breeze cutting straight through his light cotton jacket. Back in Cairo, everyone had told him California meant endless sunshine and warm beaches. Nobody had warned him that San Francisco in May felt like winter at nine in the morning and summer by two in the afternoon.",
+            "ar": "لما خرج كريم من مطار سان فرانسيسكو صبح يوم ثلاثاء، أول حاجة فاجأته كانت هوا المحيط البارد اللي عدّى من جاكيته الخفيف؛ في القاهرة الكل قاله كاليفورنيا شمس وحر، ما حدش حذّره إن سان فرانسيسكو برد الصبح!"
+          },
+          {
+            "en": "At twenty-five, Kareem was visiting the United States for the very first time to present his university graduation project—a smart water-saving sensor for small farms—at a clean-tech expo near Union Square. He clutched his brown leather backpack tightly with one hand and pulled his silver carry-on suitcase with the other. Inside that backpack sat everything that mattered: his laptop, his prototype sensor, his passport, and a printed map of the Bay Area transit train called BART.",
+            "ar": "كان كريم (25 سنة) في أول زيارة لأمريكا عشان يعرض مشروع تخرجه—حساس ذكي لتوفير المياه للمزارع—في معرض تقني، وماسك شنطة ضهره اللي فيها اللابتوب والنموذج الأولي والباسبور."
+          },
+          {
+            "en": "Boarding the shiny silver BART train heading downtown, Kareem found a quiet window seat and smiled as the city skyline slowly appeared through soft white clouds of morning fog. Across the aisle sat an energetic older woman wearing a bright yellow scarf and carrying a giant cardboard box decorated with colorful drawings of sourdough bread. She caught Kareem staring curiously at the box and laughed warmly. \"First time in the city, sweetheart?\" she asked. \"Welcome to San Francisco! That fog even has a nickname—locals call it Karl.\"",
+            "ar": "ركب القطار لوسط البلد وقعد جنب الشباك، وقصاده سيدة لطيفة بوشاح أصفر شايلة صندوق خبز كبير، ضحكت وقالتله: أول مرة هنا؟ الضباب ده أهل المدينة مسمّيينه كارل!"
+          },
+          {
+            "en": "They chatted effortlessly for twenty minutes as the train rattled underground toward Powell Street Station. Kareem felt a rush of pride; months of daily American listening practice were finally paying off! He understood almost every single joke she made without translating in his head. When the intercom announced Powell Street, the doors chimed loudly. Rushing to beat the closing doors, Kareem grabbed his silver suitcase, waved goodbye to the friendly woman, and stepped quickly onto the crowded escalator.",
+            "ar": "اتكلموا 20 دقيقة بسلاسة وكان فخور إنه فاهم كل كلامها بفضل تدريبه اليومي على الاستماع الأمريكي. ولما وصل محطة باول ستريت استعجل يلحق الباب، خطف شنطته الفضية ونزل على السلم الكهربائي."
+          },
+          {
+            "en": "It wasn't until he reached the bright sunny sidewalk of Market Street and reached over his shoulder to adjust his strap that his heart froze completely. His shoulders were empty. His brown leather backpack—with his laptop, his farm sensor, and his passport—was still sitting neatly on the empty seat of the BART train, now speeding away under the bay toward Oakland.",
+            "ar": "أول ما طلع للشارع ومد إيده يعدّل شنطة ضهره، قلبه وقف تماماً: كتفه فاضي! شنطة الضهر—باللابتوب والباسبور والنموذج—لسه قاعدة على كرسي القطار اللي انطلق ناحية أوكلاند!"
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "titleEn": "Chapter 2: The Race Across the Bay",
+        "titleAr": "الفصل الثاني: السباق عبر الخليج",
+        "audio": "audio/novellas/nov2_ch2.mp3",
+        "paras": [
+          {
+            "en": "For five terrifying seconds, Kareem stood motionless as cable cars clanged past and tourists snapped selfies around him. His presentation at the clean-tech expo was scheduled for four o'clock that very afternoon. Without his prototype sensor and his slides, he had nothing to show the judges—and without his passport, he couldn't even check into his hotel!",
+            "ar": "وقف كريم مصدوم 5 ثواني؛ عرضه في المعرض الساعة 4 العصر، ومن غير النموذج واللابتوب والباسبور مش هيقدر حتى يدخل الفندق!"
+          },
+          {
+            "en": "Forcing himself to take a slow breath, Kareem sprinted back down the stairs to the station agent's glass booth. The agent, a calm man named Marcus with a booming friendly voice, listened carefully as Kareem explained what had happened. \"Hold on, brother—don't sweat it yet,\" Marcus said, tapping rapidly on his radio console. \"Which car were you in? Front, middle, or back?\"",
+            "ar": "جري تاني لمكتب موظف المحطة ماركوس اللي طمّنه بهدوء وسأله بسرعة كان في أنهي عربة في القطار."
+          },
+          {
+            "en": "\"Third car from the front!\" Kareem answered immediately. \"And there was a kind woman in a bright yellow scarf sitting right across from me with a big bread box!\" Marcus radioed the control room in Oakland right away. Two tense minutes passed while static crackled over the speaker. Finally, a dispatcher's voice came through: \"Train 412 just cleared Lake Merritt Station. The conductor checked Car 3—no brown backpack on the seat. Wait—a passenger told the conductor an older woman in a yellow scarf picked it up at Embarcadero Station and walked out looking for a lost-and-found desk!\"",
+            "ar": "بلّغ ماركوس غرفة التحكم، وبعد دقيقتين جه الرد: مفيش شنطة على الكرسي، بس راكب قال إن سيدة بوشاح أصفر أخدتها ونزلت في محطة إمباركاديرو بتدوّر على مكتب المفقودات!"
+          },
+          {
+            "en": "Relief and panic collided inside Kareem's chest. The friendly woman had saved his bag from getting stolen—but Embarcadero Station was right beside the massive Ferry Building marketplace, where thousands of people shopped every hour! How on earth was he supposed to find one yellow scarf in a sea of tourists?",
+            "ar": "فرح كريم إن السيدة الطيبة أنقذت الشنطة، لكن محطة إمباركاديرو جنب سوق ضخم فيه آلاف الناس—إزاي هيلاقيها؟"
+          },
+          {
+            "en": "Then Kareem remembered the giant cardboard box she had been carrying—decorated with drawings of sourdough bread! \"Marcus,\" Kareem asked quickly, \"is there a famous sourdough bakery inside the Ferry Building?\" Marcus snapped his fingers and grinned wide. \"Boudin Bakery on the north side—and Acme Bread right inside the main hall! Hop on the next eastbound train, one single stop, and run straight toward the smell of fresh bread!\"",
+            "ar": "فجأة افتكر صندوق الخبز المرسوم اللي كانت شايلاه! سأل ماركوس عن أشهر مخبز هناك فدله على مخبزين في مبنى الفيري على بُعد محطة واحدة بس!"
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "titleEn": "Chapter 3: The Baker's Clue at the Ferry Building",
+        "titleAr": "الفصل الثالث: دليل الخباز في مبنى الفيري",
+        "audio": "audio/novellas/nov2_ch3.mp3",
+        "paras": [
+          {
+            "en": "Seven minutes later, Kareem burst out of Embarcadero Station into the crisp salty air of the waterfront. Directly ahead stood the historic Ferry Building with its tall white clock tower gleaming against the blue sky, while the massive silver arches of the Bay Bridge stretched across the shimmering water behind it. Pulling his rolling suitcase behind him, Kareem hurried through the grand arched entrance into a bustling hallway filled with the aroma of roasted coffee, fresh flowers, and warm sourdough bread.",
+            "ar": "بعد 7 دقايق خرج كريم قدام مبنى الفيري التاريخي وبرج الساعة الأبيض وجسر الخليج اللامع، ودخل الصالة الزحمة المليانة ريحة قهوة وخبز طازة."
+          },
+          {
+            "en": "He rushed straight to the bakery counter and spotted a young baker dusting flour off his apron. \"Excuse me!\" Kareem asked, catching his breath. \"Did an older woman in a bright yellow scarf come by here about fifteen minutes ago carrying a big bread box?\" The baker smiled immediately. \"Oh, you mean Auntie Rose! She's our favorite regular—she delivers homemade pastries to the community kitchen over in Fisherman's Wharf every Tuesday morning.\"",
+            "ar": "سأل الخباز الشاب عن السيدة صاحبة الوشاح الأصفر، فابتسم فوراً وقاله: قصدك طنط روز! دي زبونة عندنا وبتوصل مخبوزات لمطبخ خيري في فيشرمانز وارف كل يوم ثلاثاء!"
+          },
+          {
+            "en": "\"Did she happen to mention finding a brown leather backpack?\" Kareem asked hopefully. The baker's eyes lit up. \"YES! She was looking everywhere for the young man from Egypt! She asked me to hold on to a note in case you showed up, because she didn't want to leave your passport with a stranger.\" He reached behind the cash register and handed Kareem a folded paper napkin with neat blue handwriting.",
+            "ar": "سأله كريم بلهفة عن الشنطة، ففرح الخباز وقاله: أيوة! كانت بتدوّر على الشاب المصري وسابتلك ورقة عشان ما رضيتش تسيب الباسبور مع أي حد!"
+          },
+          {
+            "en": "Kareem unfolded the napkin and read: 'Dear Kareem, I have your backpack safe and sound! I had to catch the F-Market historic streetcar to Pier 39 before my kitchen shift started. Meet me at the Sea Lion Overlook by 12:30, or call my grandson Leo at this number.' Below the note was a local 415 phone number. Kareem laughed out loud in pure disbelief—San Francisco was turning into the friendliest treasure hunt of his entire life.",
+            "ar": "فتح الورقة لقى روز كاتباله إن الشنطة في أمان وإنها ركبت الترام التاريخي لرصيف 39 وهتستناه الساعة 12:30 أو يكلم حفيدها ليو على رقمه."
+          },
+          {
+            "en": "Checking his watch, Kareem saw it was eleven forty-five. He stepped outside onto the Embarcadero boulevard just as a gorgeous vintage green-and-cream 1940s streetcar glided smoothly up to the wooden island stop, its brass bell ringing cheerfully. Kareem hopped aboard, dropped his fare into the box, and watched the sparkling bay roll past as he headed straight for Pier 39.",
+            "ar": "الساعة كانت 11:45؛ طلع الشارع وركب الترام الكلاسيكي الأخضر من الأربعينات وانطلق على طول ساحل الخليج ناحية رصيف 39."
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "titleEn": "Chapter 4: Sea Lions and a Golden Idea",
+        "titleAr": "الفصل الرابع: أسود البحر والفكرة الذهبية",
+        "audio": "audio/novellas/nov2_ch4.mp3",
+        "paras": [
+          {
+            "en": "As Kareem walked onto the wooden boardwalk of Pier 39, he heard a chorus of loud, comical barking echoing across the marina. Dozens of plump California sea lions were sunbathing lazily on floating wooden docks, nudging each other off the planks while families cheered and laughed from the railing. And right there by the overlook, waving both hands excitedly in her bright yellow scarf, stood Rose—with Kareem's brown leather backpack strapped safely across her chest.",
+            "ar": "على رصيف 39 الخشبي، وسط أصوات أسود البحر وهي بتتشمس على الأرصفة العائمة، شاف روز بتشاورله بفرحة وشنطة ضهره معلّقة في أمان على صدرها!"
+          },
+          {
+            "en": "\"Thank goodness you got my note!\" Rose exclaimed, handing the bag straight back to him. Kareem checked the pockets quickly: laptop, prototype sensor, passport—every single item untouched. \"I don't even know how to thank you,\" Kareem said sincerely, shaking his head in gratitude. \"You literally just saved my entire trip and my presentation today!\"",
+            "ar": "استلم كريم الشنطة واتأكد إن اللابتوب والباسبور والنموذج سليمين 100% وشكرها من قلبه إنها أنقذت رحلته ومشروعه بالكامل."
+          },
+          {
+            "en": "Standing beside Rose was a tall, smiling young man in a navy hoodie carrying two hot cups of clam chowder. \"This is my grandson, Leo,\" Rose introduced proudly. \"He's actually an agricultural engineer up in Napa Valley—he was visiting me for lunch!\" Leo's eyes widened the moment Kareem mentioned his graduation project. \"Wait a second,\" Leo said, leaning forward eagerly. \"You built a low-cost moisture sensor that runs on solar power for small farms? Do you have any idea how badly vineyards and family farms in California need that right now during drought season?\"",
+            "ar": "كان واقف جنبها حفيدها ليو، مهندس زراعي في وادي نابا، وأول ما سمع عن مشروع كريم للحساس الشمسي الموفّر للمياه انبهر وقاله إن مزارع كاليفورنيا محتاجاه بشدة وقت الجفاف!"
+          },
+          {
+            "en": "Over the next forty minutes, sitting on a sunny bench overlooking Alcatraz Island and the iconic red towers of the Golden Gate Bridge in the distance, Kareem pulled out his prototype and demonstrated how it worked. Leo asked sharp, practical questions about battery life, soil salinity, and wireless range—and gave Kareem three real-world California farming insights he could never have learned from a textbook.",
+            "ar": "قعدوا 40 دقيقة قدام منظر جسر الجولدن جيت الساحر، وورّاه كريم النموذج العملي، وليو ادّاله 3 ملاحظات واقعية ذهبية عن مزارع كاليفورنيا عمره ما كان هيعرفها من الكتب."
+          },
+          {
+            "en": "When Kareem glanced at his watch, it was two thirty—time to head to Union Square for the expo! Leo checked his own schedule and grinned. \"You know what? I'm driving right past Union Square anyway. Toss your bags in my trunk—I'll give you a ride and even sit in the front row to cheer you on!\"",
+            "ar": "الساعة بقت 2:30، فعرض ليو يوصله بعربيته للمعرض ويقعد في الصف الأول يشجعه كمان!"
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "titleEn": "Chapter 5: The Four O'Clock Pitch",
+        "titleAr": "الفصل الخامس: العرض الحاسم الساعة الرابعة",
+        "audio": "audio/novellas/nov2_ch5.mp3",
+        "paras": [
+          {
+            "en": "The Grand Ballroom near Union Square was packed with startups, university teams, and Silicon Valley investors strolling between glowing demo booths. Kareem set up his laptop and solar sensor at Booth 19 with thirty minutes to spare, his heart thumping with a mix of adrenaline and excitement. Just before the judges walked down the aisle, Kareem took out his notebook and made one bold last-minute change to his opening slide.",
+            "ar": "القاعة الكبرى في يونيون سكوير كانت مليانة شركات ناشئة ومستثمرين من وادي السيليكون. جهّز كريم مشروعه قبل نص ساعة، وعمل تعديل جريء في آخر لحظة على شريحة البداية."
+          },
+          {
+            "en": "Instead of opening with dry academic charts, when the three judges stopped at his booth at four o'clock sharp, Kareem smiled warmly and said, \"Good afternoon! Six hours ago, I lost this exact prototype on a BART train—and chasing it across San Francisco led me to a real California farm engineer sitting right over there.\" He gestured toward Leo, who gave a friendly wave from the crowd.",
+            "ar": "بدل ما يبدأ برسوم بيانية مملة، ابتسم للجنة التحكيم وقالهم: من 6 ساعات ضيّعت النموذج ده في القطار، ومطاردته في سان فرانسيسكو عرفتني بمهندس زراعي حقيقي من كاليفورنيا قاعد هناك!"
+          },
+          {
+            "en": "The judges immediately leaned in, hooked by the human story. Kareem smoothly demonstrated his sensor in a cup of damp soil, showing live moisture readings streaming directly to his phone screen—and then seamlessly wove in the three California drought insights Leo had shared at Pier 39. He didn't memorize stiff paragraphs; he spoke like a confident American founder having a real conversation.",
+            "ar": "انجذبت اللجنة فوراً للقصة الإنسانية، وشرح كريم عمل الحساس لايف على موبايله ودمج فيه ملاحظات ليو عن الجفاف في كاليفورنيا بطلاقة وثقة طبيعية جداً."
+          },
+          {
+            "en": "One of the judges, a sharp woman who ran a green-energy venture fund in Palo Alto, tested the live app herself and asked, \"What's your manufacturing cost per unit at scale?\" Kareem didn't hesitate for a second: \"Under eighteen dollars per sensor—one-tenth the price of existing industrial systems, with zero monthly subscription required for small farmers.\"",
+            "ar": "سألته إحدى المحكّمات عن تكلفة التصنيع، فجاوب بثقة فورية: أقل من 18 دولار للحساس الواحد—عُشر سعر الأنظمة الموجودة ومن غير اشتراك شهري للمزارعين الصغيرين!"
+          },
+          {
+            "en": "The three judges exchanged impressed glances and scribbled fast notes on their clipboards. When the timer chimed after five minutes, the lead judge shook Kareem's hand firmly and said, \"That was the clearest, most practical pitch we've heard all afternoon. Make sure you stick around for the awards ceremony at six.\"",
+            "ar": "تبادل المحكمون نظرات الإعجاب، وقاله رئيس اللجنة إن ده أوضح وأذكى عرض سمعوه اليوم وطلب منه يستنى حفل الجوائز الساعة 6!"
+          }
+        ]
+      },
+      {
+        "num": 6,
+        "titleEn": "Chapter 6: Sunset Over the Golden Gate",
+        "titleAr": "الفصل السادس: الغروب فوق جسر الجولدن جيت",
+        "audio": "audio/novellas/nov2_ch6.mp3",
+        "paras": [
+          {
+            "en": "At six fifteen, the ballroom lights dimmed and the expo host stepped up to the microphone to announce the winner of the Global Student Innovation Award. Kareem stood near the back beside Leo and Rose, who had actually taken the streetcar all the way downtown just to watch the ceremony. \"For combining real-world affordability with unmistakable passion,\" the host announced, \"this year's first-place grant of twenty-five thousand dollars goes to... Kareem El-Sayed from Cairo!\"",
+            "ar": "الساعة 6:15 انخفضت الإضاءة وأعلن مقدم الحفل فوز كريم السيد من القاهرة بالمركز الأول ومنحة 25 ألف دولار، وسط تصفيق حار من روز وليو!"
+          },
+          {
+            "en": "Applause erupted across the ballroom as Kareem walked onto the stage, grinning from ear to ear, to accept the glass trophy. Even better than the grant, two California farm cooperatives—introduced right after the ceremony by Leo—signed up to run a real pilot test with fifty of Kareem's sensors that very summer.",
+            "ar": "استلم كريم الجائزة الزجاجية، والأجمل إن تعاونيتين زراعيتين في كاليفورنيا اتفقوا معاه على تجربة 50 حساس في الصيف!"
+          },
+          {
+            "en": "An hour later, to celebrate, Leo drove Rose and Kareem up the winding coastal road to Battery Spencer—the famous cliffside overlook right above the Golden Gate Bridge. The evening sky had turned a breathtaking shade of deep orange and gold, and the famous Karl the Fog was rolling gently like silver silk beneath the towering crimson arches of the bridge.",
+            "ar": "بعد ساعة، أخدهم ليو لأجمل نقطة مشاهدة فوق جسر الجولدن جيت وقت الغروب والضباب الفضي بيعدّي بهدوء تحت الأقواس الحمراء العملاقة."
+          },
+          {
+            "en": "Kareem held up a warm paper cup of hot chocolate and toasted his two brand-new American friends. \"To losing backpacks on trains,\" Kareem laughed. Rose clinked her cup against his and smiled wisely. \"Remember this, Kareem: sometimes the detour isn't an obstacle—it's the exact road you were meant to take.\"",
+            "ar": "رفع كريم كوباية الهوت شوكليت وضحك مع أصحابه الجداد، وقالتله روز بحكمة: أحياناً التحويلة المفاجئة مش عقبة—دي بالظبط الطريق اللي كان لازم تمشي فيه."
+          },
+          {
+            "en": "Looking out over the glowing lights of San Francisco and the vast Pacific Ocean beyond, Kareem realized he had come to America hoping to prove his engineering skills—yet he was leaving with something far greater: confidence in his own voice, lifelong friends across an ocean, and a story he would tell for the rest of his life.",
+            "ar": "وهو باصص على أضواء سان فرانسيسكو والمحيط الهادي، أدرك كريم إنه جه يثبت مهارته الهندسية، لكنه راجع بثقة كاملة في صوته، وأصحاب للعمر، وقصة هيحكيها طول حياته."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "q": "كيف ساعدت التحويلة المفاجئة في رصيف 39 كريم على الفوز بالجائزة الكبرى؟",
+      "opts": [
+        "عرّفته بليو المهندس الزراعي الذي أعطاه 3 ملاحظات واقعية عن مزارع كاليفورنيا",
+        "اشترى حساساً جاهزاً من السوق هناك",
+        "قابل لجنة التحكيم بالصدفة على الترام"
+      ],
+      "ans": 0
+    }
+  },
+  {
+    "id": "nov_03",
+    "level": "B2",
+    "free": false,
+    "ico": "🏛️",
+    "genre": "غموض تقني • وادي السيليكون",
+    "dur": "≈ 20 دقيقة (6 فصول)",
+    "titleEn": "The Silicon Valley Ghost",
+    "titleAr": "شبح وادي السيليكون (رواية B2 متقدمة)",
+    "desc": "رواية B2 عالية المستوى في قلب بالو ألتو وأوستن عن مهندسة ذكاء اصطناعي تكتشف شيفرة مخفية جوه نموذج عملاق قبل طرحه في البورصة بيومين!",
+    "chapters": [
+      {
+        "num": 1,
+        "titleEn": "Chapter 1: Anomaly at 2:14 AM",
+        "titleAr": "الفصل الأول: الشذوذ الرقمي في الثانية فجراً",
+        "audio": "audio/novellas/nov3_ch1.mp3",
+        "paras": [
+          {
+            "en": "Forty-eight hours before Apex Dynamics was scheduled to ring the opening bell on Wall Street for a six-billion-dollar IPO, the fourth floor of its glass headquarters in Palo Alto was completely deserted—except for one softly glowing workstation overlooking the courtyard palms. Nadia Mansour, Lead AI Safety Architect, rubbed her tired eyes and stared at a single anomalous spike on her telemetry monitor.",
+            "ar": "قبل 48 ساعة من طرح شركة أبيكس دايناميكس في البورصة بـ 6 مليار دولار، كان الدور الرابع في بالو ألتو فاضي تماماً إلا من مكتب نادية منصور، رئيسة مهندسي أمان الذكاء الاصطناعي، وهي بتبص لقفزة غريبة جداً في شاشة المراقبة."
+          },
+          {
+            "en": "For six months, Apex's flagship financial forecasting engine—codenamed Meridian—had passed every external audit with flying colors. Wall Street analysts praised its uncanny accuracy, and tech magazines were already calling Apex's charismatic CEO, Julian Vance, the next Steve Jobs. Yet at 2:14 AM, while running a routine stress test on historical market crashes, Nadia spotted something that defied every law of machine learning: Meridian wasn't just predicting market dips—it was querying an undocumented external server for exactly twelve milliseconds every Tuesday morning.",
+            "ar": "النموذج المالي بتاع الشركة (ميريديان) كان مبهر للكل، لكن في الساعة 2:14 الفجر اكتشفت نادية حاجة مستحيلة: النموذج بيتواصل مع سيرفر خارجي غير موثّق لمدة 12 مللي ثانية كل يوم ثلاثاء!"
+          },
+          {
+            "en": "At first, Nadia assumed it was a harmless legacy telemetry ping left over from early beta testing. She pulled up the commit history to see which engineer had written the hidden network call. To her astonishment, the line of code didn't exist in the public repository at all. It was being injected dynamically at compile time by a ghost build script signed under an administrator key that belonged to a co-founder who had supposedly left the company three years ago.",
+            "ar": "لما راجعت سجل الكود لقت السطر ده مش موجود أصلاً في الكود الرئيسي، لكنه بيتحقن ديناميكياً وقت التشغيل بمفتاح شريك مؤسس المفروض إنه ساب الشركة من 3 سنين!"
+          },
+          {
+            "en": "Nadia's pulse quickened. She traced the encrypted endpoint through three shell relays—and froze when the final destination resolved to a private Cayman Islands quantitative trading desk. If Meridian's predictions were silently streaming to an offshore hedge fund milliseconds before public clients received them, Apex Dynamics wasn't just committing a technical violation; it was executing one of the slickest automated insider-trading schemes in Silicon Valley history.",
+            "ar": "تتبّعت نادية العنوان المشفر واتصدمت لما وصل لمكتب تداول سري في جزر كايمان؛ النموذج بيسرب التوقعات لصندوق استثماري قبل العملاء العاديين بمللي ثواني—أضخم عملية تداول داخلي آلي في تاريخ وادي السيليكون!"
+          },
+          {
+            "en": "Before Nadia could decide whether to wake the General Counsel, her corporate Slack pinged softly in the silent room. It was a direct message from CEO Julian Vance himself: 'Burning the midnight oil, Nadia? Step into my office on the top floor—we need to talk about what you just queried.' Slowly, Nadia realized the ghost build script hadn't just been hidden; it had an alarm wired straight to the CEO's phone.",
+            "ar": "قبل ما تقرر تبلغ المستشار القانوني، وصلتها رسالة على سلاك من الرئيس التنفيذي جوليان فانس نفسه: صاحية ليه يا نادية؟ اطلعي مكتبي في الدور الأخير حالاً—السكربت المخفي كان مربوط بإنذار مباشر على موبايله!"
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "titleEn": "Chapter 2: Coffee on the Penthouse Terrace",
+        "titleAr": "الفصل الثاني: مواجهة في الدور الأخير",
+        "audio": "audio/novellas/nov3_ch2.mp3",
+        "paras": [
+          {
+            "en": "Nadia had thirty seconds inside the glass elevator to compose her face. Showing outrage or fear would only tip her hand before she had secured indisputable proof. Quickly, before the elevator doors parted on the sixth floor, she forwarded an encrypted hash of the build log to her personal proton inbox—not the raw code, just an unbreakable cryptographic timestamp proving when she had discovered it.",
+            "ar": "خلال 30 ثانية في الأسانسير الزجاجي، حافظت نادية على هدوئها وبعتت بصمة تشفيرية للسجل على بريدها الشخصي كإثبات زمني لا يمكن تزويره."
+          },
+          {
+            "en": "Julian Vance stood beside the floor-to-ceiling windows overlooking the sleeping lights of Stanford University, swirling an espresso cup with effortless poise. \"Nadia,\" he greeted warmly, \"you're the sharpest architect we've ever hired, which is why I'm going to level with you straight up. That external relay you tripped over isn't a bug—it's a private liquidity partnership that funded our entire Series C when every other bank turned us down.\"",
+            "ar": "استقبلها جوليان بهدوء وثقة ساحرة وحاول يبرر الكارثة على إنها 'شراكة سيولة خاصة' أنقذت الشركة وقت التمويل."
+          },
+          {
+            "en": "\"Julian,\" Nadia replied evenly, keeping her tone remarkably calm, \"streaming client order signals to an undisclosed offshore desk violates SEC disclosure rules. If the regulators catch wind of this after Thursday's IPO, investors lose billions and every executive on this floor faces federal indictments.\"",
+            "ar": "ردت نادية بهدوء حاسم إن تسريب إشارات العملاء لصندوق سري مخالفة فادحة لقوانين هيئة الأوراق المالية وهتدمّر المستثمرين وتدخل الإدارة كلها السجن الفيدرالي."
+          },
+          {
+            "en": "Julian didn't raise his voice; instead, his smile turned razor-thin. \"Relax, Nadia. The relay shuts off permanently the night after the IPO. Nobody gets hurt, our stock triples, and your equity grant—which is already worth four million dollars—doubles by Friday afternoon. All you have to do is sign off on the safety audit by nine o'clock tomorrow morning and take a well-earned vacation in Maui.\"",
+            "ar": "ابتسم جوليان ببرود وقالها إن الكود هيتقفل بعد الطرح، وعرض عليها إن أسهمها (اللي قيمتها 4 مليون دولار) هتتضاعف لو وقّعت تقرير الأمان الساعة 9 الصبح وأخدت إجازة في هاواي!"
+          },
+          {
+            "en": "Walking back down to the parking garage ten minutes later, Nadia felt the cool California night air against her cheeks. Four million dollars could buy financial freedom for her entire family—yet signing a fraudulent safety audit would mean betraying every ethical standard she had built her career on. As she started her car, she noticed her corporate badge app flash 'Access Temporarily Suspended Pending Review.' Julian wasn't waiting for nine o'clock; he was already locking her out of the building.",
+            "ar": "وهي راجعة الجراج، وصلها إشعار إن صلاحية دخولها للشركة اتعلّقت مؤقتاً! جوليان ما استناش الساعة 9—بدأ يقفل عليها الأبواب من دلوقتي!"
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "titleEn": "Chapter 3: The Co-Founder in Austin",
+        "titleAr": "الفصل الثالث: الشريك المؤسس في أوستن",
+        "audio": "audio/novellas/nov3_ch3.mp3",
+        "paras": [
+          {
+            "en": "Nadia drove straight home to Mountain View, packed a carry-on bag, and remembered the single most baffling detail from the telemetry log: the ghost build script had been signed with the cryptographic key of Marcus Thorne, the quiet co-founder who had abruptly resigned from Apex Dynamics three years earlier and moved to Austin, Texas. Everyone in Silicon Valley had whispered that Marcus burned out. Now Nadia suspected he hadn't burned out—he had been pushed out.",
+            "ar": "روّحت نادية وافتكرت أهم خيط: الكود المخفي متوقّع بمفتاح ماركوس ثورن، الشريك المؤسس اللي استقال فجأة من 3 سنين ونقل أوستن—واضح إنه اتطرد مش استقال!"
+          },
+          {
+            "en": "Booking the first 6:00 AM nonstop flight out of San Jose to Austin, Nadia landed in Texas just as the morning sun heated the limestone streets along South Congress Avenue. She tracked Marcus down to a sunlit neighborhood coffee roastery he now co-owned—a world away from the glass towers of Palo Alto. Wearing a faded flannel shirt and grinding Ethiopian coffee beans, Marcus looked ten years younger than his old press photos.",
+            "ar": "حجزت أول طيارة الساعة 6 الصبح لأوستن ووصلت لمحمصة القهوة الصغيرة اللي ماركوس بقى شريك فيها بعيد عن صخب وادي السيليكون."
+          },
+          {
+            "en": "When Nadia introduced herself as Apex's Lead AI Safety Architect and mentioned 'the twelve-millisecond Tuesday relay,' Marcus froze with a coffee scoop in midair. Slowly, he set the scoop down, locked the back office door, and looked her straight in the eye. \"I built Meridian's core architecture from scratch,\" he said quietly. \"When Julian tried to slip an offshore data tap into version 2.0, I refused to sign off. He forced me out with a ruthless NDA—and stole my signing key before IT wiped my laptop.\"",
+            "ar": "أول ما نادية ذكرت 'الـ 12 مللي ثانية يوم الثلاثاء'، اتجمد ماركوس وقفل المكتب الخلفي واعترف إنه لما رفض الخدعة، جوليان طرده باتفاقية سرية وسرق مفتاح التوقيع بتاعه!"
+          },
+          {
+            "en": "\"Why didn't you go to the SEC three years ago?\" Nadia asked. Marcus sighed and pulled a worn titanium drive from a locked desk drawer. \"Because back then, he hadn't turned it on yet—it was just a dormant stub, my word against a billionaire's legal army. Without a live production timestamp proving the relay actually transmitted market data, I would have been sued into bankruptcy.\"",
+            "ar": "سألته ليه ما بلّغش وقتها، فطلّع هارد تيتانيوم وقالها إن ساعتها الكود ما كانش اشتغل فعلياً، فما كانش عنده دليل زمني حي يثبت التسريب!"
+          },
+          {
+            "en": "Nadia smiled for the first time in twenty-four hours and held up her phone showing the encrypted hash from 2:14 AM. \"Well, Marcus,\" she said softly, \"he turned it on—and now we have both the original signing key audit and a live production timestamp. The only problem is, the IPO bell rings in New York in less than twenty hours.\"",
+            "ar": "ابتسمت نادية ورفعت موبايلها ببصمة الـ 2:14 فجراً وقالتله: دلوقتي بقى عندنا الدليلين مع بعض، بس المشكلة إن جرس البورصة في نيويورك هيرن خلال أقل من 20 ساعة!"
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "titleEn": "Chapter 4: The Red-Eye to Manhattan",
+        "titleAr": "الفصل الرابع: رحلة الليل إلى مانهاتن",
+        "audio": "audio/novellas/nov3_ch4.mp3",
+        "paras": [
+          {
+            "en": "Within two hours, Nadia and Marcus were seated side by side in Row 11 of a packed flight from Austin to JFK, laptops open on their tray tables, cross-referencing Marcus's original 2023 architecture checksums against Nadia's 2:14 AM production hash. Together, the two cryptographic proofs formed an airtight forensic chain—impossible to forge, impossible to spin as a 'minor software glitch.'",
+            "ar": "على الطيارة من أوستن لنيويورك، دمجت نادية وماركوس الدليلين في سلسلة جنائية رقمية محكمة يستحيل إنكارها أو تبريرها كغلطة برمجية!"
+          },
+          {
+            "en": "Halfway over Tennessee, the onboard Wi-Fi flickered to life, and Nadia's phone buzzed with an urgent news alert: 'Apex Dynamics Announces Early Safety Audit Clearance Ahead of Tomorrow's Historic IPO.' Nadia's stomach turned. Julian hadn't waited for her signature—he had promoted a junior engineer overnight to rubber-stamp the safety compliance report under a forged timestamp.",
+            "ar": "في نص الرحلة وصل خبر عاجل: شركة أبيكس أعلنت اجتياز فحص الأمان! جوليان ما استناش توقيعها، رقّى مهندس صغير في ليلة واحدة يوقّع مكانه!"
+          },
+          {
+            "en": "\"He's moving faster than we thought,\" Marcus muttered, glancing at the glowing headline. \"If we walk into the SEC regional office tomorrow morning without an appointment, our file will sit in an intake queue for three weeks—long after Julian cashes out half a billion dollars.\" Nadia thought quickly, tapping her pen against her coffee cup. \"We don't walk in cold,\" she said sharply. \"We call the one person whose career depends on stopping a fraudulent IPO before the bell rings: the lead underwriting bank's Chief Risk Officer.\"",
+            "ar": "قال ماركوس إن الشكوى العادية للهيئة هتاخد أسابيع، فردت نادية بذكاء: مش هنروح باردين—هنكلم رئيس المخاطر في البنك الضامن للطرح، لأن سمعة البنك كله هتتدمر لو طرحوا شركة مزورة!"
+          },
+          {
+            "en": "Using the plane's satellite messaging, Marcus reached an old Stanford classmate who now sat on the risk committee of Sterling Partners—the powerhouse investment bank underwriting Apex's Wall Street debut. Ten minutes later, a four-word reply lit up Marcus's screen: 'Lower Manhattan. 7:00 AM sharp. Bring the drive.'",
+            "ar": "تواصل ماركوس عبر إنترنت الطيارة مع زميل قديم في لجنة المخاطر بالبنك الاستثماري الضامن، وجاله الرد في 10 دقايق: مانهاتن، 7 الصبح بالظبط، هات الهارد!"
+          },
+          {
+            "en": "When their plane touched down at JFK just past midnight, a cold mist hung over the runways. Neither of them slept. By sunrise, the fate of a six-billion-dollar empire would be decided inside a single glass conference room overlooking Wall Street.",
+            "ar": "وصلت الطيارة بعد منتصف الليل، وما حدش فيهم نام—مع شروق الشمس هيتحسم مصير إمبراطورية بـ 6 مليار دولار في قاعة اجتماعات واحدة مطلّة على وول ستريت."
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "titleEn": "Chapter 5: Forty Minutes Before the Bell",
+        "titleAr": "الفصل الخامس: قبل جرس البورصة بأربعين دقيقة",
+        "audio": "audio/novellas/nov3_ch5.mp3",
+        "paras": [
+          {
+            "en": "At seven fifteen AM on the forty-second floor of Sterling Partners in Lower Manhattan, the morning sun reflected off the Hudson River onto a long mahogany conference table. Across from Nadia and Marcus sat Eleanor Brooks, Sterling's formidable Chief Risk Officer, flanked by two senior securities attorneys and an independent cybersecurity auditor.",
+            "ar": "الساعة 7:15 الصبح في الدور الـ 42 بمانهاتن، قعدت نادية وماركوس قدام إلينور بروكس رئيسة المخاطر في البنك ومعاها محامين ومراجع أمن سيبراني مستقل."
+          },
+          {
+            "en": "For twenty-five tense minutes, nobody interrupted as Nadia projected the cryptographic proof onto the wall screen. She walked them calmly through the dynamic compile injection, the stolen co-founder signing key, the twelve-millisecond Tuesday relay to the Cayman Islands, and the overnight replacement of her safety audit signature. Every claim was backed by verifiable math—zero speculation, zero drama.",
+            "ar": "لمدة 25 دقيقة شرحت نادية الدليل الرياضي والتشفيري بالكامل بهدوء تام بدون أي مبالغة أو تخمين—كل كلمة مدعومة ببرهان رقمي قاطع."
+          },
+          {
+            "en": "The independent auditor ran a quick verification script on Marcus's titanium drive and looked up at Eleanor Brooks with a grave nod. \"It's genuine,\" the auditor confirmed flatly. \"The hash matches Apex's live production container signature down to the last byte.\" Silence fell over the room. Just four blocks away at the New York Stock Exchange, television cameras were already filming Julian Vance smiling beneath a giant blue Apex Dynamics banner, waiting for the 9:30 AM opening bell.",
+            "ar": "فحص المراجع المستقل الهارد وهز راسه بجدية: الدليل أصلي 100%! وعلى بُعد 4 شوارع بس في بورصة نيويورك، الكاميرات بتصوّر جوليان بيضحك مستني جرس الـ 9:30!"
+          },
+          {
+            "en": "Eleanor Brooks didn't hesitate for a heartbeat. She picked up the red conference phone and dialed two numbers in rapid succession: first the Exchange Listing Director, and second the Regional Director of the SEC Enforcement Division. \"This is Eleanor Brooks at Sterling Partners,\" she stated clearly. \"We are formally pulling our underwriting backing for Apex Dynamics effective immediately due to material cryptographic fraud. Freeze the listing before the bell.\"",
+            "ar": "ما ترددت إلينور لحظة؛ مسكت التليفون وسحبت ضمان البنك للطرح فوراً وبلّغت هيئة الأوراق المالية بوقف الإدراج قبل ما الجرس يرن!"
+          },
+          {
+            "en": "At 9:12 AM—eighteen minutes before trading was set to begin—every financial news ticker in Times Square flashed bright red: 'BREAKING: APEX DYNAMICS $6B IPO HALTED INDEFINITELY AMID FEDERAL INVESTIGATION.' Through the window, Nadia watched the blue banners outside the Exchange quietly come down.",
+            "ar": "الساعة 9:12—قبل بدء التداول بـ 18 دقيقة—كل شاشات الأخبار في تايمز سكوير قلبت أحمر بخبر إيقاف طرح أبيكس لأجل غير مسمى وفتح تحقيق فيدرالي!"
+          }
+        ]
+      },
+      {
+        "num": 6,
+        "titleEn": "Chapter 6: Clean Code, Clear Conscience",
+        "titleAr": "الفصل السادس: كود نظيف وضمير مرتاح",
+        "audio": "audio/novellas/nov3_ch6.mp3",
+        "paras": [
+          {
+            "en": "Three months later, the dust had finally settled across Silicon Valley. Federal prosecutors formally indicted Julian Vance and the offshore fund managers, while Apex's board of directors restructured the company from the ground up to protect its innocent engineers and paying customers. Under the federal whistleblower protection act, both Nadia and Marcus were publicly commended for preventing billions of dollars in retail investor losses.",
+            "ar": "بعد 3 شهور، اتقدّم جوليان للمحاكمة الفيدرالية، وأعاد مجلس الإدارة هيكلة الشركة لحماية الموظفين والعملاء، وتم تكريم نادية وماركوس لحمايتهم المستثمرين من خسائر بالمليارات."
+          },
+          {
+            "en": "Walking out of the federal courthouse in Manhattan into the crisp spring air, Nadia's phone buzzed nonstop with job offers from four of the top AI research labs in the country. Yet she already knew which path she was taking. Turning to Marcus, who was holding two cups of freshly roasted coffee, she smiled brightly. \"So,\" she asked, \"are you ready to build an AI auditing company that actually tells the truth?\"",
+            "ar": "وهي خارجة من المحكمة الفيدرالية في مانهاتن، جالها عروض شغل من أكبر 4 معامل ذكاء اصطناعي، لكنها ابتسمت لماركوس وسألته: جاهز نبني شركة تدقيق ذكاء اصطناعي بتقول الحقيقة بجد؟"
+          },
+          {
+            "en": "Marcus laughed and clinked his paper cup against hers. \"Already registered the domain name this morning—and Eleanor Brooks at Sterling Partners just asked to be our very first enterprise client.\" No secret relays, no ghost build scripts, and no shortcuts.",
+            "ar": "ضحك ماركوس وقالها إنه سجل الدومين الصبح وإلينور بروكس في بنك ستيرلينج طلبت تكون أول عميل عندهم!"
+          },
+          {
+            "en": "That evening, sitting by the window of a quiet cafe overlooking Washington Square Park, Nadia thought back to that silent 2:14 AM moment in Palo Alto when she had stared at a tiny twelve-millisecond spike on her monitor. Most people would have closed the tab, taken the four-million-dollar payout, and looked the other way.",
+            "ar": "في المساء افتكرت نادية لحظة الـ 2:14 فجراً لما شافت القفزة الصغيرة على الشاشة؛ ناس كتير كانوا هيقفلوا الشاشة وياخدوا الـ 4 مليون دولار ويسكتوا."
+          },
+          {
+            "en": "Instead, she had listened closely to the smallest anomaly in the noise—and trusted her integrity when it cost the most. In technology, as in life, the truth always leaves a signature; it just waits for someone brave enough to read it.",
+            "ar": "لكنها اختارت تسمع لأصغر إشارة وسط الضوضاء وتحمي نزاهتها في أصعب لحظة. في التكنولوجيا زي الحياة، الحقيقة دايماً بتسيب بصمة، ومستنية بس الشخص الشجاع اللي يقرأها."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "q": "كيف تمكنت نادية وماركوس من إيقاف الطرح المزور قبل رن جرس البورصة بـ 18 دقيقة؟",
+      "opts": [
+        "قدّما الدليل التشفيري القاطع لرئيسة المخاطر في البنك الضامن للطرح فسحبت الضمان فوراً",
+        "قطعا الكهرباء عن مبنى البورصة في نيويورك",
+        "أرسلا بريداً إلكترونياً عادياً لجوليان فانس"
+      ],
+      "ans": 0
+    }
   }
 ];
