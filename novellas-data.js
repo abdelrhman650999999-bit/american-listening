@@ -758,5 +758,2093 @@ window.ALP_NOVELLAS_DATA = [
       ],
       "ans": 0
     }
+  },
+  {
+    "id": "nov_05",
+    "level": "A1",
+    "free": false,
+    "ico": "🐕",
+    "genre": "حياة دافئة • سياتل",
+    "titleEn": "Buddy Finds a Home",
+    "titleAr": "بادي يجد بيتاً في سياتل (رواية A1)",
+    "desc": "رواية A1 دافئة وسهلة جداً عن سارة التي تجد جرواً تائهاً في مطر سياتل، وتخوض رحلة من 6 فصول للبحث عن صاحبه واكتشاف صداقة جميلة.",
+    "chapters": [
+      {
+        "num": 1,
+        "titleEn": "Chapter 1: Rain by the Bus Stop",
+        "titleAr": "الفصل 1: مطر عند محطة الأتوبيس",
+        "audio": "audio/novellas/nov5_ch1.mp3",
+        "paras": [
+          {
+            "en": "It is a cool Tuesday evening in Seattle, and soft rain is falling on the sidewalk. Sara finishes her English class at six o'clock and walks quickly to the bus stop under her blue umbrella.",
+            "ar": "مساء ثلاثاء لطيف في سياتل، والمطر الخفيف نازل على الرصيف. سارة بتخلص كلاس الإنجليزي الساعة ستة وبتمشي بسرعة لمحطة الأتوبيس تحت شمسيتها الزرقا."
+          },
+          {
+            "en": "Suddenly, she hears a tiny sound under the wooden bench. She bends down and sees a small brown puppy shivering in the cold. He has big dark eyes and a red collar with no <span class='voc' data-tip='name tag = بطاقة اسم'>name tag</span>.",
+            "ar": "فجأة بتسمع صوت صغير تحت الكرسي الخشب. بتنزل تشوف وتلاقي جرو بني صغير بيرتعش من البرد. عيونه سودا واسعة ولابس طوق أحمر من غير بطاقة اسم."
+          },
+          {
+            "en": "'Oh, poor little guy!' Sara whispers gently. She takes off her dry scarf, wraps it warmly around the puppy, and decides to walk him straight back to her cozy apartment.",
+            "ar": "'يا حرام عليك يا صغير!' سارة بتهمس بلطف. بتقلع كوفيتها الناشفة، تلفها بدفء حوالين الجرو، وتقرر تاخده معاها فوراً لشقتها الدافية."
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "titleEn": "Chapter 2: Warm Milk and a Soft Towel",
+        "titleAr": "الفصل 2: لبن دافي وفوطة ناعمة",
+        "audio": "audio/novellas/nov5_ch2.mp3",
+        "paras": [
+          {
+            "en": "Back inside her bright kitchen, Sara dries the puppy gently with a clean white towel. The little dog shakes his ears, splashes two drops of water on Sara's nose, and wags his tail happily.",
+            "ar": "جوه مطبخها المنور، سارة بتنشف الجرو بالراحة بفوطة بيضا نظيفة. الكلب الصغير بيهز ودانه، يطرطش نقطتين مية على مناخير سارة، ويهز ديله بسعادة."
+          },
+          {
+            "en": "Sara gives him a small bowl of fresh water and a little piece of plain cooked chicken. He eats everything in thirty seconds and curls up on a soft blanket near the warm <span class='voc' data-tip='heater = دفاية'>heater</span>.",
+            "ar": "سارة بتديله طبق مية نضيفة وحتة فراخ مسلوقة سادة. بياكل كل حاجة في 30 ثانية ويتكور على بطانية ناعمة جنب الدفاية."
+          },
+          {
+            "en": "'I will call you Buddy for tonight,' Sara smiles. 'Tomorrow morning, we will find out where you live!'",
+            "ar": "'هسميك بادي الليلة،' سارة بتبتسم: 'بكرة الصبح هنعرف أنت ساكن فين!'"
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "titleEn": "Chapter 3: The Vet on Pine Street",
+        "titleAr": "الفصل 3: الطبيب البيطري في شارع باين",
+        "audio": "audio/novellas/nov5_ch3.mp3",
+        "paras": [
+          {
+            "en": "On Wednesday morning, Sara carries Buddy to a friendly neighborhood animal clinic on Pine Street. A smiling veterinarian named Dr. Kim checks Buddy's ears and heart.",
+            "ar": "صباح الأربعاء، سارة بتاخد بادي لعيادة حيوانات لطيفة في شارع باين. طبيبة بيطرية مبتسمة اسمها دكتورة كيم بتفحص ودان بادي وقلبه."
+          },
+          {
+            "en": "'He is completely healthy and about five months old,' Dr. Kim says warmly. Next, she scans his shoulder with a small gray device to check for a tiny <span class='voc' data-tip='microchip = شريحة تعريف إلكترونية'>microchip</span>.",
+            "ar": "'هو سليم تماماً وعمره حوالي خمس شهور،' دكتورة كيم بتقول بدفء. وبعدين بتمرر جهاز رمادي صغير على كتفه عشان تدور على شريحة تعريف."
+          },
+          {
+            "en": "The scanner stays silent—no chip yet. 'Don't worry,' Dr. Kim says kindly. 'Let's print bright yellow posters with his photo and hang them near the park and the coffee shops.'",
+            "ar": "الجهاز بيفضل ساكت — مفيش شريحة. دكتورة كيم بتقول بلطف: 'متقلقيش، خلينا نطبع إعلانات صفرا بصورته ونعلقها جنب الحديقة والكافيهات.'"
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "titleEn": "Chapter 4: Posters Around the Block",
+        "titleAr": "الفصل 4: إعلانات في كل الشارع",
+        "audio": "audio/novellas/nov5_ch4.mp3",
+        "paras": [
+          {
+            "en": "That afternoon, the rain stops and soft sunlight breaks through the clouds. Sara and Buddy walk slowly around the neighborhood taping ten bright 'FOUND PUPPY' posters on lampposts and bakery windows.",
+            "ar": "بعد الضهر، المطر بيقف ونور شمس لطيف بيطلع من بين السحب. سارة وبادي بيتمشوا في الحي ويلزقوا عشر إعلانات 'جرو مفقود' على الأعمدة وشبابيك المخابز."
+          },
+          {
+            "en": "Everyone they pass stops to pet Buddy and ask friendly questions. Sara talks to a mail carrier, a florist, and two children riding scooters. She speaks more English in one afternoon than all week!",
+            "ar": "كل حد بيعدي بيقف يطبطب على بادي ويسأل أسئلة ودودة. سارة بتتكلم مع ساعي بريد، وبائع ورد، وطفلين راكبين سكوتر. اتكلمت إنجليزي في عصر واحد أكتر من الأسبوع كله!"
+          },
+          {
+            "en": "At five o'clock, Sara's phone finally rings from an unknown Seattle number. Her heart beats fast as she presses <span class='voc' data-tip='answer = ترد على المكالمة'>answer</span>.",
+            "ar": "الساعة خمسة، موبايل سارة أخيراً بيرن من رقم غريب في سياتل. قلبها بيدق بسرعة وهي بتدوس رد."
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "titleEn": "Chapter 5: The Phone Call From Leo",
+        "titleAr": "الفصل 5: مكالمة من ليو",
+        "audio": "audio/novellas/nov5_ch5.mp3",
+        "paras": [
+          {
+            "en": "'Hello? Did you find a small brown puppy with a red collar?' a warm voice asks. 'Yes! He is right here beside me!' Sara replies. 'Oh, thank goodness! I am Leo—I live three blocks from the bus stop!'",
+            "ar": "'ألو؟ هل لقيتي جرو بني صغير لابس طوق أحمر؟' صوت دافي بيسأل. 'أيوه! هو قاعد جنبي دلوقتي!' 'يا ألف حمد وشكر! أنا ليو — ساكن على بُعد تلات شوارع من المحطة!'"
+          },
+          {
+            "en": "Ten minutes later, Leo arrives at the corner park looking anxious. The second Buddy hears Leo's voice, the little puppy jumps up, barks happily, and runs straight into Leo's arms.",
+            "ar": "بعد عشر دقايق، ليو بيوصل للحديقة اللي على الناصية وهو قلقان. في الثانية اللي بادي بيسمع فيها صوت ليو، الجرو الصغير بينط ويجري مباشرة لحضن ليو."
+          },
+          {
+            "en": "'He slipped out of our back gate during the storm yesterday!' Leo explains with huge relief. 'I searched for hours! Sara, I cannot thank you <span class='voc' data-tip='enough = بما يكفي'>enough</span> for keeping him safe.'",
+            "ar": "'تسلل من بوابة الجنينه وقت العاصفة إمبارح!' ليو بيشرح براحة كبيرة: 'دورت عليه ساعات! يا سارة مش عارف أشكرك إزاي إنك حافظتي عليه.'"
+          }
+        ]
+      },
+      {
+        "num": 6,
+        "titleEn": "Chapter 6: Sunday Walks Together",
+        "titleAr": "الفصل 6: تمشية يوم الأحد معاً",
+        "audio": "audio/novellas/nov5_ch6.mp3",
+        "paras": [
+          {
+            "en": "The next morning, Leo gets Buddy a shiny silver name tag and a microchip at Dr. Kim's clinic. Then he invites Sara for hot coffee and muffins at the bakery across the street to say thank you.",
+            "ar": "تاني يوم الصبح، ليو بيعمل لبادي بطاقة اسم فضية لامعة وشريحة في عيادة دكتورة كيم. وبعدين بيعزم سارة على قهوة سخنة ومافن في المخبز اللي قصادهم عشان يشكرها."
+          },
+          {
+            "en": "They discover they both love photography, rainy walks, and learning about different cultures. Buddy sits proudly between their chairs, wagging his tail at every passing neighbor.",
+            "ar": "بيكتشفوا إنهم الاتنين بيحبوا التصوير، والتمشية في المطر، والتعرف على الثقافات. وبادي قاعد بفخر بين كراسيهم بيهز ديله لكل جار معدي."
+          },
+          {
+            "en": "From that week on, Sara, Leo, and Buddy meet every Sunday morning for a cheerful walk around the lake. One small rainy-day rescue brought Sara her very best friend in Seattle.",
+            "ar": "ومن الأسبوع ده، سارة وليو وبادي بقوا يتقابلوا كل صباح أحد يتمشوا حوالين البحيرة. إنقاذ صغير في يوم ممطر جاب لسارة أعز صاحب في سياتل."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "q": "إزاي سارة قدرت توصل لليو صاحب الجرو بادي؟",
+      "opts": [
+        "طبعت وعلّقت إعلانات صفرا بصورته في الحي فليو شافها واتصل بيها",
+        "لقت رقمه على شريحة إلكترونية",
+        "شافت ليو في الأتوبيس"
+      ],
+      "ans": 0
+    },
+    "dur": "≈ 4 دقائق (6 فصول)"
+  },
+  {
+    "id": "nov_06",
+    "level": "A1",
+    "free": false,
+    "ico": "🚲",
+    "genre": "حياة يومية • بورتلاند",
+    "titleEn": "The Little Blue Bicycle",
+    "titleAr": "العجلة الزرقاء الصغيرة (رواية A1)",
+    "desc": "رواية A1 مبهجة في بورتلاند عن طارق الذي يشتري عجلة قديمة بـ 25 دولار، ويصلّحها بنفسه خطوة بخطوة، وتفتح له أبواب المدينة كلها.",
+    "chapters": [
+      {
+        "num": 1,
+        "titleEn": "Chapter 1: A Long Walk to Work",
+        "titleAr": "الفصل 1: مشوار مشي طويل للشغل",
+        "audio": "audio/novellas/nov6_ch1.mp3",
+        "paras": [
+          {
+            "en": "Every weekday morning in Portland, Tarek walks forty minutes to the small print shop where he works. He loves the green trees along the avenue, but by Friday his sneakers feel very tired.",
+            "ar": "كل صباح في أيام الشغل في بورتلاند، طارق بيمشي أربعين دقيقة لحد المطبعة الصغيرة اللي بيشتغل فيها. بيحب الشجر الأخضر في الشارع، بس على يوم الجمعة كوتشيه بيتعب جداً."
+          },
+          {
+            "en": "One sunny Saturday, Tarek walks past an old neighbor's driveway and sees a dusty blue bicycle with a handwritten sign: 'Needs Love — $25.'",
+            "ar": "في يوم سبت مشمس، طارق بيعدي قدام بيت جار قديم ويشوف عجلة زرقا عليها تراب ومعاها ورقة مكتوبة بالإيد: 'محتاجة شوية اهتمام — 25 دولار.'"
+          },
+          {
+            "en": "Both tires are flat and the chain is slightly rusty, yet the steel frame is strong and bright blue. Tarek smiles and thinks, 'With a little work, I can <span class='voc' data-tip='bring this back to life = أرجّعها للحياة تاني'>bring this back to life</span>!'",
+            "ar": "الكاوتشين نايمين والجنزير مصدي شوية، بس الهيكل الحديد قوي ولونه أزرق جميل. طارق بيبتسم ويفكر: 'بشوية شغل صغيرين، أقدر أرجعها زي الجديدة!'"
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "titleEn": "Chapter 2: The Neighborhood Bike Shop",
+        "titleAr": "الفصل 2: محل العجل في الحي",
+        "audio": "audio/novellas/nov6_ch2.mp3",
+        "paras": [
+          {
+            "en": "Tarek pays twenty-five dollars and pushes the squeaky blue bike three blocks to a cozy community bike workshop called 'Spin & Smile.'",
+            "ar": "طارق بيدفع 25 دولار ويزق العجلة الزرقا تلات شوارع لحد ورشة عجل مجتمعية لطيفة اسمها 'سبين آند سمايل'."
+          },
+          {
+            "en": "Inside, a cheerful mechanic named Rosa laughs warmly when she sees the vintage frame. 'Whoa—classic 1995 steel! You found a <span class='voc' data-tip='hidden gem = جوهرة مخفية'>hidden gem</span>! Want me to teach you how to fix it yourself?'",
+            "ar": "جوه الورشة، ميكانيكية بشوشة اسمها روزا بتضحك بدفء لما تشوف الهيكل: 'الله — حديد كلاسيك 1995! لقيت كنز مخفي! تحب أعلمك تصلّحها بنفسك؟'"
+          },
+          {
+            "en": "'Yes, please!' Tarek says eagerly. Rosa hands him a wrench, two new inner tubes, and a small bottle of chain oil.",
+            "ar": "'أيوه لو سمحتي!' طارق بيقول بحماس. روزا بتناوله مفتاح، وفردتين داخليتين جداد، وإزازة زيت جنزير صغيرة."
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "titleEn": "Chapter 3: Grease on My Hands",
+        "titleAr": "الفصل 3: شحم على إيدي",
+        "audio": "audio/novellas/nov6_ch3.mp3",
+        "paras": [
+          {
+            "en": "For two fun hours, Rosa shows Tarek how to remove the wheels, replace the rubber tubes, pump the tires firm, and scrub the chain until it shines silver again.",
+            "ar": "لمدة ساعتين ممتعين، روزا بتوري طارق إزاي يفك العجل، يغير التيوب، ينفخ الكاوتش كويس، وينضف الجنزير لحد ما يلمع فضي تاني."
+          },
+          {
+            "en": "Tarek gets black grease on his fingers and a funny smudge on his cheek, yet he learns ten brand-new English words: 'brakes,' 'gears,' 'handlebars,' 'pedal,' and 'tire pump.'",
+            "ar": "طارق إيده اتوسخت شحم أسود وعلامة ظريفة على خده، بس اتعلم عشر كلمات إنجليزي جديدة: فرامل، تروس، جادون، بدّال، ومنفاخ."
+          },
+          {
+            "en": "Finally, Rosa clips a shiny silver bell onto the handlebars. 'Go ahead—take her for a <span class='voc' data-tip='test ride = لفة تجربة'>test ride</span> around the block!'",
+            "ar": "وأخيراً، روزا ركبت جرس فضي لامع على الجادون وقالتله: 'يلا — خدها لفة تجربة حوالين الشارع!'"
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "titleEn": "Chapter 4: First Ride Along the River",
+        "titleAr": "الفصل 4: أول مشوار جنب النهر",
+        "audio": "audio/novellas/nov6_ch4.mp3",
+        "paras": [
+          {
+            "en": "The wheels spin silently, and the brakes stop smoothly! Tarek grins so wide his cheeks hurt as he pedals down to the wide bike path along the Willamette River.",
+            "ar": "العجل بيلف بهدوء تام، والفرامل بتقف بسلاسة! طارق بيبتسم ابتسامة عريضة وهو بيبدّل ناحية ممر العجل الواسع جنب نهر ويلاميت."
+          },
+          {
+            "en": "He rings his silver bell gently—ding, ding!—as he passes joggers, parents pushing strollers, and bright red bridges arching over the blue water.",
+            "ar": "بيرن الجرس الفضي بلطف وهو بيعدي جنب الناس اللي بتجري، والأهالي، والكباري الحمرا فوق المية الزرقا."
+          },
+          {
+            "en": "On Monday morning, his forty-minute walk to the print shop shrinks to just twelve fun minutes by bike—giving him extra time for a relaxed breakfast every single day.",
+            "ar": "وصباح يوم الإثنين، مشوار الـ 40 دقيقة مشي للمطبعة بقى 12 دقيقة ممتعة بس بالعجلة — وادّاله وقت زيادة يفطر فيه على رواقة كل يوم."
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "titleEn": "Chapter 5: The Saturday Morning Club",
+        "titleAr": "الفصل 5: نادي صباح السبت",
+        "audio": "audio/novellas/nov6_ch5.mp3",
+        "paras": [
+          {
+            "en": "Two weeks later, Rosa invites Tarek to join her Saturday morning beginner cycling group. Eight friendly neighbors meet outside a bakery at eight a.m. for a slow, scenic ride to the rose garden.",
+            "ar": "بعد أسبوعين، روزا بتعزم طارق ينضم لمجموعة ركوب العجل للمبتدئين صباح السبت. تمن جيران ودودين بيتقابلوا قدام مخبز الساعة تمانية للفة هادية لحديقة الورد."
+          },
+          {
+            "en": "Halfway up a gentle hill, another rider's chain slips off. Without even thinking, Tarek hops off his blue bike, smiles, and fixes the chain in thirty seconds using the exact trick Rosa taught him!",
+            "ar": "وفي نص مطلع بسيط، جنزير واحد من الزمايل بيقع. ومن غير ما يفكر، طارق بينزل من عجلته الزرقا، يبتسم، ويركّب الجنزير في 30 ثانية بنفس الحركة اللي روزا علمتهاله!"
+          },
+          {
+            "en": "'Whoa, we have a real mechanic in the group!' everyone cheers. Tarek laughs proudly and wipes his hands on a napkin.",
+            "ar": "'يا سلام، بقى معانا ميكانيكي حقيقي في الجروب!' الكل بيهتف، وطارق بيضحك بفخر ويمسح إيده في منديل."
+          }
+        ]
+      },
+      {
+        "num": 6,
+        "titleEn": "Chapter 6: All Across Portland",
+        "titleAr": "الفصل 6: في كل أنحاء بورتلاند",
+        "audio": "audio/novellas/nov6_ch6.mp3",
+        "paras": [
+          {
+            "en": "Over the summer, the little blue bicycle carries Tarek to farmers markets, quiet libraries, sunny parks, and cozy coffee shops all across the city.",
+            "ar": "طول الصيف، العجلة الزرقا الصغيرة بتوصل طارق لأسواق المزارعين، والمكتبات الهادية، والحدائق المشمسة، والكافيهات في كل أنحاء المدينة."
+          },
+          {
+            "en": "Every Friday evening, he stops by Rosa's workshop for ten minutes just to say hello and help new riders pump their tires.",
+            "ar": "كل مساء جمعة، بيعدي على ورشة روزا عشر دقايق يسلم عليها ويساعد الناس الجداد ينفخوا كاوتش عجلهم."
+          },
+          {
+            "en": "Twenty-five dollars and two hours of greasy hands turned an old forgotten bicycle into his favorite ticket to freedom, fitness, and friendship.",
+            "ar": "25 دولار وساعتين شغل بإيده حوّلوا عجلة قديمة منسية لأجمل تذكرة للحرية والرياضة والصداقة."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "q": "كم دقيقة أصبح مشوار طارق للشغل بالعجلة بدلاً من 40 دقيقة مشي؟",
+      "opts": [
+        "12 دقيقة بس",
+        "35 دقيقة",
+        "ساعة كاملة"
+      ],
+      "ans": 0
+    },
+    "dur": "≈ 4 دقائق (6 فصول)"
+  },
+  {
+    "id": "nov_07",
+    "level": "A1",
+    "free": false,
+    "ico": "📚",
+    "genre": "حياة الجامعة • شيكاغو",
+    "titleEn": "Room 304 in Chicago",
+    "titleAr": "الغرفة 304 في شيكاغو (رواية A1)",
+    "desc": "رواية A1 لطيفة عن أول أسبوع لنادية في سكن الجامعة بشيكاغو، وكيف تتحول غرفة غريبة مع زميلة أمريكية إلى أحلى ذكريات الدراسة.",
+    "chapters": [
+      {
+        "num": 1,
+        "titleEn": "Chapter 1: Two Heavy Suitcases",
+        "titleAr": "الفصل 1: شنطتين سفر تقال",
+        "audio": "audio/novellas/nov7_ch1.mp3",
+        "paras": [
+          {
+            "en": "Nadia stands in front of Room 304 in the student residence hall in Chicago with two giant blue suitcases and a nervous smile. Today is her first day living in a college dorm.",
+            "ar": "نادية واقفة قدام غرفة 304 في سكن الطلبة بشيكاغو ومعاها شنطتين زرق كبار وابتسامة متوترة. النهارده أول يوم ليها في سكن الجامعة."
+          },
+          {
+            "en": "She unlocks the door and sees two neat wooden beds, two desks, and a bright window looking out at Lake Michigan. On the left desk sits a small basket of cookies with a note: 'Hi Nadia! Welcome! I'm Chloe—back in 10 minutes!'",
+            "ar": "بتفتح الباب وتشوف سريرين خشب منظمين، ومكتبين، وشباك منور بيبص على بحيرة ميشيجان. على المكتب الشمال سلة بسكوت صغيرة ومعاها ورقة: 'أهلاً نادية! أنا كلوي — راجعة بعد 10 دقايق!'"
+          },
+          {
+            "en": "Immediately, Nadia feels her nervous shoulders relax. Having a warm welcome note already makes Room 304 feel <span class='voc' data-tip='brighter = أدفى وأنور'>brighter</span>.",
+            "ar": "فوراً، نادية بتحس توترها راح. مجرد رسالة ترحيب دافية خلّت الغرفة 304 أدفى وأنور."
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "titleEn": "Chapter 2: Meeting Chloe",
+        "titleAr": "الفصل 2: لقاء كلوي",
+        "audio": "audio/novellas/nov7_ch2.mp3",
+        "paras": [
+          {
+            "en": "Ten minutes later, Chloe walks in carrying two iced lemonades and a huge grin. 'You made it! How was your flight from Cairo?' she asks warmly.",
+            "ar": "بعد عشر دقايق، كلوي بتدخل شايلة عصيرين ليمون ساقعين وابتسامة عريضة: 'وصلتي بالسلامة! رحلتك من القاهرة كانت عاملة إيه؟'"
+          },
+          {
+            "en": "They spend the whole afternoon unpacking books, hanging up fairy lights, and laughing about the funny differences between Egyptian and American snacks.",
+            "ar": "قضوا العصر كله يرتبوا الكتب، ويعلقوا أنوار زينة صغيرة، ويضحكوا على الفروق اللطيفة بين السناكس المصرية والأمريكية."
+          },
+          {
+            "en": "Nadia opens a tiny tin of Egyptian mint tea and brews two fragrant cups. Chloe takes one sip and says, 'Okay, we are officially going to be the <span class='voc' data-tip='best roommates = أحسن شركاء سكن'>best roommates</span> on this floor!'",
+            "ar": "نادية فتحت علبة شاي نعناع مصري وعملت كوبايتين ريحتهم تحفة. كلوي شربت رشفة وقالت: 'خلاص، رسمياً إحنا هنبقى أحسن شركاء سكن في الدور كله!'"
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "titleEn": "Chapter 3: Lost in the Science Building",
+        "titleAr": "الفصل 3: تائهة في مبنى العلوم",
+        "audio": "audio/novellas/nov7_ch3.mp3",
+        "paras": [
+          {
+            "en": "On Monday morning, Nadia has her first chemistry lecture at nine o'clock in Hall B. She leaves early, yet the giant university campus has twenty look-alike stone buildings.",
+            "ar": "صباح الإثنين، نادية عندها أول محاضرة كيمياء الساعة تسعة في قاعة B. نزلت بدري، بس حرم الجامعة الضخم فيه عشرين مبنى حجري شبه بعض."
+          },
+          {
+            "en": "At eight fifty, she realizes she is standing inside the Music Building instead of the Science Building! Trying not to panic, she politely asks a student carrying a backpack, 'Excuse me, could you point me to Science Hall B?'",
+            "ar": "الساعة تمانية وخمسين دقيقة، اكتشفت إنها واقفة في مبنى الموسيقى بدل العلوم! حاولت متتوترش وسألت طالب بأدب: 'لو سمحت، ممكن تدلني على قاعة العلوم B؟'"
+          },
+          {
+            "en": "'Sure! Follow me—I'm heading right past it!' They walk briskly across the green quad, and Nadia slips into Hall B right as the professor says, 'Good morning, class!'",
+            "ar": "'طبعاً! تعالي ورايا — أنا معدي من جنبه!' مشوا بسرعة في الساحة الخضرا، ونادية دخلت القاعة بالظبط في اللحظة اللي الدكتور قال فيها: 'صباح الخير يا شباب!'"
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "titleEn": "Chapter 4: The Dining Hall Adventure",
+        "titleAr": "الفصل 4: مغامرة مطعم الجامعة",
+        "audio": "audio/novellas/nov7_ch4.mp3",
+        "paras": [
+          {
+            "en": "At noon, Chloe takes Nadia to the huge campus dining hall. It looks like a giant food court: a salad bar, a waffle maker, hot soup, grilled chicken, and fresh fruit bowls.",
+            "ar": "الضهر، كلوي بتاخد نادية لمطعم الجامعة الضخم. شكله زي فود كورت كبير: ركن سلطات، وماكينة وافل، وشوربة سخنة، وفراخ مشوية، وفاكهة طازة."
+          },
+          {
+            "en": "Chloe teaches Nadia how to swipe her student ID card and make a crispy golden waffle shaped like the university mascot. They sit at a long sunny table with three new classmates.",
+            "ar": "كلوي بتعلم نادية إزاي تمرر كارنيه الجامعة وتعمل وافل ذهبي مقرمش. وقعدوا على ترابيزة مشمسة مع تلاتة زمايل جداد."
+          },
+          {
+            "en": "Everyone asks Nadia curious, friendly questions about the pyramids, the Nile, and life in Cairo. For the first time, Nadia feels completely <span class='voc' data-tip='at ease = مرتاحة على طبيعتها'>at ease</span> speaking in a group.",
+            "ar": "الكل بيسأل نادية أسئلة ودودة عن الأهرامات والنيل والحياة في القاهرة. ولأول مرة، نادية بتحس إنها مرتاحة تماماً وهي بتتكلم وسط مجموعة."
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "titleEn": "Chapter 5: Quiet Study Night",
+        "titleAr": "الفصل 5: ليلة مذاكرة هادية",
+        "audio": "audio/novellas/nov7_ch5.mp3",
+        "paras": [
+          {
+            "en": "On Thursday night, both roommates have big quizzes the next morning. They put their phones on silent, switch on their warm desk lamps, and study side by side for two focused hours.",
+            "ar": "ليلة الخميس، الاتنين عندهم كويزات مهمة تاني يوم الصبح. حطوا موبايلاتهم صامت، شغلوا أباجورات المكتب الدافية، وذاكروا جنب بعض ساعتين بتركيز."
+          },
+          {
+            "en": "Whenever Nadia gets stuck on an English essay word, Chloe explains it clearly. Whenever Chloe gets stuck on a math equation, Nadia draws the exact steps neatly on a notepad.",
+            "ar": "كل ما نادية تقف عند كلمة في المقال الإنجليزي، كلوي تشرحها بوضوح. وكل ما كلوي تقف عند معادلة رياضة، نادية ترسملها الخطوات بنظام."
+          },
+          {
+            "en": "At ten o'clock, they close their books and celebrate with warm popcorn and ten minutes of silly laughs before getting a full night of sleep.",
+            "ar": "الساعة عشرة قفلوا الكتب واحتفلوا بفشار سخن وعشر دقايق ضحك قبل ما يناموا نوم مريح."
+          }
+        ]
+      },
+      {
+        "num": 6,
+        "titleEn": "Chapter 6: Friday Sunset by the Lake",
+        "titleAr": "الفصل 6: غروب الجمعة عند البحيرة",
+        "audio": "audio/novellas/nov7_ch6.mp3",
+        "paras": [
+          {
+            "en": "After finishing their Friday quizzes with great scores, Nadia and Chloe walk down to the sandy shore of Lake Michigan to watch the golden sun dip behind the city.",
+            "ar": "بعد ما خلصوا امتحانات الجمعة بدرجات ممتازة، نادية وكلوي اتمشوا لشط بحيرة ميشيجان يتفرجوا على الشمس الذهبية وقت الغروب."
+          },
+          {
+            "en": "Cool waves lap softly against the rocks while sailboats drift slowly in the distance. Nadia sends a smiling selfie of the two of them to her parents in Cairo.",
+            "ar": "الأمواج الهادية بتلمس الصخور والمراكب الشراعية بتتحرك ببطء. نادية بعتت سيلفي مبتسمة ليهم هما الاتنين لأهلها في القاهرة."
+          },
+          {
+            "en": "Her very first week in Chicago flew by in a flash—and Room 304 already feels like a true <span class='voc' data-tip='home away from home = بيت تاني بعيد عن البيت'>home away from home</span>.",
+            "ar": "أول أسبوع ليها في شيكاغو طار في لمح البصر — والغرفة 304 بقت فعلاً بيتها التاني."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "q": "إزاي نادية وكلوي ساعدوا بعض في ليلة المذاكرة يوم الخميس؟",
+      "opts": [
+        "كلوي ساعدت نادية في كلمات المقال الإنجليزي ونادية ساعدت كلوي في معادلات الرياضة",
+        "ذاكروا في مبنى الموسيقى",
+        "سهروا يتفرجوا على أفلام"
+      ],
+      "ans": 0
+    },
+    "dur": "≈ 4 دقائق (6 فصول)"
+  },
+  {
+    "id": "nov_08",
+    "level": "A1",
+    "free": false,
+    "ico": "☕",
+    "genre": "حياة يومية • دنفر",
+    "titleEn": "The Corner Café on Main Street",
+    "titleAr": "كافيه الناصية في الشارع الرئيسي (رواية A1)",
+    "desc": "رواية A1 خفيفة وممتعة في دنفر عن علي الذي يتدرب على النطق الأمريكي اليومي من خلال 6 صباحات ممتعة مع زبائن كافيه صغير.",
+    "chapters": [
+      {
+        "num": 1,
+        "titleEn": "Chapter 1: The Quiet Morning Table",
+        "titleAr": "الفصل 1: الترابيزة الهادية الصبح",
+        "audio": "audio/novellas/nov8_ch1.mp3",
+        "paras": [
+          {
+            "en": "Ali loves starting his mornings at Maple Corner Café in Denver. Every day at seven thirty, he sits by the sunny front window with a small notebook and practices speaking natural English.",
+            "ar": "علي بيحب يبدأ صباحه في كافيه مابل كورنر في دنفر. كل يوم الساعة سبعة ونص بيقعد جنب الشباك المشمس ومعاه نوتة صغيرة يتمرن فيها على الإنجليزي الطبيعي."
+          },
+          {
+            "en": "The owner, a cheerful man named Gus, wears a green apron and greets every customer by name. 'Morning, Ali! The usual medium <span class='voc' data-tip='drip coffee = قهوة مقطرة أمريكية'>drip coffee</span>?'",
+            "ar": "صاحب الكافيه، راجل بشوش اسمه جاس، بيلبس مريلة خضرا ويسلم على كل زبون باسمه: 'صباح الخير يا علي! الطلب المعتاد قهوة مقطرة وسط؟'"
+          },
+          {
+            "en": "'Yes, please, Gus—and a toasted bagel with cream cheese today!' Ali smiles. Just ordering smoothly without pausing feels great.",
+            "ar": "'أيوه لو سمحت يا جاس — وكمان بيجل محمص بالجبنة الكريمي النهارده!' علي بيبتسم. مجرد إنه يطلب بسلاسة من غير تردد إحساس رائع."
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "titleEn": "Chapter 2: The Painter With Yellow Shoes",
+        "titleAr": "الفصل 2: الرسامة صاحبة الحذاء الأصفر",
+        "audio": "audio/novellas/nov8_ch2.mp3",
+        "paras": [
+          {
+            "en": "At the next table sits a friendly woman wearing bright yellow sneakers and sketching the snowy mountain peaks in a small watercolor pad.",
+            "ar": "على الترابيزة اللي جنبه قاعدة ست ودودة لابسة كوتشي أصفر زاهي وبترسم قمم الجبال التلجية بألوان مية في كراسة صغيرة."
+          },
+          {
+            "en": "'Your painting of the mountains is amazing!' Ali says politely. The woman smiles warmly. 'Thank you! I'm Nora. I paint one tiny postcard every morning before my studio opens.'",
+            "ar": "علي بيقولها بأدب: 'رسمتك للجبال رائعة!' الست بتبتسم بدفء: 'شكراً! أنا نورا. برسم كارت صغير كل صباح قبل ما الاستوديو بتاعي يفتح.'"
+          },
+          {
+            "en": "They chat for five easy minutes about colors, winter snow, and Denver's clear blue skies. Ali writes two new words in his notebook: 'sketch' and 'mountain <span class='voc' data-tip='peak = قمة الجبل'>peak</span>.'",
+            "ar": "دردشوا خمس دقايق لطيفة عن الألوان والتلج وسما دنفر الصافية. وعلي كتب كلمتين جداد في نوتته: 'اسكتش' و'قمة جبل'."
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "titleEn": "Chapter 3: The Chess Board by the Window",
+        "titleAr": "الفصل 3: رقعة الشطرنج جنب الشباك",
+        "audio": "audio/novellas/nov8_ch3.mp3",
+        "paras": [
+          {
+            "en": "On Wednesday morning, Ali notices a wooden chess set sitting on the shelf behind the counter. A retired firefighter named Walt asks with a twinkle in his eye, 'Do you play chess, young man?'",
+            "ar": "صباح الأربعاء، علي بيلاحظ طقم شطرنج خشب على الرف ورا الكاونتر. رجل إطفاء متقاعد اسمه والت بيسأله بابتسامة: 'بتلعب شطرنج يا ابني؟'"
+          },
+          {
+            "en": "'I love chess!' Ali grins. They set up the smooth wooden pieces and play a fun twenty-minute match while sipping hot coffee.",
+            "ar": "'بعشق الشطرنج!' علي بيضحك. بيرصوا القطع الخشب ويلعبوا جيم ممتع لمدة عشرين دقيقة وهم بيشربوا القهوة."
+          },
+          {
+            "en": "Walt wins the first game with a clever knight move and laughs warmly. 'Good match! Same time Friday for a <span class='voc' data-tip='rematch = مباراة إعادة'>rematch</span>?' 'You're on!' Ali replies.",
+            "ar": "والت بيكسب أول جيم بحركة حصان ذكية ويضحك: 'جيم حلو! نفس الميعاد يوم الجمعة لمباراة إعادة؟' علي بيرد: 'اتفقنا!'"
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "titleEn": "Chapter 4: Gus Needs a Hand",
+        "titleAr": "الفصل 4: جاس محتاج مساعدة",
+        "audio": "audio/novellas/nov8_ch4.mp3",
+        "paras": [
+          {
+            "en": "On Thursday, a delivery truck arrives early with six heavy boxes of fresh roasted coffee beans right while Gus is busy making lattes for a line of five customers.",
+            "ar": "يوم الخميس، عربية توصيل بتوصل بدري بست كراتين تقال بن محمص في نفس اللحظة اللي جاس مشغول فيها بيعمل قهوة لطابور خمس زباين."
+          },
+          {
+            "en": "Ali immediately jumps up from his table. 'Don't worry, Gus—I can carry the boxes to the back shelf for you!'",
+            "ar": "علي بيقوم فوراً من على ترابيزته: 'متقلقش يا جاس — أنا هشيل الكراتين وأرصها على الرف جوه!'"
+          },
+          {
+            "en": "In three minutes, all six boxes are stacked neatly in the storage room. Gus laughs gratefully and slides a warm cinnamon roll across the counter. 'On the house, Ali—you are a true <span class='voc' data-tip='pal = صاحب جدع'>pal</span>!'",
+            "ar": "في تلات دقايق، الست كراتين اترصوا بنظام في المخزن. جاس بيضحك بامتنان ويديله سينابون دافي: 'على حساب المحل يا علي — أنت صاحب جدع بجد!'"
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "titleEn": "Chapter 5: The Friday Rematch",
+        "titleAr": "الفصل 5: مباراة الإعادة يوم الجمعة",
+        "audio": "audio/novellas/nov8_ch5.mp3",
+        "paras": [
+          {
+            "en": "On Friday morning, Walt is already waiting at the window table with the chess board set up. Nora sits nearby sketching the two of them playing.",
+            "ar": "صباح الجمعة، والت مستني بالفعل عند ترابيزة الشباك ورقعة الشطرنج جاهزة. ونورا قاعدة قريب بترسمهم وهم بيلعبوا."
+          },
+          {
+            "en": "This time, Ali thinks carefully before every move and protects his king tightly. After twenty-five exciting minutes, Ali moves his queen softly and says, 'Checkmate!'",
+            "ar": "المرة دي علي بيفكر كويس قبل كل نقلة ويحمي ملكه كويس. وبعد 25 دقيقة حماسية، علي بيحرك الوزير بهدوء ويقول: 'كش ملك!'"
+          },
+          {
+            "en": "Walt claps his hands and laughs louder than anyone in the café. 'Well played, champ! Now we are <span class='voc' data-tip='tied one-to-one = متعادلين واحد لواحد'>tied one-to-one</span>!'",
+            "ar": "والت بيسقف ويضحك بأعلى صوت في الكافيه: 'لعب ممتاز يا بطل! كده متعادلين واحد لواحد!'"
+          }
+        ]
+      },
+      {
+        "num": 6,
+        "titleEn": "Chapter 6: A Wall Full of Friends",
+        "titleAr": "الفصل 6: حائط مليان صحاب",
+        "audio": "audio/novellas/nov8_ch6.mp3",
+        "paras": [
+          {
+            "en": "On Saturday morning, Ali walks into Maple Corner Café and sees a wonderful surprise taped to the community bulletin board right by the door.",
+            "ar": "صباح السبت، علي بيدخل الكافيه ويشوف مفاجأة جميلة متعلقة على لوحة الحي جنب الباب."
+          },
+          {
+            "en": "It is Nora's tiny watercolor painting of Ali and Walt playing chess by the sunny window, with Gus smiling behind the counter!",
+            "ar": "كانت رسمة نورا الصغيرة بالألوان المائية لعلي ووالت وهم بيلعبوا شطرنج جنب الشباك المشمس، وجاس بيبتسم ورا الكاونتر!"
+          },
+          {
+            "en": "Ali's little notebook is now half full of real American phrases—and even better, one tiny corner café has given him a whole community of friends in Denver.",
+            "ar": "نوتة علي الصغيرة بقت نصها مليان جمل أمريكية حقيقية — والأجمل إن كافيه ناصية صغير ادّاله مجتمع كامل من الصحاب في دنفر."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "q": "إيه المفاجأة اللي علي شافها متعلقة على لوحة الكافيه يوم السبت؟",
+      "opts": [
+        "رسمة نورا بالألوان المائية لعلي ووالت وهم بيلعبوا شطرنج وجاس بيبتسم",
+        "فاتورة قهوة قديمة",
+        "إعلان بيع الكافيه"
+      ],
+      "ans": 0
+    },
+    "dur": "≈ 4 دقائق (6 فصول)"
+  },
+  {
+    "id": "nov_09",
+    "level": "A2",
+    "free": false,
+    "ico": "🎸",
+    "genre": "مغامرة وموسيقى • أوستن",
+    "titleEn": "The Lost Guitar of Austin",
+    "titleAr": "الجيتار المفقود في أوستن (رواية A2)",
+    "desc": "رواية A2 مشوقة في أوستن بولاية تكساس عن رامي الذي يجد جيتاراً منسياً في قطار المدينة، ويخوض رحلة من 6 فصول لإعادته لصاحبه قبل حفلة الليلة.",
+    "chapters": [
+      {
+        "num": 1,
+        "titleEn": "Chapter 1: Seat Seven on the Red Line",
+        "titleAr": "الفصل 1: المقعد السابع في القطر الأحمر",
+        "audio": "audio/novellas/nov9_ch1.mp3",
+        "paras": [
+          {
+            "en": "On Friday afternoon in Austin, Rami boards the Red Line commuter train heading downtown. The train is lively with weekend visitors, and right across from him sits a young musician wearing a worn denim jacket and holding a scuffed black guitar case.",
+            "ar": "عصر يوم الجمعة في أوستن، رامي بيركب القطر الأحمر رايح وسط البلد. القطر مليان حيوية، وقدامه بالظبط قاعد موسيقي شاب لابس جاكيت جينز ومعاه شنطة جيتار سودا."
+          },
+          {
+            "en": "At Highland Station, the musician suddenly gets an urgent phone call, jumps up, grabs his backpack, and dashes through the closing doors—leaving the black guitar case leaning quietly against seat seven!",
+            "ar": "في محطة هايلاند، الموسيقي فجأة تجيله مكالمة عاجلة، يقوم بسرعة، ياخد شنطة ضهره، ويجري قبل ما الباب يقفل — ويسيب شنطة الجيتار السودا ساندة بهدوء عند المقعد السابع!"
+          },
+          {
+            "en": "Rami tries to shout, but the train is already gliding forward. He gently opens the case pocket and finds a bright yellow concert flyer: 'TONIGHT 8 PM — LIVE AT SOUTH CONGRESS CAFÉ — SAMMY RAY.'",
+            "ar": "رامي بيحاول ينادي، بس القطر اتحرك بالفعل. بيفتح جيب الشنطة بالراحة ويلاقي إعلان حفلة أصفر: 'الليلة الساعة 8 مساءً — حفل حي في كافيه ساوث كونجرس — سامي راي.'"
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "titleEn": "Chapter 2: Crossing the River",
+        "titleAr": "الفصل 2: عبور النهر",
+        "audio": "audio/novellas/nov9_ch2.mp3",
+        "paras": [
+          {
+            "en": "Rami checks his watch: it is five fifteen, giving him less than three hours before Sammy's show starts. He gets off at Downtown Station, hoists the surprisingly heavy guitar case onto his shoulder, and walks south toward Congress Bridge.",
+            "ar": "رامي بيبص في ساعته: الساعة خمسة وربع، يعني قدامه أقل من تلات ساعات قبل بداية حفلة سامي. بينزل محطة وسط البلد، يشيل شنطة الجيتار التقيلة على كتفه، ويمشي جنوباً ناحية كوبري كونجرس."
+          },
+          {
+            "en": "The warm Texas sun shines over Lady Bird Lake while kayakers paddle below. Rami asks a passing street vendor for the quickest bus heading down South Congress Avenue.",
+            "ar": "شمس تكساس الدافية فوق بحيرة ليدي بيرد، ورامي بيسأل بائع في الشارع عن أسرع أتوبيس نازل شارع ساوث كونجرس."
+          },
+          {
+            "en": "'Hop on route number one right at that corner!' the vendor points kindly. 'Takes ten minutes <span class='voc' data-tip='door to door = من الباب للباب'>door to door</span>.'",
+            "ar": "'اركب أتوبيس رقم واحد من الناصية دي! بياخد عشر دقايق من الباب للباب.'"
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "titleEn": "Chapter 3: The Wrong Café!",
+        "titleAr": "الفصل 3: الكافيه الغلط!",
+        "audio": "audio/novellas/nov9_ch3.mp3",
+        "paras": [
+          {
+            "en": "Ten minutes later, Rami steps into a busy neon-lit café on South Congress and asks the bartender about Sammy Ray. The bartender shakes his head: 'Sorry, pal—Sammy plays at South Congress ACOUSTIC Lounge, four blocks further south!'",
+            "ar": "بعد عشر دقايق، رامي بيدخل كافيه زحمة في ساوث كونجرس ويسأل عن سامي راي. الباريستا بيهز راسه: 'آسف يا صاحبي — سامي بيعزف في ساوث كونجرس أكوستيك لاونج، على بُعد أربع شوارع جنوباً!'"
+          },
+          {
+            "en": "Rami laughs at the mix-up and starts walking briskly past vintage boot shops, mural walls, and taco stands. By six thirty, twilight begins to turn the Austin sky deep purple.",
+            "ar": "رامي بيضحك على اللخبطة ويمشي بسرعة جنب محلات الأحذية الكلاسيك وعربيات التاكو. وعلى ستة ونص، السما بدأت تقلب بنفسجي وقت المغرب."
+          },
+          {
+            "en": "His shoulder aches slightly from the heavy case, yet he knows how devastated any musician feels right before a big gig without their favorite <span class='voc' data-tip='instrument = آلة موسيقية'>instrument</span>.",
+            "ar": "كتفه وجعه شوية من تقل الشنطة، لكنه عارف قد إيه أي موسيقي بيتدمر قبل حفلة كبيرة من غير آلته المفضلة."
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "titleEn": "Chapter 4: Backstage Panic",
+        "titleAr": "الفصل 4: توتر في الكواليس",
+        "audio": "audio/novellas/nov9_ch4.mp3",
+        "paras": [
+          {
+            "en": "When Rami pushes open the wooden door of South Congress Acoustic Lounge at seven o'clock, he immediately spots the young man in the denim jacket pacing nervously near the small stage, talking frantically on his phone.",
+            "ar": "لما رامي بيفتح الباب الخشب للونج الساعة سبعة، بيشوف فوراً الشاب اللي بالجاكيت الجينز رايح جاي بتوتر جنب المسرح وبيتكلم في موبايله بقلق شديد."
+          },
+          {
+            "en": "'No, transit lost-and-found is closed until Monday!' Sammy sighs, running a hand through his hair. 'That was my grandfather's 1978 guitar—I can't replace it!'",
+            "ar": "'لأ، مكتب المفقودات في المترو قافل لحد الإثنين!' سامي بيتنهد بحزن: 'ده كان جيتار جدي من سنة 1978 — مستحيل يتعوض!'"
+          },
+          {
+            "en": "Rami steps forward with a quiet smile and holds up the scuffed black case. 'Excuse me—looking for <span class='voc' data-tip='this little guy = الصغير ده'>this little guy</span>?'",
+            "ar": "رامي بيتقدم بابتسامة هادية ويرفع الشنطة السودا: 'لو سمحت — بتدور على ده؟'"
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "titleEn": "Chapter 5: Front Row at Eight O'Clock",
+        "titleAr": "الفصل 5: الصف الأول الساعة تمانية",
+        "audio": "audio/novellas/nov9_ch5.mp3",
+        "paras": [
+          {
+            "en": "Sammy freezes in pure disbelief, drops his phone onto a chair, and hugs Rami like a long-lost brother. 'You rode all the way across town to bring this back?! I owe you big time!'",
+            "ar": "سامي بيتجمد من الدهشة، يسيب موبايله على الكرسي، ويحضن رامي كأنه أخوه: 'جيت كل المشوار ده عشان ترجّعهولي؟! أنا مديونلك جداً!'"
+          },
+          {
+            "en": "Sammy immediately insists on reserving the very best front-row table for Rami, ordering him a giant plate of Austin brisket tacos and fresh mint lemonade on the house.",
+            "ar": "سامي بيصر فوراً يحجز لرامي أحسن ترابيزة في الصف الأول، ويطلبله طبق تاكو ضخم وعصير ليمون بالنعناع على حسابه."
+          },
+          {
+            "en": "At eight o'clock sharp, Sammy steps under the warm spotlight, strums the vintage wooden guitar, and tells the entire crowd the story of the kind stranger from Cairo who rescued the night.",
+            "ar": "والساعة تمانية بالظبط، سامي بيطلع تحت النور الدافي، يعزف على الجيتار القديم، ويحكي للجمهور كله قصة الشخص الجدع من القاهرة اللي أنقذ الليلة."
+          }
+        ]
+      },
+      {
+        "num": 6,
+        "titleEn": "Chapter 6: An Unforgettable Austin Night",
+        "titleAr": "الفصل 6: ليلة لا تُنسى في أوستن",
+        "audio": "audio/novellas/nov9_ch6.mp3",
+        "paras": [
+          {
+            "en": "The whole lounge bursts into warm applause, and three tables raise their glasses to Rami. Sammy dedicates his very first acoustic song of the evening to honest strangers everywhere.",
+            "ar": "القاعة كلها بتنفجر بالتصفيق الحار، والكل بيحيي رامي. وسامي بيهدي أول مقطوعة ليه في السهرة لكل الناس الأمينة في كل مكان."
+          },
+          {
+            "en": "After the show, Sammy gives Rami his phone number and promises to teach him three basic guitar chords next weekend. Walking back under the warm Austin stars, Rami smiles—doing the right thing always writes the best stories.",
+            "ar": "بعد الحفلة، سامي بيدّي لرامي رقمه ويوعده يعلّمه أساسيات الجيتار الويك إند الجاي. ورامي ماشي تحت نجوم أوستن الدافية بيبتسم — عمل الخير دايماً بيكتب أجمل القصص."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "q": "إزاي رامي عرف المكان اللي سامي راي هيعزف فيه الليلة؟",
+      "opts": [
+        "لقى إعلان حفلة أصفر جوه جيب شنطة الجيتار باسم الكافيه وميعاد الحفلة",
+        "اتصل بوالد سامي",
+        "دور في مكتب المفقودات"
+      ],
+      "ans": 0
+    },
+    "dur": "≈ 4 دقائق (6 فصول)"
+  },
+  {
+    "id": "nov_10",
+    "level": "A2",
+    "free": false,
+    "ico": "🏜️",
+    "genre": "مغامرة وسفر • أريزونا",
+    "titleEn": "Sunset Over Sedona",
+    "titleAr": "الغروب فوق صخور سيدونا الحمراء (رواية A2)",
+    "desc": "رواية A2 ممتعة في صحراء أريزونا عن منى وصديقتها في رحلة نهاية أسبوع بين الصخور الحمراء وتحدي العثور على ممر المشي قبل الغروب.",
+    "chapters": [
+      {
+        "num": 1,
+        "titleEn": "Chapter 1: Highway Into Red Rock Country",
+        "titleAr": "الفصل 1: الطريق نحو الصخور الحمراء",
+        "audio": "audio/novellas/nov10_ch1.mp3",
+        "paras": [
+          {
+            "en": "Early Saturday morning, Mona and her friend Hannah leave Phoenix in a rented white SUV, heading two hours north toward the famous desert town of Sedona, Arizona.",
+            "ar": "صباح السبت بدري، منى وصاحبتها هانا بيخرجوا من فينيكس بعربية مستأجرة، متجهين ساعتين شمالاً لبلدة سيدونا الصحراوية المشهورة في أريزونا."
+          },
+          {
+            "en": "As they climb into the hills, giant towering cliffs of glowing red and orange sandstone suddenly rise on both sides of the highway like castles on Mars.",
+            "ar": "وهم طالعين في التلال، جروف صخرية عملاقة لونها أحمر وبرتقالي بتظهر فجأة على ناحيتين الطريق زي قلاع على كوكب المريخ."
+          },
+          {
+            "en": "'Whoa—pull over at that lookout!' Hannah laughs. They snap their first panoramic photo under a crystal-clear desert sky with <span class='voc' data-tip='not a cloud in sight = مفيش ولا سحابة في السما'>not a cloud in sight</span>.",
+            "ar": "'يا خبر — اركني عند نقطة المشاهدة دي!' هانا بتضحك وبيصوروا أول صورة بانوراما تحت سما صافية مفيهاش ولا سحابة."
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "titleEn": "Chapter 2: The Trailhead Map",
+        "titleAr": "الفصل 2: خريطة بداية الممر الجبلي",
+        "audio": "audio/novellas/nov10_ch2.mp3",
+        "paras": [
+          {
+            "en": "At noon, they park near Cathedral Rock Trailhead, fill two giant water bottles, pack salty almonds and apples, and slather on plenty of sunscreen.",
+            "ar": "الضهر، بيركنوا جنب بداية ممر كاثيدرال روك، يملوا إزازتين مية كبار، ياخدوا لوز وتفاح، ويحطوا واقي شمس كويس."
+          },
+          {
+            "en": "A friendly park volunteer in a wide sun hat gives them one smart tip: 'Follow the small wire baskets stacked with stones—we call them <span class='voc' data-tip='cairns = علامات حجرية مرصوصة لتحديد المسار'>cairns</span>. Stay on the marked rock, and turn back well before dark!'",
+            "ar": "متطوعة ودودة في الحديقة بتديهم نصيحة ذكية: 'اتبعوا السلال الصغيرة المليانة حجارة — بنسميها كيرنز. خليكم على المسار المعلم، وارجعوا قبل الضلمة بوقت كافي!'"
+          },
+          {
+            "en": "Mona takes a quick photo of the trail map on her phone just in case cell service drops out inside the canyon.",
+            "ar": "منى بتلقط صورة سريعة لخريطة المسار على موبايلها احتياطي لو الشبكة فصلت جوه الوادي."
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "titleEn": "Chapter 3: Climbing the Sandstone",
+        "titleAr": "الفصل 3: تسلق الصخر الرملي",
+        "audio": "audio/novellas/nov10_ch3.mp3",
+        "paras": [
+          {
+            "en": "The first half of the hike is a gentle sandy path lined with prickly green cacti and sweet-smelling desert juniper trees. Soon, the trail steepens into smooth natural rock steps.",
+            "ar": "أول نص في المشي ممر رملي هادي جنبه صبار أخضر وأشجار عرعر ريحتها حلوة. وبعدها الطريق بيطلع لدرجات صخرية طبيعية."
+          },
+          {
+            "en": "Mona and Hannah take their time, encouraging each other on every steep stretch and pausing to drink water every fifteen minutes. Passing hikers smile and share cheerful greetings: 'Almost to the saddle—wait till you see the view!'",
+            "ar": "منى وهانا بياخدوا وقتهم ويشجعوا بعض ويشربوا مية كل ربع ساعة. والمتسلقين اللي معديين بيبتسموا ويقولولهم: 'قربتوا على القمة — استنوا لما تشوفوا المنظر!'"
+          },
+          {
+            "en": "At three thirty, they reach the high red saddle—and both gasp out loud at the endless sea of red canyons stretching all the way to the horizon.",
+            "ar": "الساعة تلاتة ونص، بيوصلوا لأعلى نقطة — والاتنين بينبهروا من بحر الوديان الحمرا الممتد لحد الأفق."
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "titleEn": "Chapter 4: The Wrong Turn Coming Down",
+        "titleAr": "الفصل 4: لفة غلط في النزول",
+        "audio": "audio/novellas/nov10_ch4.mp3",
+        "paras": [
+          {
+            "en": "After resting for thirty minutes, they begin heading back down at four thirty. Chatting excitedly about their photos, they accidentally walk past a small cairn and follow a narrower side path into a quiet pine grove.",
+            "ar": "بعد ما ارتاحوا نص ساعة، بدأوا ينزلوا الساعة أربعة ونص. وهم بيدردشوا بحماس عن صورهم، عدّوا بالغلط علامة حجرية ومشوا في ممر جانبي أضيق جوه شجر الصنوبر."
+          },
+          {
+            "en": "Ten minutes later, Mona notices the trail has disappeared into dry creek stones—and there are zero other hikers in sight. Her phone shows 'No Service.'",
+            "ar": "بعد عشر دقايق، منى بتلاحظ إن الممر اختفى وسط حصى مجرى جاف — ومفيش أي متسلقين تانيين. والموبايل كاتب 'لا توجد خدمة'."
+          },
+          {
+            "en": "Instead of panicking or pushing deeper into the woods, Mona remembers the golden hiking rule: stop immediately, check the offline map photo, and <span class='voc' data-tip='backtrack = ارجع على نفس خطواتك'>backtrack</span> to the last cairn.",
+            "ar": "بدل ما يرتبكوا أو يكملوا جوه الغابة، منى افتكرت القاعدة الذهبية: اقف فوراً، بص في صورة الخريطة المحفوظة، وارجع على نفس خطواتك لآخر علامة حجرية."
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "titleEn": "Chapter 5: Back on the Main Trail",
+        "titleAr": "الفصل 5: العودة للمسار الرئيسي",
+        "audio": "audio/novellas/nov10_ch5.mp3",
+        "paras": [
+          {
+            "en": "Walking steadily uphill for just eight minutes brings them right back to the stacked stone cairn they had missed—and right ahead, they hear the reassuring voices of a family heading down the main trail.",
+            "ar": "المشي الهادي لفوق لمدة 8 دقايق بس رجّعهم لنفس العلامة الحجرية اللي فاتتهم — وقدامهم سمعوا أصوات مطمئنة لعيلة نازلة في المسار الرئيسي."
+          },
+          {
+            "en": "'Thank goodness you photographed that map!' Hannah sighs with huge relief. They rejoin the main trail and reach the parking lot safely at five forty-five—just as the sun begins to dip.",
+            "ar": "'ألف شكر إنك صورتي الخريطة دي!' هانا بتتنهد براحة كبيرة. بيرجعوا للمسار الرئيسي ويوصلوا الباركينج بأمان الساعة 5:45 قبل ما الشمس تغرب."
+          }
+        ]
+      },
+      {
+        "num": 6,
+        "titleEn": "Chapter 6: Stars Over the Desert",
+        "titleAr": "الفصل 6: نجوم فوق الصحراء",
+        "audio": "audio/novellas/nov10_ch6.mp3",
+        "paras": [
+          {
+            "en": "That evening, they celebrate with warm southwestern soup and grilled veggie tacos on a cozy patio in town while the red rocks glow deep crimson in the last rays of sunset.",
+            "ar": "في المساء ده، بيحتفلوا بشوربة سخنة وتاكو خضار مشوي في تراس دافي في البلدة والصخور الحمرا بتلمع في آخر أشعة الغروب."
+          },
+          {
+            "en": "Because Sedona is an official 'Dark Sky City' with very few streetlights, thousands of blazing stars and the Milky Way appear right above their table by eight p.m.",
+            "ar": "ولأن سيدونا 'مدينة سماء مظلمة' رسمياً بإضاءة شوارع خفيفة جداً، آلاف النجوم اللامعة ومجرة درب التبانة ظهروا فوق ترابيزتهم الساعة تمانية."
+          },
+          {
+            "en": "Mona leans back smiling—calm thinking, good preparation, and a great friend turned a little detour into the adventure of a lifetime.",
+            "ar": "منى بترجع لورا مبتسمة — التفكير الهادي والتجهيز الصح والصديقة الحلوة حوّلوا غلطة صغيرة لمغامرة العمر."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "q": "إزاي منى وهانا رجعوا للمسار الرئيسي بأمان لما تاهوا شوية وهم نازلين؟",
+      "opts": [
+        "وقفوا فوراً وراجعوا صورة الخريطة المحفوظة ورجعوا 8 دقايق لآخر علامة حجرية",
+        "كملوا مشي جوه الغابة لحد بالليل",
+        "اتصلوا بهليكوبتر إنقاذ"
+      ],
+      "ans": 0
+    },
+    "dur": "≈ 4 دقائق (6 فصول)"
+  },
+  {
+    "id": "nov_11",
+    "level": "A2-B1",
+    "free": false,
+    "ico": "🚂",
+    "genre": "سفر واكتشاف • الساحل الشرقي",
+    "titleEn": "The Express Train to Savannah",
+    "titleAr": "القطار السريع إلى سافانا (رواية A2–B1)",
+    "desc": "رواية A2–B1 ساحرة على متن القطار من واشنطن إلى مدينة سافانا التاريخية، حيث يلتقي يوسف بثلاث شخصيات أمريكية مختلفة ويكتشف أسرار الجنوب الأمريكي.",
+    "chapters": [
+      {
+        "num": 1,
+        "titleEn": "Chapter 1: Boarding at Union Station",
+        "titleAr": "الفصل 1: الصعود من محطة يونيون",
+        "audio": "audio/novellas/nov11_ch1.mp3",
+        "paras": [
+          {
+            "en": "At eight a.m., Youssef walks under the towering white arches of Washington's Union Station with a small canvas duffel bag and a big smile. Today he is taking the Silver Meteor train south to Savannah, Georgia.",
+            "ar": "الساعة تمانية الصبح، يوسف بيمشي تحت الأقواس البيضا العملاقة لمحطة يونيون في واشنطن ومعاه شنطة سفر صغيرة وابتسامة كبيرة. النهارده راكب القطر جنوباً لمدينة سافانا في جورجيا."
+          },
+          {
+            "en": "The conductor in a crisp blue cap calls out warmly, 'All aboard for Richmond, Charleston, and Savannah!' Youssef settles into his wide window seat with a hot coffee and a blank travel journal.",
+            "ar": "الكمسري بقبعته الزرقا بينادي بدفء: 'الجميع على متن القطر لريتشموند وتشارلستون وسافانا!' ويوسف بيقعد جنب الشباك الواسع ومعاه قهوة سخنة ودفتر رحلات فاضي."
+          },
+          {
+            "en": "As the silver train glides out of the capital, Youssef feels a rush of excitement—nine relaxed hours of watching America roll past his window.",
+            "ar": "والقطر الفضي بيتحرك خارج العاصمة، يوسف بيحس بحماس — تسع ساعات هادية يتفرج فيها على أمريكا بتعدي قدام شباكه."
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "titleEn": "Chapter 2: The Dining Car Conversation",
+        "titleAr": "الفصل 2: حوار في عربة الطعام",
+        "audio": "audio/novellas/nov11_ch2.mp3",
+        "paras": [
+          {
+            "en": "At lunchtime, Youssef walks down the swaying corridor to the café car and shares a sunny booth with Martha, a retired history teacher from North Carolina traveling to visit her grandchildren.",
+            "ar": "وقت الغدا، يوسف بيمشي لعربة الكافيه ويتشارك ترابيزة مشمسة مع مارثا، مدرسة تاريخ متقاعدة من نورث كارولاينا مسافرة تزور أحفادها."
+          },
+          {
+            "en": "Martha loves hearing about Cairo and immediately gives Youssef a handwritten list of hidden gems in Savannah: mossy oak squares, a century-old ice cream parlor, and the riverside cobblestone walk.",
+            "ar": "مارثا بتنبسط جداً بكلامه عن القاهرة وبتدّيله فوراً ورقة بخط إيدها فيها كنوز مخفية في سافانا: ميادين شجر البلوط، ومحل آيس كريم عمره قرن، وممشى النهر الحجري."
+          },
+          {
+            "en": "'Don't just rush through the tourist brochures,' Martha advises warmly. 'Savannah is a city meant to be enjoyed <span class='voc' data-tip='at a slow stroll = بتمشية بطيئة وهادية'>at a slow stroll</span>.'",
+            "ar": "'متجريش بس ورا كتيبات السياحة،' مارثا بتنصحه: 'سافانا مدينة معمولة عشان تستمتع بيها بتمشية بطيئة وهادية.'"
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "titleEn": "Chapter 3: Rain Over the Carolinas",
+        "titleAr": "الفصل 3: مطر فوق كارولاينا",
+        "audio": "audio/novellas/nov11_ch3.mp3",
+        "paras": [
+          {
+            "en": "In the afternoon, a warm Southern rainstorm rolls across the pine forests of South Carolina, painting tiny silver streaks across the train windows.",
+            "ar": "بعد الضهر، عاصفة مطر جنوبية دافية بتمر فوق غابات الصنوبر في ساوث كارولاينا وترسم خطوط فضية على إزاز القطر."
+          },
+          {
+            "en": "Sitting across the aisle is Devon, a documentary photographer editing portraits on his laptop. Seeing Youssef's camera, Devon shares three simple tricks for capturing dramatic natural light on cloudy days.",
+            "ar": "قدام الممر قاعد ديفون، مصور أفلام وثائقية بيعدل صور على اللابتوب. ولما شاف كاميرا يوسف، علمه تلات خدع بسيطة لتصوير الإضاءة الطبيعية في الأيام الغائمة."
+          },
+          {
+            "en": "Before Youssef realizes it, three hours have flown by—and the gentle click-clack of the steel rails makes him feel peacefully suspended outside normal time.",
+            "ar": "وقبل ما يوسف يحس، تلات ساعات طاروا في الهوا — وصوت القطر الهادي خلاه حاسس براحة نفسية بعيداً عن زحمة الوقت."
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "titleEn": "Chapter 4: Arrival Under Spanish Moss",
+        "titleAr": "الفصل 4: الوصول تحت أشجار سافانا",
+        "audio": "audio/novellas/nov11_ch4.mp3",
+        "paras": [
+          {
+            "en": "At five thirty p.m., the rain clears just as the train pulls smoothly into Savannah. Stepping outside, Youssef feels the warm coastal air and catches a shuttle straight to the historic district.",
+            "ar": "الساعة خمسة ونص، المطر بيصفى بالظبط وقت وصول القطر لسافانا. أول ما بينزل، يوسف بيحس بالهوا الساحلي الدافي ويركب شاتل للحي التاريخي."
+          },
+          {
+            "en": "Giant live oak trees arch over quiet brick streets, draped in long silvery-green curtains of Spanish moss that sway gently in the breeze.",
+            "ar": "أشجار البلوط الضخمة بتغطي الشوارع الطوب الهادية، ومتدلي منها خيوط الطحلب الفضي الأخضر بتتمايل مع النسيم."
+          },
+          {
+            "en": "He checks into a charming little guesthouse overlooking Forsyth Park and immediately sets out on foot with Martha's handwritten list tucked safely in his pocket.",
+            "ar": "بيسكن في بيت ضيافة لطيف بيطل على حديقة فورسايث ويخرج فوراً يتمشى ومعاه ورقة مارثا في جيبه."
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "titleEn": "Chapter 5: The Century-Old Ice Cream Parlor",
+        "titleAr": "الفصل 5: محل الآيس كريم التاريخي",
+        "audio": "audio/novellas/nov11_ch5.mp3",
+        "paras": [
+          {
+            "en": "Following Martha's note, Youssef finds Leopold's Ice Cream—a gleaming 1919 parlor with black-and-white checkered floors, marble counters, and vintage movie posters.",
+            "ar": "وراء ملاحظة مارثا، يوسف بيلاقي محل آيس كريم ليوبولد من سنة 1919 بأرضية شطرنج أبيض وأسود وكاونتر رخام."
+          },
+          {
+            "en": "He orders a scoop of local Georgia peach ice cream and chats happily with an elderly couple from Texas standing behind him in line.",
+            "ar": "بيطلب بولة آيس كريم بخوخ جورجيا المحلي ويدردش بلطف مع زوجين كبار في السن من تكساس واقفين وراه في الطابور."
+          },
+          {
+            "en": "Every single person in Savannah seems to smile, hold doors open, and say 'How y'all doing today?'—true legendary <span class='voc' data-tip='Southern hospitality = كرم الضيافة الجنوبي الأمريكي'>Southern hospitality</span>.",
+            "ar": "كل شخص في سافانا بيبتسم، يفتحلك الباب، ويقولك 'أخباركم إيه النهارده؟' — ده فعلاً كرم الضيافة الجنوبي المشهور."
+          }
+        ]
+      },
+      {
+        "num": 6,
+        "titleEn": "Chapter 6: Sunset on River Street",
+        "titleAr": "الفصل 6: الغروب على شارع النهر",
+        "audio": "audio/novellas/nov11_ch6.mp3",
+        "paras": [
+          {
+            "en": "As dusk settles, Youssef walks down the historic stone steps to River Street, watching giant cargo ships glide slowly past glowing brick warehouses and warm street lanterns.",
+            "ar": "مع الغروب، يوسف بينزل السلالم الحجرية لشارع النهر، يتفرج على السفن الضخمة وهي بتعدي ببطء جنب المخازن الطوب والفوانيس الدافية."
+          },
+          {
+            "en": "Using Devon's photography tips, he captures a breathtaking golden-hour shot of the river reflections and writes a long, grateful entry in his travel journal.",
+            "ar": "باستخدام نصايح ديفون للتصوير، بيلقط صورة خرافية لانعكاسات الغروب على النهر ويكتب صفحة طويلة ممتنة في دفتر رحلاته."
+          },
+          {
+            "en": "Traveling slowly by train didn't just carry him six hundred miles south—it filled his journey with human warmth, new voices, and unforgettable American charm.",
+            "ar": "السفر الهادئ بالقطر موصّلهوش بس 600 ميل جنوباً — ده ملّى رحلته دفء إنساني وأصوات جديدة وسحر أمريكي لا يُنسى."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "q": "مين اللي ادّت ليوسف ورقة بخط إيدها فيها أجمل الأماكن المخفية في سافانا؟",
+      "opts": [
+        "مارثا، مدرسة التاريخ المتقاعدة اللي قابلها في عربة الطعام في القطر",
+        "سائق التاكسي في المطار",
+        "موظفة الفندق"
+      ],
+      "ans": 0
+    },
+    "dur": "≈ 4 دقائق (6 فصول)"
+  },
+  {
+    "id": "nov_12",
+    "level": "A2-B1",
+    "free": false,
+    "ico": "📸",
+    "genre": "إلهام ومسابقة • نيويورك",
+    "titleEn": "The Brooklyn Photo Contest",
+    "titleAr": "مسابقة التصوير في بروكلين (رواية A2–B1)",
+    "desc": "رواية A2–B1 ملهمة عن هنا التي تشارك بكاميرا هاتفها في مسابقة تصوير مفتوحة بشوارع بروكلين، وتكتشف أن اللقطة الأصدق تفوز على أغلى العدسات.",
+    "chapters": [
+      {
+        "num": 1,
+        "titleEn": "Chapter 1: The Flyer at the Coffee Shop",
+        "titleAr": "الفصل 1: إعلان المسابقة في الكافيه",
+        "audio": "audio/novellas/nov12_ch1.mp3",
+        "paras": [
+          {
+            "en": "Pinned beside the sugar bar at Hana's favorite Brooklyn coffee shop is a bold poster: 'BROOKLYN IN ONE FRAME — Open Neighborhood Photo Contest! Theme: Everyday Kindness. Deadline: Sunday 6 PM.'",
+            "ar": "متعلق جنب ركن السكر في كافيه هنا المفضل في بروكلين بوستر واضح: 'بروكلين في كادر واحد — مسابقة تصوير مفتوحة للحي! الموضوع: اللطف اليومي. آخر ميعاد: الأحد 6 مساءً.'"
+          },
+          {
+            "en": "Hana doesn't own a fancy three-thousand-dollar DSLR camera—just her everyday smartphone and a keen eye for quiet human moments.",
+            "ar": "هنا معندهاش كاميرا احترافية بـ 3000 دولار — معاها بس موبايلها العادي وعين لماحة للحظات الإنسانية الهادية."
+          },
+          {
+            "en": "'Why not <span class='voc' data-tip='give it a shot = أجرب حظي'>give it a shot</span>?' she smiles, scanning the QR code to register for free.",
+            "ar": "'وليه مجربش حظي؟' بتبتسم وتمسح كود التسجيل المجاني."
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "titleEn": "Chapter 2: Chasing the Perfect Shot",
+        "titleAr": "الفصل 2: مطاردة اللقطة المثالية",
+        "audio": "audio/novellas/nov12_ch2.mp3",
+        "paras": [
+          {
+            "en": "All Saturday morning, Hana walks through DUMBO, Prospect Park, and Carroll Gardens trying to spot a dramatic photo. She snaps shiny bridges, cute dogs, and colorful fruit stands.",
+            "ar": "طول صباح السبت، هنا بتلف في شوارع وحدائق بروكلين تدور على لقطة مبهرة. بتصور كباري لامعة وكلاب لطيفة ومحلات فاكهة ملونة."
+          },
+          {
+            "en": "Reviewing her camera roll over lunch, however, she sighs quietly. Every photo looks like a pretty tourist postcard—none of them truly captures 'Everyday Kindness.'",
+            "ar": "لكن لما راجعت الصور وقت الغدا، اتنهدت بهدوء. كل الصور شكلها كروت سياحية حلوة — ولا واحدة فيهم بتعبر بجد عن 'اللطف اليومي'."
+          },
+          {
+            "en": "She decides to stop forcing the shot, put her phone away for an hour, and simply watch real Brooklyn life unfold naturally.",
+            "ar": "بتقرر تبطل تغصب اللقطة، وتحط موبايلها في جيبها ساعة، وتراقب بس حياة بروكلين الحقيقية بعفوية."
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "titleEn": "Chapter 3: Rain on Atlantic Avenue",
+        "titleAr": "الفصل 3: مطر في شارع أتلانتيك",
+        "audio": "audio/novellas/nov12_ch3.mp3",
+        "paras": [
+          {
+            "en": "At four o'clock, a sudden spring shower sweeps down Atlantic Avenue. Pedestrians sprint for doorways and pop open umbrellas.",
+            "ar": "الساعة أربعة، زخة مطر ربيعية مفاجئة بتنزل على شارع أتلانتيك. الناس بتجري تستخبى وتفتح الشماسي."
+          },
+          {
+            "en": "Across the wet crosswalk, Hana sees an elderly woman with a rolling grocery cart struggling against the wind with no umbrella. Immediately, a tall teenage boy wearing a bright yellow hoodie runs over, holds his own umbrella right over the woman's head, and slowly guides her across the street while getting completely soaked himself!",
+            "ar": "عند ممر المشاة المبلول، هنا بتشوف ست كبيرة بتجر عربية طلبات في الهوا ومن غير شمسية. فوراً، شاب مراهق طويل لابس هودي أصفر بيجري عليها، يرفع شمسيته فوق راسها، ويعدّيها الشارع بالراحة وهو نفسه اتبل تماماً!"
+          },
+          {
+            "en": "Hana lifts her phone just once and captures the exact golden reflection of the yellow hoodie and shared umbrella on the glistening black asphalt.",
+            "ar": "هنا بترفع موبايلها مرة واحدة بس وتلقط الانعكاس الذهبي للهودي الأصفر والشمسية المشتركة على الأسفلت المبلول."
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "titleEn": "Chapter 4: Asking Permission",
+        "titleAr": "الفصل 4: الاستئذان بأدب",
+        "audio": "audio/novellas/nov12_ch4.mp3",
+        "paras": [
+          {
+            "en": "Before thinking of submitting the photo, Hana crosses the street to ask both of them politely. When the boy—named Marcus—and Mrs. Alvarez see the crisp reflection on Hana's screen, Mrs. Alvarez laughs warmly.",
+            "ar": "قبل ما تفكر تقدم الصورة، هنا بتعدّي الشارع تستأذنهم الاتنين بأدب. ولما الشاب ماركوس وميسز ألفاريز بيشوفوا الصورة الواضحة على شاشة هنا، ميسز ألفاريز بتضحك بحرارة."
+          },
+          {
+            "en": "'Oh my! You made us look like a classic movie scene!' she grins. 'Of course you can enter it—please email me a copy for my fridge!'",
+            "ar": "'يا خبر! خليتي شكلنا زي مشهد من فيلم كلاسيك!' بتبتسم: 'طبعاً قدميها — وابعتيلي نسخة بالإيميل أحطها على التلاجة!'"
+          },
+          {
+            "en": "Hana titles the photo 'One Umbrella, Two Neighbors' and uploads it five minutes before the Sunday deadline.",
+            "ar": "هنا بتسمي الصورة 'شمسية واحدة، جاران' وترفعها قبل آخر ميعاد بخمس دقايق."
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "titleEn": "Chapter 5: Gallery Night on Friday",
+        "titleAr": "الفصل 5: ليلة المعرض يوم الجمعة",
+        "audio": "audio/novellas/nov12_ch5.mp3",
+        "paras": [
+          {
+            "en": "On Friday evening, the local community art center hangs the top thirty finalists printed in large glossy frames. Hana walks in nervously alongside photographers carrying giant expensive camera lenses.",
+            "ar": "مساء الجمعة، المركز الفني للحي بيعلّق أحسن 30 صورة مطبوعة في براويز كبيرة لامعة. هنا بتدخل بتوتر وسط مصورين شايلين عدسات غالية ضخمة."
+          },
+          {
+            "en": "She spots her own smartphone photo hanging under a warm spotlight—and notices a small crowd standing quietly in front of it, smiling and whispering.",
+            "ar": "بتلمح صورة موبايلها متعلقة تحت إضاءة دافية — وبتلاحظ مجموعة صغيرة واقفة قدامها بهدوء بيبتسموا."
+          },
+          {
+            "en": "At eight o'clock, the head judge steps up to the microphone: 'Great photography isn't about expensive gear—it is about seeing humanity when others rush past. First prize goes to: One Umbrella, Two Neighbors!'",
+            "ar": "الساعة تمانية، رئيس لجنة التحكيم بيقف عند الميكروفون ويقول: 'التصوير العظيم مش عن المعدات الغالية — ده عن إنك تشوف الإنسانية لما غيرك بيجري. الجايزة الأولى لـ: شمسية واحدة، جاران!'"
+          }
+        ]
+      },
+      {
+        "num": 6,
+        "titleEn": "Chapter 6: Splitting the Prize",
+        "titleAr": "الفصل 6: تقاسم الفرحة",
+        "audio": "audio/novellas/nov12_ch6.mp3",
+        "paras": [
+          {
+            "en": "Hana wins a two-hundred-dollar gift card to a local bookstore and a framed print of her photograph. The very next morning, she invites Marcus and Mrs. Alvarez to the exact corner café where she first saw the contest poster.",
+            "ar": "هنا بتكسب قسيمة بـ 200 دولار لمكتبة محلية ونسخة مبروزة من صورتها. تاني يوم الصبح بتعزم ماركوس وميسز ألفاريز في نفس الكافيه اللي شافت فيه إعلان المسابقة."
+          },
+          {
+            "en": "She surprises both of them with framed copies of the photo and warm pastries. One honest smartphone snapshot proved that heart always beats <span class='voc' data-tip='expensive gear = المعدات الغالية'>expensive gear</span>.",
+            "ar": "بتفاجئهم بنسخ مبروزة من الصورة ومخبوزات دافية. لقطة موبايل واحدة صادقة أثبتت إن القلب والإحساس دايماً بيغلبوا أغلى المعدات."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "q": "ليه صورة موبايل هنا كسبت المركز الأول قدام مصورين بكاميرات غالية؟",
+      "opts": [
+        "لأنها لقطت لحظة إنسانية حقيقية لشاب بيشارك شمسيته مع جارة مسنة في المطر",
+        "لأنها استخدمت فلتر ألوان نادر",
+        "لأنها كانت أكبر صورة مطبوعة"
+      ],
+      "ans": 0
+    },
+    "dur": "≈ 4 دقائق (6 فصول)"
+  },
+  {
+    "id": "nov_13",
+    "level": "B1",
+    "free": false,
+    "ico": "💼",
+    "genre": "ريادة أعمال • أوستن",
+    "titleEn": "Forty-Eight Hours to Launch",
+    "titleAr": "48 ساعة قبل الإطلاق (رواية B1)",
+    "desc": "رواية B1 حماسية في أوستن عن فريق ناشئ صغير يواجه عطلاً مفاجئاً قبل 48 ساعة من عرض تطبيقه أمام أكبر مستثمري تكساس.",
+    "chapters": [
+      {
+        "num": 1,
+        "titleEn": "Chapter 1: Friday Morning Crisis",
+        "titleAr": "الفصل 1: أزمة صباح الجمعة",
+        "audio": "audio/novellas/nov13_ch1.mp3",
+        "paras": [
+          {
+            "en": "Two days before Austin's biggest startup demo day, Mostafa and his two co-founders—designer Clara and backend engineer Sam—sit around a cluttered whiteboard drinking strong black coffee.",
+            "ar": "قبل يومين من أكبر يوم عرض للشركات الناشئة في أوستن، مصطفى وشريكيه — المصممة كلارا والمهندس سام — قاعدين حوالين سبورة زحمة بيشربوا قهوة تقيلة."
+          },
+          {
+            "en": "Their app helps local restaurants sell extra evening meals at half price. Everything looks spotless until Sam runs a simulated crowd test—and the checkout server freezes completely the second two hundred users tap 'Order' at once!",
+            "ar": "تطبيقهم بيساعد المطاعم المحلية تبيع الوجبات الفائضة بنص السعر. كل حاجة كانت تمام لحد ما سام عمل اختبار زحام — والسيرفر اتجمد تماماً أول ما 200 مستخدم ضغطوا 'اطلب' في نفس الثانية!"
+          },
+          {
+            "en": "'If that happens live on Sunday afternoon, we are <span class='voc' data-tip='toast = انتهينا وراحت علينا'>toast</span>,' Sam mutters grimly. Mostafa takes a steady breath. 'Good—we found it Friday morning, not Sunday afternoon. Let's hunt it down.'",
+            "ar": "سام بيقول بقلق: 'لو ده حصل لايف عصر الأحد، راحت علينا.' مصطفى بياخد نفس هادي: 'كويس إننا لقيناه صباح الجمعة مش الأحد. يلا نمسك السبب.'"
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "titleEn": "Chapter 2: Tracing the Bottleneck",
+        "titleAr": "الفصل 2: تتبع عنق الزجاجة",
+        "audio": "audio/novellas/nov13_ch2.mp3",
+        "paras": [
+          {
+            "en": "For six intense hours, they trace every database query line by line. At four p.m., Clara notices something subtle: every single time someone opens the map, the app re-downloads forty giant uncompressed restaurant photos!",
+            "ar": "لمدة ست ساعات مكثفة، بيتتبعوا كل استعلام سطر بسطر. الساعة أربعة العصر، كلارا بتلاحظ تفصيلة دقيقة: كل ما حد يفتح الخريطة، التطبيق بيحمّل 40 صورة مطاعم ضخمة غير مضغوطة من جديد!"
+          },
+          {
+            "en": "No wonder the tiny server choked! Sam slaps his forehead and laughs with relief. 'One missing cache header and giant images—we can fix that tonight!'",
+            "ar": "مش غريب إن السيرفر اتخنق! سام بيضحك براحة: 'كاش ناقص وصور عملاقة — نقدر نصلح ده الليلة!'"
+          },
+          {
+            "en": "They compress every image to tiny crisp WebP files and add smart caching so the map loads in under half a second.",
+            "ar": "بيضغطوا كل الصور لملفات خفيفة جداً ويضيفوا كاش ذكي يخلي الخريطة تفتح في أقل من نص ثانية."
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "titleEn": "Chapter 3: The Unexpected Cancellation",
+        "titleAr": "الفصل 3: انسحاب مفاجئ يوم السبت",
+        "audio": "audio/novellas/nov13_ch3.mp3",
+        "paras": [
+          {
+            "en": "On Saturday morning, the stress test passes effortlessly with one thousand simulated users—just as Mostafa's phone buzzes with a second blow: their main partner bakery had a kitchen pipe burst and has to drop out of Sunday's live demo!",
+            "ar": "صباح السبت، اختبار الضغط بينجح بسهولة مع ألف مستخدم — وفي نفس اللحظة موبايل مصطفى بيرن بصدمة تانية: المخبز الشريك الرئيسي حصل فيه كسر ماسورة مية ومضطر ينسحب من عرض الأحد!"
+          },
+          {
+            "en": "Without a live participating restaurant, investors won't see a real order go through on stage. Instead of panicking, Mostafa grabs his jacket and walks straight down South Congress Avenue.",
+            "ar": "من غير مطعم حقيقي مشارك، المستثمرين مش هيشوفوا طلب فعلي بيتم لايف. بدل ما يرتبك، مصطفى بياخد جاكيته وينزل فوراً شارع ساوث كونجرس."
+          },
+          {
+            "en": "He visits four independent neighborhood cafés in person, pitches the mission honestly in two minutes, and wins an enthusiastic 'Yes!' from an Egyptian-American falafel bistro owner named Hamed.",
+            "ar": "بيزور أربع كافيهات محلية بنفسه، يشرح الفكرة بصدق في دقيقتين، ويكسب موافقة متحمسة من صاحب مطعم فلافل مصري أمريكي اسمه حامد."
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "titleEn": "Chapter 4: Midnight Rehearsal",
+        "titleAr": "الفصل 4: بروفة منتصف الليل",
+        "audio": "audio/novellas/nov13_ch4.mp3",
+        "paras": [
+          {
+            "en": "Saturday night, Hamed's kitchen menu is uploaded and tested live. Back in their tiny rented office, the three founders rehearse their five-minute stage pitch ten times until every transition is <span class='voc' data-tip='razor-sharp = حادة ومظبوطة بالثانية'>razor-sharp</span>.",
+            "ar": "ليلة السبت، منيو مطعم حامد اترفع واتجرب لايف. وفي مكتبهم الصغير، المؤسسين التلاتة بيعملوا بروفة على عرض الـ 5 دقايق عشر مرات لحد ما كل ثانية تبقى مظبوطة."
+          },
+          {
+            "en": "At eleven p.m., Clara closes everyone's laptops firmly. 'No all-nighters! A sharp, rested founder beats a zombie coder every single time. Go get eight hours of sleep.'",
+            "ar": "الساعة 11 بالليل، كلارا بتقفل كل اللابتوبات بحزم: 'مفيش سهر للصبح! مؤسس فايق ومرتاح أحسن ألف مرة من مبرمج هلكان. يلا ننام 8 ساعات.'"
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "titleEn": "Chapter 5: Live Under the Spotlight",
+        "titleAr": "الفصل 5: لايف تحت الأضواء",
+        "audio": "audio/novellas/nov13_ch5.mp3",
+        "paras": [
+          {
+            "en": "Sunday at two p.m., three hundred investors and Austin founders pack the auditorium. Mostafa walks onto the stage calmly, opens the app live on the giant screen, and invites anyone in the audience to scan the QR code and place a real $4 order from Hamed's Bistro.",
+            "ar": "الأحد الساعة اتنين، 300 مستثمر ومؤسس مالين القاعة. مصطفى بيطلع المسرح بهدوء، يفتح التطبيق لايف على الشاشة الضخمة، ويدعو أي حد في الجمهور يمسح الكود ويطلب وجبة حقيقية بـ 4 دولار من مطعم حامد."
+          },
+          {
+            "en": "Forty people scan at once—the server doesn't even blink! Every single order confirms in half a second, and a live chime rings across the hall as Hamed waves on a quick five-second video confirmation.",
+            "ar": "أربعين شخص بيمسحوا الكود في نفس اللحظة — السيرفر مرمش حتى! كل طلب بيتأكد في نص ثانية، والجمهور بيهتف وحامد بيلوّح ليهم في فيديو تأكيد سريع."
+          }
+        ]
+      },
+      {
+        "num": 6,
+        "titleEn": "Chapter 6: Three Business Cards",
+        "titleAr": "الفصل 6: تلات كروت مستثمرين",
+        "audio": "audio/novellas/nov13_ch6.mp3",
+        "paras": [
+          {
+            "en": "Before Mostafa even steps off the stage, the auditorium breaks into loud applause. Over the next hour, three Austin angel investors hand him their cards and book Monday coffee meetings to fund their first city-wide rollout.",
+            "ar": "قبل ما مصطفى ينزل من على المسرح، القاعة بتنفجر بالتصفيق. وفي الساعة اللي بعدها، تلات مستثمرين ملائكيين في أوستن بيدّوله كروتهم ويحجزوا اجتماعات قهوة يوم الإثنين لتمويل التوسع في المدينة كلها."
+          },
+          {
+            "en": "That evening, Mostafa, Clara, and Sam celebrate with hot falafel wraps at Hamed's Bistro—grateful for every single crisis that forced them to make their product truly <span class='voc' data-tip='unstoppable = لا يُقهر'>unstoppable</span>.",
+            "ar": "وفي المساء، مصطفى وكلارا وسام بيحتفلوا بساندوتشات طعمية سخنة في مطعم حامد — ممتنين لكل أزمة أجبرتهم يخلوا منتجهم لا يُقهر."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "q": "إيه السبب التقني اللي كان بيجمّد السيرفر وقت اختبار الـ 200 مستخدم؟",
+      "opts": [
+        "التطبيق كان بيعيد تحميل 40 صورة ضخمة غير مضغوطة في كل مرة الخريطة تتفتح بسبب غياب الكاش",
+        "الإنترنت في المكتب كان بطيء",
+        "التطبيق مكنش فيه صفحة دفع"
+      ],
+      "ans": 0
+    },
+    "dur": "≈ 4 دقائق (6 فصول)"
+  },
+  {
+    "id": "nov_14",
+    "level": "B1",
+    "free": false,
+    "ico": "🎻",
+    "genre": "غموض وإلهام • بوسطن",
+    "titleEn": "The Secret Letter in the Library",
+    "titleAr": "الرسالة السرية في مكتبة بوسطن (رواية B1)",
+    "desc": "رواية B1 شيقة في بوسطن عن سلمى التي تعثر على رسالة عمرها 60 عاماً مخبأة داخل كتاب هندسة قديم، وتقرر تعقب أثر كاتبها عبر أحياء المدينة.",
+    "chapters": [
+      {
+        "num": 1,
+        "titleEn": "Chapter 1: Bates Hall at Dusk",
+        "titleAr": "الفصل 1: قاعة بيتس وقت الغروب",
+        "audio": "audio/novellas/nov14_ch1.mp3",
+        "paras": [
+          {
+            "en": "With its towering vaulted ceiling and rows of glowing emerald-green desk lamps, Bates Hall at the Boston Public Library feels like a palace built for dreamers. Salma loves studying architecture there on rainy afternoons.",
+            "ar": "بسقفها المقوّس العالي وصفوف أباجوراتها الخضرا اللامعة، قاعة بيتس في مكتبة بوسطن العامة بتحسسك كأنك في قصر للحالمين. سلمى بتعشق تذاكر عمارة هناك في الأيام الممطرة."
+          },
+          {
+            "en": "While opening a heavy 1964 hardcover book on New England bridges, a crisp cream envelope slips from between pages 112 and 113. On the front, written in elegant fountain-pen ink: 'To Whoever Still Loves Building Bridges — 1966.'",
+            "ar": "وهي بتفتح كتاب قديم من سنة 1964 عن كباري نيو إنجلاند، ظرف أنيق بيقع من بين صفحتين 112 و113. مكتوب عليه بحبر كلاسيكي: 'إلى من لا يزال يحب بناء الجسور — 1966.'"
+          },
+          {
+            "en": "Salma's curiosity sparks instantly. She gently pulls out the folded letter and begins to read.",
+            "ar": "فضول سلمى بيشتعل فوراً. بتطلع الورقة المطوية بحرص وتبدأ تقرأ."
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "titleEn": "Chapter 2: The Clues Inside the Envelope",
+        "titleAr": "الفصل 2: الأدلة جوه الظرف",
+        "audio": "audio/novellas/nov14_ch2.mp3",
+        "paras": [
+          {
+            "en": "The letter was written by an engineering student named Arthur Hale, who hid a tiny brass compass and a sketched blueprint of a footbridge he dreamed of building over the Charles River—along with one playful challenge: 'Find the oak bench by the stone arch where I drew this!'",
+            "ar": "الرسالة كتبها طالب هندسة اسمه آرثر هيل، خبّى فيها بوصلة نحاس صغيرة ورسمة كوبري مشاة كان بيحلم يبنيه فوق نهر تشارلز — ومعاها تحدي لطيف: 'لاقي الكرسي الخشب جنب القوس الحجري اللي رسمت ده عنده!'"
+          },
+          {
+            "en": "Salma notices a tiny stamp at the bottom corner: 'Beacon Hill Drafting Club.' Determined to learn whether Arthur ever built his dream bridge, she asks the library archivist for help.",
+            "ar": "سلمى بتلاحظ ختم صغير في الزاوية: 'نادي بيكون هيل للرسم الهندسي'. وبتصمم تعرف هل آرثر بنى كوبري أحلامه فعلاً، فتسأل أمين الأرشيف في المكتبة."
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "titleEn": "Chapter 3: The Newspaper Archive",
+        "titleAr": "الفصل 3: أرشيف الجرائد القديمة",
+        "audio": "audio/novellas/nov14_ch3.mp3",
+        "paras": [
+          {
+            "en": "On the library's microfilm computer, Salma searches 'Arthur Hale' and 'Charles River footbridge.' Ten minutes later, a crisp black-and-white 1979 Boston Globe article pops onto the screen!",
+            "ar": "على كمبيوتر أرشيف الجرائد، سلمى بتبحث عن 'آرثر هيل' و'كوبري مشاة نهر تشارلز'. بعد عشر دقايق بيظهر مقال أبيض وأسود من سنة 1979 في جريدة بوسطن جلوب!"
+          },
+          {
+            "en": "The headline reads: 'Young Architect Designs Beloved Pedestrian Arch Connecting Neighborhood Parks.' Right beside the photo of a smiling thirty-five-year-old Arthur is the exact bridge Salma jogs across every single Saturday morning!",
+            "ar": "العنوان بيقول: 'معماري شاب يصمم قوس المشاة المحبوب الذي يربط حدائق الحي.' وجنب صورة آرثر المبتسم، نفس الكوبري بالظبط اللي سلمى بتجري عليه كل صباح سبت!"
+          },
+          {
+            "en": "She also finds a tiny recent note in the local directory: Arthur Hale, now eighty-two, still runs a tiny weekend mentorship workshop for young architects in <span class='voc' data-tip='Beacon Hill = حي بيكون هيل التاريخي في بوسطن'>Beacon Hill</span>.",
+            "ar": "وبتلاقي كمان ملاحظة حديثة إن آرثر هيل، وعمره دلوقتي 82 سنة، لسه بيعمل ورشة توجيه صغيرة في الويك إند للمعماريين الشباب في بيكون هيل."
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "titleEn": "Chapter 4: Walking to the Stone Arch",
+        "titleAr": "الفصل 4: المشي إلى القوس الحجري",
+        "audio": "audio/novellas/nov14_ch4.mp3",
+        "paras": [
+          {
+            "en": "On Saturday morning, Salma walks down to the river with the 1966 letter tucked carefully in a clear plastic sleeve. Standing beside the graceful stone arch, she compares Arthur's youthful pencil sketch to the real bridge overhead—every curve matches down to the iron railings!",
+            "ar": "صباح السبت، سلمى بتمشي للنهر ومعاها رسالة 1966 محفوظة بحرص. وبتقف جنب القوس الحجري وتقارن رسمة آرثر القديمة بالكوبري الحقيقي فوقها — كل انحناءة متطابقة بالمللي!"
+          },
+          {
+            "en": "Next, she climbs the steep brick sidewalk of Beacon Hill and knocks softly on the brass door of the community design studio.",
+            "ar": "وبعدها بتطلع شوارع بيكون هيل الطوب وتخبط بهدوء على باب استوديو التصميم المجتمعي."
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "titleEn": "Chapter 5: Meeting the Bridge Builder",
+        "titleAr": "الفصل 5: لقاء باني الجسر",
+        "audio": "audio/novellas/nov14_ch5.mp3",
+        "paras": [
+          {
+            "en": "A gentle gentleman with silver hair and bright, curious eyes opens the door. 'Mr. Hale? I think something you hid sixty years ago finally found its way back to you.'",
+            "ar": "راجل لطيف شعره فضي وعيونه بتلمع بالذكاء بيفتح الباب: 'مستر هيل؟ أعتقد حاجة خبيتها من 60 سنة أخيراً لقت طريقها ترجعلك.'"
+          },
+          {
+            "en": "When Arthur sees his own 1966 envelope and youthful handwriting, he laughs so softly his glasses fog up. 'I hid that during finals week when I was terrified nobody would ever hire me! I completely forgot which book it was in!'",
+            "ar": "لما آرثر بيشوف ظرف 1966 وخط إيده وهو شاب، بيضحك بتأثر شديد: 'خبيتها في أسبوع الامتحانات لما كنت مرعوب محدش يشغلني أبداً! ونسيت تماماً حطيتها في أنهي كتاب!'"
+          }
+        ]
+      },
+      {
+        "num": 6,
+        "titleEn": "Chapter 6: Passing the Sketch Forward",
+        "titleAr": "الفصل 6: تمرير الحلم للجيل الجديد",
+        "audio": "audio/novellas/nov14_ch6.mp3",
+        "paras": [
+          {
+            "en": "Arthur invites Salma to stay for coffee and review her own university architecture portfolio. For two unforgettable hours, he gives her priceless practical feedback on light, structure, and human-centered design.",
+            "ar": "آرثر بيعزم سلمى على قهوة ويراجع ملف مشاريعها الجامعية في العمارة. ولمدة ساعتين لا يُنسوا، بيدّيها ملاحظات ذهبية عن الإضاءة والإنشاء والتصميم الإنساني."
+          },
+          {
+            "en": "Before she leaves, Arthur slides the 1966 letter back into her hand with a wink. 'Keep it, Salma—every generation of builders needs proof that impossible sketches really do <span class='voc' data-tip='come true = تتحقق على أرض الواقع'>come true</span>.'",
+            "ar": "وقبل ما تمشي، آرثر بيرجّعلها رسالة 1966 في إيدها بغمزة: 'خليها معاكي يا سلمى — كل جيل من البنّائين محتاج دليل إن الرسومات المستحيلة بتتحقق فعلاً على أرض الواقع.'"
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "q": "إيه المفاجأة اللي سلمى اكتشفتها في أرشيف الجرائد عن الكوبري اللي رسمه آرثر سنة 1966؟",
+      "opts": [
+        "إنه فعلاً بناه سنة 1979 وهو نفس الكوبري اللي سلمى بتجري عليه كل سبت",
+        "إنه اتهدم وماتعملش أبداً",
+        "إنه اتبنى في مدينة تانية"
+      ],
+      "ans": 0
+    },
+    "dur": "≈ 4 دقائق (6 فصول)"
+  },
+  {
+    "id": "nov_15",
+    "level": "B1-B2",
+    "free": false,
+    "ico": "🎬",
+    "genre": "دراما وحلم • لوس أنجلوس",
+    "titleEn": "The Last Audition in Hollywood",
+    "titleAr": "آخر تجربة أداء في هوليوود (رواية B1–B2)",
+    "desc": "رواية B1–B2 مؤثرة في لوس أنجلوس عن كاتب وممثل شاب على وشك الاستسلام والعودة لولايته، قبل أن تغيّر تجربة أداء أخيرة حياته بالكامل.",
+    "chapters": [
+      {
+        "num": 1,
+        "titleEn": "Chapter 1: Thirty-Seven Rejections",
+        "titleAr": "الفصل 1: سبعة وثلاثون رفضاً",
+        "audio": "audio/novellas/nov15_ch1.mp3",
+        "paras": [
+          {
+            "en": "After two years of waiting tables by night and auditioning by day in Los Angeles, Daniel counts thirty-seven polite rejection emails in his inbox. His savings are down to one month of rent.",
+            "ar": "بعد سنتين شغل جرسون بالليل وتجارب أداء بالنهار في لوس أنجلوس، دانيال بيعد 37 إيميل رفض مهذب في صندوقه. ومدخراته مش فاضل فيها غير إيجار شهر واحد."
+          },
+          {
+            "en": "He buys a one-way bus ticket back to Ohio for Monday morning—telling himself that trying bravely is nothing to be ashamed of. Then, on Friday afternoon, his phone rings with one last open <span class='voc' data-tip='casting call = دعوة لتجربة أداء تمثيلي'>casting call</span> for an indie drama.",
+            "ar": "بيشتري تذكرة أتوبيس ذهاب بس لولاية أوهايو صباح الإثنين — ويقنع نفسه إن المحاولة الشجاعة مش عيب. وفجأة عصر الجمعة، موبايله بيرن بآخر دعوة تجربة أداء لفيلم مستقل."
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "titleEn": "Chapter 2: The Two-Page Script",
+        "titleAr": "الفصل 2: سيناريو من صفحتين",
+        "audio": "audio/novellas/nov15_ch2.mp3",
+        "paras": [
+          {
+            "en": "The role is small—just a tired night-shift paramedic talking softly to a frightened teenager in the back of an ambulance. Yet the moment Daniel reads the two-page dialogue, his chest tightens: the lines feel startlingly real.",
+            "ar": "الدور صغير — مجرد مسعف وردية ليلية مرهق بيكلم مراهق خايف بهدوء جوه سيارة إسعاف. لكن في اللحظة اللي دانيال بيقرأ فيها الحوار، بيحس إن الكلمات حقيقية بشكل مذهل."
+          },
+          {
+            "en": "For the first time in two years, he doesn't rehearse dramatic movie gestures in front of the mirror. Instead, he sits quietly on his balcony watching Sunset Boulevard and simply listens to the honesty inside the words.",
+            "ar": "ولأول مرة من سنتين، مبيتدربش على حركات مسرحية مبالغ فيها قدام المراية. بدل كده بيقعد بهدوء في البلكونة ويسمع الصدق اللي جوه الكلام."
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "titleEn": "Chapter 3: Traffic on the 405",
+        "titleAr": "الفصل 3: زحمة طريق 405",
+        "audio": "audio/novellas/nov15_ch3.mp3",
+        "paras": [
+          {
+            "en": "Saturday morning, a stalled truck turns the 405 freeway into a solid red parking lot. Daniel watches the clock tick closer to ten a.m. and realizes his car won't make it in time.",
+            "ar": "صباح السبت، عربية نقل عطلانة بتحوّل طريق 405 السريع لباركينج واقف تماماً. دانيال بيبص في الساعة ويستوعب إن عربيته مش هتوصل في الميعاد."
+          },
+          {
+            "en": "He takes the nearest exit, parks legally on a side street, grabs a city electric scooter, and zips twelve blocks through Burbank—arriving at Studio 4 with exactly ninety seconds to <span class='voc' data-tip='catch his breath = ياخد نفسه'>catch his breath</span>.",
+            "ar": "بياخد أقرب مخرج، يركن قانونياً في شارع جانبي، ياخد سكوتر كهربائي، ويطير 12 شارع لحد استوديو 4 — ويوصل قبل ميعاده بـ 90 ثانية بالظبط."
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "titleEn": "Chapter 4: Inside Studio 4",
+        "titleAr": "الفصل 4: جوه استوديو 4",
+        "audio": "audio/novellas/nov15_ch4.mp3",
+        "paras": [
+          {
+            "en": "Because he already bought his ticket home, Daniel walks into the audition room with zero desperation—nothing left to prove and nothing left to lose.",
+            "ar": "ولأنه اشترى تذكرة الرجوع بالفعل، دانيال بيدخل قاعة التجربة من غير أي توتر أو يأس — مفيش حاجة يخسرها."
+          },
+          {
+            "en": "When the director calls 'Action,' Daniel doesn't shout or overact. He lowers his voice, pauses naturally, and delivers the scene with quiet, aching tenderness. When he finishes, the room stays completely silent for four long seconds.",
+            "ar": "ولما المخرج بيقول 'أكشن'، دانيال مبيزعقش ولا يبالغ. بيوطي صوته، ياخد وقفات طبيعية، ويأدي المشهد بحنان هادي ومؤثر. ولما بيخلص، القاعة بتفضل ساكتة أربع ثواني كاملة."
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "titleEn": "Chapter 5: The Callback Before Sunset",
+        "titleAr": "الفصل 5: اتصال القبول قبل الغروب",
+        "audio": "audio/novellas/nov15_ch5.mp3",
+        "paras": [
+          {
+            "en": "Daniel thanks the panel politely and walks out thinking, 'At least my final audition was my truest one.' He spends the afternoon packing his books into cardboard boxes.",
+            "ar": "دانيال بيشكر اللجنة بأدب ويخرج وهو بيقول لنفسه: 'على الأقل آخر تجربة أداء كانت أصدق واحدة.' وبيقضي العصر يعبّي كتبه في كراتين."
+          },
+          {
+            "en": "At five thirty, his phone rings. It is the casting director herself: 'Daniel? Don't unpack those boxes—wait, DO unpack them! The director just offered you the role, and we shoot in three weeks!'",
+            "ar": "الساعة خمسة ونص، موبايله بيرن. دي مديرة اختيار الممثلين بنفسها: 'دانيال؟ فك الكراتين تاني! المخرج اختارك للدور، وهنبدأ تصوير بعد تلات أسابيع!'"
+          }
+        ]
+      },
+      {
+        "num": 6,
+        "titleEn": "Chapter 6: Canceling the Bus Ticket",
+        "titleAr": "الفصل 6: إلغاء تذكرة الأتوبيس",
+        "audio": "audio/novellas/nov15_ch6.mp3",
+        "paras": [
+          {
+            "en": "Daniel cancels his Monday bus ticket to Ohio and laughs out loud in his half-packed apartment. The moment he stopped trying to impress everyone and simply told the truth, everything shifted.",
+            "ar": "دانيال بيلغي تذكرة أتوبيس الإثنين لأوهايو ويضحك بصوت عالي في شقته. اللحظة اللي بطّل فيها يحاول يبهر الناس وبقى صادق وبس، كل حاجة اتغيرت."
+          },
+          {
+            "en": "Six months later, the indie film premieres at a festival in Santa Monica—and Daniel's quiet two-minute ambulance scene earns the warmest review in the entire <span class='voc' data-tip='festival = مهرجان سينمائي'>festival</span>.",
+            "ar": "وبعد ست شهور، الفيلم المستقل بيتعرض في مهرجان سانتا مونيكا — ومشهد دانيال الهادي بياخد أحلى إشادة نقدية في المهرجان كله."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "q": "إيه اللي ميّز أداء دانيال في التجربة رقم 38 وخلّى المخرج يختاره؟",
+      "opts": [
+        "دخل بدون توتر أو مبالغة وقدّم المشهد بهدوء وصدق إنساني عالي",
+        "زعق وبكى بصوت عالي جداً",
+        "كان يعرف المخرج من الجامعة"
+      ],
+      "ans": 0
+    },
+    "dur": "≈ 4 دقائق (6 فصول)"
+  },
+  {
+    "id": "nov_16",
+    "level": "B1-B2",
+    "free": false,
+    "ico": "🌊",
+    "genre": "مغامرة بحرية • ماين",
+    "titleEn": "The Lighthouse Keeper's Journal",
+    "titleAr": "يوميات حارس المنارة في ماين (رواية B1–B2)",
+    "desc": "رواية B1–B2 ساحرة على ساحل ولاية ماين الأطلسي عن رحلة عمل لترميم منارة تاريخية تتحول إلى اكتشاف قصة إنقاذ بحري حقيقية من سنة 1924.",
+    "chapters": [
+      {
+        "num": 1,
+        "titleEn": "Chapter 1: Fog Over Portland Head",
+        "titleAr": "الفصل 1: ضباب فوق ساحل ماين",
+        "audio": "audio/novellas/nov16_ch1.mp3",
+        "paras": [
+          {
+            "en": "When structural engineer Adel is assigned to inspect a 19th-century stone lighthouse on the rocky coast of Maine, he expects a routine week of measuring masonry cracks and saltwater rust.",
+            "ar": "لما المهندس الإنشائي عادل اتكلف بفحص منارة حجرية من القرن الـ 19 على ساحل ولاية ماين الصخري، كان متوقع أسبوع روتيني لقياس الشروخ والصدأ."
+          },
+          {
+            "en": "Stepping out onto the wind-swept cliff beside the white tower, he hears Atlantic waves crashing fiercely against black granite rocks while a distant foghorn echoes across the gray bay.",
+            "ar": "أول ما وقف على الجرف الصخري جنب البرج الأبيض، سمع أمواج المحيط الأطلسي بتخبط بقوة في الصخور وبوق الضباب بيرن في الخليج الرمادي."
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "titleEn": "Chapter 2: Behind the Loose Cedar Panel",
+        "titleAr": "الفصل 2: خلف لوح الخشب المتحرك",
+        "audio": "audio/novellas/nov16_ch2.mp3",
+        "paras": [
+          {
+            "en": "Inside the spiral iron staircase leading up to the glass lantern room, Adel taps a damp cedar wall panel to test for rot. The board clicks softly—and swings open to reveal a dry recessed shelf!",
+            "ar": "جوه السلم الحديد الحلزوني الطالع لغرفة الفانوس الزجاج، عادل بيخبط على لوح خشب عشان يفحص الرطوبة. اللوح بيتفتح ويكشف عن تجويف جاف مخفي!"
+          },
+          {
+            "en": "Wrapped inside waxed sailcloth sits a leather-bound logbook stamped '1924' and a tarnished brass pocket watch still engraved with the initials 'E.M.'",
+            "ar": "ملفوف جوه قماش مشمع فيه دفتر يوميات جلد مطبوع عليه '1924' وساعة جيب نحاس محفور عليها حرفي 'E.M.'"
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "titleEn": "Chapter 3: The November Gale",
+        "titleAr": "الفصل 3: عاصفة نوفمبر",
+        "audio": "audio/novellas/nov16_ch3.mp3",
+        "paras": [
+          {
+            "en": "That evening by his inn's warm fireplace, Adel reads the crisp ink entries of keeper Edward Mercer. On November 14, 1924, a fierce nor'easter storm knocked out the lighthouse's main rotating gear—right as a fishing schooner with twelve men drifted blindly toward the jagged reef!",
+            "ar": "في المساء ده جنب دفاية النُزل، عادل بيقرأ يوميات الحارس إدوارد ميرسر. يوم 14 نوفمبر 1924، عاصفة بحرية عنيفة كسرت ترس دوران الفانوس الرئيسي — في نفس اللحظة اللي مركب صيد عليه 12 راجل كان بينجرف ناحية الصخور الحادة!"
+          },
+          {
+            "en": "With the storm howling at seventy miles per hour, Edward and his sixteen-year-old daughter Clara climbed the ninety-foot tower and turned the heavy brass lens <span class='voc' data-tip='by hand = يدوياً بإيديهم'>by hand</span> all night long until dawn broke!",
+            "ar": "والعاصفة بتهدر بسرعة 70 ميل في الساعة، إدوارد وبنته كلارا اللي عمرها 16 سنة طلعوا البرج وفضلوا يلفوا العدسة النحاس التقيلة بإيديهم طول الليل لحد ما الفجر طلع!"
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "titleEn": "Chapter 4: The Maritime Museum",
+        "titleAr": "الفصل 4: المتحف البحري",
+        "audio": "audio/novellas/nov16_ch4.mp3",
+        "paras": [
+          {
+            "en": "The next morning, Adel brings the preserved logbook to the small coastal Maritime Museum in town. Curator Helen gasps when she sees the 1924 date.",
+            "ar": "تاني يوم الصبح، عادل بياخد الدفتر المحفوظ للمتحف البحري الصغير في البلدة. أمينة المتحف هيلين بتتخض من الفرحة أول ما تشوف تاريخ 1924."
+          },
+          {
+            "en": "'We always knew twelve fishermen were saved that night, yet the original keeper's log vanished decades ago! Wait—Clara Mercer's granddaughter still lives ten miles up the coast!'",
+            "ar": "'كنا دايماً عارفين إن 12 صياد اتنقذوا في الليلة دي، بس دفتر الحارس الأصلي اختفى من عقود! استنى — حفيدة كلارا ميرسر لسه عايشة على بُعد عشر أميال على الساحل!'"
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "titleEn": "Chapter 5: Returning the Brass Watch",
+        "titleAr": "الفصل 5: إعادة الساعة النحاسية",
+        "audio": "audio/novellas/nov16_ch5.mp3",
+        "paras": [
+          {
+            "en": "On Thursday afternoon, Adel and Helen visit Margaret—Clara's granddaughter—at her sunny blue cottage overlooking the harbor. When Margaret holds her great-grandfather's brass watch, tears shine in her eyes.",
+            "ar": "عصر الخميس، عادل وهيلين بيزوروا مارجريت — حفيدة كلارا — في بيتها الأزرق المطل على الميناء. ولما مارجريت بتمسك ساعة جدها النحاس، دموع التأثر بتلمع في عينها."
+          },
+          {
+            "en": "'My grandmother used to tell us how her arms ached for a week after turning that lantern!' Margaret smiles softly. 'She never thought anyone would remember.'",
+            "ar": "'جدتي كانت تحكيلنا إزاي دراعاتها وجعتها أسبوع كامل بعد ما فضلت تلف الفانوس! عمرها ما تخيلت إن حد هيفتكر.'"
+          }
+        ]
+      },
+      {
+        "num": 6,
+        "titleEn": "Chapter 6: Keeping the Light Alive",
+        "titleAr": "الفصل 6: إبقاء النور حياً",
+        "audio": "audio/novellas/nov16_ch6.mp3",
+        "paras": [
+          {
+            "en": "Margaret donates the 1924 journal to the museum's permanent display right beside the lighthouse, while keeping the engraved brass watch as a family heirloom.",
+            "ar": "مارجريت بتتبرع بيوميات 1924 للعرض الدائم في المتحف جنب المنارة، وتحتفظ بالساعة النحاس كذكرى عائلية غالية."
+          },
+          {
+            "en": "Adel finishes his structural restoration plan with extra care, knowing he isn't just repairing old stone and mortar—he is protecting a monument to quiet, ordinary <span class='voc' data-tip='courage = شجاعة هادئة وعظيمة'>courage</span>.",
+            "ar": "وعادل بيخلص خطة ترميم المنارة باهتمام مضاعف، وهو عارف إنه مش بس بيصلّح حجر قديم — ده بيحمي شاهد حي على شجاعة إنسانية عظيمة."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "q": "إزاي حارس المنارة إدوارد وبنته أنقذوا الـ 12 صياد لما ترس المنارة اتكسر في عاصفة 1924؟",
+      "opts": [
+        "طلعوا البرج وفضلوا يلفوا العدسة النحاس التقيلة بإيديهم طول الليل لحد الفجر",
+        "نزلوا بقارب إنقاذ في العاصفة",
+        "ولّعوا نار على الشاطئ"
+      ],
+      "ans": 0
+    },
+    "dur": "≈ 4 دقائق (6 فصول)"
+  },
+  {
+    "id": "nov_17",
+    "level": "B2",
+    "free": false,
+    "ico": "⚖️",
+    "genre": "دراما قانونية • نيويورك",
+    "titleEn": "The Vanishing Witness",
+    "titleAr": "الشاهد المختفي في مانهاتن (رواية B2)",
+    "desc": "رواية B2 مشوقة في قاعات محاكم مانهاتن عن محامية شابة تكتشف تناقضاً زمنياً دقيقاً في سجل كاميرات ميناء نيويورك يقلب قضية شحن دولية بالكامل.",
+    "chapters": [
+      {
+        "num": 1,
+        "titleEn": "Chapter 1: A Friday Afternoon Case File",
+        "titleAr": "الفصل 1: ملف قضية عصر الجمعة",
+        "audio": "audio/novellas/nov17_ch1.mp3",
+        "paras": [
+          {
+            "en": "At four thirty on Friday, junior litigator Elena receives a thick blue binder from her managing partner in Lower Manhattan: a small family-owned coffee importer is being sued for supposedly losing a $400,000 shipment at Red Hook Terminal.",
+            "ar": "الساعة أربعة ونص عصر الجمعة، المحامية الشابة إيلينا بتستلم ملف أزرق سميك في مانهاتن: شركة عائلية صغيرة لاستيراد القهوة مرفوع عليها قضية بسبب اختفاء شحنة بـ 400 ألف دولار في ميناء ريد هوك."
+          },
+          {
+            "en": "Every paper manifest appears signed and sealed—yet the sole night-shift warehouse clerk who checked the container out has vanished without answering a single subpoena.",
+            "ar": "كل الأوراق الرسمية شكلها ممضية ومختومة — لكن موظف المخزن الوحيد اللي استلم الحاوية بالليل اختفى تماماً ومبيردش على أي استدعاء."
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "titleEn": "Chapter 2: The Timestamp Discrepancy",
+        "titleAr": "الفصل 2: تناقض التوقيت الدقيق",
+        "audio": "audio/novellas/nov17_ch2.mp3",
+        "paras": [
+          {
+            "en": "Instead of accepting defeat, Elena spends Saturday morning cross-checking the electronic gate logs against the port's public tide and weather records.",
+            "ar": "بدل ما تستسلم، إيلينا بتقضي صباح السبت تقارن سجلات البوابة الإلكترونية بسجلات الطقس والمد والجزر العامة للميناء."
+          },
+          {
+            "en": "Suddenly she freezes: the gate exit receipt claims the coffee truck drove out at 11:14 p.m. on Tuesday—yet a massive coastal power blackout shut down all electronic gates at Red Hook from 11:00 to 11:45 p.m. that exact night! Someone had manually <span class='voc' data-tip='backdated = عدّل التاريخ والوقت بأثر رجعي'>backdated</span> the exit log.",
+            "ar": "فجأة بتتجمد: إيصال خروج البوابة بيقول إن العربية خرجت الساعة 11:14 مساء التلات — لكن انقطاع كهربا ساحلي قفل كل بوابات ريد هوك الإلكترونية من 11:00 لـ 11:45 في نفس الليلة! فيه حد عدّل سجل الخروج يدوياً بأثر رجعي."
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "titleEn": "Chapter 3: Coffee on Columbia Street",
+        "titleAr": "الفصل 3: قهوة في شارع كولومبيا",
+        "audio": "audio/novellas/nov17_ch3.mp3",
+        "paras": [
+          {
+            "en": "Elena tracks down the vanished clerk, Marcus, working quietly at his brother's bakery two miles from the port. She doesn't confront him aggressively; she buys two espressos and shows him the power-outage log calmly.",
+            "ar": "إيلينا بتوصل للموظف المختفي ماركوس وهو شغال بهدوء في مخبز أخوه. مبتواجهوش بعنف؛ بتجيب قهوتين وتورّيه سجل انقطاع الكهربا بهدوء."
+          },
+          {
+            "en": "Marcus exhales in visible relief. 'I didn't steal anything! The shipping broker's supervisor threatened to blacklist me if I didn't stay quiet—he diverted the container to a private warehouse in Newark during the blackout!'",
+            "ar": "ماركوس بيتنهد براحة: 'أنا مسرقتش حاجة! مشرف شركة الشحن هددني يحطني في القائمة السوداء لو مسكتش — هو حوّل الحاوية لمخزن خاص في نيوارك وقت انقطاع الكهربا!'"
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "titleEn": "Chapter 4: Securing the Sworn Statement",
+        "titleAr": "الفصل 4: توثيق الشهادة الرسمية",
+        "audio": "audio/novellas/nov17_ch4.mp3",
+        "paras": [
+          {
+            "en": "Elena immediately arranges whistleblower protection for Marcus and records his sworn affidavit—backed by the exact timestamped text message the supervisor had sent him at 11:05 p.m.",
+            "ar": "إيلينا بترتب فوراً حماية قانونية لماركوس وتوثّق شهادته الرسمية — مدعومة بالرسالة النصية المؤرخة اللي المشرف بعتهاله الساعة 11:05 بالليل."
+          },
+          {
+            "en": "By Sunday evening, the entire legal chessboard has flipped upside down.",
+            "ar": "وعلى مساء الأحد، رقعة الشطرنج القانونية كلها اتقلبت رأساً على عقب."
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "titleEn": "Chapter 5: Monday Morning in Courtroom 4B",
+        "titleAr": "الفصل 5: صباح الإثنين في قاعة المحكمة 4B",
+        "audio": "audio/novellas/nov17_ch5.mp3",
+        "paras": [
+          {
+            "en": "When the opposing counsel confidently presents the forged 11:14 p.m. gate receipt before the judge, Elena stands calmly and introduces the official utility blackout report alongside Marcus's verified text log.",
+            "ar": "ولما محامي الخصم بيعرض بثقة إيصال الساعة 11:14 المزور قدام القاضي، إيلينا بتقف بهدوء وتقدم تقرير انقطاع الكهرباء الرسمي مع سجل رسائل ماركوس الموثق."
+          },
+          {
+            "en": "The opposing lawyer's face turns pale, and within ten minutes the judge dismisses the entire lawsuit against the family importer and refers the broker's supervisor for immediate federal investigation.",
+            "ar": "وش محامي الخصم بيتخطف، وفي عشر دقايق القاضي بيرفض القضية بالكامل ضد المستورد العائلي ويحوّل مشرف الشحن للتحقيق الفيدرالي الفوري."
+          }
+        ]
+      },
+      {
+        "num": 6,
+        "titleEn": "Chapter 6: Detail Beats Volume",
+        "titleAr": "الفصل 6: الدقة تغلب الضجيج",
+        "audio": "audio/novellas/nov17_ch6.mp3",
+        "paras": [
+          {
+            "en": "Outside the granite courthouse steps, the grateful coffee importer shakes Elena's hand with tears of relief—their thirty-year family business is saved.",
+            "ar": "على سلالم المحكمة الحجرية، صاحب شركة القهوة بيشكر إيلينا بتأثر بالغ — شركته العائلية اللي عمرها 30 سنة اتنقذت."
+          },
+          {
+            "en": "Elena walks back toward Wall Street smiling quietly: loud courtroom speeches look great on television, yet real justice is almost always won by checking one overlooked <span class='voc' data-tip='footnote = تفصيلة صغيرة في الهامش'>footnote</span>.",
+            "ar": "وإيلينا راجعة ناحية وول ستريت مبتسمة: الخطب العالية شكلها حلو في التلفزيون، لكن العدالة الحقيقية دايماً بتتكسب بمراجعة تفصيلة واحدة دقيقة الكل فوّتها."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "q": "إيه الدليل القاطع اللي كشف تزوير إيصال خروج الشحنة الساعة 11:14 مساءً؟",
+      "opts": [
+        "تقرير انقطاع الكهربا اللي أثبت إن بوابات الميناء الإلكترونية كانت مقفولة تماماً من 11:00 لـ 11:45",
+        "شهادة سواق تاكسي",
+        "خطأ إملائي في اسم الشركة"
+      ],
+      "ans": 0
+    },
+    "dur": "≈ 3 دقائق (6 فصول)"
+  },
+  {
+    "id": "nov_18",
+    "level": "B2",
+    "free": false,
+    "ico": "🧬",
+    "genre": "علوم وأبحاث • بوسطن",
+    "titleEn": "The Boston BioLab Breakthrough",
+    "titleAr": "اختراق معمل الأبحاث في بوسطن (رواية B2)",
+    "desc": "رواية B2 شيقة في حي المختبرات بكامبريدج عن عالمة أحياء شابة تواجه ضغطاً لنشر نتائج غير مكتملة وتصر على الأمانة العلمية حتى تصل لاكتشاف حقيقي.",
+    "chapters": [
+      {
+        "num": 1,
+        "titleEn": "Chapter 1: Grant Deadline in Cambridge",
+        "titleAr": "الفصل 1: سباق تمويل الأبحاث في كامبريدج",
+        "audio": "audio/novellas/nov18_ch1.mp3",
+        "paras": [
+          {
+            "en": "Inside a gleaming glass biotech lab near Kendall Square in Cambridge, Dr. Nadia and her small team have spent two years developing a rapid, low-cost paper strip to detect contaminated drinking water in under sixty seconds.",
+            "ar": "جوه معمل أبحاث زجاجي حديث في كامبريدج، دكتورة نادية وفريقها الصغير قضوا سنتين يطوروا شريط اختبار ورقي رخيص وسريع يكشف تلوث مياه الشرب في أقل من 60 ثانية."
+          },
+          {
+            "en": "With only ten days left before the national foundation reviews their renewal grant, nineteen out of twenty lab samples look dazzling—yet sample twenty keeps giving a strange, unexplained false negative.",
+            "ar": "ومع وجود عشر أيام بس قبل مراجعة منحة التمويل الوطنية، 19 عينة من أصل 20 نتائجهم مبهرة — لكن العينة رقم 20 بتدي نتيجة سلبية كاذبة وغامضة."
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "titleEn": "Chapter 2: The Temptation to Trim the Data",
+        "titleAr": "الفصل 2: إغراء استبعاد العينة الشاذة",
+        "audio": "audio/novellas/nov18_ch2.mp3",
+        "paras": [
+          {
+            "en": "During Monday's lab review, a stressed advisor suggests labeling sample twenty a 'procedural outlier' and submitting the nineteen clean results immediately so their funding isn't delayed.",
+            "ar": "في اجتماع الإثنين، مستشار متوتر بيقترح يسمّوا العينة رقم 20 'شذوذ إجرائي' ويبعتوا الـ 19 نتيجة النضيفة فوراً عشان التمويل ميتأخرش."
+          },
+          {
+            "en": "Nadia looks straight at the glowing test strip and shakes her head firmly. 'If our strip misses contaminated water even five percent of the time in real villages, people get sick. I will not <span class='voc' data-tip='cut corners = يختصر على حساب الجودة والأمانة'>cut corners</span> on human safety.'",
+            "ar": "نادية بتبص للشريط وتهز راسها بحزم: 'لو شريطنا فشل يكشف المية الملوثة حتى بنسبة 5% في القرى الحقيقية، الناس هتتعب. مستحيل أختصر على حساب سلامة البشر.'"
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "titleEn": "Chapter 3: Hunting the Hidden Variable",
+        "titleAr": "الفصل 3: مطاردة المتغير المخفي",
+        "audio": "audio/novellas/nov18_ch3.mp3",
+        "paras": [
+          {
+            "en": "Working late Tuesday and Wednesday, Nadia isolates every variable—temperature, acidity, lighting, and storage humidity. At ten p.m. on Wednesday, a sudden insight hits her: sample twenty was the ONLY test drawn from ice-cold winter tap water!",
+            "ar": "بتشتغل متأخر التلات والأربع وتفصل كل متغير لوحده — الحرارة، الحموضة، الإضاءة، والرطوبة. الساعة عشرة مساء الأربعاء بتلقط السر: العينة رقم 20 كانت الوحيدة المسحوبة من مية حنفية شتوية متلجة!"
+          },
+          {
+            "en": "Below six degrees Celsius, the enzyme on the paper strip reacted too slowly to change color inside sixty seconds!",
+            "ar": "تحت 6 درجات مئوية، الإنزيم على الشريط الورقي كان بيتفاعل ببطء شديد ومبيلحقش يغيّر لونه في 60 ثانية!"
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "titleEn": "Chapter 4: The Cold-Water Redesign",
+        "titleAr": "الفصل 4: إعادة التصميم للمياه الباردة",
+        "audio": "audio/novellas/nov18_ch4.mp3",
+        "paras": [
+          {
+            "en": "With that single discovery, Nadia and her biochemist partner adjust the catalyst ratio and test fifty new samples—boiling hot, room temperature, and ice-cold mountain water.",
+            "ar": "وبالاكتشاف ده، نادية وشريكها الكيميائي بيعدلوا نسبة المحفّز ويختبروا 50 عينة جديدة — سخنة، عادية، ومتلجة."
+          },
+          {
+            "en": "Every single one—fifty out of fifty—turns crisp blue within forty-five seconds, regardless of temperature!",
+            "ar": "الكل — خمسين من أصل خمسين — اتحول لأزرق واضح في 45 ثانية بغض النظر عن درجة الحرارة!"
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "titleEn": "Chapter 5: Radical Honesty Before the Panel",
+        "titleAr": "الفصل 5: الصراحة التامة أمام اللجنة",
+        "audio": "audio/novellas/nov18_ch5.mp3",
+        "paras": [
+          {
+            "en": "When Nadia presents before the foundation review board on Friday, she doesn't hide the earlier cold-water failure—she puts it front and center on slide four, showing how refusing to ignore one 'outlier' led directly to a far stronger field-ready strip.",
+            "ar": "ولما نادية بتعرض قدام لجنة التمويل يوم الجمعة، مبتخبيش فشل المية الباردة القديم — بتحطه بوضوح في الشريحة الرابعة، وتشرح إزاي رفض تجاهل عينة واحدة أدّى لشريط أقوى بكتير."
+          },
+          {
+            "en": "The chief scientist on the panel smiles warmly and remarks, 'That single decision tells us more about your scientific integrity than a hundred glossy slides.'",
+            "ar": "كبير العلماء في اللجنة بيبتسم بدفء ويقولها: 'القرار الواحد ده يثبت لنا أمانتك العلمية أكتر من مية شريحة منمّقة.'"
+          }
+        ]
+      },
+      {
+        "num": 6,
+        "titleEn": "Chapter 6: Beyond the Lab Walls",
+        "titleAr": "الفصل 6: خارج جدران المعمل",
+        "audio": "audio/novellas/nov18_ch6.mp3",
+        "paras": [
+          {
+            "en": "Two weeks later, the foundation not only renews their grant—it doubles their funding to pilot half a million strips across rural communities worldwide.",
+            "ar": "بعد أسبوعين، المؤسسة مش بس بتجدد المنحة — بتضاعف التمويل لتجربة نص مليون شريط في القرى المحتاجة حول العالم."
+          },
+          {
+            "en": "Walking across the Charles River back to Boston, Nadia smiles—in science, the <span class='voc' data-tip='anomaly = النتيجة الشاذة وغير المتوقعة'>anomaly</span> you refuse to sweep under the rug is almost always where the real breakthrough hides.",
+            "ar": "ونادية ماشية فوق نهر تشارلز راجعة بوسطن بتبتسم — في العلم، النتيجة الشاذة اللي بترفض تخبيها هي دايماً المكان اللي مستخبي فيه الاختراق الحقيقي."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "q": "إيه السبب العلمي ورا فشل العينة رقم 20 اللي اكتشفته دكتورة نادية؟",
+      "opts": [
+        "إنها كانت مية شتوية باردة جداً فبطّأت تفاعل الإنزيم على الشريط الورقي",
+        "إن الشريط كان منتهي الصلاحية",
+        "إن العينة كانت مية مالحة"
+      ],
+      "ans": 0
+    },
+    "dur": "≈ 3 دقائق (6 فصول)"
+  },
+  {
+    "id": "nov_19",
+    "level": "B2",
+    "free": false,
+    "ico": "🏙️",
+    "genre": "استراتيجية وأعمال • شيكاغو",
+    "titleEn": "The Turnaround on Michigan Avenue",
+    "titleAr": "إنقاذ الفندق التاريخي في شيكاغو (رواية B2)",
+    "desc": "رواية B2 ملهمة في شيكاغو عن مدير عمليات يتولى إنقاذ فندق عائلي تاريخي على وشك الإفلاس خلال 90 يوماً بإعادة الابتكار بدلاً من تسريح الموظفين.",
+    "chapters": [
+      {
+        "num": 1,
+        "titleEn": "Chapter 1: Ninety Days of Cash Left",
+        "titleAr": "الفصل 1: تسعون يوماً من السيولة فقط",
+        "audio": "audio/novellas/nov19_ch1.mp3",
+        "paras": [
+          {
+            "en": "Built in 1928 overlooking Millennium Park in Chicago, the Grand Lakeview Hotel once hosted jazz legends and presidents—yet by 2026, gleaming glass mega-chains had stolen its corporate travelers, leaving occupancy below forty percent.",
+            "ar": "فندق جراند ليكفيو التاريخي اللي اتبنى سنة 1928 قدام ميلينيوم بارك في شيكاغو كان بيستضيف المشاهير — لكن سلاسل الفنادق الزجاجية الحديثة سحبت منه الزباين ونزلت الإشغال تحت 40%."
+          },
+          {
+            "en": "When turnaround director Karim steps in, external consultants hand him a cold spreadsheet recommending one move: fire half the loyal veteran staff and strip away all guest amenities.",
+            "ar": "لما مدير الإنقاذ كريم بيتولى المسؤولية، مستشارين بيدّوله شيت بارد بنصيحة واحدة: سرّح نص الموظفين القدامى والغي كل الخدمات."
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "titleEn": "Chapter 2: Listening to the Front Line",
+        "titleAr": "الفصل 2: الاستماع للصف الأول",
+        "audio": "audio/novellas/nov19_ch2.mp3",
+        "paras": [
+          {
+            "en": "Karim tosses the cold spreadsheet in a drawer and spends his first three days working side-by-side with bellhops, housekeepers, and front-desk clerks.",
+            "ar": "كريم بيركن التقرير البارد في الدرج ويقضي أول تلات أيام يشتغل جنب موظفي الاستقبال والإشراف الداخلي وحمالي الشنط."
+          },
+          {
+            "en": "He discovers two priceless clues: first, guests rave online about the hotel's warm human warmth and historic mahogany lobby; second, the gorgeous sunlit second-floor ballroom sits completely empty Monday through Thursday!",
+            "ar": "بيكتشف كنزين: أولاً، الضيوف بيعشقوا الدفء الإنساني وجمال اللوبي التاريخي؛ ثانياً، القاعة المشمسة الرائعة في الدور التاني فاضية تماماً من الإثنين للخميس!"
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "titleEn": "Chapter 3: Reinventing the Weekday Lobby",
+        "titleAr": "الفصل 3: إعادة ابتكار اللوبي أيام الأسبوع",
+        "audio": "audio/novellas/nov19_ch3.mp3",
+        "paras": [
+          {
+            "en": "Instead of competing with sterile business chains on discount prices, Karim leans boldly into what chains cannot copy: character, craft, and community.",
+            "ar": "بدل ما ينافس السلاسل الكبيرة على أرخص سعر، كريم بيراهن بجرأة على الحاجة اللي ميعرفوش يقلدوها: الأصالة والدفء والمجتمع."
+          },
+          {
+            "en": "He transforms the empty weekday ballroom into 'The Lakeview Writers & Founders Club'—a stunning daytime coworking sanctuary with artisan coffee, ultra-fast fiber Wi-Fi, and affordable day passes for Chicago's remote professionals.",
+            "ar": "بيحوّل القاعة الفاضية أيام الأسبوع لنادي عمل نهاري فاخر بقهوة مختصة وإنترنت فائق السرعة وتذاكر يومية بسعر ذكي لموظفي شيكاغو عن بُعد."
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "titleEn": "Chapter 4: Empowering Every Employee",
+        "titleAr": "الفصل 4: تمكين كل موظف",
+        "audio": "audio/novellas/nov19_ch4.mp3",
+        "paras": [
+          {
+            "en": "Next, Karim gives every single front-desk agent a $25 daily 'Surprise & Delight' budget with zero manager approval required—letting them send up handwritten welcome notes, local Chicago popcorn, or complimentary umbrellas on rainy days.",
+            "ar": "وبعدها كريم بيدّي كل موظف استقبال ميزانية 25 دولار يومياً بدون إذن مدير عشان يفاجئ بيها الضيوف بلمسات دافية — زي رسايل ترحيب بخط الإيد أو فشار شيكاغو أو شماسي في المطر."
+          },
+          {
+            "en": "Overnight, staff morale skyrockets—and five-star word-of-mouth reviews begin flooding travel blogs across the Midwest.",
+            "ar": "في ليلة وضحاها، معنويات الفريق بتطير للسما — ومراجعات الخمس نجوم بتغرق مواقع السفر."
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "titleEn": "Chapter 5: Day Seventy-Five",
+        "titleAr": "الفصل 5: اليوم الخامس والسبعون",
+        "audio": "audio/novellas/nov19_ch5.mp3",
+        "paras": [
+          {
+            "en": "By day seventy-five, weekday coworking passes alone cover forty percent of the hotel's utility bills—and dozens of daytime members book hotel rooms whenever their visiting clients or family fly into Chicago!",
+            "ar": "عند اليوم الـ 75، تذاكر العمل النهاري لوحدها غطّت 40% من فواتير الفندق — وعشرات الأعضاء بقوا يحجزوا غرف في الفندق لضيوفهم وعائلاتهم الزائرين لشيكاغو!"
+          },
+          {
+            "en": "Occupancy climbs smoothly from thirty-eight percent to seventy-nine percent—without laying off a single loyal employee.",
+            "ar": "ونسبة الإشغال طلعت بسلاسة من 38% لـ 79% — من غير تسريح ولا موظف واحد."
+          }
+        ]
+      },
+      {
+        "num": 6,
+        "titleEn": "Chapter 6: Soul Is a Strategy",
+        "titleAr": "الفصل 6: الروح والإنسانية استراتيجية رابحة",
+        "audio": "audio/novellas/nov19_ch6.mp3",
+        "paras": [
+          {
+            "en": "At the ninety-day board meeting, the owners applaud as Karim presents the hotel's first profitable quarter in four years.",
+            "ar": "في اجتماع اليوم التسعين، الملاك بيسقفوا وكريم بيعرض أول ربع سنوي مربح للفندق من أربع سنين."
+          },
+          {
+            "en": "Cost-cutting can buy you a few weeks, Karim tells the board, yet unleashing the <span class='voc' data-tip='pride and creativity = فخر وإبداع'>pride and creativity</span> of the people who know the building best is what builds an iconic turnaround.",
+            "ar": "تقليص المصاريف ممكن يشتريلك كام أسبوع، لكن إطلاق فخر وإبداع الناس اللي عارفين المكان هو اللي بيصنع التحول الأسطوري."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "q": "إزاي كريم استغل القاعة الفاضية في الدور التاني من الإثنين للخميس لإنقاذ الفندق؟",
+      "opts": [
+        "حوّلها لنادي عمل نهاري فاخر بقهوة مختصة وإنترنت سريع جاب دخل وزباين جداد للفندق",
+        "أجّرها كمخزن بضائع",
+        "قفل الدور التاني لتوفير الكهربا"
+      ],
+      "ans": 0
+    },
+    "dur": "≈ 3 دقائق (6 فصول)"
+  },
+  {
+    "id": "nov_20",
+    "level": "B2",
+    "free": false,
+    "ico": "🚀",
+    "genre": "إلهام ومستقبل • هيوستن",
+    "titleEn": "Mission Control: The Last Ten Seconds",
+    "titleAr": "مركز التحكم في هيوستن: آخر عشر ثوانٍ (رواية B2)",
+    "desc": "رواية B2 مثيرة في هيوستن بولاية تكساس عن مهندسة طيران شابة ترصد قراءة حرارية غير معتادة قبل 10 ثوانٍ من إطلاق قمر صناعي بيئي، وتواجه أصعب قرار مهني في حياتها.",
+    "chapters": [
+      {
+        "num": 1,
+        "titleEn": "Chapter 1: Dawn Over Space City",
+        "titleAr": "الفصل 1: الفجر فوق مدينة الفضاء",
+        "audio": "audio/novellas/nov20_ch1.mp3",
+        "paras": [
+          {
+            "en": "At five a.m. in Houston, Texas, rows of glowing telemetry screens illuminate Flight Control Room B. Aerospace engineer Maya sits at the Propulsion Console—the youngest flight controller on the team.",
+            "ar": "الساعة خمسة الفجر في هيوستن بتكساس، صفوف شاشات القياس بتنور غرفة التحكم B. مهندسة الطيران مايا قاعدة عند وحدة الدفع — أصغر مهندسة تحكم في الفريق."
+          },
+          {
+            "en": "Three years of work ride atop today's rocket: an orbital climate satellite designed to track wildfires and droughts across five continents. All ninety-eight launch checks glow crisp emerald green.",
+            "ar": "تلات سنين شغل فوق صاروخ النهارده: قمر صناعي بيئي مصمم لرصد حرائق الغابات والجفاف في خمس قارات. وكل الـ 98 فحص منورين أخضر."
+          }
+        ]
+      },
+      {
+        "num": 2,
+        "titleEn": "Chapter 2: The 0.4-Degree Ripple",
+        "titleAr": "الفصل 2: تذبذب 0.4 درجة",
+        "audio": "audio/novellas/nov20_ch2.mp3",
+        "paras": [
+          {
+            "en": "At T-minus three minutes, Maya spots a tiny, barely visible ripple on Valve Sensor 4B—just 0.4 degrees warmer than expected, still technically inside the automated green tolerance band.",
+            "ar": "قبل الإطلاق بتلات دقايق، مايا بتلمح تذبذب بسيط جداً على حساس الصمام 4B — أدفأ بـ 0.4 درجة بس، ولسه تقنياً جوه النطاق الأخضر المسموح."
+          },
+          {
+            "en": "An automated system wouldn't flag it. Yet Maya remembers an identical tiny ripple from a ground test eight months ago—right before a sticky pressure seal jammed under full ignition!",
+            "ar": "النظام الآلي مش هيطلع إنذار. لكن مايا بتفتكر نفس التذبذب الصغير ده من اختبار أرضي من 8 شهور — قبل ما صمام ضغط يعلّق وقت الإشعال الكامل!"
+          }
+        ]
+      },
+      {
+        "num": 3,
+        "titleEn": "Chapter 3: Calling 'Hold!'",
+        "titleAr": "الفصل 3: قرار الإيقاف الحاسم",
+        "audio": "audio/novellas/nov20_ch3.mp3",
+        "paras": [
+          {
+            "en": "T-minus eighteen seconds. Delaying a launch costs hundreds of thousands of dollars and puts millions of live stream viewers on pause. If Maya is wrong, everyone will remember she stopped a clean countdown over a harmless glitch.",
+            "ar": "فاضل 18 ثانية. تأجيل الإطلاق بيكلف مئات الآلاف ويوقف ملايين المشاهدين. لو مايا غلطانة، الكل هيفتكر إنها وقّفت إطلاق سليم بسبب شوشرة بسيطة."
+          },
+          {
+            "en": "Yet Maya remembers the first rule engraved on the mission room wall: 'Never let schedule pressure overrule engineering truth.' At T-minus ten seconds, her voice rings steady and clear over the loop: 'Flight, Propulsion—HOLD! HOLD! HOLD! Sensor 4B thermal signature mismatch!'",
+            "ar": "لكن مايا بتفتكر أول قاعدة محفورة على حائط غرفة العمليات: 'ممنوع ضغط المواعيد يغلب الحقيقة الهندسية.' وعند الثانية العاشرة، صوتها بيرن بثبات ووضوح: 'توقف! توقف! توقف! عدم تطابق حراري في حساس 4B!'"
+          }
+        ]
+      },
+      {
+        "num": 4,
+        "titleEn": "Chapter 4: The Inspection on the Pad",
+        "titleAr": "الفصل 4: الفحص على منصة الإطلاق",
+        "audio": "audio/novellas/nov20_ch4.mp3",
+        "paras": [
+          {
+            "en": "The Flight Director freezes the countdown instantly—zero hesitation, zero blame. Two hours later, after the rocket fuel is safely drained, pad technicians inspect Valve 4B with a fiber-optic scope.",
+            "ar": "مدير الرحلة بيجمّد العد التنازلي فوراً — بدون تردد ولا لوم. وبعد ساعتين من تفريغ الوقود بأمان، فنيو المنصة بيفحصوا الصمام بمنظار دقيق."
+          },
+          {
+            "en": "Silence falls over the room as the live camera image appears: a tiny hairline fracture in a rubber seal was leaking cold nitrogen gas—a flaw that would have destroyed the entire $120-million satellite thirty seconds after liftoff!",
+            "ar": "الصمت بيخيّم على القاعة أول ما صورة الكاميرا بتظهر: شرخ شعري دقيق في جلدة الصمام كان بيسرب غاز النيتروجين — عيب كان هيدمّر القمر الصناعي اللي بـ 120 مليون دولار بعد 30 ثانية من الإقلاع!"
+          }
+        ]
+      },
+      {
+        "num": 5,
+        "titleEn": "Chapter 5: Forty-Eight Hours Later",
+        "titleAr": "الفصل 5: بعد ثمانٍ وأربعين ساعة",
+        "audio": "audio/novellas/nov20_ch5.mp3",
+        "paras": [
+          {
+            "en": "Technicians swap the faulty valve assembly in six hours and retest every seal twice. Two mornings later, Maya sits back at the Propulsion Console under a spotless Texas dawn.",
+            "ar": "الفنيين بيبدّلوا الصمام في ست ساعات ويعيدوا الاختبار مرتين. وبعد صباحين، مايا بترجع لمقعدها في غرفة التحكم تحت فجر تكساس الصافي."
+          },
+          {
+            "en": "This time, Sensor 4B draws a flat, rock-solid green line. 'Propulsion?' asks the Flight Director. Maya smiles warmly into her headset: 'Propulsion is <span class='voc' data-tip='GO for launch = جاهز تماماً للإطلاق'>GO for launch</span>!'",
+            "ar": "المرة دي الحساس 4B راسم خط أخضر ثابت زي الحديد. مدير الرحلة بيسأل: 'الدفع؟' مايا بتبتسم في الميكروفون: 'الدفع جاهز تماماً للإطلاق!'"
+          }
+        ]
+      },
+      {
+        "num": 6,
+        "titleEn": "Chapter 6: Orbit Achieved",
+        "titleAr": "الفصل 6: الوصول للمدار",
+        "audio": "audio/novellas/nov20_ch6.mp3",
+        "paras": [
+          {
+            "en": "Nine minutes later, a thunderous cheer shakes Room B as the climate satellite separates cleanly into orbit and beams back its first crystal-clear signal.",
+            "ar": "بعد تسع دقايق، هتاف مدوي بيهز القاعة لما القمر الصناعي ينفصل بنجاح في مداره ويبعت أول إشارة صافية."
+          },
+          {
+            "en": "The Flight Director walks over, shakes Maya's hand firmly, and says simply, 'Today's orbit belongs to the person brave enough to say stop at ten seconds.' Speaking up when it is hardest is the purest form of <span class='voc' data-tip='excellence = التميز والشجاعة المهنية'>excellence</span>.",
+            "ar": "مدير الرحلة بيجي يسلم على مايا بحرارة ويقولها ببساطة: 'مدار النهارده الفضل فيه للشخص الشجاع كفاية إنه يقول قف عند الثانية العاشرة.' إنك تتكلم بالحق في أصعب لحظة هو أنقى صور التميز."
+          }
+        ]
+      }
+    ],
+    "quiz": {
+      "q": "إيه العيب الخطير اللي اكتشفوه في الصاروخ بعد ما مايا وقّفت الإطلاق عند الثانية العاشرة؟",
+      "opts": [
+        "شرخ شعري دقيق في جلدة الصمام 4B كان هيدمر القمر الصناعي بعد 30 ثانية من الإقلاع",
+        "نفاد الوقود قبل الإطلاق",
+        "عطل في شاشة غرفة التحكم"
+      ],
+      "ans": 0
+    },
+    "dur": "≈ 3 دقائق (6 فصول)"
   }
 ];
