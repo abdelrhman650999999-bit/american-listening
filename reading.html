@@ -136,6 +136,7 @@
 
 <div id="passages-container"><div class="status-msg">⏳ جاري تحميل القطع...</div></div>
 
+<script src="config.js"></script>
 <script>
 let passages = [];
 let doneList = JSON.parse(localStorage.getItem('alp_reading_done_v2') || '[]');
@@ -226,11 +227,30 @@ function render() {
   const container = document.getElementById('passages-container');
   container.innerHTML = '';
 
-  passages.forEach(p => {
+  const isProRd = window.ALP_AUTH ? window.ALP_AUTH.isPro() : (localStorage.getItem('alp_vip_unlocked') === 'true');
+  const freeRdLimit = (window.PLATFORM_CONFIG && window.PLATFORM_CONFIG.freeReadingPerLevel) || 2;
+
+  passages.forEach((p, pIdx) => {
     const isDone = doneList.includes(p.id);
+    const isLocked = !isProRd && pIdx >= freeRdLimit;
     const card = document.createElement('div');
     card.className = `card ${isDone ? 'done' : ''}`;
     card.id = `p-card-${p.id}`;
+    if (isLocked) {
+      card.innerHTML = `
+        <div class="card-head">
+          <span class="lvl-badge lvl-${p.level}">${p.level} 🔒</span>
+          <h2 class="p-title">${p.title}</h2>
+        </div>
+        <div style="background:rgba(212,175,55,0.08);border:1px dashed rgba(212,175,55,0.42);border-radius:14px;padding:16px;text-align:center;margin-top:8px;">
+          <div style="font-size:13px;font-weight:800;color:#f6df96;margin-bottom:6px;">متاح ضمن باقة PRO الكاملة</div>
+          <div style="font-size:12px;color:#94a3b8;margin-bottom:12px;">افتح الـ 40 قطعة قراءة بالصوت + الـ 160 درس وكل الأدوات بـ 100 ج.م مدى الحياة</div>
+          <button onclick="window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal('افتح الـ 40 قطعة في مختبر القراءة وكل الأكاديمية بـ 100 ج.م مدى الحياة.', render)" style="background:linear-gradient(135deg,#f6df96,#d4af37);color:#090702;border:none;border-radius:11px;padding:10px 18px;font-size:13px;font-weight:900;cursor:pointer;font-family:inherit;">🔓 فتح باقة PRO (100 ج.م)</button>
+        </div>
+      `;
+      container.appendChild(card);
+      return;
+    }
     card.innerHTML = `
       <div class="card-head">
         <span class="lvl-badge lvl-${p.level}">${p.level} ${isDone ? '✅' : ''}</span>

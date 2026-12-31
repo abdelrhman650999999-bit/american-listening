@@ -1,12 +1,16 @@
-const CACHE_NAME = "alp-cache-v5";
+const CACHE_NAME = "alp-cache-v6";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./config.js",
-  "./admin.html",
+  "./studio.css",
+  "./studio.js",
   "./placement.html",
   "./certificate.html",
   "./vault.html",
+  "./accent.html",
+  "./grammar.html",
+  "./reading.html",
   "./a1.html",
   "./a2.html",
   "./b1.html",
@@ -41,7 +45,7 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
   const url = new URL(event.request.url);
-  if (url.origin !== location.origin || url.pathname.includes("/audio/")) {
+  if (url.origin !== location.origin || url.pathname.includes("/audio/") || url.pathname.includes("admin.html")) {
     return;
   }
 

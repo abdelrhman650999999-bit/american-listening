@@ -271,20 +271,16 @@
     return !exists;
   }
   function verifyCode(rawCode) {
+    if (window.ALP_AUTH && window.ALP_AUTH.verifyCode) return window.ALP_AUTH.verifyCode(rawCode);
     const cfg = getConfig();
     const code = (rawCode || "").trim().toUpperCase();
     if (!code) return false;
     const list = (cfg.validCodes || []).map(c => c.trim().toUpperCase());
-    if (list.includes(code)) return true;
-    const match = code.match(/^PRO-([A-Z0-9]{4})-(\d{2})$/);
-    if (match) {
-      const body = match[1], check = parseInt(match[2], 10), salt = "ALP_2026_KING";
-      let sum = 0;
-      for (let i = 0; i < body.length; i++) sum += body.charCodeAt(i) * (i + 7);
-      for (let i = 0; i < salt.length; i++) sum += salt.charCodeAt(i) * (i + 3);
-      return (sum % 97) === check;
-    }
-    return false;
+    return list.includes(code);
+  }
+  function getFreeLimit(levelKey) {
+    if (window.ALP_AUTH && window.ALP_AUTH.getFreeLessonLimit) return window.ALP_AUTH.getFreeLessonLimit(levelKey);
+    return levelKey === "a1" ? 5 : 2;
   }
   function isVipUnlocked() {
     const cfg = getConfig();
@@ -379,7 +375,7 @@
       '</div>',
       '<div id="listView" class="container">',
         '<div class="progress-card">',
-          '<div class="progress-row"><span>إنجازك في مستوى ' + escHtml(lvl.code) + ' (A1 مجاني • 50/99 ج.م لـ PRO)</span><strong id="progressText">0 / ' + lessonsData.length + ' درس</strong></div>',
+          '<div class="progress-row"><span>إنجازك في مستوى ' + escHtml(lvl.code) + ' (باقة PRO بـ 100 ج.م مدى الحياة)</span><strong id="progressText">0 / ' + lessonsData.length + ' درس</strong></div>',
           '<div class="bar-bg"><div class="bar-fill" id="progressBar"></div></div>',
           '<div class="daily-box"><div class="daily-row"><span>🎯 هدف النهاردة (3 دروس)</span><strong id="dailyText">0 / 3</strong></div><div class="daily-bar-bg"><div class="daily-bar-fill" id="dailyBar"></div></div></div>',
           '<div class="quick-tools-grid">',
@@ -397,7 +393,7 @@
           '<div class="wave-box" id="waveBox">' + waveBarsHtml + '</div>',
           '<audio id="audioPlayer" preload="metadata"></audio>',
           '<div class="scrub-wrap"><span class="time-lbl" id="curTime">0:00</span><input type="range" id="scrubBar" class="scrub-bar" min="0" max="100" value="0" step="0.1" /><span class="time-lbl" id="durTime">0:00</span></div>',
-          '<div class="player-main-btns"><button class="skip-btn" id="skipBack">⏪ 10ث</button><button class="play-fab" id="playFab">▶</button><button class="skip-btn" id="skipFwd">10ث ⏩</button></div>',
+          '<div class="player-main-btns" dir="ltr"><button class="skip-btn" id="skipBack">⏪ 10s</button><button class="play-fab" id="playFab">▶</button><button class="skip-btn" id="skipFwd">10s ⏩</button></div>',
           '<div class="audio-tools-row"><div class="tool-group"><button class="ctrl-btn spd" data-rate="0.75">0.75x</button><button class="ctrl-btn spd active" data-rate="1">1x</button><button class="ctrl-btn spd" data-rate="1.25">1.25x</button><button class="ctrl-btn" id="ladderBtn">🪜 سُلّم 👑</button><button class="ctrl-btn" id="offlineBtn">📥 بدون نت 👑</button><button class="ctrl-btn" id="abLoopBtn">🔁 A-B 👑</button><button class="ctrl-btn" id="autoPlayBtn">🚗 مواصلات 👑</button><button class="ctrl-btn" id="sleepBtn">🌙 نوم 👑</button></div><button class="done-btn" id="doneBtn">✓ تم الإنجاز</button></div>',
         '</div>',
         '<div class="tabs" id="tabsBar">',
@@ -764,7 +760,21 @@
     document.getElementById("toggleTrBtn").onclick = () => document.getElementById("transcriptBox").classList.toggle("hide-ar");
     document.getElementById("toggleEnBtn").onclick = () => document.getElementById("transcriptBox").classList.toggle("hide-en");
 
-    function openVipModal() { document.getElementById("vipErr").textContent = ""; document.getElementById("vipCodeInput").value = ""; vipModal.classList.add("open"); }
+    function openVipModal(reasonText) {
+      if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) {
+        window.ALP_AUTH.openUpgradeModal(reasonText || ("افتح جميع دروس " + lvl.code + " والـ 160 درس وكل الأدوات بـ 100 ج.م مرة واحدة مدى الحياة."), () => {
+          vipBadge.textContent = "👑 PRO";
+          playSfx("win");
+          addXP(100, "👑 تم تفعيل PRO");
+          updateTrialHint();
+          renderList();
+        });
+        return;
+      }
+      document.getElementById("vipErr").textContent = "";
+      document.getElementById("vipCodeInput").value = "";
+      vipModal.classList.add("open");
+    }
     vipBadge.onclick = () => { if (!isVipUnlocked()) openVipModal(); };
     document.getElementById("vipCloseBtn").onclick = () => vipModal.classList.remove("open");
     document.getElementById("vipActivateBtn").onclick = () => {
@@ -789,23 +799,43 @@
         if (!uLessons.length) return;
         const h = document.createElement("div"); h.className = "unit-header"; h.textContent = uName; box.appendChild(h);
         const list = document.createElement("div"); list.className = "lesson-list";
+        const freeLimit = getFreeLimit(levelKey);
+        const proNow = isVipUnlocked();
         uLessons.forEach(l => {
           const isDone = completed.includes(l.n);
-          const card = document.createElement("div"); card.className = "lesson-card" + (isDone ? " done" : "");
-          card.onclick = () => openLesson(l.n);
-          card.innerHTML = '<div class="badge">' + (isDone ? "✓" : l.n) + '</div><div class="l-meta"><div class="l-ar">' + escHtml(l.ar) + '</div><div class="l-en">' + escHtml(l.en) + '</div></div><div class="l-arrow">‹</div>';
+          const isLocked = !proNow && l.n > freeLimit;
+          const card = document.createElement("div");
+          card.className = "lesson-card" + (isDone ? " done" : "") + (isLocked ? " locked-lesson" : "");
+          if (isLocked) card.style.opacity = "0.82";
+          card.onclick = () => {
+            if (isLocked) {
+              openVipModal("الدرس " + l.n + " في " + lvl.code + " متاح في باقة PRO — افتح الـ 160 درس + معمل اللهجة والقواعد والقراءة بـ 100 ج.م مرة واحدة مدى الحياة.");
+              return;
+            }
+            openLesson(l.n);
+          };
+          const tagHtml = !proNow
+            ? (isLocked
+                ? '<span class="pro-pill" style="margin-right:6px;">🔒 PRO</span>'
+                : '<span style="background:rgba(16,185,129,0.16);color:#6ee7b7;border:1px solid rgba(16,185,129,0.35);font-size:10px;padding:1px 6px;border-radius:99px;margin-right:6px;font-weight:800;">مجاني</span>')
+            : "";
+          card.innerHTML = '<div class="badge">' + (isLocked ? "🔒" : (isDone ? "✓" : l.n)) + '</div><div class="l-meta"><div class="l-ar">' + escHtml(l.ar) + tagHtml + '</div><div class="l-en">' + escHtml(l.en) + '</div></div><div class="l-arrow">' + (isLocked ? "👑" : "‹") + '</div>';
           list.appendChild(card);
         });
         box.appendChild(list);
       });
       const totalCount = all.length || 40, pct = totalCount ? Math.round((completed.length / totalCount) * 100) : 0;
-      document.getElementById("progressText").textContent = completed.length + " / " + totalCount + " درس (" + pct + "%)";
+      document.getElementById("progressText").innerHTML = '<span dir="ltr">' + completed.length + " / " + totalCount + "</span> درس (" + pct + "%)";
       document.getElementById("progressBar").style.width = pct + "%";
       updateDailyUI();
       document.getElementById("certBanner").classList.toggle("show", totalCount > 0 && completed.length >= totalCount);
     }
 
     function openLesson(num) {
+      if (!isVipUnlocked() && num > getFreeLimit(levelKey)) {
+        openVipModal("أنهيت الدروس المجانية في " + lvl.code + "! افتح باقي الـ 160 درس وكل الأدوات بـ 100 ج.م مرة واحدة مدى الحياة.");
+        return;
+      }
       const l = lessonsData.find(x => x.n === num); if (!l) return;
       currentNum = num; ladderStep = 0; ladderBtn.classList.remove("on");
       resetAB(); stopRecorderIfRunning(); wordBar.classList.remove("show");

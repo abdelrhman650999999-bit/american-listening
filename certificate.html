@@ -186,7 +186,7 @@
       <div style="font-size:40px;margin-bottom:6px;">👑</div>
       <h2 style="font-size:20px;font-weight:900;color:#fbbf24;margin-bottom:6px;">تفعيل ميزات PRO الذكية</h2>
       <p style="font-size:13px;color:var(--muted);">أدخل كود التفعيل لفتح الشهادات الرسمية وجميع أدوات PRO الذكية مدى الحياة.</p>
-      <input type="text" id="vipCodeInput" class="code-input" placeholder="PRO-XXXX-XX" autocomplete="off" />
+      <input type="text" id="vipCodeInput" class="code-input" placeholder="PRO-XXXX-XXXX" autocomplete="off" />
       <div class="vip-err" id="vipErr"></div>
       <button class="btn-gold" id="vipActivateBtn" style="width:100%;">🔓 تفعيل الكود الآن</button>
       <a href="#" target="_blank" class="vip-wa-btn" id="waModalBtn">💬 اطلب كود PRO عبر واتساب</a>
@@ -212,6 +212,7 @@
       }
 
       function verifyCode(raw) {
+        if (window.ALP_AUTH && window.ALP_AUTH.verifyCode) return window.ALP_AUTH.verifyCode(raw);
         const code = (raw || "").trim().toUpperCase();
         if (!code) return false;
         const list = (cfg.validCodes || []).map(c => c.trim().toUpperCase());
@@ -227,7 +228,7 @@
         return false;
       }
 
-      const waUrl = `https://wa.me/${cfg.whatsappNumber || "201000000000"}?text=${encodeURIComponent(cfg.supportMessage || "أهلاً، عايز كود تفعيل ميزات PRO في التطبيق")}`;
+      const waUrl = `https://wa.me/${cfg.whatsappNumber || "201098872363"}?text=${encodeURIComponent(cfg.supportMessage || "أهلاً، عايز كود تفعيل ميزات PRO في التطبيق")}`;
       document.getElementById("waModalBtn").href = waUrl;
 
       const vipModal = document.getElementById("vipModal");
