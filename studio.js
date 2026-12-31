@@ -358,7 +358,49 @@
     return html;
   }
 
+  function syncSavedTheme() {
+    try {
+      if (localStorage.getItem("alp_theme") === "light") document.documentElement.setAttribute("data-theme", "light");
+      else document.documentElement.removeAttribute("data-theme");
+    } catch (e) {}
+  }
+
+  function launchConfetti() {
+    try {
+      const c = document.createElement("canvas");
+      c.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999;";
+      c.width = window.innerWidth; c.height = window.innerHeight;
+      document.body.appendChild(c);
+      const ctx = c.getContext("2d");
+      const colors = ["#f8e3a1", "#d4af37", "#38bdf8", "#10b981", "#a855f7"];
+      const parts = Array.from({ length: 58 }, () => ({
+        x: c.width * 0.5 + (Math.random() - 0.5) * 160,
+        y: c.height * 0.45,
+        vx: (Math.random() - 0.5) * 12,
+        vy: -Math.random() * 11 - 4,
+        sz: Math.random() * 6 + 4,
+        rot: Math.random() * 360,
+        vr: (Math.random() - 0.5) * 14,
+        col: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      let frame = 0;
+      function tick() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        parts.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.32; p.rot += p.vr;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+          ctx.fillStyle = p.col; ctx.fillRect(-p.sz / 2, -p.sz / 2, p.sz, p.sz * 0.65);
+          ctx.restore();
+        });
+        if (++frame < 72) requestAnimationFrame(tick);
+        else c.remove();
+      }
+      tick();
+    } catch (e) {}
+  }
+
   window.initStudioLevel = function (levelKey, lessonsData, unitNames) {
+    syncSavedTheme();
     injectProStyles();
     const cfg = getConfig();
     const lvl = (cfg.levels && cfg.levels[levelKey]) || {
@@ -780,7 +822,7 @@
           const scored = scorePronunciation(targetText, transcript);
           const pct = scored.pct;
           let cls = "score-lo", msg = "حاول مرة تانية ببطء ووضوح";
-          if (pct >= 80) { cls = "score-hi"; msg = "🔥 نطق أمريكي ممتاز!"; playSfx("win"); addXP(20, "🎯 دقة " + pct + "%"); }
+          if (pct >= 80) { cls = "score-hi"; msg = "🔥 نطق أمريكي ممتاز!"; playSfx("win"); launchConfetti(); addXP(20, "🎯 دقة " + pct + "%"); }
           else if (pct >= 50) { cls = "score-mid"; msg = "👏 جيد جداً"; playSfx("correct"); addXP(10, "👍 دقة " + pct + "%"); }
           else { playSfx("wrong"); }
           const wordsHtml = scored.results.map(r => '<span class="' + (r.ok ? "w-ok" : "w-miss") + '">' + escHtml(r.word) + '</span>').join(" ");
@@ -812,7 +854,7 @@
       if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) {
         window.ALP_AUTH.openUpgradeModal(reasonText || ("افتح جميع دروس " + lvl.code + " والـ 160 درس وكل الأدوات بـ 100 ج.م مرة واحدة مدى الحياة."), () => {
           vipBadge.textContent = "👑 PRO";
-          playSfx("win");
+          playSfx("win"); launchConfetti();
           addXP(100, "👑 تم تفعيل PRO");
           updateTrialHint();
           renderList();
@@ -1036,7 +1078,7 @@
           completed.push(currentNum);
           localStorage.setItem(lvl.storageKey, JSON.stringify(completed));
           incDailyCount();
-          playSfx("win");
+          playSfx("win"); launchConfetti();
           addXP(50, "✓ إتمام الدرس " + currentNum);
         } else {
           completed.splice(idx, 1);

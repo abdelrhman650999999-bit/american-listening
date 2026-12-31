@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#030408" />
+  <meta name="theme-color" content="#05070e" id="metaThemeColor" />
   <title>أكاديمية الاستماع الأمريكي | American Listening Pro</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
@@ -13,1083 +13,278 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #030408;
-      --surface: #0b0e17;
-      --surface-elevated: #111624;
+      --bg: #05070e;
+      --bg-2: #0a0f1d;
+      --surface: rgba(14, 20, 36, 0.84);
+      --surface-solid: #0d1324;
+      --surface-elev: rgba(21, 29, 50, 0.92);
       --gold: #d4af37;
-      --gold-light: #f6df96;
-      --gold-deep: #9c7a1a;
+      --gold-l: #f8e3a1;
+      --gold-d: #9a7416;
       --cyan: #38bdf8;
       --purple: #a855f7;
       --emerald: #10b981;
       --amber: #f59e0b;
+      --rose: #fb7185;
       --text: #f8fafc;
       --text-soft: #cbd5e1;
-      --muted: #8492a8;
-      --border: rgba(255, 255, 255, 0.075);
-      --border-strong: rgba(255, 255, 255, 0.14);
-      --gold-border: rgba(212, 175, 55, 0.36);
+      --muted: #8b9bb4;
+      --border: rgba(255, 255, 255, 0.085);
+      --border-hi: rgba(255, 255, 255, 0.16);
+      --gold-border: rgba(212, 175, 55, 0.42);
+      --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.62);
+      --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.44);
+      --hero-bg: radial-gradient(120% 100% at 85% 0%, rgba(212, 175, 55, 0.16), transparent 52%), radial-gradient(100% 100% at 10% 100%, rgba(56, 189, 248, 0.14), transparent 55%), linear-gradient(160deg, #10172a 0%, #070a14 62%, #130f08 100%);
+      --dock-bg: rgba(9, 13, 25, 0.88);
       --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-      -webkit-tap-highlight-color: transparent;
+    html[data-theme="light"] {
+      --bg: #f6f4ef;
+      --bg-2: #ede9df;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --surface-elev: #ffffff;
+      --gold: #b58918;
+      --gold-l: #9a6f09;
+      --gold-d: #7c5805;
+      --cyan: #0284c7;
+      --purple: #7c3aed;
+      --emerald: #059669;
+      --amber: #d97706;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --border: rgba(15, 23, 42, 0.085);
+      --border-hi: rgba(15, 23, 42, 0.15);
+      --gold-border: rgba(181, 137, 24, 0.38);
+      --shadow-lg: 0 22px 54px rgba(15, 23, 42, 0.1);
+      --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.065);
+      --hero-bg: radial-gradient(110% 90% at 85% 0%, rgba(212, 175, 55, 0.16), transparent 55%), radial-gradient(100% 90% at 10% 100%, rgba(2, 132, 199, 0.11), transparent 55%), linear-gradient(160deg, #ffffff 0%, #faf8f3 65%, #f5efe0 100%);
+      --dock-bg: rgba(255, 255, 255, 0.92);
     }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 106px; line-height: 1.6; overflow-x: hidden; transition: background 0.3s ease, color 0.3s ease; }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 64px;
-      line-height: 1.6;
-      overflow-x: hidden;
-      position: relative;
-    }
+    /* Aurora Ambient Canvas */
+    .aurora { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .aurora::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 0); background-size: 28px 28px; opacity: 0.55; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(115px); opacity: 0.24; animation: floatOrb 18s ease-in-out infinite alternate; }
+    html[data-theme="light"] .orb { opacity: 0.14; }
+    .orb-1 { width: 380px; height: 380px; background: #d4af37; top: -160px; right: -100px; }
+    .orb-2 { width: 340px; height: 340px; background: #0ea5e9; top: 24%; left: -140px; animation-delay: -6s; }
+    .orb-3 { width: 300px; height: 300px; background: #10b981; bottom: 5%; right: -110px; animation-delay: -11s; }
+    @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(26px, 34px) scale(1.14); } }
 
-    /* Ambient Luxury Backdrop */
-    .ambient-bg {
-      position: fixed;
-      top: 0; right: 0; bottom: 0; left: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-    .ambient-bg::before {
-      content: "";
-      position: absolute;
-      top: 0; right: 0; bottom: 0; left: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 0);
-      background-size: 26px 26px;
-      opacity: 0.7;
-    }
-    .glow {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(110px);
-      opacity: 0.22;
-      animation: drift 16s ease-in-out infinite alternate;
-    }
-    .glow-gold { width: 340px; height: 340px; background: #c59b27; top: -150px; right: -90px; }
-    .glow-blue { width: 320px; height: 320px; background: #1d4ed8; top: 18%; left: -130px; animation-delay: -6s; opacity: 0.18; }
-    .glow-emerald { width: 260px; height: 260px; background: #0f766e; bottom: 6%; right: -100px; animation-delay: -10s; opacity: 0.14; }
+    .wrap { max-width: 800px; margin: 0 auto; padding: 0 15px; position: relative; z-index: 1; }
 
-    @keyframes drift {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(22px, 28px) scale(1.12); }
-    }
+    /* Sticky Frosted Topbar */
+    .topbar { position: sticky; top: 0; z-index: 50; background: var(--dock-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); padding: 10px 15px; margin-bottom: 16px; }
+    .topbar-inner { max-width: 800px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-mark { width: 40px; height: 40px; border-radius: 13px; background: linear-gradient(145deg, #171f36, #090d18); border: 1px solid var(--gold-border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 8px 22px rgba(0,0,0,0.35); overflow: hidden; }
+    .brand-mark img { width: 40px; height: 40px; object-fit: cover; display: block; }
+    .brand-name { font-size: 14.5px; font-weight: 900; line-height: 1.15; color: var(--text); white-space: nowrap; }
+    .brand-en { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 9px; letter-spacing: 1.6px; font-weight: 800; color: var(--gold); display: block; margin-top: 2px; direction: ltr; text-align: right; }
 
-    .wrap {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 0 16px;
-      position: relative;
-      z-index: 1;
-    }
+    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .pill { background: var(--surface); border: 1px solid var(--border-hi); color: var(--text); padding: 5px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; text-decoration: none; transition: transform 0.15s var(--spring), border-color 0.2s; }
+    .pill:active { transform: scale(0.93); }
+    .pill-ico-only { width: 33px; height: 33px; padding: 0; justify-content: center; font-size: 14px; }
+    .pill-streak { color: #f97316; border-color: rgba(249, 115, 22, 0.3); }
+    .pill-vip { background: linear-gradient(135deg, rgba(212,175,55,0.22), rgba(212,175,55,0.08)); border-color: var(--gold-border); color: var(--gold-l); }
+    .pill-vip.unlocked { background: linear-gradient(135deg, #f8e3a1, #d4af37); color: #090702; border-color: transparent; }
+    .pill-install { background: rgba(56,189,248,0.14); border-color: rgba(56,189,248,0.45); color: var(--cyan); display: none; }
 
-    /* Sticky Glass Topbar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(3, 4, 8, 0.82);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
-      padding: 11px 16px;
-      margin-bottom: 18px;
-    }
-    .topbar-inner {
-      max-width: 780px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    /* Hero Masterpiece */
+    .hero { position: relative; overflow: hidden; background: var(--hero-bg); border: 1px solid var(--border-hi); border-top-color: var(--gold-border); border-radius: 30px; padding: 26px 18px 20px; text-align: center; box-shadow: var(--shadow-lg); margin-bottom: 18px; }
+    .hero::before { content: ""; position: absolute; top: 0; left: 18%; right: 18%; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), var(--cyan), transparent); opacity: 0.85; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 7px; background: rgba(16,185,129,0.13); border: 1px solid rgba(16,185,129,0.38); color: var(--emerald); padding: 5px 14px; border-radius: 99px; font-size: 11.5px; font-weight: 800; margin-bottom: 14px; }
+    .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); animation: dp 1.7s infinite; }
+    @keyframes dp { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.45);opacity:0.4} }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(145deg, #171d2e, #090c14);
-      border: 1px solid rgba(212, 175, 55, 0.42);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(246, 223, 150, 0.25);
-      overflow: hidden;
-    }
-    .brand-mark img {
-      width: 38px;
-      height: 38px;
-      object-fit: cover;
-      display: block;
-    }
-    .brand-name {
-      font-size: 15px;
-      font-weight: 900;
-      line-height: 1.2;
-      color: #fff;
-      white-space: nowrap;
-    }
-    .brand-en {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 9.5px;
-      letter-spacing: 1.55px;
-      font-weight: 800;
-      color: var(--gold-light);
-      display: block;
-      margin-top: 1px;
-      direction: ltr;
-      text-align: right;
-    }
+    .hero h1 { font-size: clamp(24px, 6vw, 37px); font-weight: 900; line-height: 1.28; margin-bottom: 10px; letter-spacing: -0.4px; }
+    .hero h1 .grad { background: linear-gradient(110deg, var(--gold-l) 5%, var(--gold) 45%, var(--cyan) 95%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-sub { font-size: 13.5px; color: var(--muted); max-width: 540px; margin: 0 auto 18px; line-height: 1.72; }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-    .pill {
-      background: rgba(17, 22, 36, 0.9);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      padding: 5px 10px;
-      border-radius: 99px;
-      font-size: 11.5px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
-      text-decoration: none;
-      font-variant-numeric: tabular-nums;
-      transition: transform 0.16s var(--spring), border-color 0.2s ease;
-    }
-    .pill:active { transform: scale(0.94); }
-    .pill-num { font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; direction: ltr; display: inline-block; }
+    /* Interactive Sonic X-Ray Hero Stage */
+    .xray-stage { position: relative; overflow: hidden; background: var(--surface-solid); border: 1px solid var(--gold-border); border-radius: 22px; padding: 16px 14px 14px; max-width: 560px; margin: 0 auto 18px; text-align: right; box-shadow: var(--shadow-md); }
+    .xray-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 11px; }
+    .xray-lbl { font-size: 11.5px; font-weight: 900; color: var(--gold); display: inline-flex; align-items: center; gap: 5px; }
+    .xray-pills { display: flex; gap: 4px; background: rgba(148,163,184,0.1); border-radius: 10px; padding: 3px; }
+    .x-pill { border: none; background: transparent; color: var(--muted); font-size: 10.5px; font-weight: 800; padding: 4px 9px; border-radius: 7px; cursor: pointer; transition: 0.16s; font-family: inherit; }
+    .x-pill.active { background: linear-gradient(135deg, #f8e3a1, #d4af37); color: #090702; }
 
-    .pill-streak { color: #fb923c; border-color: rgba(251, 146, 60, 0.25); }
-    .pill-xp { color: var(--gold-light); border-color: rgba(212, 175, 55, 0.28); }
-    .pill-install {
-      background: rgba(56, 189, 248, 0.12);
-      border-color: rgba(56, 189, 248, 0.4);
-      color: var(--cyan);
-      display: none;
-    }
-    .pill-vip {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.08));
-      border-color: rgba(212, 175, 55, 0.52);
-      color: var(--gold-light);
-      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.14);
-    }
-    .pill-vip.unlocked {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #080602;
-      border-color: transparent;
-      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.3);
-    }
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .cmp-box { background: rgba(148,163,184,0.07); border: 1px solid var(--border); border-radius: 14px; padding: 10px 11px; text-align: left; direction: ltr; }
+    .cmp-box.street { background: linear-gradient(145deg, rgba(212,175,55,0.14), rgba(56,189,248,0.1)); border-color: var(--gold-border); }
+    .cmp-k { font-family: 'Cairo', sans-serif; font-size: 10px; font-weight: 800; color: var(--muted); direction: rtl; text-align: right; margin-bottom: 3px; }
+    .cmp-box.street .cmp-k { color: var(--gold); }
+    .cmp-v { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px; font-weight: 800; color: var(--text); line-height: 1.35; }
+    .cmp-box.book .cmp-v { text-decoration: line-through; opacity: 0.65; }
+    .cmp-box.street .cmp-v { color: var(--cyan); }
 
-    /* Reveal Animation */
-    .reveal {
-      animation: fadeRise 0.55s var(--ease) both;
-    }
-    .reveal-2 { animation-delay: 0.08s; }
-    .reveal-3 { animation-delay: 0.16s; }
-    @keyframes fadeRise {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Hero Stage */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(160deg, #101625 0%, #07090f 60%, #100d07 100%);
-      border: 1px solid var(--border-strong);
-      border-top-color: rgba(246, 223, 150, 0.38);
-      border-radius: 28px;
-      padding: 28px 20px 22px;
-      text-align: center;
-      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-      margin-bottom: 18px;
-    }
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 16%; right: 16%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
-      opacity: 0.7;
-    }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(16, 185, 129, 0.1);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.34);
-      padding: 5px 14px;
-      border-radius: 99px;
-      font-size: 11.5px;
-      font-weight: 800;
-      margin-bottom: 15px;
-    }
-    .live-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 10px #34d399;
-      animation: dotPulse 1.8s ease-in-out infinite;
-    }
-    @keyframes dotPulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.45; }
-    }
-
-    .hero h1 {
-      font-size: clamp(23px, 5.4vw, 35px);
-      font-weight: 900;
-      line-height: 1.32;
-      margin-bottom: 11px;
-      letter-spacing: -0.3px;
-      background: linear-gradient(110deg, #ffffff 12%, #f6df96 48%, #38bdf8 92%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .hero-sub {
-      font-size: 13.5px;
-      color: var(--muted);
-      max-width: 540px;
-      margin: 0 auto 20px;
-      line-height: 1.7;
-    }
-
-    /* Studio Sample Console */
-    .sample-box {
-      background: rgba(4, 6, 12, 0.85);
-      border: 1px solid rgba(212, 175, 55, 0.24);
-      border-radius: 20px;
-      padding: 15px 15px 14px;
-      max-width: 540px;
-      margin: 0 auto 20px;
-      text-align: right;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 14px 32px rgba(0, 0, 0, 0.45);
-    }
-    .sample-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .sample-lbl {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--gold-light);
-    }
-    .sample-tabs {
-      display: flex;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
-    }
-    .s-tab {
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      padding: 4px 10px;
-      border-radius: 7px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-    .s-tab.active {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #080602;
-    }
-
-    .sample-row {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
-    .sample-play {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: none;
-      flex-shrink: 0;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #080602;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 24px rgba(212, 175, 55, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.7);
-      transition: transform 0.15s var(--spring);
-    }
-    .sample-play:active { transform: scale(0.92); }
-    .sample-box.playing .sample-play {
-      animation: playPulse 1.6s infinite;
-    }
-    @keyframes playPulse {
-      0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.5); }
-      70% { box-shadow: 0 0 0 14px rgba(212, 175, 55, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
-    }
-
-    .sample-info { flex: 1; min-width: 0; }
-    .sample-title { font-size: 13px; font-weight: 800; color: #fff; line-height: 1.3; }
-    .sample-desc { font-size: 11px; color: var(--muted); }
-
-    .sample-waves {
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      height: 28px;
-      flex-shrink: 0;
-    }
-    .sample-waves span {
-      width: 3px;
-      height: 7px;
-      border-radius: 99px;
-      background: var(--gold);
-      opacity: 0.4;
-      transform-origin: center;
-      transition: opacity 0.2s;
-    }
-    .sample-waves span:nth-child(even) { background: var(--cyan); }
-    .sample-box.playing .sample-waves span {
-      opacity: 1;
-      animation: eqMove 0.72s ease-in-out infinite alternate;
-    }
-    @keyframes eqMove {
-      0% { transform: scaleY(0.5); }
-      100% { transform: scaleY(2.6); }
-    }
-
-    .sample-timeline {
-      margin-top: 12px;
-      direction: ltr;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-    .sample-track {
-      flex: 1;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 99px;
-      overflow: hidden;
-      cursor: pointer;
-    }
-    .sample-track-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--gold), var(--cyan));
-      border-radius: 99px;
-      transition: width 0.15s linear;
-    }
-    .sample-time {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-      min-width: 68px;
-      text-align: right;
-    }
+    .player-row { display: flex; align-items: center; gap: 11px; }
+    .play-orb { width: 48px; height: 48px; border-radius: 50%; border: none; flex-shrink: 0; background: linear-gradient(135deg, #f8e3a1, #d4af37); color: #090702; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 26px rgba(212,175,55,0.38); transition: transform 0.15s var(--spring); }
+    .play-orb:active { transform: scale(0.91); }
+    .xray-stage.playing .play-orb { animation: pPulse 1.4s infinite; }
+    @keyframes pPulse { 0%{box-shadow:0 0 0 0 rgba(212,175,55,0.55)} 70%{box-shadow:0 0 0 15px rgba(212,175,55,0)} 100%{box-shadow:0 0 0 0 rgba(212,175,55,0)} }
+    .wave-canvas-wrap { flex: 1; min-width: 0; }
+    #heroWaveCanvas { width: 100%; height: 34px; display: block; border-radius: 8px; }
+    .wave-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 3px; font-size: 10.5px; color: var(--muted); font-weight: 700; }
 
     /* Hero CTAs */
-    .hero-ctas {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-    .btn-primary, .btn-secondary {
-      border-radius: 15px;
-      padding: 12px 22px;
-      font-size: 13.5px;
-      font-weight: 900;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.16s var(--spring), box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    .btn-primary:active, .btn-secondary:active { transform: scale(0.95); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #090702;
-      border: none;
-      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.65);
-    }
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.045);
-      color: #f8fafc;
-      border: 1px solid var(--border-strong);
-    }
+    .hero-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; max-width: 560px; margin: 0 auto 18px; }
+    @media (max-width: 460px) { .hero-ctas { grid-template-columns: 1fr; } }
+    .btn-primary, .btn-secondary { border-radius: 16px; padding: 13px 18px; font-size: 13.5px; font-weight: 900; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.16s var(--spring), box-shadow 0.2s; font-family: inherit; }
+    .btn-primary:active, .btn-secondary:active { transform: scale(0.96); }
+    .btn-primary { background: linear-gradient(135deg, #f8e3a1, #d4af37); color: #090702; border: none; box-shadow: 0 12px 28px rgba(212,175,55,0.3); }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border-hi); }
 
-    /* Architectural Stats Strip */
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      background: rgba(4, 6, 12, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-    .stat-cell {
-      padding: 12px 6px;
-      border-left: 1px solid var(--border);
-    }
+    /* Stats Strip */
+    .stats-strip { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
+    .stat-cell { padding: 11px 6px; border-left: 1px solid var(--border); }
     .stat-cell:last-child { border-left: none; }
-    .stat-num {
-      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
-      font-size: 17px;
-      font-weight: 800;
-      color: #fff;
-      line-height: 1.25;
-      font-variant-numeric: tabular-nums;
-    }
-    .stat-num.gold { color: var(--gold-light); }
-    .stat-lbl { font-size: 10.5px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+    .stat-num { font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; font-size: 16.5px; font-weight: 800; color: var(--text); line-height: 1.2; }
+    .stat-num.gold { color: var(--gold); }
+    .stat-lbl { font-size: 10px; color: var(--muted); font-weight: 700; margin-top: 2px; }
     @media (max-width: 480px) {
       .stats-strip { grid-template-columns: repeat(2, 1fr); }
       .stat-cell:nth-child(2) { border-left: none; }
       .stat-cell:nth-child(1), .stat-cell:nth-child(2) { border-bottom: 1px solid var(--border); }
     }
 
-    /* Black Metal Progress Card */
-    .metal-card {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(140deg, #131826 0%, #090b12 50%, #15110a 100%);
-      border: 1px solid var(--gold-border);
-      border-top-color: rgba(246, 223, 150, 0.45);
-      border-radius: 24px;
-      padding: 19px 18px;
-      margin-bottom: 22px;
-      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-    .metal-card::after {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; bottom: 0;
-      width: 38%;
-      background: linear-gradient(90deg, transparent, rgba(246, 223, 150, 0.09), transparent);
-      transform: translateX(-180%) skewX(-22deg);
-      animation: foilSweep 6s ease-in-out infinite;
-      pointer-events: none;
-    }
-    @keyframes foilSweep {
-      0% { transform: translateX(-180%) skewX(-22deg); }
-      35%, 100% { transform: translateX(360%) skewX(-22deg); }
-    }
+    /* Resume Card */
+    .resume-card { display: none; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none; color: var(--text); background: linear-gradient(135deg, rgba(56,189,248,0.16), rgba(16,185,129,0.1)); border: 1px solid rgba(56,189,248,0.45); border-radius: 22px; padding: 14px 16px; margin-bottom: 15px; box-shadow: var(--shadow-md); }
+    .resume-card.show { display: flex; }
+    .resume-tag { font-size: 10.5px; font-weight: 800; color: var(--cyan); }
+    .resume-title { font-size: 14.5px; font-weight: 900; color: var(--text); }
+    .resume-go { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #fff; font-size: 12px; font-weight: 900; padding: 8px 14px; border-radius: 12px; white-space: nowrap; }
 
-    .metal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      position: relative;
-      z-index: 1;
-    }
-    .rank-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.34);
-      color: #6ee7b7;
-      padding: 3px 11px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 800;
-      margin-bottom: 7px;
-    }
-    .metal-title { font-size: 15.5px; font-weight: 900; color: #fff; line-height: 1.3; }
-    .metal-sub { font-size: 12px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    /* Mastery Dashboard Card */
+    .mastery-card { background: var(--surface); border: 1px solid var(--gold-border); border-radius: 24px; padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow-md); }
+    .mastery-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .rank-chip { display: inline-flex; align-items: center; gap: 6px; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.34); color: var(--emerald); padding: 3px 11px; border-radius: 99px; font-size: 11px; font-weight: 800; margin-bottom: 6px; }
+    .mastery-title { font-size: 15.5px; font-weight: 900; color: var(--text); }
+    .mastery-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-    .ring-wrap {
-      position: relative;
-      width: 72px;
-      height: 72px;
-      flex-shrink: 0;
-    }
-    .ring-wrap svg { transform: rotate(-90deg); width: 72px; height: 72px; display: block; }
-    .ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.08); stroke-width: 5.5; }
-    .ring-fg {
-      fill: none;
-      stroke: #d4af37;
-      stroke-width: 5.5;
-      stroke-linecap: round;
-      stroke-dasharray: 201.06;
-      stroke-dashoffset: 201.06;
-      transition: stroke-dashoffset 0.7s var(--ease);
-    }
-    .ring-center {
-      position: absolute;
-      top: 0; right: 0; bottom: 0; left: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--gold-light);
-      line-height: 1.05;
-      font-variant-numeric: tabular-nums;
-    }
-    .ring-center small {
-      font-family: 'Cairo', sans-serif;
-      font-size: 9px;
-      font-weight: 700;
-      color: var(--muted);
-    }
+    .ring-wrap { position: relative; width: 70px; height: 70px; flex-shrink: 0; }
+    .ring-wrap svg { transform: rotate(-90deg); width: 70px; height: 70px; display: block; }
+    .ring-bg { fill: none; stroke: rgba(148,163,184,0.18); stroke-width: 5.5; }
+    .ring-fg { fill: none; stroke: var(--gold); stroke-width: 5.5; stroke-linecap: round; stroke-dasharray: 194.78; stroke-dashoffset: 194.78; transition: stroke-dashoffset 0.7s var(--ease); }
+    .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; font-weight: 800; color: var(--gold); line-height: 1; }
+    .ring-center small { font-family: 'Cairo', sans-serif; font-size: 9px; color: var(--muted); margin-top: 2px; }
 
-    .metal-bar-wrap { margin-top: 14px; position: relative; z-index: 1; }
-    .bar-bg {
-      background: rgba(255, 255, 255, 0.06);
-      height: 7px;
-      border-radius: 99px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 99px;
-      transition: width 0.65s var(--ease);
-    }
-    .bar-total { background: linear-gradient(90deg, var(--gold), var(--cyan)); }
-    .bar-a1 { background: linear-gradient(90deg, #0284c7, var(--cyan)); }
-    .bar-a2 { background: linear-gradient(90deg, #7e22ce, var(--purple)); }
-    .bar-b1 { background: linear-gradient(90deg, #059669, var(--emerald)); }
-    .bar-b2 { background: linear-gradient(90deg, #b45309, var(--gold-light)); }
-    .bar-gold { background: linear-gradient(90deg, var(--gold-deep), var(--gold-light)); }
-    .bar-emerald { background: linear-gradient(90deg, #047857, #34d399); }
+    /* 7-Day Streak Bar */
+    .week-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--border); }
+    .day-pill { text-align: center; background: rgba(148,163,184,0.08); border: 1px solid var(--border); border-radius: 11px; padding: 6px 2px; font-size: 10px; font-weight: 800; color: var(--muted); }
+    .day-pill.lit { background: rgba(249,115,22,0.15); border-color: rgba(249,115,22,0.45); color: #f97316; }
+    .day-pill span { display: block; font-size: 12px; margin-top: 1px; }
+
+    /* Goal Routine Card */
+    .goal-card { background: var(--surface); border: 1px solid var(--border-hi); border-radius: 22px; padding: 15px 16px; margin-bottom: 20px; box-shadow: var(--shadow-md); }
+    .goal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .goal-head h3 { font-size: 14.5px; font-weight: 900; }
+    .goal-chips { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+    .g-chip { background: rgba(148,163,184,0.09); border: 1px solid var(--border); color: var(--muted); border-radius: 99px; padding: 6px 12px; font-size: 11.5px; font-weight: 800; cursor: pointer; font-family: inherit; transition: 0.16s; }
+    .g-chip.active { background: linear-gradient(135deg, #f8e3a1, #d4af37); border-color: transparent; color: #090702; }
+    .goal-plan { font-size: 12px; color: var(--text-soft); background: rgba(148,163,184,0.07); border: 1px solid var(--border); border-radius: 13px; padding: 10px 12px; line-height: 1.65; }
 
     /* Section Headers */
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      margin: 26px 2px 13px;
-    }
-    .sec-head h2 { font-size: 17px; font-weight: 900; color: #fff; }
-    .sec-head span {
-      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: var(--gold-light);
-      opacity: 0.85;
-    }
+    .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 24px 2px 12px; }
+    .sec-head h2 { font-size: 17.5px; font-weight: 900; }
+    .sec-head span { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 800; letter-spacing: 1.2px; color: var(--gold); }
 
-    /* Studio Tools Bento Grid */
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 11px;
-    }
-    .tool-card {
-      position: relative;
-      text-decoration: none;
-      color: var(--text);
-      background: linear-gradient(155deg, rgba(19, 25, 40, 0.94), rgba(9, 12, 20, 0.98));
-      border: 1px solid var(--border);
-      border-top-color: var(--border-strong);
-      border-radius: 20px;
-      padding: 15px 14px;
-      display: flex;
-      align-items: flex-start;
-      gap: 13px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
-      transition: transform 0.16s var(--spring), border-color 0.2s ease;
-    }
+    /* Bento Tools Grid */
+    .tools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+    .tool-card { position: relative; text-decoration: none; color: var(--text); background: var(--surface); border: 1px solid var(--border-hi); border-radius: 22px; padding: 15px; display: flex; align-items: flex-start; gap: 12px; box-shadow: var(--shadow-md); transition: transform 0.16s var(--spring), border-color 0.2s; }
     .tool-card:active { transform: scale(0.975); }
     .tool-card.span-2 { grid-column: 1 / -1; }
-    .tool-card.accent-gold { border-color: rgba(212, 175, 55, 0.34); }
-    .tool-card.accent-emerald { border-color: rgba(16, 185, 129, 0.28); }
-    .tool-card.accent-cyan { border-color: rgba(56, 189, 248, 0.3); }
+    .tool-card.glow-gold { border-color: var(--gold-border); }
+    .tool-card.glow-emerald { border-color: rgba(16,185,129,0.36); }
+    .tool-card.glow-cyan { border-color: rgba(56,189,248,0.36); }
+    .tool-card.compact { flex-direction: column; gap: 9px; }
+    @media (max-width: 560px) { .tool-card.pro-row { grid-column: 1 / -1; } }
 
-    .tool-card.compact {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 15px;
-    }
-
-    @media (max-width: 560px) {
-      .tool-card.pro-row { grid-column: 1 / -1; }
-    }
-
-    .tool-ico {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid transparent;
-    }
-    .ico-gold { background: rgba(212, 175, 55, 0.12); border-color: rgba(212, 175, 55, 0.35); color: #f6df96; }
-    .ico-emerald { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.35); color: #34d399; }
-    .ico-cyan { background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.35); color: #38bdf8; }
-    .ico-purple { background: rgba(168, 85, 247, 0.13); border-color: rgba(168, 85, 247, 0.36); color: #c084fc; }
+    .tool-ico { width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; border: 1px solid transparent; }
+    .ico-gold { background: rgba(212,175,55,0.14); border-color: rgba(212,175,55,0.38); }
+    .ico-emerald { background: rgba(16,185,129,0.14); border-color: rgba(16,185,129,0.38); }
+    .ico-cyan { background: rgba(56,189,248,0.14); border-color: rgba(56,189,248,0.38); }
+    .ico-purple { background: rgba(168,85,247,0.14); border-color: rgba(168,85,247,0.38); }
 
     .tool-body { flex: 1; min-width: 0; }
-    .tool-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 2px;
-    }
-    .tool-title {
-      font-size: 14.5px;
-      font-weight: 900;
-      color: #fff;
-      line-height: 1.3;
-    }
-    .tool-state {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 99px;
-      border: 1px solid rgba(212, 175, 55, 0.38);
-      background: rgba(212, 175, 55, 0.12);
-      color: var(--gold-light);
-      white-space: nowrap;
-    }
-    .tool-state.open {
-      background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(16, 185, 129, 0.38);
-      color: #6ee7b7;
-    }
-    .tool-en-sub {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.7px;
-      color: var(--muted);
-      direction: ltr;
-      text-align: right;
-      margin-bottom: 3px;
-    }
-    .tool-sub { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+    .tool-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 2px; }
+    .tool-title { font-size: 14.5px; font-weight: 900; line-height: 1.3; }
+    .tool-pill { font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 99px; white-space: nowrap; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.36); color: var(--emerald); }
+    .tool-pill.hot { background: rgba(212,175,55,0.16); border-color: var(--gold-border); color: var(--gold); }
+    .tool-sub { font-size: 11.5px; color: var(--muted); line-height: 1.48; }
+    .prog-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .bar-bg { flex: 1; background: rgba(148,163,184,0.15); height: 6px; border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; border-radius: 99px; transition: width 0.65s var(--ease); }
+    .bf-a1 { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+    .bf-a2 { background: linear-gradient(90deg, #7e22ce, #c084fc); }
+    .bf-b1 { background: linear-gradient(90deg, #059669, #34d399); }
+    .bf-b2 { background: linear-gradient(90deg, #b45309, #f8e3a1); }
 
-    .tool-prog-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 9px;
-    }
-    .tool-prog-track {
-      flex: 1;
-      height: 4px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.06);
-      overflow: hidden;
-    }
-    .tool-prog-val {
-      font-size: 10.5px;
-      font-weight: 800;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Level Cards */
-    .levels-grid { display: grid; grid-template-columns: 1fr; gap: 13px; }
-    .level-card {
-      position: relative;
-      overflow: hidden;
-      display: block;
-      text-decoration: none;
-      color: var(--text);
-      background: linear-gradient(155deg, rgba(16, 21, 34, 0.94), rgba(8, 11, 18, 0.98));
-      border: 1px solid var(--border);
-      border-top-color: var(--border-strong);
-      border-radius: 22px;
-      padding: 19px 20px 18px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
-      transition: transform 0.16s var(--spring), border-color 0.2s ease;
-    }
+    /* Levels Grid */
+    .levels-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .level-card { position: relative; overflow: hidden; display: block; text-decoration: none; color: var(--text); background: var(--surface); border: 1px solid var(--border-hi); border-radius: 24px; padding: 18px 18px 16px; box-shadow: var(--shadow-md); transition: transform 0.16s var(--spring); }
     .level-card:active { transform: scale(0.98); }
+    .level-card::before { content: ""; position: absolute; top: 14px; bottom: 14px; right: 0; width: 4px; border-radius: 99px; }
+    .level-card.a1::before { background: var(--cyan); }
+    .level-card.a2::before { background: var(--purple); }
+    .level-card.b1::before { background: var(--emerald); }
+    .level-card.b2::before { background: var(--gold); }
 
-    /* Architectural Side Accent */
-    .level-card::before {
-      content: "";
-      position: absolute;
-      top: 14px; bottom: 14px; right: 0;
-      width: 3px;
-      border-radius: 99px;
-    }
-    .level-card.a1::before { background: var(--cyan); box-shadow: 0 0 14px rgba(56, 189, 248, 0.65); }
-    .level-card.a2::before { background: var(--purple); box-shadow: 0 0 14px rgba(168, 85, 247, 0.65); }
-    .level-card.b1::before { background: var(--emerald); box-shadow: 0 0 14px rgba(16, 185, 129, 0.65); }
-    .level-card.b2::before { background: var(--gold); box-shadow: 0 0 14px rgba(212, 175, 55, 0.65); }
-
-    .level-card.locked-card { border-color: rgba(212, 175, 55, 0.24); }
-
-    .lvl-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .lvl-badge {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.9px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      direction: ltr;
-    }
-    .a1 .lvl-badge { background: rgba(56, 189, 248, 0.14); color: var(--cyan); }
-    .a2 .lvl-badge { background: rgba(168, 85, 247, 0.14); color: #c084fc; }
-    .b1 .lvl-badge { background: rgba(16, 185, 129, 0.14); color: #34d399; }
-    .b2 .lvl-badge { background: rgba(212, 175, 55, 0.15); color: var(--gold-light); }
-
-    .lvl-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 10.5px;
-      font-weight: 800;
-      color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.11);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 3px 10px;
-      border-radius: 99px;
-    }
-    .lvl-tag.locked {
-      color: var(--gold-light);
-      background: rgba(212, 175, 55, 0.1);
-      border-color: rgba(212, 175, 55, 0.34);
-    }
-
-    .lvl-title { font-size: 17.5px; font-weight: 900; color: #fff; margin-bottom: 4px; line-height: 1.35; }
-    .lvl-desc { font-size: 12.5px; color: var(--muted); margin-bottom: 13px; }
-    .lvl-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .cta-btn {
-      margin-top: 14px;
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 13px;
-      font-size: 13.5px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      transition: transform 0.15s ease;
-    }
-    .a1 .cta-btn { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #03101d; }
+    .lvl-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .lvl-badge { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10.5px; font-weight: 800; letter-spacing: 0.9px; padding: 4px 10px; border-radius: 8px; direction: ltr; }
+    .a1 .lvl-badge { background: rgba(56,189,248,0.14); color: var(--cyan); }
+    .a2 .lvl-badge { background: rgba(168,85,247,0.14); color: var(--purple); }
+    .b1 .lvl-badge { background: rgba(16,185,129,0.14); color: var(--emerald); }
+    .b2 .lvl-badge { background: rgba(212,175,55,0.16); color: var(--gold); }
+    .lvl-tag { font-size: 10.5px; font-weight: 800; padding: 3px 10px; border-radius: 99px; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.34); color: var(--emerald); }
+    .lvl-title { font-size: 17px; font-weight: 900; margin-bottom: 3px; line-height: 1.35; }
+    .lvl-desc { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .lvl-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 5px; }
+    .cta-btn { margin-top: 13px; width: 100%; padding: 11px 14px; border-radius: 14px; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .a1 .cta-btn { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #fff; }
     .a2 .cta-btn { background: linear-gradient(135deg, #c084fc, #7e22ce); color: #fff; }
     .b1 .cta-btn { background: linear-gradient(135deg, #34d399, #059669); color: #022118; }
-    .b2 .cta-btn { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #080602; }
-    .level-card.locked-card .cta-btn {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.08));
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      color: var(--gold-light);
-    }
+    .b2 .cta-btn { background: linear-gradient(135deg, #f8e3a1, #d4af37); color: #090702; }
 
-    /* Bespoke VIP Offer Banner */
-    .offer-banner {
-      position: relative;
-      overflow: hidden;
-      margin-top: 24px;
-      background: linear-gradient(145deg, #17130a 0%, #0b0e17 55%, #090c14 100%);
-      border: 1px solid var(--gold-border);
-      border-radius: 24px;
-      padding: 24px 18px;
-      text-align: center;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
-    }
-    .offer-eyebrow {
-      display: inline-block;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1.6px;
-      color: var(--gold-light);
-      margin-bottom: 7px;
-      direction: ltr;
-    }
-    .offer-banner h2 {
-      font-size: 19px;
-      font-weight: 900;
-      color: #fff;
-      margin-bottom: 7px;
-    }
-    .offer-banner p {
-      font-size: 12.5px;
-      color: var(--text-soft);
-      max-width: 520px;
-      margin: 0 auto 17px;
-      line-height: 1.7;
-    }
-    .offer-banner p strong { color: var(--gold-light); }
+    /* Offer Comparison Showcase */
+    .offer-card { margin-top: 24px; background: var(--hero-bg); border: 1px solid var(--gold-border); border-radius: 26px; padding: 22px 18px; text-align: center; box-shadow: var(--shadow-lg); }
+    .offer-price { font-size: 32px; font-weight: 900; color: var(--gold); line-height: 1.15; margin: 6px 0; }
+    .offer-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; text-align: right; margin: 14px 0 16px; }
+    @media (max-width: 480px) { .offer-list { grid-template-columns: 1fr; } }
+    .offer-li { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 11px; font-size: 12px; font-weight: 700; color: var(--text-soft); }
+    .cash-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--surface); border: 1px dashed rgba(56,189,248,0.5); border-radius: 14px; padding: 10px 13px; margin-bottom: 12px; text-align: right; }
+    .cash-copy { background: rgba(56,189,248,0.15); border: 1px solid rgba(56,189,248,0.45); color: var(--cyan); border-radius: 10px; padding: 6px 12px; font-size: 11.5px; font-weight: 800; cursor: pointer; font-family: inherit; }
 
-    /* Footer */
-    footer {
-      text-align: center;
-      margin-top: 32px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      font-size: 11.5px;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      align-items: center;
-    }
+    /* Floating iOS-Style Glass Bottom Dock */
+    .bottom-dock { position: fixed; bottom: 10px; left: 12px; right: 12px; z-index: 60; max-width: 776px; margin: 0 auto; background: var(--dock-bg); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border: 1px solid var(--border-hi); border-radius: 22px; display: grid; grid-template-columns: repeat(5, 1fr); padding: 7px 6px; box-shadow: 0 16px 40px rgba(0,0,0,0.45); }
+    .dock-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; background: transparent; border: none; color: var(--muted); font-size: 10px; font-weight: 800; font-family: inherit; cursor: pointer; padding: 4px 2px; border-radius: 14px; transition: 0.16s; }
+    .dock-item.active { color: var(--cyan); background: rgba(56,189,248,0.12); }
+    .dock-item.gold { color: var(--gold); }
+    .dock-ico { font-size: 17px; line-height: 1.1; }
 
-    /* Luxury VIP Modal */
-    .modal-backdrop {
-      position: fixed;
-      top: 0; right: 0; bottom: 0; left: 0;
-      background: rgba(2, 4, 10, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-    .modal-backdrop.open { display: flex; animation: fadeInModal 0.22s ease; }
-    @keyframes fadeInModal { from { opacity: 0; } to { opacity: 1; } }
-
-    .vip-modal {
-      background: linear-gradient(160deg, #131826, #080a11);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      border-radius: 26px;
-      padding: 24px 20px 20px;
-      width: 100%;
-      max-width: 430px;
-      text-align: center;
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8);
-      animation: popModal 0.26s var(--ease);
-    }
-    @keyframes popModal { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
-
-    .modal-crown {
-      width: 54px;
-      height: 54px;
-      border-radius: 18px;
-      margin: 0 auto 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      color: var(--gold-light);
-    }
-    .plans-box {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
-      margin: 14px 0 12px;
-      text-align: right;
-    }
-    .plan-card {
-      background: rgba(3, 5, 10, 0.8);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 12px;
-    }
-    .plan-card.best {
-      border-color: rgba(212, 175, 55, 0.55);
-      background: linear-gradient(155deg, rgba(212, 175, 55, 0.12), rgba(5, 7, 13, 0.9));
-    }
-    .plan-name { font-size: 11.5px; font-weight: 800; color: #fff; margin-bottom: 2px; }
-    .plan-price { font-size: 19px; font-weight: 900; color: var(--gold-light); font-variant-numeric: tabular-nums; }
-    .plan-sub { font-size: 10.5px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
-
-    .code-input {
-      width: 100%;
-      background: #04060c;
-      border: 1px solid var(--border-strong);
-      border-radius: 13px;
-      padding: 13px;
-      color: #fff;
-      font-family: 'Plus Jakarta Sans', monospace;
-      font-size: 14.5px;
-      font-weight: 800;
-      text-align: center;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
-      margin: 8px 0 6px;
-      direction: ltr;
-      outline: none;
-    }
-    .code-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16); }
-    .vip-err { color: #f87171; font-size: 11.5px; font-weight: 700; min-height: 18px; margin-bottom: 8px; }
-    .vip-wa-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      width: 100%;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.42);
-      color: #6ee7b7;
-      text-decoration: none;
-      padding: 11px;
-      border-radius: 13px;
-      font-size: 13px;
-      font-weight: 800;
-      margin-top: 9px;
-    }
-    .vip-close-btn {
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 12px;
-      padding: 4px 10px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-    }
-
-    /* Whale v3: Smart Resume + Goal Plan + Native Bottom Nav */
-    body { padding-bottom: 92px; }
-    .resume-card {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      text-decoration: none;
-      color: #fff;
-      background: linear-gradient(135deg, rgba(56,189,248,0.16), rgba(16,185,129,0.11));
-      border: 1px solid rgba(56,189,248,0.45);
-      border-radius: 20px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.42);
-    }
-    .resume-card.show { display: flex; }
-    .resume-tag { font-size: 10.5px; font-weight: 800; color: #7dd3fc; margin-bottom: 2px; }
-    .resume-title { font-size: 14.5px; font-weight: 900; color: #fff; }
-    .resume-go { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #03101d; font-size: 12px; font-weight: 900; padding: 8px 13px; border-radius: 12px; white-space: nowrap; }
-
-    .goal-card {
-      background: linear-gradient(155deg, rgba(16,22,36,0.94), rgba(8,11,18,0.98));
-      border: 1px solid var(--border-strong);
-      border-radius: 22px;
-      padding: 16px;
-      margin-bottom: 18px;
-    }
-    .goal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
-    .goal-head h3 { font-size: 14.5px; font-weight: 900; color: #fff; }
-    .goal-chips { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 11px; }
-    .g-chip { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--muted); border-radius: 99px; padding: 6px 12px; font-size: 11.5px; font-weight: 800; cursor: pointer; font-family: inherit; transition: 0.16s; }
-    .g-chip.active { background: rgba(212,175,55,0.16); border-color: rgba(212,175,55,0.55); color: var(--gold-light); }
-    .goal-plan { font-size: 12px; color: var(--text-soft); background: rgba(4,6,12,0.75); border: 1px solid var(--border); border-radius: 13px; padding: 10px 12px; line-height: 1.65; }
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      z-index: 60;
-      background: rgba(5, 8, 16, 0.94);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-top: 1px solid rgba(255,255,255,0.09);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 7px 6px calc(7px + env(safe-area-inset-bottom));
-      max-width: 780px;
-      margin: 0 auto;
-    }
-    .bnav-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      text-decoration: none;
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 800;
-      font-family: inherit;
-      cursor: pointer;
-      padding: 3px 2px;
-    }
-    .bnav-item.active, .bnav-item.gold { color: var(--gold-light); }
-    .bnav-ico { font-size: 17px; line-height: 1.1; }
+    footer { text-align: center; margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted); }
   </style>
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="glow glow-gold"></div>
-    <div class="glow glow-blue"></div>
-    <div class="glow glow-emerald"></div>
+  <div class="aurora" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
   </div>
 
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-mark">
-          <img src="icon.svg" alt="American Listening Pro" />
-        </div>
+        <div class="brand-mark"><img src="icon.svg" alt="American Listening Pro" /></div>
         <div>
           <div class="brand-name" id="brandAr">أكاديمية الاستماع الأمريكي</div>
           <span class="brand-en" id="brandEn">AMERICAN LISTENING PRO</span>
@@ -1097,111 +292,77 @@
       </div>
 
       <div class="top-actions">
-        <span class="pill pill-streak" id="streakPill">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="#fb923c" aria-hidden="true"><path d="M12 2c.6 3.7-2.8 5.6-2.8 9.6A4.8 4.8 0 0 0 14 16.4c2.6 0 4.8-2.2 4.8-5.1 0-2.6-1.5-4.4-2.8-5.9.2 1.8-.9 3-2 3.1.8-2.8-.2-5-2-6.5z"/></svg>
-          <span class="pill-num" id="streakVal">1</span>
-        </span>
-        <span class="pill pill-xp" id="xpPill">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="#f6df96" aria-hidden="true"><polygon points="13 2 3 14 11 14 10 22 21 10 13 10 13 2"/></svg>
-          <span class="pill-num" id="xpVal">0 XP</span>
-        </span>
-        <button class="pill pill-install" id="installBtn">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          تثبيت
-        </button>
-        <button class="pill pill-vip" id="vipTopBtn">
-          <span id="vipTopIco" style="display:inline-flex;align-items:center;"></span>
-          <span id="vipTopTxt">ترقية PRO • 100 ج.م</span>
+        <button type="button" class="pill pill-ico-only" id="themeToggleBtn" aria-label="تبديل المظهر">☀️</button>
+        <span class="pill pill-streak" id="streakPill">🔥 <span id="streakVal" dir="ltr">1</span></span>
+        <button type="button" class="pill pill-install" id="installBtn">⬇ تثبيت</button>
+        <button type="button" class="pill pill-vip" id="vipTopBtn">
+          <span>👑</span>
+          <span id="vipTopTxt">PRO • 100 ج.م</span>
         </button>
       </div>
     </div>
   </header>
 
   <main class="wrap">
-    <!-- Hero Showcase -->
-    <section class="hero reveal">
-      <div class="hero-eyebrow">
-        <span class="live-dot"></span>
-        <span>جرّب مجاناً من كل مستوى وأداة • باقة PRO بـ 100 ج.م مدى الحياة</span>
+    <!-- Hero Masterpiece -->
+    <section class="hero">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        <span>جرّب مجاناً من كل مستوى وأداة • بدون تحميل APK</span>
       </div>
-      <h1 id="heroTitle">افهم الأمريكان بالسرعة الطبيعية<br>بدون ترجمة في عقلك</h1>
-      <p class="hero-sub" id="heroSub">أكاديمية استماع وترديد أمريكي تضم 160 درس استوديو مقسّمة إلى 4 مستويات مع فخاخ النطق السريع، قواعد الشارع، مختبر القراءة، ومعمل اللهجة.</p>
+      <h1>افهم الأمريكان بالسرعة الطبيعية<br><span class="grad">بدون ترجمة في عقلك</span></h1>
+      <p class="hero-sub">160 درس استوديو أمريكي + رادار أشعة X للنطق السريع + مختبر إنترفيو الكول سنتر + معمل اللهجة والقواعد والقراءة في تطبيق واحد.</p>
 
-      <!-- Studio Audio Sample Console -->
-      <div class="sample-box" id="sampleBox">
-        <div class="sample-head">
-          <span class="sample-lbl">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f6df96" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-            استمع لعينة الاستوديو الآن
-          </span>
-          <div class="sample-tabs">
-            <button class="s-tab active" data-sample="a1">A1 مجاني</button>
-            <button class="s-tab" data-sample="b2">B2 • PRO</button>
+      <!-- Live Interactive Book vs Street X-Ray Player -->
+      <div class="xray-stage" id="xrayStage">
+        <div class="xray-top">
+          <span class="xray-lbl">🔬 اسمع الفرق بين الكتاب والشارع الأمريكي:</span>
+          <div class="xray-pills">
+            <button type="button" class="x-pill active" data-x="0">Silent T</button>
+            <button type="button" class="x-pill" data-x="1">الربط السريع</button>
+            <button type="button" class="x-pill" data-x="2">سرعة B2</button>
           </div>
         </div>
 
-        <div class="sample-row">
-          <button class="sample-play" id="samplePlayBtn" aria-label="تشغيل العينة">
-            <svg id="samplePlayIco" width="19" height="19" viewBox="0 0 24 24" fill="#080602"><polygon points="7 4 20 12 7 20 7 4"/></svg>
-          </button>
-          <div class="sample-info">
-            <div class="sample-title" id="sampleTitle">الدرس 1 — مستوى A1 (مجاني)</div>
-            <div class="sample-desc" id="sampleDesc">تأسيس ووضوح لتدريب الأذن</div>
+        <div class="compare-grid">
+          <div class="cmp-box book">
+            <div class="cmp-k">📖 اللي اتعلمناه في المدرسة</div>
+            <div class="cmp-v" id="cmpBook">interview / twenty</div>
           </div>
-          <div class="sample-waves" aria-hidden="true">
-            <span style="animation-delay:0s"></span>
-            <span style="animation-delay:0.18s"></span>
-            <span style="animation-delay:0.36s"></span>
-            <span style="animation-delay:0.12s"></span>
-            <span style="animation-delay:0.28s"></span>
-            <span style="animation-delay:0.06s"></span>
-            <span style="animation-delay:0.22s"></span>
-            <span style="animation-delay:0.4s"></span>
+          <div class="cmp-box street">
+            <div class="cmp-k">🇺🇸 اللي الأمريكي بينطقه فعلاً</div>
+            <div class="cmp-v" id="cmpStreet">innerview / twenny</div>
           </div>
         </div>
 
-        <div class="sample-timeline">
-          <div class="sample-track" id="sampleProgTrack">
-            <div class="sample-track-fill" id="sampleProgFill"></div>
+        <div class="player-row">
+          <button type="button" class="play-orb" id="heroPlayBtn" aria-label="تشغيل العينة">▶</button>
+          <div class="wave-canvas-wrap">
+            <canvas id="heroWaveCanvas" width="420" height="34"></canvas>
+            <div class="wave-meta">
+              <span id="heroClipTitle">جملة استوديو حقيقية (en-US)</span>
+              <span id="heroTime" dir="ltr">0:00 / --:--</span>
+            </div>
           </div>
-          <span class="sample-time" id="sampleTime">0:00 / --:--</span>
         </div>
-        <audio id="sampleAudio" preload="none"></audio>
+        <audio id="heroAudio" preload="none"></audio>
       </div>
 
       <div class="hero-ctas">
-        <a href="#levelsSection" class="btn-primary">
-          <span>ابدأ أول درس مجاناً الآن</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-        </a>
-        <a href="placement.html" class="btn-secondary">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#38bdf8"/></svg>
-          <span>حدّد مستواك في 3 دقائق</span>
-        </a>
+        <a href="challenge.html" class="btn-primary">⚡ اختبر أذنك في 60 ثانية مجاناً</a>
+        <a href="#levelsSection" class="btn-secondary">🎧 ابدأ أول درس مجاناً الآن</a>
       </div>
 
       <div class="stats-strip">
-        <div class="stat-cell">
-          <div class="stat-num">160</div>
-          <div class="stat-lbl">درس استوديو</div>
-        </div>
-        <div class="stat-cell">
-          <div class="stat-num">40</div>
-          <div class="stat-lbl">قطعة قراءة</div>
-        </div>
-        <div class="stat-cell">
-          <div class="stat-num">25 + 20</div>
-          <div class="stat-lbl">قواعد ولهجة</div>
-        </div>
-        <div class="stat-cell">
-          <div class="stat-num gold">100 ج.م</div>
-          <div class="stat-lbl">مرة واحدة فقط</div>
-        </div>
+        <div class="stat-cell"><div class="stat-num">160</div><div class="stat-lbl">درس استوديو</div></div>
+        <div class="stat-cell"><div class="stat-num">12</div><div class="stat-lbl">سؤال HR كول سنتر</div></div>
+        <div class="stat-cell"><div class="stat-num">85</div><div class="stat-lbl">سر لهجة وقواعد وقراءة</div></div>
+        <div class="stat-cell"><div class="stat-num gold">100 ج.م</div><div class="stat-lbl">مدى الحياة</div></div>
       </div>
     </section>
 
-    <!-- Smart Resume Last Lesson Card -->
-    <a href="#" class="resume-card reveal" id="resumeCard">
+    <!-- Smart Resume Card -->
+    <a href="#" class="resume-card" id="resumeCard">
       <div>
         <div class="resume-tag">▶ أكمل من حيث توقفت</div>
         <div class="resume-title" id="resumeTitle">...</div>
@@ -1209,11 +370,33 @@
       <span class="resume-go">متابعة ⬅</span>
     </a>
 
-    <!-- 30-Day Personal Goal & Daily Routine -->
-    <section class="goal-card reveal reveal-2">
+    <!-- Mastery & 7-Day Streak Dashboard -->
+    <section class="mastery-card">
+      <div class="mastery-top">
+        <div>
+          <span class="rank-chip" id="rankBadge">الرتبة: مستكشف جديد</span>
+          <div class="mastery-title">تقدمك الإجمالي في الأكاديمية</div>
+          <div class="mastery-sub" id="totalText"><span dir="ltr">0 / 160</span> درس مكتمل (0%) • <span id="xpVal" dir="ltr">0 XP</span></div>
+        </div>
+        <div class="ring-wrap" aria-hidden="true">
+          <svg viewBox="0 0 70 70">
+            <circle class="ring-bg" cx="35" cy="35" r="31" />
+            <circle class="ring-fg" id="totalRingFg" cx="35" cy="35" r="31" />
+          </svg>
+          <div class="ring-center">
+            <span id="totalRingPct">0%</span>
+            <small>الإنجاز</small>
+          </div>
+        </div>
+      </div>
+      <div class="week-row" id="weekRow"></div>
+    </section>
+
+    <!-- 30-Day Personal Goal Selector -->
+    <section class="goal-card">
       <div class="goal-head">
         <h3>🎯 خطتك اليومية الذكية (15 دقيقة)</h3>
-        <span style="font-size:10.5px;font-weight:800;color:var(--gold-light);">اختر هدفك</span>
+        <span style="font-size:10.5px;font-weight:800;color:var(--gold);">اختر هدفك</span>
       </div>
       <div class="goal-chips" id="goalChips">
         <button type="button" class="g-chip active" data-goal="movies">🎧 أفلام وبودكاست</button>
@@ -1223,215 +406,181 @@
       <div class="goal-plan" id="goalPlanText"></div>
     </section>
 
-    <!-- Black Metal VIP Progress Card -->
-    <section class="metal-card reveal reveal-2">
-      <div class="metal-top">
-        <div>
-          <span class="rank-badge" id="rankBadge">الرتبة: مستكشف جديد</span>
-          <div class="metal-title">تقدمك الإجمالي في الأكاديمية</div>
-          <div class="metal-sub" id="totalText"><span dir="ltr">0 / 160</span> درس مكتمل (0%)</div>
-        </div>
-
-        <div class="ring-wrap" aria-hidden="true">
-          <svg viewBox="0 0 72 72">
-            <circle class="ring-bg" cx="36" cy="36" r="32" />
-            <circle class="ring-fg" id="totalRingFg" cx="36" cy="36" r="32" />
-          </svg>
-          <div class="ring-center">
-            <span id="totalRingPct">0%</span>
-            <small>الإنجاز</small>
-          </div>
-        </div>
-      </div>
-
-      <div class="metal-bar-wrap">
-        <div class="bar-bg"><div class="bar-fill bar-total" id="totalBar"></div></div>
-      </div>
-    </section>
-
     <!-- Studio Tools Bento -->
-    <div class="sec-head reveal reveal-3">
-      <h2>الأدوات الاحترافية</h2>
-      <span dir="ltr">STUDIO TOOLS</span>
+    <div class="sec-head">
+      <h2>الأدوات الاحترافية والمختبرات</h2>
+      <span dir="ltr">PRO STUDIO LABS</span>
     </div>
 
-    <section class="tools-grid reveal reveal-3">
-      <a href="challenge.html" class="tool-card span-2 accent-gold">
-        <div class="tool-ico ico-gold" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f6df96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        </div>
+    <section class="tools-grid">
+      <a href="challenge.html" class="tool-card span-2 glow-gold">
+        <div class="tool-ico ico-gold">⚡</div>
         <div class="tool-body">
-          <div class="tool-top-row">
-            <div class="tool-title">⚡ تحدي الـ 60 ثانية للأذن الأمريكية</div>
-            <span class="tool-state open">مجاني • جديد</span>
+          <div class="tool-top">
+            <div class="tool-title">تحدي الـ 60 ثانية للأذن الأمريكية</div>
+            <span class="tool-pill hot">مجاني • فيرال</span>
           </div>
-          <div class="tool-en-sub">60-SECOND EAR CHALLENGE + X-RAY</div>
-          <div class="tool-sub">اختبر أذنك في 5 مقاطع سريعة واحصل على بطاقة نتيجتك لتتحدى بها أصحابك</div>
+          <div class="tool-sub">5 مقاطع حقيقية بالسرعة الطبيعية + كشف أشعة X + بطاقة نتيجة للمشاركة ستوري</div>
         </div>
       </a>
 
-      <a href="interview.html" class="tool-card span-2 accent-emerald" data-pro-tool="interview">
-        <div class="tool-ico ico-emerald" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-        </div>
+      <a href="interview.html" class="tool-card span-2 glow-emerald" data-pro-tool="interview">
+        <div class="tool-ico ico-emerald">💼</div>
         <div class="tool-body">
-          <div class="tool-top-row">
-            <div class="tool-title">💼 مختبر إنترفيو الكول سنتر والشغل</div>
-            <span class="tool-state open" data-state-for="interview">3 أسئلة مجاناً</span>
+          <div class="tool-top">
+            <div class="tool-title">مختبر إنترفيو الكول سنتر والشغل</div>
+            <span class="tool-pill" data-state-for="interview">3 أسئلة مجاناً</span>
           </div>
-          <div class="tool-en-sub">CALL CENTER & AMERICAN HR LAB</div>
-          <div class="tool-sub">12 سؤال HR حقيقي بالصوت + إجابات B2/C1 + تقييم فوري لنطقك بالمايك</div>
-          <div class="tool-prog-row">
-            <div class="tool-prog-track"><div class="bar-fill bar-emerald" id="intBar"></div></div>
-            <span class="tool-prog-val" id="intProg" style="color:#34d399;" dir="ltr">0 / 12</span>
-          </div>
-        </div>
-      </a>
-      <a href="accent.html" class="tool-card span-2 accent-cyan" data-pro-tool="accent">
-        <div class="tool-ico ico-cyan" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <rect x="2.5" y="9" width="2.2" height="6" rx="1.1" fill="#38bdf8"/>
-            <rect x="6.7" y="5.5" width="2.2" height="13" rx="1.1" fill="#7dd3fc"/>
-            <rect x="10.9" y="2.5" width="2.2" height="19" rx="1.1" fill="#f6df96"/>
-            <rect x="15.1" y="6.5" width="2.2" height="11" rx="1.1" fill="#38bdf8"/>
-            <rect x="19.3" y="9" width="2.2" height="6" rx="1.1" fill="#7dd3fc"/>
-          </svg>
-        </div>
-        <div class="tool-body">
-          <div class="tool-top-row">
-            <div class="tool-title">معمل اللهجة الأمريكية</div>
-            <span class="tool-state open" data-state-for="accent">3 أسرار مجاناً</span>
-          </div>
-          <div class="tool-en-sub">AMERICAN ACCENT LAB</div>
-          <div class="tool-sub">20 سر لقاعدة <span dir="ltr">Flap-T</span> و<span dir="ltr">R</span> والربط السريع في الشارع</div>
-          <div class="tool-prog-row">
-            <div class="tool-prog-track"><div class="bar-fill bar-a1" id="accentBar"></div></div>
-            <span class="tool-prog-val" id="accentProg" style="color:var(--cyan);">0 / 20 سر</span>
+          <div class="tool-sub">12 سؤال HR حقيقي بالصوت + إجابات نموذجية B2/C1 + تقييم نطقك بالمايك</div>
+          <div class="prog-row">
+            <div class="bar-bg"><div class="bar-fill bf-b1" id="intBar"></div></div>
+            <span style="font-size:10.5px;font-weight:800;color:var(--emerald);" id="intProg" dir="ltr">0 / 12</span>
           </div>
         </div>
       </a>
 
-      <a href="grammar.html" class="tool-card pro-row accent-gold" data-pro-tool="grammar">
-        <div class="tool-ico ico-gold" aria-hidden="true">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#f6df96" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        </div>
+      <a href="accent.html" class="tool-card span-2 glow-cyan" data-pro-tool="accent">
+        <div class="tool-ico ico-cyan">🎙️</div>
         <div class="tool-body">
-          <div class="tool-top-row">
+          <div class="tool-top">
+            <div class="tool-title">معمل اللهجة الأمريكية (Accent Lab)</div>
+            <span class="tool-pill" data-state-for="accent">3 أسرار مجاناً</span>
+          </div>
+          <div class="tool-sub">20 سر للـ Flap-T والـ R الأمريكي والربط السريع مع تسجيل ومقارنة صوتك</div>
+          <div class="prog-row">
+            <div class="bar-bg"><div class="bar-fill bf-a1" id="accentBar"></div></div>
+            <span style="font-size:10.5px;font-weight:800;color:var(--cyan);" id="accentProg" dir="ltr">0 / 20</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="grammar.html" class="tool-card pro-row" data-pro-tool="grammar">
+        <div class="tool-ico ico-gold">🔥</div>
+        <div class="tool-body">
+          <div class="tool-top">
             <div class="tool-title">قواعد الشارع الأمريكي</div>
-            <span class="tool-state open" data-state-for="grammar">3 قواعد مجاناً</span>
+            <span class="tool-pill" data-state-for="grammar">3 قواعد مجاناً</span>
           </div>
-          <div class="tool-en-sub">STREET GRAMMAR</div>
-          <div class="tool-sub">25 قاعدة مع صوت استوديو واقعي</div>
-          <div class="tool-prog-row">
-            <div class="tool-prog-track"><div class="bar-fill bar-gold" id="gramBar"></div></div>
-            <span class="tool-prog-val" id="gramProg" style="color:var(--gold-light);">0 / 25</span>
+          <div class="tool-sub">25 قاعدة واقعية بالصوت</div>
+          <div class="prog-row">
+            <div class="bar-bg"><div class="bar-fill bf-b2" id="gramBar"></div></div>
+            <span style="font-size:10.5px;font-weight:800;color:var(--gold);" id="gramProg" dir="ltr">0 / 25</span>
           </div>
         </div>
       </a>
 
-      <a href="reading.html" class="tool-card pro-row accent-emerald" data-pro-tool="reading">
-        <div class="tool-ico ico-emerald" aria-hidden="true">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        </div>
+      <a href="reading.html" class="tool-card pro-row" data-pro-tool="reading">
+        <div class="tool-ico ico-emerald">📖</div>
         <div class="tool-body">
-          <div class="tool-top-row">
-            <div class="tool-title">مختبر القراءة</div>
-            <span class="tool-state open" data-state-for="reading">عينات مجانية</span>
+          <div class="tool-top">
+            <div class="tool-title">مختبر القراءة التفاعلي</div>
+            <span class="tool-pill" data-state-for="reading">عينات مجانية</span>
           </div>
-          <div class="tool-en-sub">READING LAB • A1–B2</div>
-          <div class="tool-sub">40 قطعة تفاعلية + صوت استوديو</div>
-          <div class="tool-prog-row">
-            <div class="tool-prog-track"><div class="bar-fill bar-emerald" id="readBar"></div></div>
-            <span class="tool-prog-val" id="readProg" style="color:#34d399;">0 / 40</span>
+          <div class="tool-sub">40 قطعة صوتية A1–B2</div>
+          <div class="prog-row">
+            <div class="bar-bg"><div class="bar-fill bf-b1" id="readBar"></div></div>
+            <span style="font-size:10.5px;font-weight:800;color:var(--emerald);" id="readProg" dir="ltr">0 / 40</span>
           </div>
         </div>
       </a>
 
       <a href="placement.html" class="tool-card compact">
-        <div class="tool-ico ico-purple" aria-hidden="true">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-        </div>
+        <div class="tool-ico ico-purple">🎯</div>
         <div class="tool-body">
           <div class="tool-title">تحديد المستوى</div>
-          <div class="tool-sub">اختبار صوتي سريع يرشّح لك بدايتك</div>
+          <div class="tool-sub">اختبار صوتي سريع في 3 دقايق</div>
         </div>
       </a>
 
       <a href="certificate.html" class="tool-card compact">
-        <div class="tool-ico ico-gold" aria-hidden="true">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#f6df96" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
-        </div>
+        <div class="tool-ico ico-gold">🏆</div>
         <div class="tool-body">
           <div class="tool-title">مركز الشهادات</div>
-          <div class="tool-sub">شهادة إتمام رسمية باسمك لكل مستوى</div>
+          <div class="tool-sub">شهادة إتمام رسمية باسمك</div>
         </div>
       </a>
     </section>
 
     <!-- Fluency Path -->
     <div class="sec-head" id="levelsSection">
-      <h2>مسار الطلاقة الكامل</h2>
-      <span dir="ltr">4 LEVELS • 160 LESSONS</span>
+      <h2>مسار الطلاقة الكامل (160 درس)</h2>
+      <span dir="ltr">A1 → B2 MASTERY</span>
     </div>
 
     <section class="levels-grid">
-      <a href="a1.html" class="level-card a1" data-lvl="a1">
+      <a href="a1.html" class="level-card a1">
         <div class="lvl-head">
           <span class="lvl-badge">LEVEL A1 • START</span>
           <span class="lvl-tag" data-lvl-tag="a1">5 دروس مجانية • 40 درس</span>
         </div>
         <div class="lvl-title">المستوى الأول: التأسيس وبناء الأذن اليومية</div>
-        <div class="lvl-desc">ابدأ بأول 5 دروس استوديو مجاناً لبناء الأذن اليومية بخطوات واضحة.</div>
-        <div class="lvl-meta"><span>إنجازك في المستوى الأول</span><span id="a1Text">0 / 40 درس</span></div>
-        <div class="bar-bg"><div class="bar-fill bar-a1" id="a1Bar"></div></div>
-        <div class="cta-btn" id="a1Btn">دخول المستوى الأول</div>
+        <div class="lvl-desc">ابدأ بأول 5 دروس استوديو مجاناً مع رادار أشعة X وتقييم النطق AI.</div>
+        <div class="lvl-meta"><span>إنجازك في A1</span><span id="a1Text" dir="ltr">0 / 40</span></div>
+        <div class="bar-bg"><div class="bar-fill bf-a1" id="a1Bar"></div></div>
+        <div class="cta-btn" id="a1Btn">دخول المستوى الأول ⬅</div>
       </a>
 
-      <a href="a2.html" class="level-card a2" data-lvl="a2">
+      <a href="a2.html" class="level-card a2">
         <div class="lvl-head">
           <span class="lvl-badge">LEVEL A2 • PRO</span>
-          <span class="lvl-tag" data-lvl-tag="a2">درسان مجاناً • PRO</span>
+          <span class="lvl-tag" data-lvl-tag="a2">درسان مجاناً • 40 درس</span>
         </div>
         <div class="lvl-title">المستوى الثاني: ما قبل المتوسط والقصص الواقعية</div>
-        <div class="lvl-desc">40 درساً بحوارات أعمق وسرعة أقرب للطبيعي.</div>
-        <div class="lvl-meta"><span>إنجازك في المستوى الثاني</span><span id="a2Text">0 / 40 درس</span></div>
-        <div class="bar-bg"><div class="bar-fill bar-a2" id="a2Bar"></div></div>
-        <div class="cta-btn" id="a2Btn">جرّب أول درسين مجاناً</div>
+        <div class="lvl-desc">40 درساً بحوارات يومية أعمق وسرعة أمريكية أقرب للطبيعي.</div>
+        <div class="lvl-meta"><span>إنجازك في A2</span><span id="a2Text" dir="ltr">0 / 40</span></div>
+        <div class="bar-bg"><div class="bar-fill bf-a2" id="a2Bar"></div></div>
+        <div class="cta-btn" id="a2Btn">جرّب أول درسين مجاناً ⬅</div>
       </a>
 
-      <a href="b1.html" class="level-card b1" data-lvl="b1">
+      <a href="b1.html" class="level-card b1">
         <div class="lvl-head">
           <span class="lvl-badge">LEVEL B1 • PRO</span>
-          <span class="lvl-tag" data-lvl-tag="b1">درسان مجاناً • PRO</span>
+          <span class="lvl-tag" data-lvl-tag="b1">درسان مجاناً • 40 درس</span>
         </div>
         <div class="lvl-title">المستوى الثالث: المتوسط وفهم الأفلام والبودكاست</div>
-        <div class="lvl-desc">40 درساً بالتعبيرات الاصطلاحية والنطق الأمريكي السريع.</div>
-        <div class="lvl-meta"><span>إنجازك في المستوى الثالث</span><span id="b1Text">0 / 40 درس</span></div>
-        <div class="bar-bg"><div class="bar-fill bar-b1" id="b1Bar"></div></div>
-        <div class="cta-btn" id="b1Btn">جرّب أول درسين مجاناً</div>
+        <div class="lvl-desc">40 درساً بالتعبيرات الاصطلاحية وفخاخ النطق الأمريكي السريع.</div>
+        <div class="lvl-meta"><span>إنجازك في B1</span><span id="b1Text" dir="ltr">0 / 40</span></div>
+        <div class="bar-bg"><div class="bar-fill bf-b1" id="b1Bar"></div></div>
+        <div class="cta-btn" id="b1Btn">جرّب أول درسين مجاناً ⬅</div>
       </a>
 
-      <a href="b2.html" class="level-card b2" data-lvl="b2">
+      <a href="b2.html" class="level-card b2">
         <div class="lvl-head">
           <span class="lvl-badge">LEVEL B2 • PRO</span>
-          <span class="lvl-tag" data-lvl-tag="b2">درسان مجاناً • PRO</span>
+          <span class="lvl-tag" data-lvl-tag="b2">درسان مجاناً • 40 درس</span>
         </div>
         <div class="lvl-title">المستوى الرابع: فوق المتوسط والطلاقة الكاملة</div>
-        <div class="lvl-desc">40 درساً بسرعة البودكاست الأمريكية الحقيقية.</div>
-        <div class="lvl-meta"><span>إنجازك في المستوى الرابع</span><span id="b2Text">0 / 40 درس</span></div>
-        <div class="bar-bg"><div class="bar-fill bar-b2" id="b2Bar"></div></div>
-        <div class="cta-btn" id="b2Btn">جرّب أول درسين مجاناً</div>
+        <div class="lvl-desc">40 درساً بسرعة البودكاست والمكالمات الأمريكية الحقيقية.</div>
+        <div class="lvl-meta"><span>إنجازك في B2</span><span id="b2Text" dir="ltr">0 / 40</span></div>
+        <div class="bar-bg"><div class="bar-fill bf-b2" id="b2Bar"></div></div>
+        <div class="cta-btn" id="b2Btn">جرّب أول درسين مجاناً ⬅</div>
       </a>
     </section>
 
-    <!-- Bespoke VIP Offer Banner -->
-    <section class="offer-banner" id="offerBanner">
-      <span class="offer-eyebrow">LIFETIME LAUNCH ACCESS</span>
-      <h2>باقة PRO الكاملة بـ 100 ج.م فقط</h2>
-      <p><strong>تجربة مجانية فورية:</strong> أول 5 دروس من A1 + درسان من كل مستوى + عينات من معمل اللهجة والقواعد والقراءة. <strong>PRO (100 ج.م مرة واحدة مدى الحياة):</strong> فتح الـ 160 درس وكل الأدوات والشهادات للأبد عبر فودافون كاش أو إنستاباي (01098872363).</p>
+    <!-- Bespoke PRO Value Showcase -->
+    <section class="offer-card" id="offerBanner">
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:10.5px;font-weight:800;letter-spacing:1.6px;color:var(--gold);">LIFETIME ALL-ACCESS PASS</div>
+      <div class="offer-price">100 ج.م <span style="font-size:13px;font-weight:800;color:var(--emerald);">مرة واحدة مدى الحياة</span></div>
+      <p style="font-size:12.5px;color:var(--muted);">بدل كورسات بـ 2,000+ ج.م — افتح الأكاديمية بالكامل للأبد بدون أي اشتراك شهري:</p>
+
+      <div class="offer-list">
+        <div class="offer-li">✅ الـ 160 درس استوديو (A1–B2)</div>
+        <div class="offer-li">✅ 12 سؤال إنترفيو كول سنتر HR</div>
+        <div class="offer-li">✅ 20 سر لهجة + 25 قاعدة شارع</div>
+        <div class="offer-li">✅ 40 قطعة قراءة + تقييم نطق AI</div>
+      </div>
+
+      <div class="cash-bar">
+        <div>
+          <div style="font-size:10.5px;color:var(--muted);font-weight:700;">فودافون كاش / إنستاباي:</div>
+          <strong style="font-family:'Plus Jakarta Sans',monospace;font-size:15px;color:var(--cyan);" dir="ltr">01098872363</strong>
+        </div>
+        <button type="button" class="cash-copy" id="copyCashHome">📋 نسخ الرقم</button>
+      </div>
+
       <div class="hero-ctas" style="margin-bottom:0;">
-        <button class="btn-primary" id="openVipFooter">أدخل كود التفعيل</button>
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" id="waDirectBtn">اطلب الكود عبر واتساب</a>
+        <button type="button" class="btn-primary" id="openVipFooter">🔓 أدخل كود التفعيل</button>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" id="waDirectBtn">💬 اطلب الكود عبر واتساب</a>
       </div>
     </section>
 
@@ -1440,303 +589,274 @@
     </footer>
   </main>
 
-  <!-- Luxury VIP Modal -->
-  <div class="modal-backdrop" id="vipModal">
-    <div class="vip-modal">
-      <div class="modal-crown" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="#f6df96"><path d="M2 18h20v2H2v-2zm0-2l2-10 5 4 3-6 3 6 5-4 2 10H2z"/></svg>
-      </div>
-      <h2 id="vipModalTitle" style="font-size:18.5px;font-weight:900;color:#fff;margin-bottom:4px;">ترقية إلى باقة PRO</h2>
-      <p style="font-size:12px;color:var(--muted);">قارن بين الباقتين وأدخل كود التفعيل بعد التحويل:</p>
-
-      <div class="plans-box">
-        <div class="plan-card">
-          <div class="plan-name">المجانية</div>
-          <div class="plan-price" style="color:#fff;">0 ج.م</div>
-          <div class="plan-sub">أول 5 دروس A1 + درسان من كل مستوى + عينات الأدوات</div>
-        </div>
-        <div class="plan-card best">
-          <div class="plan-name">PRO • سعر إطلاق</div>
-          <div class="plan-price">100 ج.م</div>
-          <div class="plan-sub">A1–B2 + قواعد + قراءة + لهجة + صوت استوديو</div>
-        </div>
-      </div>
-
-      <input type="text" id="vipCodeInput" class="code-input" placeholder="PRO-XXXX-XXXX" autocomplete="off" />
-      <div class="vip-err" id="vipErr"></div>
-      <button class="btn-primary" id="vipActivateBtn" style="width:100%;">تفعيل باقة PRO الآن</button>
-      <a href="#" target="_blank" rel="noopener noreferrer" class="vip-wa-btn" id="waModalBtn">اطلب كود PRO عبر واتساب</a>
-      <button class="vip-close-btn" id="vipCloseBtn">إغلاق والمتابعة في المستوى المجاني</button>
-    </div>
-  </div>
-
-    <nav class="bottom-nav" aria-label="التنقل السريع">
-    <a href="index.html" class="bnav-item active"><span class="bnav-ico">🏠</span><span>الرئيسية</span></a>
-    <a href="challenge.html" class="bnav-item"><span class="bnav-ico">⚡</span><span>تحدي 60ث</span></a>
-    <a href="interview.html" class="bnav-item"><span class="bnav-ico">💼</span><span>الإنترفيو</span></a>
-    <a href="#levelsSection" class="bnav-item"><span class="bnav-ico">🎧</span><span>المستويات</span></a>
-    <button type="button" class="bnav-item gold" id="bnavProBtn"><span class="bnav-ico">👑</span><span>PRO</span></button>
+  <!-- Floating Glass Bottom Dock -->
+  <nav class="bottom-dock" aria-label="التنقل السريع">
+    <a href="index.html" class="dock-item active"><span class="dock-ico">🏠</span><span>الرئيسية</span></a>
+    <a href="challenge.html" class="dock-item"><span class="dock-ico">⚡</span><span>تحدي 60ث</span></a>
+    <a href="interview.html" class="dock-item"><span class="dock-ico">💼</span><span>الإنترفيو</span></a>
+    <a href="#levelsSection" class="dock-item"><span class="dock-ico">🎧</span><span>المستويات</span></a>
+    <button type="button" class="dock-item gold" id="bnavProBtn"><span class="dock-ico">👑</span><span>PRO</span></button>
   </nav>
 
   <script src="config.js"></script>
   <script>
     (function () {
-      const SVG_CROWN = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M2 18h20v2H2v-2zm0-2l2-10 5 4 3-6 3 6 5-4 2 10H2z"/></svg>';
-      const SVG_PLAY = '<svg width="19" height="19" viewBox="0 0 24 24" fill="#080602"><polygon points="7 4 20 12 7 20 7 4"/></svg>';
-      const SVG_PAUSE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="#080602"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
-
       const AUTH = window.ALP_AUTH;
       const cfg = AUTH ? AUTH.getConfig() : (window.PLATFORM_CONFIG || {});
 
+      // 1. Theme Engine (Obsidian Gold / Sunlit Ivory Editorial)
+      const themeBtn = document.getElementById("themeToggleBtn");
+      const metaTheme = document.getElementById("metaThemeColor");
+      function applyTheme(t) {
+        if (t === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+          themeBtn.textContent = "🌙";
+          if (metaTheme) metaTheme.content = "#f6f4ef";
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          themeBtn.textContent = "☀️";
+          if (metaTheme) metaTheme.content = "#05070e";
+        }
+        localStorage.setItem("alp_theme", t);
+      }
+      applyTheme(localStorage.getItem("alp_theme") || "dark");
+      themeBtn.onclick = () => {
+        const cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+        applyTheme(cur === "light" ? "dark" : "light");
+      };
+
+      // 2. Branding & WhatsApp
       if (cfg.brandName) {
         document.getElementById("brandAr").textContent = cfg.brandName;
         document.getElementById("footerCopy").textContent = "جميع الحقوق محفوظة © " + cfg.brandName;
         document.title = cfg.brandName + " | " + (cfg.brandEn || "American Listening Pro");
       }
       if (cfg.brandEn) document.getElementById("brandEn").textContent = cfg.brandEn;
-
       const waUrl = AUTH ? AUTH.getWhatsappUrl() : "https://wa.me/201098872363";
       document.getElementById("waDirectBtn").href = waUrl;
-      document.getElementById("waModalBtn").href = waUrl;
 
+      document.getElementById("copyCashHome").onclick = function () {
+        const btn = this;
+        const num = cfg.vodafoneCashNumber || "01098872363";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(num).then(() => {
+            btn.textContent = "✅ تم النسخ!";
+            setTimeout(() => { btn.textContent = "📋 نسخ الرقم"; }, 2200);
+          }).catch(() => { btn.textContent = num; });
+        }
+      };
+
+      // 3. Interactive Hero Sonic X-Ray Player + 60fps Live Canvas Waveform
+      const CLIPS = [
+        { src: "audio/accent/a_3.mp3", book: "interview / twenty", street: "innerview / twenny", title: "سر Silent T — اختفاء T بعد N" },
+        { src: "audio/accent/a_5.mp3", book: "Check it out", street: "Che-ki-dout", title: "الربط السريع — ساكن + متحرك" },
+        { src: "audio/b2/b2_01.mp3", book: "B2 Podcast Speed", street: "Natural Native Flow", title: "عينة مستوى B2 — سرعة البودكاست" }
+      ];
+      let clipIdx = 0, animFrame = null, phase = 0;
+      const heroAudio = document.getElementById("heroAudio");
+      const xrayStage = document.getElementById("xrayStage");
+      const heroPlayBtn = document.getElementById("heroPlayBtn");
+      const canvas = document.getElementById("heroWaveCanvas");
+      const ctx = canvas.getContext("2d");
+
+      function fmt(sec) {
+        if (!isFinite(sec) || sec < 0) return "--:--";
+        return Math.floor(sec / 60) + ":" + String(Math.floor(sec % 60)).padStart(2, "0");
+      }
+
+      function drawWave(playing) {
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        const bars = 38, gap = 4, bw = (w - gap * (bars - 1)) / bars;
+        const progress = heroAudio.duration ? heroAudio.currentTime / heroAudio.duration : 0;
+        for (let i = 0; i < bars; i++) {
+          const base = 0.28 + 0.55 * Math.abs(Math.sin(i * 0.45 + (playing ? phase : 0.7)));
+          const bh = Math.max(4, base * (playing ? h * 0.92 : h * 0.45));
+          const x = i * (bw + gap);
+          const y = (h - bh) / 2;
+          const active = i / bars <= progress;
+          ctx.fillStyle = active ? "#38bdf8" : (playing ? "#d4af37" : "rgba(148,163,184,0.35)");
+          ctx.beginPath();
+          ctx.roundRect ? ctx.roundRect(x, y, bw, bh, 3) : ctx.fillRect(x, y, bw, bh);
+          ctx.fill();
+        }
+        if (playing) {
+          phase += 0.14;
+          animFrame = requestAnimationFrame(() => drawWave(true));
+        }
+      }
+
+      function loadClip(idx, autoPlay) {
+        clipIdx = idx;
+        const c = CLIPS[idx] || CLIPS[0];
+        heroAudio.pause();
+        heroAudio.src = c.src;
+        document.getElementById("cmpBook").textContent = c.book;
+        document.getElementById("cmpStreet").textContent = c.street;
+        document.getElementById("heroClipTitle").textContent = c.title;
+        document.getElementById("heroTime").textContent = "0:00 / --:--";
+        document.querySelectorAll(".x-pill").forEach((b) => b.classList.toggle("active", parseInt(b.dataset.x, 10) === idx));
+        drawWave(false);
+        if (autoPlay) heroAudio.play().catch(() => {});
+      }
+
+      document.querySelectorAll(".x-pill").forEach((b) => {
+        b.onclick = () => loadClip(parseInt(b.dataset.x, 10), true);
+      });
+      heroPlayBtn.onclick = () => {
+        if (!heroAudio.src) heroAudio.src = CLIPS[clipIdx].src;
+        if (heroAudio.paused) heroAudio.play().catch(() => {});
+        else heroAudio.pause();
+      };
+      heroAudio.addEventListener("play", () => {
+        xrayStage.classList.add("playing");
+        heroPlayBtn.textContent = "⏸";
+        cancelAnimationFrame(animFrame);
+        drawWave(true);
+      });
+      heroAudio.addEventListener("pause", () => {
+        xrayStage.classList.remove("playing");
+        heroPlayBtn.textContent = "▶";
+        cancelAnimationFrame(animFrame);
+        drawWave(false);
+      });
+      heroAudio.addEventListener("ended", () => {
+        xrayStage.classList.remove("playing");
+        heroPlayBtn.textContent = "▶";
+        cancelAnimationFrame(animFrame);
+        drawWave(false);
+      });
+      heroAudio.addEventListener("timeupdate", () => {
+        if (!heroAudio.duration) return;
+        document.getElementById("heroTime").textContent = fmt(heroAudio.currentTime) + " / " + fmt(heroAudio.duration);
+      });
+      loadClip(0, false);
+
+      // 4. Streak, 7-Day Calendar & Mastery Progress
       function safeList(key) {
-        try {
-          const v = JSON.parse(localStorage.getItem(key) || "[]");
-          return Array.isArray(v) ? v : [];
-        } catch (e) {
-          return [];
-        }
+        try { const v = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
       }
 
-      function updateStreakAndTopbar() {
-        const today = new Date().toISOString().slice(0, 10);
-        const last = localStorage.getItem("alp_last_day");
-        let streak = parseInt(localStorage.getItem("alp_streak") || "0", 10);
-        if (last !== today) {
-          const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-          streak = last === yesterday ? streak + 1 : 1;
-          localStorage.setItem("alp_streak", String(streak));
-          localStorage.setItem("alp_last_day", today);
-        }
-        const xp = parseInt(localStorage.getItem("alp_xp") || "0", 10);
-        document.getElementById("streakVal").textContent = String(streak);
-        document.getElementById("xpVal").textContent = xp + " XP";
+      const today = new Date().toISOString().slice(0, 10);
+      const last = localStorage.getItem("alp_last_day");
+      let streak = parseInt(localStorage.getItem("alp_streak") || "0", 10);
+      if (last !== today) {
+        const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        streak = last === yest ? streak + 1 : 1;
+        localStorage.setItem("alp_streak", String(streak));
+        localStorage.setItem("alp_last_day", today);
       }
+      document.getElementById("streakVal").textContent = String(streak);
 
-      function syncProUI() {
-        const unlocked = AUTH ? AUTH.isPro() : localStorage.getItem("alp_vip_unlocked") === "true";
-        const vipTopBtn = document.getElementById("vipTopBtn");
-        const vipTopIco = document.getElementById("vipTopIco");
-        const vipTopTxt = document.getElementById("vipTopTxt");
-        const offerBanner = document.getElementById("offerBanner");
-
-        vipTopIco.innerHTML = SVG_CROWN;
-        if (unlocked) {
-          vipTopBtn.classList.add("unlocked");
-          vipTopTxt.textContent = "عضو PRO مفعّل";
-          if (offerBanner) offerBanner.style.display = "none";
-          document.querySelectorAll("[data-state-for]").forEach((el) => {
-            el.textContent = "مفتوح PRO";
-            el.classList.add("open");
-          });
-          ["a1", "a2", "b1", "b2"].forEach((k) => {
-            const tag = document.querySelector('[data-lvl-tag="' + k + '"]');
-            const btn = document.getElementById(k + "Btn");
-            if (tag) {
-              tag.textContent = "مفتوح بالكامل • 40 درس";
-              tag.classList.remove("locked");
-            }
-            if (btn) btn.textContent = "دخول المستوى " + k.toUpperCase();
-          });
-        } else {
-          vipTopBtn.classList.remove("unlocked");
-          vipTopTxt.textContent = "ترقية PRO • " + (cfg.priceProEgp || 100) + " ج.م";
-          if (offerBanner) offerBanner.style.display = "";
-        }
-      }
+      const daysAr = ["س", "ح", "ن", "ث", "ر", "خ", "ج"];
+      const litCount = Math.min(7, Math.max(1, streak));
+      document.getElementById("weekRow").innerHTML = daysAr.map((d, i) =>
+        '<div class="day-pill ' + (i < litCount ? "lit" : "") + '">' + d + "<span>" + (i < litCount ? "🔥" : "○") + "</span></div>"
+      ).join("");
 
       function updateProgressUI() {
-        const levels = cfg.levels || {};
-        const counts = {
-          a1: safeList((levels.a1 && levels.a1.storageKey) || "a1_done_v2").length,
-          a2: safeList((levels.a2 && levels.a2.storageKey) || "a2_done_v1").length,
-          b1: safeList((levels.b1 && levels.b1.storageKey) || "b1_done_v1").length,
-          b2: safeList((levels.b2 && levels.b2.storageKey) || "b2_done_v1").length
+        const lvls = cfg.levels || {};
+        const c = {
+          a1: safeList((lvls.a1 && lvls.a1.storageKey) || "a1_done_v2").length,
+          a2: safeList((lvls.a2 && lvls.a2.storageKey) || "a2_done_v1").length,
+          b1: safeList((lvls.b1 && lvls.b1.storageKey) || "b1_done_v1").length,
+          b2: safeList((lvls.b2 && lvls.b2.storageKey) || "b2_done_v1").length
         };
+        const total = c.a1 + c.a2 + c.b1 + c.b2;
+        const pct = Math.min(100, Math.round((total / 160) * 100));
+        const xp = parseInt(localStorage.getItem("alp_xp") || "0", 10);
 
-        const totalDone = counts.a1 + counts.a2 + counts.b1 + counts.b2;
-        const totalPct = Math.min(100, Math.round((totalDone / 160) * 100));
-
-        document.getElementById("totalText").innerHTML =
-          '<span dir="ltr">' + totalDone + " / 160</span> درس مكتمل (" + totalPct + "%)";
-        document.getElementById("totalBar").style.width = totalPct + "%";
-        document.getElementById("totalRingPct").textContent = totalPct + "%";
-
-        const circ = 201.06;
-        const ring = document.getElementById("totalRingFg");
-        if (ring) ring.style.strokeDashoffset = String(circ - (circ * totalPct) / 100);
+        document.getElementById("totalText").innerHTML = '<span dir="ltr">' + total + " / 160</span> درس مكتمل (" + pct + '%) • <span dir="ltr">' + xp + " XP</span>";
+        document.getElementById("totalRingPct").textContent = pct + "%";
+        document.getElementById("totalRingFg").style.strokeDashoffset = String(194.78 - (194.78 * pct) / 100);
 
         let rank = "الرتبة: مستكشف جديد";
-        if (totalDone >= 120) rank = "الرتبة: خبير استماع أمريكي 👑";
-        else if (totalDone >= 60) rank = "الرتبة: أذن أمريكية متقدمة 🔥";
-        else if (totalDone >= 20) rank = "الرتبة: متدرب محترف ⚡";
-        else if (totalDone >= 1) rank = "الرتبة: انطلاقة قوية 🚀";
+        if (total >= 120) rank = "الرتبة: خبير استماع أمريكي 👑";
+        else if (total >= 60) rank = "الرتبة: أذن أمريكية متقدمة 🔥";
+        else if (total >= 20) rank = "الرتبة: متدرب محترف ⚡";
+        else if (total >= 1) rank = "الرتبة: انطلاقة قوية 🚀";
         document.getElementById("rankBadge").textContent = rank;
 
         ["a1", "a2", "b1", "b2"].forEach((k) => {
-          const n = counts[k];
-          const p = Math.min(100, Math.round((n / 40) * 100));
-          const tEl = document.getElementById(k + "Text");
-          const bEl = document.getElementById(k + "Bar");
-          if (tEl) tEl.innerHTML = '<span dir="ltr">' + n + " / 40</span> درس";
-          if (bEl) bEl.style.width = p + "%";
+          document.getElementById(k + "Text").textContent = c[k] + " / 40";
+          document.getElementById(k + "Bar").style.width = Math.min(100, Math.round((c[k] / 40) * 100)) + "%";
         });
 
         const acc = safeList("alp_accent_done").length;
         const gr = safeList("alp_grammar_done").length;
         const rd = safeList("alp_reading_done_v2").length;
+        const intr = safeList("alp_interview_done").length;
 
-        const accEl = document.getElementById("accentProg");
-        const grEl = document.getElementById("gramProg");
-        const rdEl = document.getElementById("readProg");
-        if (accEl) accEl.innerHTML = '<span dir="ltr">' + acc + " / 20</span> سر";
-        if (grEl) grEl.innerHTML = '<span dir="ltr">' + gr + " / 25</span>";
-        if (rdEl) rdEl.innerHTML = '<span dir="ltr">' + rd + " / 40</span>";
-
-        const accBar = document.getElementById("accentBar");
-        const grBar = document.getElementById("gramBar");
-        const rdBar = document.getElementById("readBar");
-        if (accBar) accBar.style.width = Math.min(100, Math.round((acc / 20) * 100)) + "%";
-        if (grBar) grBar.style.width = Math.min(100, Math.round((gr / 25) * 100)) + "%";
-        if (rdBar) rdBar.style.width = Math.min(100, Math.round((rd / 40) * 100)) + "%";
+        document.getElementById("accentProg").textContent = acc + " / 20";
+        document.getElementById("accentBar").style.width = Math.min(100, Math.round((acc / 20) * 100)) + "%";
+        document.getElementById("gramProg").textContent = gr + " / 25";
+        document.getElementById("gramBar").style.width = Math.min(100, Math.round((gr / 25) * 100)) + "%";
+        document.getElementById("readProg").textContent = rd + " / 40";
+        document.getElementById("readBar").style.width = Math.min(100, Math.round((rd / 40) * 100)) + "%";
+        document.getElementById("intProg").textContent = intr + " / 12";
+        document.getElementById("intBar").style.width = Math.min(100, Math.round((intr / 12) * 100)) + "%";
       }
 
-      // Studio Sample Audio Player
-      const SAMPLES = {
-        a1: {
-          src: "audio/a1/a1_01.mp3",
-          title: "الدرس 1 — مستوى A1 (مجاني)",
-          desc: "تأسيس ووضوح لتدريب الأذن باللكنة الأمريكية"
-        },
-        b2: {
-          src: "audio/b2/b2_01.mp3",
-          title: "الدرس 1 — مستوى B2 (سرعة طبيعية)",
-          desc: "سرعة البودكاست الأمريكية الحقيقية + ربط الأصوات"
+      // 5. Smart Resume + Goal Selector
+      try {
+        const lastL = JSON.parse(localStorage.getItem("alp_last_lesson") || "null");
+        if (lastL && lastL.url && lastL.ar) {
+          document.getElementById("resumeTitle").textContent = lastL.code + " • الدرس " + lastL.num + ": " + lastL.ar;
+          const rc = document.getElementById("resumeCard");
+          rc.href = lastL.url;
+          rc.classList.add("show");
         }
+      } catch (e) {}
+
+      const GOALS = {
+        movies: "📌 روتين اليوم (15 دقيقة): درس واحد مع تفعيل «أشعة X» + سر من معمل اللهجة + جولة في تحدي الـ 60 ثانية.",
+        callcenter: "💼 روتين القبول في الإنترفيو: تدرّب بالمايك على سؤالين من «مختبر إنترفيو الكول سنتر» + درس استماع B1/B2.",
+        daily: "✈️ روتين الطلاقة اليومية: درس من A1 أو A2 + الترديد مع جمل الشادونج + قاعدة من قواعد الشارع."
       };
-
-      let activeSampleKey = "a1";
-      const sampleAudio = document.getElementById("sampleAudio");
-      const sampleBox = document.getElementById("sampleBox");
-      const samplePlayBtn = document.getElementById("samplePlayBtn");
-      const samplePlayIco = document.getElementById("samplePlayIco");
-      const sampleProgFill = document.getElementById("sampleProgFill");
-      const sampleProgTrack = document.getElementById("sampleProgTrack");
-      const sampleTime = document.getElementById("sampleTime");
-      const sampleTitle = document.getElementById("sampleTitle");
-      const sampleDesc = document.getElementById("sampleDesc");
-
-      function fmt(sec) {
-        if (!isFinite(sec) || sec < 0) return "--:--";
-        const m = Math.floor(sec / 60);
-        const s = Math.floor(sec % 60);
-        return m + ":" + String(s).padStart(2, "0");
+      let activeGoal = localStorage.getItem("alp_user_goal") || "movies";
+      function renderGoal() {
+        document.querySelectorAll("#goalChips .g-chip").forEach((b) => b.classList.toggle("active", b.dataset.goal === activeGoal));
+        document.getElementById("goalPlanText").textContent = GOALS[activeGoal] || GOALS.movies;
       }
-
-      function loadSample(key, autoPlay) {
-        activeSampleKey = key;
-        const s = SAMPLES[key] || SAMPLES.a1;
-        sampleAudio.pause();
-        sampleAudio.src = s.src;
-        sampleTitle.textContent = s.title;
-        sampleDesc.textContent = s.desc;
-        sampleProgFill.style.width = "0%";
-        sampleTime.textContent = "0:00 / --:--";
-        sampleBox.classList.remove("playing");
-        samplePlayIco.outerHTML = SVG_PLAY.replace("<svg ", '<svg id="samplePlayIco" ');
-        document.querySelectorAll(".s-tab").forEach((b) => {
-          b.classList.toggle("active", b.dataset.sample === key);
-        });
-        if (autoPlay) sampleAudio.play().catch(() => {});
-      }
-
-      function setPlayIcon(isPlaying) {
-        const cur = document.getElementById("samplePlayIco");
-        if (!cur) return;
-        cur.outerHTML = (isPlaying ? SVG_PAUSE : SVG_PLAY).replace("<svg ", '<svg id="samplePlayIco" ');
-      }
-
-      document.querySelectorAll(".s-tab").forEach((btn) => {
-        btn.onclick = () => loadSample(btn.dataset.sample, true);
+      document.querySelectorAll("#goalChips .g-chip").forEach((b) => {
+        b.onclick = () => { activeGoal = b.dataset.goal; localStorage.setItem("alp_user_goal", activeGoal); renderGoal(); };
       });
+      renderGoal();
 
-      samplePlayBtn.onclick = () => {
-        if (!sampleAudio.src) sampleAudio.src = SAMPLES[activeSampleKey].src;
-        if (sampleAudio.paused) sampleAudio.play().catch(() => {});
-        else sampleAudio.pause();
-      };
-
-      sampleAudio.addEventListener("play", () => {
-        sampleBox.classList.add("playing");
-        setPlayIcon(true);
-      });
-      sampleAudio.addEventListener("pause", () => {
-        sampleBox.classList.remove("playing");
-        setPlayIcon(false);
-      });
-      sampleAudio.addEventListener("ended", () => {
-        sampleBox.classList.remove("playing");
-        setPlayIcon(false);
-      });
-      sampleAudio.addEventListener("loadedmetadata", () => {
-        sampleTime.textContent = "0:00 / " + fmt(sampleAudio.duration);
-      });
-      sampleAudio.addEventListener("timeupdate", () => {
-        if (!sampleAudio.duration) return;
-        const pct = Math.min(100, (sampleAudio.currentTime / sampleAudio.duration) * 100);
-        sampleProgFill.style.width = pct + "%";
-        sampleTime.textContent = fmt(sampleAudio.currentTime) + " / " + fmt(sampleAudio.duration);
-      });
-      sampleProgTrack.onclick = (e) => {
-        if (!sampleAudio.duration) return;
-        const rect = sampleProgTrack.getBoundingClientRect();
-        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-        sampleAudio.currentTime = ratio * sampleAudio.duration;
-      };
-
-      // Unified PRO Modal wiring
-      function openProModal() {
-        if (AUTH && AUTH.openUpgradeModal) {
-          AUTH.openUpgradeModal(
-            "افتح الـ 160 درس في جميع المستويات (A1–B2) + معمل اللهجة + قواعد الشارع + مختبر القراءة + تقييم النطق AI والشهادات.",
-            () => syncProUI()
-          );
-          return;
-        }
-        document.getElementById("vipModal").classList.add("open");
-      }
-
-      document.getElementById("vipTopBtn").onclick = () => {
-        if (AUTH && AUTH.isPro()) return;
-        openProModal();
-      };
-      document.getElementById("openVipFooter").onclick = openProModal;
-      document.getElementById("vipCloseBtn").onclick = () => {
-        document.getElementById("vipModal").classList.remove("open");
-      };
-      document.getElementById("vipActivateBtn").onclick = () => {
-        const val = document.getElementById("vipCodeInput").value;
-        if (AUTH && AUTH.unlockPro(val)) {
-          document.getElementById("vipModal").classList.remove("open");
-          syncProUI();
+      // 6. PRO Modal & Status Sync
+      function syncProUI() {
+        const unlocked = AUTH ? AUTH.isPro() : localStorage.getItem("alp_vip_unlocked") === "true";
+        const topBtn = document.getElementById("vipTopBtn");
+        const topTxt = document.getElementById("vipTopTxt");
+        const offer = document.getElementById("offerBanner");
+        if (unlocked) {
+          topBtn.classList.add("unlocked");
+          topTxt.textContent = "عضو PRO";
+          if (offer) offer.style.display = "none";
+          document.querySelectorAll("[data-state-for]").forEach((el) => { el.textContent = "مفتوح PRO"; });
+          ["a1", "a2", "b1", "b2"].forEach((k) => {
+            const tag = document.querySelector('[data-lvl-tag="' + k + '"]');
+            const btn = document.getElementById(k + "Btn");
+            if (tag) tag.textContent = "مفتوح بالكامل • 40 درس";
+            if (btn) btn.textContent = "دخول المستوى " + k.toUpperCase() + " ⬅";
+          });
         } else {
-          document.getElementById("vipErr").textContent = "الكود غير صحيح — تأكد من نسخه كاملاً.";
+          topBtn.classList.remove("unlocked");
+          topTxt.textContent = "PRO • " + (cfg.priceProEgp || 100) + " ج.م";
         }
-      };
+      }
 
+      function openPro() {
+        if (AUTH && AUTH.openUpgradeModal) {
+          AUTH.openUpgradeModal("افتح الـ 160 درس + 12 سؤال إنترفيو كول سنتر + معمل اللهجة والقواعد والقراءة بـ 100 ج.م مدى الحياة.", syncProUI);
+        }
+      }
+      document.getElementById("vipTopBtn").onclick = () => { if (!(AUTH && AUTH.isPro())) openPro(); };
+      document.getElementById("openVipFooter").onclick = openPro;
+      document.getElementById("bnavProBtn").onclick = () => { if (!(AUTH && AUTH.isPro())) openPro(); };
       window.addEventListener("alp:pro-unlocked", syncProUI);
 
-      // PWA Install Button
+      // 7. PWA Install + Service Worker
       let deferredPrompt = null;
       const installBtn = document.getElementById("installBtn");
       window.addEventListener("beforeinstallprompt", (e) => {
@@ -1747,67 +867,14 @@
       installBtn.onclick = async () => {
         if (!deferredPrompt) return;
         deferredPrompt.prompt();
-        try {
-          await deferredPrompt.userChoice;
-        } catch (err) {}
+        try { await deferredPrompt.userChoice; } catch (err) {}
         deferredPrompt = null;
         installBtn.style.display = "none";
       };
-
-      // Register Service Worker
       if ("serviceWorker" in navigator) {
-        window.addEventListener("load", () => {
-          navigator.serviceWorker.register("./sw.js").catch(() => {});
-        });
+        window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(() => {}); });
       }
 
-      // Whale v3: Resume Card + Goal Routine + Interview Progress + Bottom Nav
-      try {
-        const lastL = JSON.parse(localStorage.getItem("alp_last_lesson") || "null");
-        if (lastL && lastL.url && lastL.ar) {
-          const rc = document.getElementById("resumeCard");
-          document.getElementById("resumeTitle").textContent = lastL.code + " • الدرس " + lastL.num + ": " + lastL.ar;
-          rc.href = lastL.url;
-          rc.classList.add("show");
-        }
-      } catch (e) {}
-
-      const GOAL_PLANS = {
-        movies: "📌 روتين اليوم (15 دقيقة): 1 درس من مستواك مع تفعيل «أشعة X للنطق» + سر واحد من معمل اللهجة + تحدي الـ 60 ثانية.",
-        callcenter: "💼 روتين القبول في الإنترفيو: تدرّب على سؤالين من «مختبر إنترفيو الكول سنتر» بالمايك + درس استماع B1/B2 + سر ربط كلمات.",
-        daily: "✈️ روتين الطلاقة اليومية: درس واحد من A1 أو A2 + الترديد مع جمل الشادونج + قاعدة واحدة من قواعد الشارع الأمريكي."
-      };
-      let activeGoal = localStorage.getItem("alp_user_goal") || "movies";
-      function renderGoal() {
-        document.querySelectorAll("#goalChips .g-chip").forEach((b) => {
-          b.classList.toggle("active", b.dataset.goal === activeGoal);
-        });
-        const gp = document.getElementById("goalPlanText");
-        if (gp) gp.textContent = GOAL_PLANS[activeGoal] || GOAL_PLANS.movies;
-      }
-      document.querySelectorAll("#goalChips .g-chip").forEach((b) => {
-        b.onclick = () => {
-          activeGoal = b.dataset.goal;
-          localStorage.setItem("alp_user_goal", activeGoal);
-          renderGoal();
-        };
-      });
-      renderGoal();
-
-      const intDone = safeList("alp_interview_done").length;
-      const intProg = document.getElementById("intProg");
-      const intBar = document.getElementById("intBar");
-      if (intProg) intProg.textContent = intDone + " / 12";
-      if (intBar) intBar.style.width = Math.min(100, Math.round((intDone / 12) * 100)) + "%";
-
-      const bnavPro = document.getElementById("bnavProBtn");
-      if (bnavPro) bnavPro.onclick = () => {
-        if (AUTH && AUTH.isPro()) return;
-        openProModal();
-      };
-
-      loadSample("a1", false);
-      updateStreakAndTopbar();
       syncProUI();
       updateProgressUI();
     })();
