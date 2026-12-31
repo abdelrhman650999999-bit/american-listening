@@ -1,4 +1,4 @@
-const CACHE_NAME = "alp-cache-v20";
+const CACHE_NAME = "alp-cache-v21";
 const AUDIO_CACHE = "alp-audio-v1";
 const CORE_ASSETS = [
   "./",
