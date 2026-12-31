@@ -287,3 +287,267 @@ window.PLATFORM_CONFIG = {
     openUpgradeModal: openUpgradeModal
   };
 })();
+
+/* === ALP_V42_GLOBAL_UX === */
+(function () {
+  var savedTheme = "dark";
+  try {
+    savedTheme = localStorage.getItem("alp_theme") === "light" ? "light" : "dark";
+  } catch (e) {}
+  document.documentElement.setAttribute("data-theme", savedTheme);
+
+  function getPageName() {
+    var p = (location.pathname || "").split("/").pop() || "index.html";
+    return p.toLowerCase();
+  }
+
+  function applyTheme(t) {
+    var next = t === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("alp_theme", next); } catch (e) {}
+    var dockThemeIco = document.getElementById("alpDockThemeIco");
+    var dockThemeLbl = document.getElementById("alpDockThemeLbl");
+    if (dockThemeIco) dockThemeIco.textContent = next === "light" ? "🌙" : "☀️";
+    if (dockThemeLbl) dockThemeLbl.textContent = next === "light" ? "غامق" : "فاتح";
+    var homeBtn = document.getElementById("themeToggle");
+    if (homeBtn) homeBtn.textContent = next === "light" ? "🌙" : "☀️";
+  }
+
+  function toggleTheme() {
+    var cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+    applyTheme(cur === "light" ? "dark" : "light");
+  }
+
+  function collectAlpData() {
+    var data = {};
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && (k.indexOf("alp_") === 0 || k === "vip_unlocked" || k === "pro_unlocked")) {
+          data[k] = localStorage.getItem(k);
+        }
+      }
+    } catch (e) {}
+    return {
+      v: 42,
+      ts: new Date().toISOString(),
+      data: data
+    };
+  }
+
+  function encodeBackup(obj) {
+    var json = JSON.stringify(obj);
+    var bytes = new TextEncoder().encode(json);
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return "ALP-BK-" + btoa(bin);
+  }
+
+  function decodeBackup(raw) {
+    var str = String(raw || "").trim();
+    if (!str) throw new Error("empty");
+    if (str.indexOf("ALP-BK-") === 0) {
+      var bin = atob(str.slice(7));
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      str = new TextDecoder().decode(bytes);
+    }
+    var parsed = JSON.parse(str);
+    var payload = parsed && parsed.data && typeof parsed.data === "object" ? parsed.data : parsed;
+    if (!payload || typeof payload !== "object") throw new Error("invalid");
+    return payload;
+  }
+
+  function restorePayload(payload) {
+    var count = 0;
+    Object.keys(payload).forEach(function (k) {
+      if (k.indexOf("alp_") === 0 || k === "vip_unlocked" || k === "pro_unlocked") {
+        localStorage.setItem(k, String(payload[k]));
+        count++;
+      }
+    });
+    return count;
+  }
+
+  function injectGlobalStyles() {
+    if (document.getElementById("alpV42Styles")) return;
+    var page = getPageName();
+    var isSubpage = ["challenge.html", "interview.html", "accent.html", "grammar.html", "reading.html", "placement.html", "certificate.html", "vault.html"].indexOf(page) !== -1;
+
+    var css = "";
+    if (isSubpage) {
+      css +=
+        'body { padding-bottom: 92px !important; }\n' +
+        'html[data-theme="light"] body { background: linear-gradient(180deg, #faf7f2 0%, #f3ede2 100%) !important; color: #171c26 !important; }\n' +
+        'html[data-theme="light"] .topbar, html[data-theme="light"] header, html[data-theme="light"] .sticky-head { background: rgba(250,247,242,0.92) !important; border-color: rgba(18,24,38,0.10) !important; color: #171c26 !important; }\n' +
+        'html[data-theme="light"] .card, html[data-theme="light"] .panel, html[data-theme="light"] .box, html[data-theme="light"] .word-card, html[data-theme="light"] .lesson-card, html[data-theme="light"] .q-card, html[data-theme="light"] .cert-card, html[data-theme="light"] .stat-card, html[data-theme="light"] .hero, html[data-theme="light"] .intro-card, html[data-theme="light"] .result-card { background: #ffffff !important; border-color: rgba(18,24,38,0.11) !important; color: #171c26 !important; box-shadow: 0 10px 28px rgba(18,24,38,0.06) !important; }\n' +
+        'html[data-theme="light"] h1, html[data-theme="light"] h2, html[data-theme="light"] h3, html[data-theme="light"] .q-en, html[data-theme="light"] .title, html[data-theme="light"] .word-en, html[data-theme="light"] .ans-en { color: #111827 !important; }\n' +
+        'html[data-theme="light"] p, html[data-theme="light"] .sub, html[data-theme="light"] .q-ar, html[data-theme="light"] .ans-ar, html[data-theme="light"] .muted, html[data-theme="light"] .desc { color: #4b5563 !important; }\n' +
+        'html[data-theme="light"] .ans-box, html[data-theme="light"] .xray, html[data-theme="light"] .xray-box, html[data-theme="light"] .example-box { background: #f8f5ef !important; border-color: rgba(180,130,20,0.28) !important; color: #1f2937 !important; }\n' +
+        'html[data-theme="light"] .trap-warn { background: #fffbeb !important; border-color: rgba(217,119,6,0.32) !important; color: #92400e !important; }\n' +
+        'html[data-theme="light"] .opt, html[data-theme="light"] .m-btn, html[data-theme="light"] .pill, html[data-theme="light"] .tab, html[data-theme="light"] .back-btn, html[data-theme="light"] .chip { background: #f4f1ea !important; border-color: rgba(18,24,38,0.14) !important; color: #1f2937 !important; }\n' +
+        'html[data-theme="light"] .m-btn.primary, html[data-theme="light"] .btn-primary { background: linear-gradient(135deg, #c8941e, #a8760f) !important; color: #ffffff !important; border-color: transparent !important; }\n' +
+        'html[data-theme="light"] .m-btn.ai { background: rgba(16,185,129,0.14) !important; color: #065f46 !important; border-color: rgba(16,185,129,0.35) !important; }\n' +
+        'html[data-theme="light"] .opt.correct { background: rgba(16,185,129,0.16) !important; border-color: #10b981 !important; color: #065f46 !important; }\n' +
+        'html[data-theme="light"] .opt.wrong { background: rgba(239,68,68,0.14) !important; border-color: #ef4444 !important; color: #991b1b !important; }\n' +
+        'html[data-theme="light"] input, html[data-theme="light"] textarea, html[data-theme="light"] select { background: #ffffff !important; color: #111827 !important; border-color: rgba(18,24,38,0.18) !important; }\n' +
+        '.alp-sub-dock { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(520px, calc(100% - 20px)); background: rgba(12,17,29,0.88); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.11); border-radius: 20px; padding: 6px 8px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; z-index: 9990; box-shadow: 0 14px 36px rgba(0,0,0,0.45); font-family: "Cairo", system-ui, sans-serif; direction: rtl; }\n' +
+        'html[data-theme="light"] .alp-sub-dock { background: rgba(255,255,255,0.92); border-color: rgba(18,24,38,0.12); box-shadow: 0 14px 32px rgba(18,24,38,0.14); }\n' +
+        '.alp-sd-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 2px; border-radius: 13px; text-decoration: none; border: none; background: transparent; color: #94a3b8; font-family: inherit; font-size: 10px; font-weight: 800; cursor: pointer; transition: 0.18s; }\n' +
+        'html[data-theme="light"] .alp-sd-item { color: #526071; }\n' +
+        '.alp-sd-item.active { background: rgba(212,175,55,0.16); color: #f6df96; }\n' +
+        'html[data-theme="light"] .alp-sd-item.active { background: rgba(184,134,11,0.14); color: #8a6209; }\n' +
+        '.alp-sd-ico { font-size: 16px; line-height: 1; }\n';
+    }
+
+    css +=
+      '#alpBackupModal { position: fixed; inset: 0; background: rgba(4,7,14,0.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100001; font-family: "Cairo", system-ui, sans-serif; direction: rtl; }\n' +
+      '#alpBackupModal.open { display: flex; }\n' +
+      '.alp-bm-card { width: 100%; max-width: 440px; background: #0f172a; color: #f8fafc; border: 1px solid rgba(212,175,55,0.38); border-radius: 22px; padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.65); position: relative; }\n' +
+      'html[data-theme="light"] .alp-bm-card { background: #ffffff; color: #171c26; border-color: rgba(184,134,11,0.35); }\n' +
+      '.alp-bm-close { position: absolute; top: 12px; left: 12px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(148,163,184,0.28); background: transparent; color: inherit; font-weight: 900; cursor: pointer; }\n' +
+      '.alp-bm-title { font-size: 17px; font-weight: 900; margin: 0 0 4px; color: #f6df96; }\n' +
+      'html[data-theme="light"] .alp-bm-title { color: #8a6209; }\n' +
+      '.alp-bm-sub { font-size: 12px; color: #94a3b8; margin: 0 0 14px; line-height: 1.6; }\n' +
+      'html[data-theme="light"] .alp-bm-sub { color: #4b5563; }\n' +
+      '.alp-bm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }\n' +
+      '.alp-bm-btn { padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(212,175,55,0.35); background: rgba(212,175,55,0.12); color: inherit; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }\n' +
+      '.alp-bm-btn.primary { background: linear-gradient(135deg, #d4af37, #b48619); color: #090d16; border: none; }\n' +
+      '.alp-bm-ta { width: 100%; min-height: 76px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.28); background: rgba(2,6,23,0.65); color: #f8fafc; padding: 10px; font-family: monospace; font-size: 11.5px; direction: ltr; box-sizing: border-box; margin-bottom: 10px; }\n' +
+      'html[data-theme="light"] .alp-bm-ta { background: #f8f5ef; color: #111827; }\n' +
+      '.alp-bm-msg { font-size: 12px; font-weight: 800; min-height: 18px; text-align: center; margin-top: 6px; }\n';
+
+    var style = document.createElement("style");
+    style.id = "alpV42Styles";
+    style.textContent = css;
+    document.head.appendChild(style);
+  }
+
+  function ensureBackupModal() {
+    if (document.getElementById("alpBackupModal")) return;
+    var wrap = document.createElement("div");
+    wrap.id = "alpBackupModal";
+    wrap.innerHTML =
+      '<div class="alp-bm-card">' +
+        '<button type="button" class="alp-bm-close" id="alpBmClose">✕</button>' +
+        '<h3 class="alp-bm-title">💾 حفظ واسترجاع تقدّمك</h3>' +
+        '<p class="alp-bm-sub">احفظ دروسك المكتملة، سلسلة الأيام، خزنة الكلمات وتفعيل PRO عشان لو غيّرت موبايلك أو مسحت بيانات المتصفح ترجّع كل حاجة في ثانية.</p>' +
+        '<div class="alp-bm-row">' +
+          '<button type="button" class="alp-bm-btn primary" id="alpBmCopy">📋 نسخ كود الحفظ</button>' +
+          '<button type="button" class="alp-bm-btn" id="alpBmDownload">⬇️ تحميل ملف JSON</button>' +
+        '</div>' +
+        '<textarea class="alp-bm-ta" id="alpBmInput" placeholder="الصق كود ALP-BK-... هنا للاسترجاع"></textarea>' +
+        '<div class="alp-bm-row">' +
+          '<button type="button" class="alp-bm-btn primary" id="alpBmRestore">♻️ استرجاع من الكود</button>' +
+          '<label class="alp-bm-btn" style="text-align:center;display:block;">📂 رفع ملف JSON<input type="file" id="alpBmFile" accept=".json,.txt" style="display:none;"></label>' +
+        '</div>' +
+        '<div class="alp-bm-msg" id="alpBmMsg"></div>' +
+      '</div>';
+    document.body.appendChild(wrap);
+
+    var msg = document.getElementById("alpBmMsg");
+    var ta = document.getElementById("alpBmInput");
+    document.getElementById("alpBmClose").onclick = function () { wrap.classList.remove("open"); };
+    wrap.onclick = function (e) { if (e.target === wrap) wrap.classList.remove("open"); };
+
+    document.getElementById("alpBmCopy").onclick = function () {
+      var code = encodeBackup(collectAlpData());
+      ta.value = code;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(code).then(function () {
+          msg.style.color = "#34d399";
+          msg.textContent = "✅ تم نسخ كود النسخة الاحتياطية — احفظه في واتساب أو الملاحظات!";
+        }).catch(function () {
+          msg.style.color = "#fbbf24";
+          msg.textContent = "تم توليد الكود في المربع — انسخه يدوياً.";
+        });
+      } else {
+        msg.style.color = "#fbbf24";
+        msg.textContent = "تم توليد الكود في المربع — انسخه يدوياً.";
+      }
+    };
+
+    document.getElementById("alpBmDownload").onclick = function () {
+      var blob = new Blob([JSON.stringify(collectAlpData(), null, 2)], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "american-listening-backup.json";
+      a.click();
+      msg.style.color = "#34d399";
+      msg.textContent = "✅ تم تحميل ملف النسخة الاحتياطية!";
+    };
+
+    document.getElementById("alpBmRestore").onclick = function () {
+      try {
+        var n = restorePayload(decodeBackup(ta.value));
+        msg.style.color = "#34d399";
+        msg.textContent = "✅ تم استرجاع " + n + " عنصر بنجاح! جاري تحديث الصفحة...";
+        setTimeout(function () { location.reload(); }, 900);
+      } catch (e) {
+        msg.style.color = "#f87171";
+        msg.textContent = "❌ الكود غير صالح — تأكد إنك نسخته بالكامل.";
+      }
+    };
+
+    document.getElementById("alpBmFile").onchange = function (ev) {
+      var file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var n = restorePayload(decodeBackup(reader.result));
+          msg.style.color = "#34d399";
+          msg.textContent = "✅ تم استرجاع " + n + " عنصر من الملف! جاري التحديث...";
+          setTimeout(function () { location.reload(); }, 900);
+        } catch (e) {
+          msg.style.color = "#f87171";
+          msg.textContent = "❌ ملف النسخة الاحتياطية غير صالح.";
+        }
+      };
+      reader.readAsText(file);
+    };
+  }
+
+  function openBackupModal() {
+    ensureBackupModal();
+    document.getElementById("alpBmMsg").textContent = "";
+    document.getElementById("alpBackupModal").classList.add("open");
+  }
+
+  function injectSubpageDock() {
+    var page = getPageName();
+    var subpages = ["challenge.html", "interview.html", "accent.html", "grammar.html", "reading.html", "placement.html", "certificate.html", "vault.html"];
+    if (subpages.indexOf(page) === -1 || document.getElementById("alpSubDock")) return;
+    var isLight = document.documentElement.getAttribute("data-theme") === "light";
+    var nav = document.createElement("nav");
+    nav.id = "alpSubDock";
+    nav.className = "alp-sub-dock";
+    nav.setAttribute("aria-label", "التنقل السريع");
+    nav.innerHTML =
+      '<a href="index.html" class="alp-sd-item"><span class="alp-sd-ico">🏠</span><span>الرئيسية</span></a>' +
+      '<a href="challenge.html" class="alp-sd-item' + (page === "challenge.html" ? " active" : "") + '"><span class="alp-sd-ico">⚡</span><span>التحدي</span></a>' +
+      '<a href="interview.html" class="alp-sd-item' + (page === "interview.html" ? " active" : "") + '"><span class="alp-sd-ico">💼</span><span>المقابلات</span></a>' +
+      '<a href="vault.html" class="alp-sd-item' + (page === "vault.html" ? " active" : "") + '"><span class="alp-sd-ico">🗂️</span><span>الخزنة</span></a>' +
+      '<button type="button" class="alp-sd-item" id="alpDockBackup"><span class="alp-sd-ico">💾</span><span>حفظ</span></button>' +
+      '<button type="button" class="alp-sd-item" id="alpDockTheme"><span class="alp-sd-ico" id="alpDockThemeIco">' + (isLight ? "🌙" : "☀️") + '</span><span id="alpDockThemeLbl">' + (isLight ? "غامق" : "فاتح") + '</span></button>';
+    document.body.appendChild(nav);
+    document.getElementById("alpDockBackup").onclick = openBackupModal;
+    document.getElementById("alpDockTheme").onclick = toggleTheme;
+  }
+
+  window.ALP_BACKUP = {
+    openModal: openBackupModal,
+    toggleTheme: toggleTheme,
+    applyTheme: applyTheme
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      injectGlobalStyles();
+      injectSubpageDock();
+    });
+  } else {
+    injectGlobalStyles();
+    injectSubpageDock();
+  }
+})();

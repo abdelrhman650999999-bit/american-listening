@@ -1,4 +1,5 @@
-const CACHE_NAME = "alp-cache-v1";
+const CACHE_NAME = "alp-cache-v10";
+const AUDIO_CACHE = "alp-audio-v1";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -35,7 +36,7 @@ self.addEventListener("activate", (event) => {
     caches.keys().then((keys) => {
       return Promise.all(
         keys
-          .filter((key) => key !== CACHE_NAME)
+          .filter((key) => key !== CACHE_NAME && key !== AUDIO_CACHE)
           .map((key) => caches.delete(key))
       );
     })
@@ -47,7 +48,40 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
   const url = new URL(event.request.url);
-  if (url.origin !== location.origin || url.pathname.includes("/audio/") || url.pathname.includes("admin.html")) {
+  if (url.origin !== location.origin || url.pathname.includes("admin.html") || url.pathname.includes("key-generator.html")) {
+    return;
+  }
+
+  // Smart Offline Audio Cache: Cache-First for played MP3 lessons
+  if (url.pathname.includes("/audio/") && url.pathname.endsWith(".mp3")) {
+    if (event.request.headers.get("range")) {
+      // Let partial range requests stream smoothly, while warming cache in background
+      event.waitUntil(
+        caches.open(AUDIO_CACHE).then((cache) =>
+          cache.match(url.href).then((hit) => {
+            if (!hit) {
+              return fetch(url.href).then((res) => {
+                if (res && res.status === 200) cache.put(url.href, res.clone());
+              }).catch(() => {});
+            }
+          })
+        )
+      );
+      return;
+    }
+    event.respondWith(
+      caches.open(AUDIO_CACHE).then((cache) =>
+        cache.match(event.request).then((cached) => {
+          if (cached) return cached;
+          return fetch(event.request).then((networkRes) => {
+            if (networkRes && networkRes.status === 200) {
+              cache.put(event.request, networkRes.clone());
+            }
+            return networkRes;
+          });
+        })
+      )
+    );
     return;
   }
 
