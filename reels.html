@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>صانع ريلز الإنجليزي السينمائي (9:16 Video Studio) | أكاديمية الاستماع الأمريكي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #040710;
+      --surface: rgba(13, 20, 38, 0.92);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(212, 175, 55, 0.44);
+      --gold: #d4af37;
+      --gold-l: #f8e3a1;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; min-height: 100vh;
+      background:
+        radial-gradient(circle at 86% 5%, rgba(212, 175, 55, 0.16), transparent 44%),
+        radial-gradient(circle at 12% 20%, rgba(244, 63, 94, 0.11), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Cairo", system-ui, sans-serif;
+      padding-bottom: 112px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 16px;
+      background: rgba(4, 7, 16, 0.88); backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .back-btn {
+      text-decoration: none; color: var(--text); font-weight: 800; font-size: 12.5px;
+      padding: 7px 13px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .tb-title { font-weight: 900; font-size: 14px; }
+    .badge {
+      font-size: 11px; font-weight: 900; padding: 5px 11px; border-radius: 999px;
+      background: rgba(212, 175, 55, 0.16); border: 1px solid rgba(212, 175, 55, 0.45); color: var(--gold-l);
+    }
+
+    .wrap { max-width: 720px; margin: 0 auto; padding: 16px 14px; }
+    .hero {
+      background: linear-gradient(155deg, rgba(18, 28, 52, 0.95), rgba(8, 13, 25, 0.98));
+      border: 1px solid var(--border-gold); border-radius: 24px;
+      padding: 18px; margin-bottom: 14px;
+    }
+    .hero h1 { margin: 0 0 5px; font-size: 19.5px; font-weight: 900; color: var(--gold-l); }
+    .hero p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+
+    .studio-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .preview-wrap {
+      display: flex; flex-direction: column; align-items: center;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 16px;
+    }
+    #reelCanvas {
+      width: 100%; max-width: 300px; aspect-ratio: 9 / 16;
+      border-radius: 22px; border: 1px solid var(--border-gold);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55); display: block;
+    }
+
+    .ctrl-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 16px;
+    }
+    .lbl { font-size: 12px; font-weight: 900; color: var(--gold-l); margin-bottom: 7px; }
+    .sel {
+      width: 100%; padding: 11px 13px; border-radius: 14px; margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(6, 10, 22, 0.85);
+      color: var(--text); font-family: inherit; font-size: 13px; font-weight: 700;
+    }
+    .themes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+    .th-btn {
+      padding: 10px 8px; border-radius: 13px; cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.13); background: rgba(255, 255, 255, 0.05);
+      color: var(--text); font-family: inherit; font-size: 12px; font-weight: 800;
+    }
+    .th-btn.active { background: linear-gradient(135deg, #f3d27a, #bd8b18); color: #090d16; border-color: transparent; }
+
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      flex: 1; min-width: 140px; padding: 12px 14px; border-radius: 14px; cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.06);
+      color: var(--text); font-family: inherit; font-size: 13px; font-weight: 900;
+    }
+    .btn.gold { background: linear-gradient(135deg, #f3d27a, #bd8b18); color: #090d16; border: none; }
+    .btn.rec { background: linear-gradient(135deg, #fb7185, #e11d48); color: #fff; border: none; }
+    .status-txt { margin-top: 10px; font-size: 12.2px; font-weight: 800; color: #6ee7b7; text-align: center; min-height: 20px; }
+
+    .pro-wall {
+      background: linear-gradient(155deg, rgba(212, 175, 55, 0.16), rgba(13, 20, 38, 0.96));
+      border: 1px solid rgba(212, 175, 55, 0.5); border-radius: 24px;
+      padding: 28px 18px; text-align: center;
+    }
+    .hidden { display: none !important; }
+
+    html[data-theme="light"] {
+      --bg: #f6f1e7; --surface: #ffffff; --border: rgba(15, 23, 42, 0.1);
+      --border-gold: rgba(180, 134, 25, 0.36); --gold-l: #8a6209; --text: #111827; --muted: #4b5563;
+    }
+    html[data-theme="light"] .hero, html[data-theme="light"] .preview-wrap, html[data-theme="light"] .ctrl-card { background: #ffffff !important; }
+    html[data-theme="light"] .sel { background: #f8f5ef !important; color: #111827 !important; }
+    html[data-theme="light"] .pro-wall { background: linear-gradient(155deg, #fffbeb, #fef3c7) !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="back-btn">⬅ الرئيسية</a>
+    <div class="tb-title">🎥 صانع ريلز الإنجليزي 9:16</div>
+    <span class="badge">HD VIDEO</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>صانع فيديوهات وريلز الإنجليزي السينمائي 🎥</h1>
+      <p>حوّل أي جملة أمريكية بصوت الاستوديو الحقيقي إلى **فيديو ريلز عمودي (9:16)** بموجة صوت حية وكلمات مضيئة كاراوكي وترجمة الشارع — جاهز للنشر فوراً على تيك توك، ريلز، وستوري واتساب!</p>
+    </section>
+
+    <section class="pro-wall hidden" id="proWall">
+      <div style="font-size:42px;margin-bottom:8px;">🎥🔒</div>
+      <div style="font-size:17px;font-weight:900;color:var(--gold-l);margin-bottom:6px;">صانع ريلز الإنجليزي السينمائي — حصري لأعضاء PRO</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;">صدّر فيديوهات ريلز احترافية بالصوت الأمريكي الحقيقي والترجمة المتزامنة بضغطة واحدة مع كل الاستوديوهات والـ 200 قصة والـ 20 رواية.</div>
+      <button class="btn gold" id="unlockReelBtn" style="max-width:280px;">👑 فتح PRO الآن (100 ج.م مدى الحياة)</button>
+    </section>
+
+    <div class="studio-grid" id="reelBody">
+      <div class="ctrl-card">
+        <div class="lbl">1️⃣ اختر الجملة الأمريكية (بصوت استوديو حقيقي):</div>
+        <select class="sel" id="clipSel"></select>
+
+        <div class="lbl">2️⃣ اختر الثيم السينمائي:</div>
+        <div class="themes" id="themeRow">
+          <button class="th-btn active" data-th="gold">👑 أسود × ذهبي ملكي</button>
+          <button class="th-btn" data-th="neon">🗽 نيويورك نيون</button>
+          <button class="th-btn" data-th="emerald">🌿 زمردي استوديو</button>
+          <button class="th-btn" data-th="ivory">📜 عاجي فاخر</button>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" id="previewBtn">▶ معاينة لايف</button>
+          <button class="btn gold" id="exportBtn">🎬 تصدير فيديو ريلز (HD)</button>
+        </div>
+        <div class="status-txt" id="statusTxt"></div>
+      </div>
+
+      <div class="preview-wrap">
+        <canvas id="reelCanvas" width="720" height="1280"></canvas>
+      </div>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const CLIPS = [
+        { audio: "audio/shadow/sh_1.mp3", lvl: "A2 • الشارع الأمريكي", en: "I'm gonna grab a quick bite before the meeting starts.", street: "I'm gonna grab-a quick bite b'fore the meeding starts", ar: "هاكل حاجة سريعة قبل ما الاجتماع يبدأ." },
+        { audio: "audio/shadow/sh_2.mp3", lvl: "A2 • محادثة يومية", en: "Honestly, I didn't expect it to work out that fast!", street: "Hones'ly, I didn' expect-it ta work-out that fast!", ar: "بصراحة ما كنتش متوقع إنها تنجح بالسرعة دي!" },
+        { audio: "audio/shadow/sh_3.mp3", lvl: "B1 • ربط سريع", en: "Wait a second, you're telling me you did all of this by yourself?", street: "Waida second — ya tellin' me ya did all-a-this by yerself?", ar: "ثانية واحدة — إنت بتقولي إنك عملت كل ده لوحدك؟" },
+        { audio: "audio/shadow/sh_4.mp3", lvl: "B1 • شغل وتعاون", en: "Let me know if you need a hand with anything this week.", street: "Lemme know if ya need-a hand with anything this week.", ar: "عرفني لو محتاج أي مساعدة الأسبوع ده." },
+        { audio: "audio/shadow/sh_5.mp3", lvl: "B2 • تحفيز وطلاقة", en: "At the end of the day, consistency beats talent every single time.", street: "At the end-a the day, consistency beats talen' every single time.", ar: "في نهاية اليوم، الاستمرارية بتغلب الموهبة في كل مرة." },
+        { audio: "audio/shadow/sh_6.mp3", lvl: "B2 • إنترفيو", en: "Could you walk me through how you handled that situation?", street: "Couldja walk me through how ya handled that situation?", ar: "ممكن تشرحلي خطوة بخطوة إزاي اتعاملت مع الموقف ده؟" },
+        { audio: "audio/challenge/c_1.mp3", lvl: "A1 • حذف الـ T", en: "I have a job interview at twenty past ten.", street: "I have a job innerview at twenny past ten.", ar: "عندي مقابلة شغل الساعة عشرة وتلت." },
+        { audio: "audio/challenge/c_2.mp3", lvl: "A2 • ربط الحروف", en: "Check it out and turn it off.", street: "Che-ki-dout an' tur-ni-doff.", ar: "بص على ده واقفله." },
+        { audio: "audio/challenge/c_3.mp3", lvl: "B1 • اختصارات", en: "Let me tell you, I should have left earlier.", street: "Lemme tell ya, I shoulda left earlier.", ar: "خليني أقولك، كان المفروض أمشي بدري." },
+        { audio: "audio/challenge/c_5.mp3", lvl: "B2 • سرعة طبيعية", en: "What are you doing? Nothing much, just working.", street: "Whatcha doin'? Nothin' much, just workin'.", ar: "بتعمل إيه؟ مفيش جديد، شغال بس." }
+      ];
+
+      const THEMES = {
+        gold: { bg1: "#040710", bg2: "#131c36", accent: "#f8e3a1", accent2: "#d4af37", text: "#ffffff", sub: "#cbd5e1" },
+        neon: { bg1: "#050516", bg2: "#1d1142", accent: "#38bdf8", accent2: "#f43f5e", text: "#ffffff", sub: "#cbd5e1" },
+        emerald: { bg1: "#03120e", bg2: "#0b2e24", accent: "#6ee7b7", accent2: "#10b981", text: "#ffffff", sub: "#d1fae5" },
+        ivory: { bg1: "#faf6ee", bg2: "#efe6d4", accent: "#92400e", accent2: "#d4af37", text: "#111827", sub: "#4b5563" }
+      };
+
+      const sel = document.getElementById("clipSel");
+      CLIPS.forEach((c, i) => {
+        const o = document.createElement("option");
+        o.value = String(i);
+        o.textContent = (i + 1) + ". " + c.en.slice(0, 46) + "...";
+        sel.appendChild(o);
+      });
+
+      let curIdx = 0, curTheme = "gold", isPlaying = false, isExporting = false, progress = 0, phase = 0;
+      const canvas = document.getElementById("reelCanvas");
+      const g = canvas.getContext("2d");
+      const statusTxt = document.getElementById("statusTxt");
+      const proWall = document.getElementById("proWall");
+      const reelBody = document.getElementById("reelBody");
+
+      function isPro() {
+        return window.ALP_AUTH ? window.ALP_AUTH.isPro() : (localStorage.getItem("alp_vip_unlocked") === "true");
+      }
+
+      function wrapLines(text, maxW, font) {
+        g.font = font;
+        const words = text.split(/\s+/);
+        const lines = [];
+        let line = "";
+        words.forEach((w) => {
+          const test = line ? (line + " " + w) : w;
+          if (g.measureText(test).width > maxW && line) {
+            lines.push(line);
+            line = w;
+          } else {
+            line = test;
+          }
+        });
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      function drawFrame() {
+        const th = THEMES[curTheme];
+        const c = CLIPS[curIdx];
+        const bg = g.createLinearGradient(0, 0, 720, 1280);
+        bg.addColorStop(0, th.bg1);
+        bg.addColorStop(1, th.bg2);
+        g.fillStyle = bg;
+        g.fillRect(0, 0, 720, 1280);
+
+        // Luxury frame
+        g.strokeStyle = th.accent2;
+        g.lineWidth = 4;
+        g.strokeRect(32, 32, 656, 1216);
+
+        // Top Brand Pill
+        g.textAlign = "center";
+        g.fillStyle = th.accent;
+        g.font = "900 28px Plus Jakarta Sans, Cairo, sans-serif";
+        g.fillText("AMERICAN LISTENING PRO", 360, 120);
+        g.fillStyle = th.sub;
+        g.font = "800 24px Cairo, sans-serif";
+        g.fillText(c.lvl, 360, 165);
+
+        // Karaoke English Text
+        const words = c.en.split(/\s+/);
+        const activeWordIdx = isPlaying ? Math.min(words.length - 1, Math.floor(progress * words.length)) : -1;
+        const lines = wrapLines(c.en, 580, "800 44px Plus Jakarta Sans, sans-serif");
+        let y = 390, wCounter = 0;
+        lines.forEach((ln) => {
+          const lw = ln.split(/\s+/);
+          g.font = "800 44px Plus Jakarta Sans, sans-serif";
+          const totalW = g.measureText(ln).width;
+          let x = (720 - totalW) / 2;
+          g.textAlign = "left";
+          lw.forEach((word) => {
+            const isHi = wCounter <= activeWordIdx;
+            g.fillStyle = isHi ? th.accent : th.text;
+            g.fillText(word, x, y);
+            x += g.measureText(word + " ").width;
+            wCounter++;
+          });
+          y += 62;
+        });
+
+        // Street X-Ray Box
+        g.textAlign = "center";
+        g.fillStyle = "rgba(212,175,55,0.14)";
+        g.fillRect(64, 650, 592, 118);
+        g.strokeStyle = th.accent2;
+        g.lineWidth = 2;
+        g.strokeRect(64, 650, 592, 118);
+        g.fillStyle = th.accent;
+        g.font = "800 22px Cairo, sans-serif";
+        g.fillText("🔬 كيف ينطقها الأمريكان بالسرعة الحقيقية:", 360, 692);
+        const stLines = wrapLines(c.street, 540, "700 24px Plus Jakarta Sans, sans-serif");
+        g.fillStyle = th.text;
+        g.font = "700 24px Plus Jakarta Sans, sans-serif";
+        stLines.slice(0, 2).forEach((sl, si) => g.fillText(sl, 360, 730 + si * 30));
+
+        // Arabic Translation
+        g.fillStyle = th.sub;
+        const arLines = wrapLines(c.ar, 560, "800 32px Cairo, sans-serif");
+        g.font = "800 32px Cairo, sans-serif";
+        arLines.slice(0, 2).forEach((al, ai) => g.fillText(al, 360, 845 + ai * 44));
+
+        // Dancing Spectrum Visualizer
+        if (isPlaying) phase += 0.18;
+        const bars = 32, bw = 12, gap = 6, startX = (720 - bars * (bw + gap)) / 2;
+        for (let i = 0; i < bars; i++) {
+          const amp = isPlaying ? (0.22 + 0.78 * Math.abs(Math.sin(phase + i * 0.42) * Math.cos(phase * 0.7 + i * 0.18))) : 0.12;
+          const bh = Math.max(10, amp * 110);
+          g.fillStyle = i % 2 === 0 ? th.accent : th.accent2;
+          g.fillRect(startX + i * (bw + gap), 1030 - bh / 2, bw, bh);
+        }
+
+        // Bottom CTA
+        g.fillStyle = th.accent;
+        g.font = "900 24px Cairo, sans-serif";
+        g.fillText("🎧 أكاديمية الاستماع الأمريكي • 200 قصة + 20 رواية", 360, 1185);
+      }
+
+      function animLoop() {
+        drawFrame();
+        requestAnimationFrame(animLoop);
+      }
+
+      async function runReel(recordVideo) {
+        if (!isPro() || isExporting) return;
+        const c = CLIPS[curIdx];
+        const a = new Audio(c.audio);
+        a.crossOrigin = "anonymous";
+        let recorder = null, chunks = [], actx = null;
+
+        if (recordVideo) {
+          isExporting = true;
+          statusTxt.textContent = "🎬 جاري تسجيل وتصدير الفيديو بالصوت الحقيقي...";
+          try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            actx = new AC();
+            const src = actx.createMediaElementSource(a);
+            const dest = actx.createMediaStreamDestination();
+            src.connect(dest);
+            src.connect(actx.destination);
+            const canvasStream = canvas.captureStream(30);
+            const combined = new MediaStream([
+              ...canvasStream.getVideoTracks(),
+              ...dest.stream.getAudioTracks()
+            ]);
+            const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus")
+              ? "video/webm;codecs=vp8,opus"
+              : "video/webm";
+            recorder = new MediaRecorder(combined, { mimeType: mime });
+            recorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+            recorder.onstop = () => {
+              const blob = new Blob(chunks, { type: "video/webm" });
+              const url = URL.createObjectURL(blob);
+              const link = document.createElement("a");
+              link.href = url;
+              link.download = "American-Listening-Reel-" + (curIdx + 1) + ".webm";
+              link.click();
+              statusTxt.textContent = "✅ تم تحميل فيديو الريلز بنجاح! جاهز للنشر.";
+              isExporting = false;
+              if (actx) actx.close().catch(() => {});
+            };
+            recorder.start();
+          } catch (e) {
+            isExporting = false;
+            statusTxt.textContent = "⚠️ تعذّر التسجيل على هذا المتصفح — جرّب Chrome أو Brave.";
+            return;
+          }
+        } else {
+          statusTxt.textContent = "▶ جاري المعاينة الحية...";
+        }
+
+        isPlaying = true;
+        progress = 0;
+        a.ontimeupdate = () => {
+          if (a.duration) progress = a.currentTime / a.duration;
+        };
+        a.onended = () => {
+          isPlaying = false;
+          progress = 1;
+          if (recorder && recorder.state !== "inactive") {
+            setTimeout(() => recorder.stop(), 350);
+          } else {
+            statusTxt.textContent = "✅ انتهت المعاينة — اضغط تصدير لتحميل الفيديو.";
+          }
+        };
+        a.play().catch(() => {
+          isPlaying = false;
+          isExporting = false;
+          statusTxt.textContent = "اضغط مرة أخرى للسماح بتشغيل الصوت.";
+        });
+      }
+
+      sel.onchange = () => { curIdx = parseInt(sel.value, 10) || 0; progress = 0; };
+      document.querySelectorAll("#themeRow .th-btn").forEach((b) => {
+        b.onclick = () => {
+          document.querySelectorAll("#themeRow .th-btn").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          curTheme = b.dataset.th;
+        };
+      });
+      document.getElementById("previewBtn").onclick = () => runReel(false);
+      document.getElementById("exportBtn").onclick = () => runReel(true);
+
+      function syncGate() {
+        if (isPro()) {
+          proWall.classList.add("hidden");
+          reelBody.classList.remove("hidden");
+        } else {
+          proWall.classList.remove("hidden");
+          reelBody.classList.add("hidden");
+        }
+      }
+
+      document.getElementById("unlockReelBtn").onclick = () => {
+        if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) {
+          window.ALP_AUTH.openUpgradeModal("افتح صانع ريلز الإنجليزي السينمائي + الـ 200 قصة + الـ 20 رواية وكل الاستوديوهات بـ 100 ج.م مدى الحياة.", syncGate);
+        }
+      };
+      window.addEventListener("alp:pro-unlocked", syncGate);
+
+      animLoop();
+      syncGate();
+    })();
+  </script>
+</body>
+</html>

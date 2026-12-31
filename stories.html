@@ -727,6 +727,34 @@
       color: #fde68a; font-family: inherit; font-size: 11.5px; font-weight: 900; cursor: pointer;
     }
 
+  
+    /* v17.0 Spotify-Style Live Karaoke Paragraph Sync & Loop */
+    .para-block {
+      border-radius: 16px;
+      padding: 12px 12px 14px;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+      cursor: pointer;
+    }
+    .para-block.active-para {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(16, 185, 129, 0.08));
+      border: 1px solid rgba(212, 175, 55, 0.48) !important;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.14);
+    }
+    .para-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 6px; font-size: 10.5px; font-weight: 800; color: var(--muted);
+    }
+    .para-loop-btn {
+      padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05); color: var(--gold-l);
+      font-family: inherit; font-size: 10.5px; font-weight: 900; cursor: pointer;
+    }
+    .para-loop-btn.on { background: rgba(212,175,55,0.28); border-color: var(--gold); }
+    html[data-theme="light"] .para-block.active-para {
+      background: linear-gradient(135deg, #fffbeb, #ecfdf5) !important;
+      border-color: rgba(180, 134, 25, 0.45) !important;
+    }
+
   </style>
 </head>
 <body>
@@ -1009,16 +1037,58 @@
         grid.appendChild(frag);
       }
 
+      let paraBounds = [], loopParaIdx = -1, lastActivePara = -1;
+      function computeParaBounds(paras) {
+        const counts = paras.map((p) => Math.max(4, p.en.replace(/<[^>]+>/g, " ").trim().split(/\s+/).length));
+        const total = counts.reduce((a, b) => a + b, 0) || 1;
+        let cum = 0;
+        paraBounds = counts.map((c) => {
+          const startRatio = cum / total;
+          cum += c;
+          return { startRatio: startRatio, endRatio: cum / total };
+        });
+      }
+
       function renderBody(contentObj) {
         vocPop.classList.remove("show");
+        loopParaIdx = -1;
+        lastActivePara = -1;
+        computeParaBounds(contentObj.paras || []);
         const body = document.getElementById("readerBody");
         body.style.setProperty("--reader-fs", readerFs + "px");
-        body.innerHTML = contentObj.paras.map((p) =>
-          '<div class="para-block">' +
+        body.innerHTML = contentObj.paras.map((p, pi) =>
+          '<div class="para-block" data-pi="' + pi + '">' +
+            '<div class="para-head"><span>🔊 فقرة ' + (pi + 1) + ' • اضغط للقفز هنا</span><button type="button" class="para-loop-btn" data-lpi="' + pi + '">🔁 كرّر الفقرة</button></div>' +
             '<div class="p-en">' + p.en + '</div>' +
             (showAr ? '<div class="p-ar">' + p.ar + '</div>' : '') +
           '</div>'
         ).join("");
+        body.querySelectorAll(".para-block").forEach((el) => {
+          el.onclick = (ev) => {
+            if (ev.target.closest(".voc") || ev.target.closest(".para-loop-btn")) return;
+            const pi = parseInt(el.dataset.pi, 10);
+            if (isFinite(audio.duration) && audio.duration > 0 && paraBounds[pi]) {
+              audio.currentTime = paraBounds[pi].startRatio * audio.duration;
+              if (audio.paused) audio.play().catch(() => {});
+            }
+          };
+        });
+        body.querySelectorAll(".para-loop-btn").forEach((lb) => {
+          lb.onclick = (ev) => {
+            ev.stopPropagation();
+            const pi = parseInt(lb.dataset.lpi, 10);
+            loopParaIdx = (loopParaIdx === pi) ? -1 : pi;
+            body.querySelectorAll(".para-loop-btn").forEach((x) => {
+              const on = parseInt(x.dataset.lpi, 10) === loopParaIdx;
+              x.classList.toggle("on", on);
+              x.textContent = on ? "🔁 التكرار شغّال" : "🔁 كرّر الفقرة";
+            });
+            if (loopParaIdx >= 0 && isFinite(audio.duration) && audio.duration > 0 && paraBounds[loopParaIdx]) {
+              audio.currentTime = paraBounds[loopParaIdx].startRatio * audio.duration;
+              if (audio.paused) audio.play().catch(() => {});
+            }
+          };
+        });
         body.querySelectorAll(".voc").forEach((v) => {
           v.onclick = () => {
             const wordEn = v.textContent.trim();
@@ -1300,6 +1370,28 @@
       document.getElementById("carFwdBtn").onclick = () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15); };
 
       window.addEventListener("alp:pro-unlocked", renderResumeCard);
+
+      const origTU2 = audio.ontimeupdate;
+      audio.ontimeupdate = () => {
+        if (origTU2) origTU2();
+        if (!isFinite(audio.duration) || audio.duration <= 0 || !paraBounds.length) return;
+        const r = audio.currentTime / audio.duration;
+        if (loopParaIdx >= 0 && paraBounds[loopParaIdx] && r >= paraBounds[loopParaIdx].endRatio) {
+          audio.currentTime = paraBounds[loopParaIdx].startRatio * audio.duration;
+          return;
+        }
+        let activeIdx = paraBounds.findIndex((b) => r >= b.startRatio && r < b.endRatio);
+        if (activeIdx < 0) activeIdx = paraBounds.length - 1;
+        if (activeIdx !== lastActivePara) {
+          lastActivePara = activeIdx;
+          const blocks = document.querySelectorAll("#readerBody .para-block");
+          blocks.forEach((bl, bi) => bl.classList.toggle("active-para", bi === activeIdx));
+          if (blocks[activeIdx] && !audio.paused) {
+            try { blocks[activeIdx].scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+          }
+        }
+      };
+
       renderResumeCard();
 
       renderList();
