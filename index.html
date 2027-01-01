@@ -1072,22 +1072,33 @@
 
     <section class="offer-card" id="offerBanner">
       <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:10.5px;font-weight:800;letter-spacing:1.6px;color:var(--gold);">LIFETIME ALL-ACCESS PASS</div>
-      <div class="offer-price">100 ج.م <span style="font-size:13px;font-weight:800;color:var(--emerald);">مرة واحدة مدى الحياة</span></div>
-      <p style="font-size:12.5px;color:var(--muted);">بدل كورسات بـ 2,000+ ج.م — افتح الأكاديمية بالكامل للأبد بدون أي اشتراك شهري:</p>
+      <div style="display:flex;gap:8px;justify-content:center;margin:10px 0 12px;flex-wrap:wrap;" role="tablist" aria-label="اختر الدولة">
+        <button type="button" id="payTabEg" onclick="window.ALP_SET_PAY_REGION && window.ALP_SET_PAY_REGION('eg')" style="padding:7px 14px;border-radius:999px;border:1.5px solid var(--gold);background:rgba(245,158,11,0.18);color:var(--gold);font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;">🇪🇬 داخل مصر (100 ج.م)</button>
+        <button type="button" id="payTabArab" onclick="window.ALP_SET_PAY_REGION && window.ALP_SET_PAY_REGION('arab')" style="padding:7px 14px;border-radius:999px;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;">🌍 الدول العربية والخليج (29 ريال / 8$)</button>
+      </div>
+      <div class="offer-price" id="offerPriceDisplay">100 ج.م <span style="font-size:13px;font-weight:800;color:var(--emerald);">مرة واحدة مدى الحياة</span></div>
+      <p id="offerSubDisplay" style="font-size:12.5px;color:var(--muted);">بدل كورسات بـ 2,000+ ج.م — افتح الأكاديمية بالكامل للأبد بدون أي اشتراك شهري:</p>
 
       <div class="offer-list">
-        <div class="offer-li">✅ الـ 160 درس استوديو (A1–B2)</div>
-        <div class="offer-li">✅ 12 سؤال إنترفيو كول سنتر HR</div>
+        <div class="offer-li">✅ 100 محاضرة + 60 تدريب (A1–B2+)</div>
+        <div class="offer-li">✅ معمل قياس النطق الأمريكي بالمايك</div>
         <div class="offer-li">✅ 20 سر لهجة + 25 قاعدة شارع</div>
-        <div class="offer-li">✅ 40 قطعة قراءة + تقييم نطق AI</div>
+        <div class="offer-li">✅ 12 سؤال إنترفيو + 40 قطعة قراءة</div>
       </div>
 
       <div class="cash-bar">
-        <div>
-          <div style="font-size:10.5px;color:var(--muted);font-weight:700;">فودافون كاش / إنستاباي:</div>
+        <div style="text-align:right;">
+          <div id="cashLabelDisplay" style="font-size:10.5px;color:var(--muted);font-weight:700;">فودافون كاش (داخل مصر):</div>
           <strong style="font-family:'Plus Jakarta Sans',monospace;font-size:15px;color:var(--cyan);" dir="ltr">01098872363</strong>
         </div>
         <button type="button" class="cash-copy" id="copyCashHome">📋 نسخ الرقم</button>
+      </div>
+
+      <div id="arabTransferBox" style="display:none;margin:-4px 0 12px;padding:11px 13px;border-radius:14px;background:rgba(16,185,129,0.09);border:1px solid rgba(16,185,129,0.32);text-align:right;font-size:11.5px;line-height:1.75;color:var(--text);">
+        <div style="font-weight:800;color:var(--emerald);margin-bottom:4px;">🌍 التحويل الدولي المباشر بعملتك (بدون فيزا):</div>
+        <div>• السعر مدى الحياة: <strong>29 ريال سعودي</strong> • <strong>29 درهم إماراتي</strong> • <strong>2.5 دينار كويتي</strong> • <strong>8 دولار</strong>.</div>
+        <div>• حوّل من تطبيق البنك أو الصرافة (<strong>STC Bank • Urpay • الراجحي • الأنصاري • Careem Pay • الملا • الفردان • Taptap Send</strong>) ← اختر <strong>محفظة إلكترونية (Vodafone Cash – مصر)</strong> على الرقم <strong dir="ltr">01098872363</strong>.</div>
+        <div>• ابعت صورة الإيصال على واتساب وهتستلم كود التفعيل فوراً ✅</div>
       </div>
 
       <div class="hero-ctas" style="margin-bottom:0;">
@@ -1864,6 +1875,52 @@
           }
         });
       }
+    })();
+  </script>
+  <script>
+    (function () {
+      window.ALP_SET_PAY_REGION = function (region) {
+        var tabEg = document.getElementById("payTabEg");
+        var tabArab = document.getElementById("payTabArab");
+        var priceEl = document.getElementById("offerPriceDisplay");
+        var subEl = document.getElementById("offerSubDisplay");
+        var cashLbl = document.getElementById("cashLabelDisplay");
+        var arabBox = document.getElementById("arabTransferBox");
+        var waBtn = document.getElementById("waDirectBtn");
+        var isArab = region === "arab";
+        if (tabEg && tabArab) {
+          tabEg.style.borderColor = isArab ? "var(--border)" : "var(--gold)";
+          tabEg.style.background = isArab ? "transparent" : "rgba(245,158,11,0.18)";
+          tabEg.style.color = isArab ? "var(--muted)" : "var(--gold)";
+          tabArab.style.borderColor = isArab ? "var(--emerald)" : "var(--border)";
+          tabArab.style.background = isArab ? "rgba(16,185,129,0.18)" : "transparent";
+          tabArab.style.color = isArab ? "var(--emerald)" : "var(--muted)";
+        }
+        if (priceEl) {
+          priceEl.innerHTML = isArab
+            ? '29 ريال / 8$ <span style="font-size:13px;font-weight:800;color:var(--emerald);">مرة واحدة مدى الحياة</span>'
+            : '100 ج.م <span style="font-size:13px;font-weight:800;color:var(--emerald);">مرة واحدة مدى الحياة</span>';
+        }
+        if (subEl) {
+          subEl.textContent = isArab
+            ? "افتح الأكاديمية بالكامل للأبد بعملة بلدك (29 ريال • 29 درهم • 2.5 دينار • 8$) بدون اشتراك شهري:"
+            : "بدل كورسات بـ 2,000+ ج.م — افتح الأكاديمية بالكامل للأبد بدون أي اشتراك شهري:";
+        }
+        if (cashLbl) {
+          cashLbl.textContent = isArab
+            ? "تحويل دولي إلى فودافون كاش – مصر:"
+            : "فودافون كاش (داخل مصر):";
+        }
+        if (arabBox) {
+          arabBox.style.display = isArab ? "block" : "none";
+        }
+        if (waBtn) {
+          var msg = isArab
+            ? "أهلاً، عايز أفعّل تطبيق أكاديمية الاستماع الأمريكي PRO من خارج مصر (التحويل الدولي على فودافون كاش)"
+            : "أهلاً، عايز أفعّل تطبيق أكاديمية الاستماع الأمريكي PRO (100 ج.م فودافون كاش)";
+          waBtn.href = "https://wa.me/201098872363?text=" + encodeURIComponent(msg);
+        }
+      };
     })();
   </script>
 </body>
