@@ -197,7 +197,7 @@
 <body>
   <header class="top">
     <a href="index.html" class="back">⬅ الرئيسية</a>
-    <div class="t-title">🎬 مصنع ريلز MP4 • v19.4</div>
+    <div class="t-title">🎬 مصنع ريلز MP4 • v19.5</div>
     <div class="count-badge" id="totalBadge">440+ فيديو</div>
   </header>
 
@@ -1029,6 +1029,37 @@
             }
             p += sz;
           }
+          // Also patch trak -> mdia -> mdhd duration if 0
+          let p2 = moov.off + 8;
+          while (p2 + 8 <= moovEnd) {
+            let sz = dv.getUint32(p2);
+            const t = readType(p2 + 4);
+            if (sz === 0) sz = moovEnd - p2;
+            if (sz < 8 || p2 + sz > moovEnd) break;
+            if (t === "trak") {
+              const mdia = findBox(p2 + 8, p2 + sz, "mdia");
+              if (mdia) {
+                const mdhd = findBox(mdia.off + 8, mdia.off + mdia.size, "mdhd");
+                if (mdhd) {
+                  const mv = dv.getUint8(mdhd.off + 8);
+                  if (mv === 0) {
+                    const mts = dv.getUint32(mdhd.off + 20) || 1000;
+                    if (dv.getUint32(mdhd.off + 24) === 0) {
+                      dv.setUint32(mdhd.off + 24, Math.max(1, Math.round(durSec * mts)));
+                    }
+                  } else if (mv === 1) {
+                    const mts = dv.getUint32(mdhd.off + 28) || 1000;
+                    if (dv.getUint32(mdhd.off + 32) === 0 && dv.getUint32(mdhd.off + 36) === 0) {
+                      const val = Math.max(1, Math.round(durSec * mts));
+                      dv.setUint32(mdhd.off + 32, Math.floor(val / 0x100000000));
+                      dv.setUint32(mdhd.off + 36, val >>> 0);
+                    }
+                  }
+                }
+              }
+            }
+            p2 += sz;
+          }
           return new Blob([buf], { type: blob.type || "video/mp4" });
         } catch (e) {
           return blob;
@@ -1073,28 +1104,59 @@
 
       // True CapCut-Grade H.264 + AAC Fast-Start MP4 Exporter via WebCodecs + Mp4Muxer (100% accepted by Facebook Reels & TikTok!)
       async function exportTrueMp4WebCodecs(reel) {
-        if (typeof VideoEncoder === "undefined" || typeof AudioEncoder === "undefined" || !window.Mp4Muxer) {
-          return false;
+        if (typeof VideoEncoder === "undefined" || typeof AudioEncoder === "undefined") {
+          return { ok: false, reason: "المتصفح لا يدعم WebCodecs" };
         }
-        // Verify H.264 + AAC support on this device
-        const vCfg = {
-          codec: "avc1.42001f",
-          width: 720,
-          height: 1280,
-          bitrate: 2800000,
-          framerate: 30
-        };
-        const aCfg = {
-          codec: "mp4a.40.2",
-          numberOfChannels: 2,
-          sampleRate: 44100,
-          bitrate: 128000
-        };
-        const vSup = await VideoEncoder.isConfigSupported(vCfg).catch(() => ({ supported: false }));
-        const aSup = await AudioEncoder.isConfigSupported(aCfg).catch(() => ({ supported: false }));
-        if (!vSup.supported || !aSup.supported) return false;
+        if (!window.Mp4Muxer) {
+          return { ok: false, reason: "تعذّر تحميل مكتبة mp4-muxer (تأكد من الإنترنت)" };
+        }
 
-        statusBar.textContent = "⏳ جاري تحميل وفك تشفير صوت الاستوديو (MP4 حقيقي)...";
+        // 1. Probe H.264 video configs (Level 4.0 first for 720x1280 on Android MediaCodec, then 3.1 / 540x960)
+        const vCandidates = [
+          { codec: "avc1.420028", width: 720, height: 1280, bitrate: 2800000, framerate: 30, hardwareAcceleration: "prefer-hardware" },
+          { codec: "avc1.4d0028", width: 720, height: 1280, bitrate: 2800000, framerate: 30, hardwareAcceleration: "prefer-hardware" },
+          { codec: "avc1.640028", width: 720, height: 1280, bitrate: 2800000, framerate: 30, hardwareAcceleration: "prefer-hardware" },
+          { codec: "avc1.420028", width: 720, height: 1280, bitrate: 2600000, framerate: 30 },
+          { codec: "avc1.42001f", width: 720, height: 1280, bitrate: 2600000, framerate: 30 },
+          { codec: "avc1.42E01F", width: 720, height: 1280, bitrate: 2600000, framerate: 30 },
+          { codec: "avc1.42001f", width: 540, height: 960,  bitrate: 2000000, framerate: 30 },
+          { codec: "avc1.42E01E", width: 540, height: 960,  bitrate: 1800000, framerate: 30 }
+        ];
+        let pickedV = null;
+        for (const c of vCandidates) {
+          try {
+            const sup = await VideoEncoder.isConfigSupported(c);
+            if (sup && sup.supported) { pickedV = c; break; }
+          } catch (e) {}
+        }
+        if (!pickedV) {
+          return { ok: false, reason: "لا يوجد ترميز H.264 مدعوم في WebCodecs" };
+        }
+
+        // 2. Probe Audio configs: AAC first (desktop/iOS), then OPUS (100% supported on Android Chrome/Brave!)
+        const aCandidates = [
+          { codec: "mp4a.40.2", numberOfChannels: 2, sampleRate: 44100, bitrate: 128000, muxCodec: "aac", label: "AAC" },
+          { codec: "mp4a.40.2", numberOfChannels: 2, sampleRate: 48000, bitrate: 128000, muxCodec: "aac", label: "AAC" },
+          { codec: "opus",      numberOfChannels: 2, sampleRate: 48000, bitrate: 128000, muxCodec: "opus", label: "Opus" },
+          { codec: "opus",      numberOfChannels: 1, sampleRate: 48000, bitrate: 96000,  muxCodec: "opus", label: "Opus" }
+        ];
+        let pickedA = null;
+        for (const c of aCandidates) {
+          try {
+            const sup = await AudioEncoder.isConfigSupported({
+              codec: c.codec,
+              numberOfChannels: c.numberOfChannels,
+              sampleRate: c.sampleRate,
+              bitrate: c.bitrate
+            });
+            if (sup && sup.supported) { pickedA = c; break; }
+          } catch (e) {}
+        }
+        if (!pickedA) {
+          return { ok: false, reason: "لا يوجد ترميز صوت AAC/Opus مدعوم" };
+        }
+
+        statusBar.textContent = "⏳ جاري فك تشفير الصوت (MP4 • H.264+" + pickedA.label + ")...";
         const resp = await fetch(reel.audio);
         if (!resp.ok) throw new Error("تعذّر تحميل ملف الصوت.");
         const arrBuf = await resp.arrayBuffer();
@@ -1116,19 +1178,18 @@
           totalReelDur = Math.min(targetDur, avail + outroDur);
         }
 
-        // Resample / build exact stereo 44100Hz PCM timeline (with Blind->Replay in CHALLENGE mode + smooth fade-out)
-        const sr = 44100;
+        // Render exact PCM timeline at pickedA.sampleRate (48kHz for Opus, 44.1kHz/48kHz for AAC)
+        const sr = pickedA.sampleRate;
+        const numCh = pickedA.numberOfChannels;
         const totalSamples = Math.ceil(totalReelDur * sr);
-        const offline = new OfflineAudioContext(2, totalSamples, sr);
+        const offline = new OfflineAudioContext(numCh, totalSamples, sr);
 
         if (reelMode === "CHALLENGE") {
-          // Part 1 (Blind)
           const s1 = offline.createBufferSource();
           s1.buffer = decoded;
           s1.connect(offline.destination);
           s1.start(0, startSec, halfSegDur);
 
-          // Part 2 (Replay with Reveal + fade out into Outro)
           const s2 = offline.createBufferSource();
           s2.buffer = decoded;
           const g2 = offline.createGain();
@@ -1152,13 +1213,13 @@
 
         const renderedAudio = await offline.startRendering();
         const chL = renderedAudio.getChannelData(0);
-        const chR = renderedAudio.numberOfChannels > 1 ? renderedAudio.getChannelData(1) : chL;
+        const chR = numCh > 1 && renderedAudio.numberOfChannels > 1 ? renderedAudio.getChannelData(1) : chL;
 
-        // Setup fast-start standard MP4 Muxer
+        // Setup fast-start standard non-fragmented MP4 Muxer
         const muxer = new window.Mp4Muxer.Muxer({
           target: new window.Mp4Muxer.ArrayBufferTarget(),
-          video: { codec: "avc", width: 720, height: 1280 },
-          audio: { codec: "aac", numberOfChannels: 2, sampleRate: sr },
+          video: { codec: "avc", width: pickedV.width, height: pickedV.height },
+          audio: { codec: pickedA.muxCodec, numberOfChannels: numCh, sampleRate: sr },
           fastStart: "in-memory",
           firstTimestampBehavior: "offset"
         });
@@ -1168,37 +1229,60 @@
           output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
           error: (e) => { encErr = e; }
         });
-        videoEncoder.configure(vCfg);
+        videoEncoder.configure(pickedV);
 
         const audioEncoder = new AudioEncoder({
           output: (chunk, meta) => muxer.addAudioChunk(chunk, meta),
           error: (e) => { encErr = e; }
         });
-        audioEncoder.configure(aCfg);
+        audioEncoder.configure({
+          codec: pickedA.codec,
+          numberOfChannels: numCh,
+          sampleRate: sr,
+          bitrate: pickedA.bitrate
+        });
 
-        // 1. Encode all AAC audio chunks (fast!)
-        statusBar.textContent = "⚡ جاري ترميز الصوت AAC...";
-        const chunkSamples = 4096;
+        // 1. Encode all audio chunks
+        statusBar.textContent = "⚡ جاري ترميز الصوت (" + pickedA.label + ")...";
+        const chunkSamples = pickedA.muxCodec === "opus" ? 4800 : 4096;
         for (let off = 0; off < totalSamples; off += chunkSamples) {
           if (encErr || !isPlaying) break;
           const count = Math.min(chunkSamples, totalSamples - off);
-          const planar = new Float32Array(count * 2);
-          planar.set(chL.subarray(off, off + count), 0);
-          planar.set(chR.subarray(off, off + count), count);
+          let planar;
+          if (numCh === 2) {
+            planar = new Float32Array(count * 2);
+            planar.set(chL.subarray(off, off + count), 0);
+            planar.set(chR.subarray(off, off + count), count);
+          } else {
+            planar = new Float32Array(count);
+            planar.set(chL.subarray(off, off + count), 0);
+          }
           const ad = new AudioData({
             format: "f32-planar",
             sampleRate: sr,
             numberOfFrames: count,
-            numberOfChannels: 2,
+            numberOfChannels: numCh,
             timestamp: Math.round((off / sr) * 1_000_000),
             data: planar
           });
           audioEncoder.encode(ad);
           ad.close();
-          if (off % (chunkSamples * 24) === 0) await new Promise(r => setTimeout(r, 0));
+          while (audioEncoder.encodeQueueSize > 16 && !encErr && isPlaying) {
+            await new Promise(r => setTimeout(r, 8));
+          }
         }
 
-        // 2. Render & encode all 30fps H.264 video frames with real audio RMS spectrum!
+        // Optional scaling canvas if encoder picked 540x960 instead of 720x1280
+        let encCanvas = canvas;
+        let encCtx = null;
+        if (pickedV.width !== canvas.width || pickedV.height !== canvas.height) {
+          encCanvas = document.createElement("canvas");
+          encCanvas.width = pickedV.width;
+          encCanvas.height = pickedV.height;
+          encCtx = encCanvas.getContext("2d");
+        }
+
+        // 2. Render & encode all 30fps H.264 video frames with real audio RMS spectrum
         const fps = 30;
         const totalFrames = Math.ceil(totalReelDur * fps);
         const fakeFreq = new Uint8Array(64);
@@ -1208,11 +1292,10 @@
           const pct = Math.min(99, (f / totalFrames) * 100);
           progFill.style.width = pct.toFixed(1) + "%";
           if (f % 15 === 0) {
-            statusBar.textContent = "🎬 جاري بناء MP4 حقيقي (" + Math.round(pct) + "%) — " + Math.round(totalReelDur) + " ثانية";
+            statusBar.textContent = "🎬 بناء MP4 حقيقي (" + Math.round(pct) + "%) • H.264+" + pickedA.label;
             await new Promise(r => setTimeout(r, 0));
           }
 
-          // Compute real voice energy from rendered PCM at this exact frame
           const sIdx = Math.min(totalSamples - 1, Math.floor(elapsed * sr));
           let energy = 0;
           const win = Math.min(512, totalSamples - sIdx);
@@ -1245,23 +1328,26 @@
             freq: fakeFreq
           });
 
-          const frame = new VideoFrame(canvas, {
+          if (encCtx) {
+            encCtx.drawImage(canvas, 0, 0, pickedV.width, pickedV.height);
+          }
+
+          const frame = new VideoFrame(encCanvas, {
             timestamp: Math.round(elapsed * 1_000_000),
             duration: Math.round(1_000_000 / fps)
           });
           videoEncoder.encode(frame, { keyFrame: f % (fps * 2) === 0 });
           frame.close();
 
-          // Prevent encoder queue overflow on mobile RAM
-          if (videoEncoder.encodeQueueSize > 8) {
-            await new Promise(r => setTimeout(r, 8));
+          while (videoEncoder.encodeQueueSize > 6 && !encErr && isPlaying) {
+            await new Promise(r => setTimeout(r, 10));
           }
         }
 
         if (encErr) throw encErr;
         if (!isPlaying) {
           try { videoEncoder.close(); audioEncoder.close(); } catch (e) {}
-          return true;
+          return { ok: true };
         }
 
         statusBar.textContent = "📦 جاري تجميع ملف الـ MP4 النهائي...";
@@ -1284,8 +1370,8 @@
         markPosted(reel.id);
         populateList();
         stopPlayback();
-        statusBar.textContent = "✅ تم تصدير MP4 حقيقي (" + Math.round(totalReelDur) + "ث) — جاهز للنشر على فيسبوك وتيك توك فوراً!";
-        return true;
+        statusBar.textContent = "✅ تم تصدير MP4 حقيقي (" + pickedV.width + "p • H.264+" + pickedA.label + " • " + Math.round(totalReelDur) + "ث) — جاهز لفيسبوك وتيك توك!";
+        return { ok: true };
       }
 
       function stopPlayback() {
@@ -1329,13 +1415,17 @@
         statusBar.textContent = doExport ? "⏳ جاري تجهيز الصوت وتسجيل الريلز HD..." : "⏳ جاري تحميل صوت الاستوديو...";
 
         try {
+          let fallbackReason = "";
           if (doExport) {
             try {
-              const okMp4 = await exportTrueMp4WebCodecs(reel);
-              if (okMp4) return;
+              const res = await exportTrueMp4WebCodecs(reel);
+              if (res && res.ok) return;
+              fallbackReason = (res && res.reason) ? res.reason : "WebCodecs غير متاح";
             } catch (wcErr) {
+              fallbackReason = (wcErr && wcErr.message) ? wcErr.message : String(wcErr);
               console.warn("WebCodecs fallback to MediaRecorder:", wcErr);
             }
+            statusBar.textContent = "⚠️ وضع بديل (" + fallbackReason + ") — جاري التسجيل...";
           }
           const audio = new Audio(reel.audio);
           audio.crossOrigin = "anonymous";
