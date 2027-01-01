@@ -595,6 +595,7 @@
 
         <div class="player-row">
           <button type="button" class="play-orb" id="heroPlayBtn" aria-label="تشغيل العينة">▶</button>
+          <button type="button" id="heroSlowBtn" style="flex-shrink:0;border-radius:12px;border:1px solid rgba(56,189,248,0.45);background:rgba(56,189,248,0.14);color:#38bdf8;padding:8px 10px;font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap;">🐢 0.75x</button>
           <div class="wave-canvas-wrap">
             <canvas id="heroWaveCanvas" width="420" height="34"></canvas>
             <div class="wave-meta">
@@ -609,6 +610,12 @@
       <div class="hero-ctas">
         <a href="challenge.html" class="btn-primary">⚡ اختبر أذنك في 60 ثانية مجاناً</a>
         <a href="#levelsSection" class="btn-secondary">🎧 ابدأ أول درس مجاناً الآن</a>
+      </div>
+
+      <div id="alpLiveDash" style="margin:14px auto 0;max-width:680px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);font-size:12px;font-weight:800;">
+        <a href="plan30.html" style="text-decoration:none;color:#f5c542;background:rgba(245,197,66,0.12);border:1px solid rgba(245,197,66,0.3);padding:5px 10px;border-radius:999px;">📅 خطة 30 يوم: <span id="dashPlanDays">0</span>/30</a>
+        <a href="flashcards.html" style="text-decoration:none;color:#38bdf8;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);padding:5px 10px;border-radius:999px;">⭐ بطاقاتي: <span id="dashVocabCnt">0</span></a>
+        <button type="button" id="dashProBadge" style="border:1px solid rgba(16,185,129,0.4);background:rgba(16,185,129,0.14);color:#6ee7b7;padding:5px 11px;border-radius:999px;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;">👑 عرض PRO: 100 ج.م مدى الحياة</button>
       </div>
 
       <div class="stats-strip">
@@ -1560,6 +1567,55 @@
         if (t) t.textContent = done === 30 ? "🏆 أتممت خطة الـ 30 يوم — حمّل شهادتك الآن!" : ("مهمتك اليوم: اليوم " + cur + " من 30 (10 دقائق فقط)");
         if (f) f.style.width = pct + "%";
       } catch (e) {}
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var slowBtn = document.getElementById("heroSlowBtn");
+      var heroAudio = document.getElementById("heroAudio");
+      var isSlow = false;
+      if (slowBtn && heroAudio) {
+        slowBtn.addEventListener("click", function () {
+          isSlow = !isSlow;
+          heroAudio.playbackRate = isSlow ? 0.75 : 1.0;
+          slowBtn.textContent = isSlow ? "🐢 بطيء (مفعل)" : "🐢 0.75x";
+          slowBtn.style.background = isSlow ? "rgba(245,197,66,0.22)" : "rgba(56,189,248,0.14)";
+          slowBtn.style.borderColor = isSlow ? "rgba(245,197,66,0.65)" : "rgba(56,189,248,0.45)";
+          slowBtn.style.color = isSlow ? "#f5c542" : "#38bdf8";
+        });
+        heroAudio.addEventListener("play", function () {
+          heroAudio.playbackRate = isSlow ? 0.75 : 1.0;
+        });
+      }
+
+      function syncLiveDash() {
+        try {
+          var planRaw = JSON.parse(localStorage.getItem("alp_plan30_done") || "[]");
+          var planEl = document.getElementById("dashPlanDays");
+          if (planEl && Array.isArray(planRaw)) planEl.textContent = String(planRaw.length);
+        } catch (e) {}
+        try {
+          var vocabRaw = JSON.parse(localStorage.getItem("alp_saved_vocab") || "[]");
+          var vocabEl = document.getElementById("dashVocabCnt");
+          if (vocabEl && Array.isArray(vocabRaw)) vocabEl.textContent = String(vocabRaw.length);
+        } catch (e) {}
+        var proBtn = document.getElementById("dashProBadge");
+        if (proBtn) {
+          var pro = window.ALP_AUTH && window.ALP_AUTH.isPro();
+          if (pro) {
+            proBtn.textContent = "✅ حساب PRO مفعل مدى الحياة";
+            proBtn.onclick = null;
+          } else {
+            proBtn.textContent = "👑 ترقية PRO (100 ج.م مدى الحياة)";
+            proBtn.onclick = function () {
+              if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) window.ALP_AUTH.openUpgradeModal();
+            };
+          }
+        }
+      }
+      syncLiveDash();
+      window.addEventListener("alp:pro-unlocked", syncLiveDash);
     })();
   </script>
 </body>

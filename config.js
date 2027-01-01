@@ -199,9 +199,18 @@ window.PLATFORM_CONFIG = {
         '</div>',
         '<h2 class="alp-um-title">افتح أكاديمية الاستماع PRO بالكامل</h2>',
         '<p class="alp-um-reason" id="alpUmReason">افتح جميع المستويات (A1–B2 • 160 درس) + معمل اللهجة + قواعد الشارع + مختبر القراءة + الشهادات.</p>',
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px;text-align:right;font-size:11.5px;font-weight:800;color:#e2e8f0;">',
+          '<div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:7px 9px;">✅ 160 درس A1–B2</div>',
+          '<div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:7px 9px;">✅ 200 قصة + 20 رواية</div>',
+          '<div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:7px 9px;">✅ محاكي الكول سنتر</div>',
+          '<div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:7px 9px;">✅ وضع المواصلات والنوم</div>',
+          '<div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:7px 9px;">✅ معمل اللهجة والقواعد</div>',
+          '<div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:7px 9px;">✅ شهادات + تحديثات للأبد</div>',
+        '</div>',
         '<div class="alp-um-price">',
-          '<div class="alp-um-price-val">' + price + ' ج.م <span style="font-size:12px;font-weight:800;color:#6ee7b7;">• مرة واحدة مدى الحياة</span></div>',
-          '<div class="alp-um-price-sub">بدون اشتراك شهري • تفعيل فوري خلال دقائق بعد التحويل</div>',
+          '<div style="font-size:11px;font-weight:900;color:#fbbf24;margin-bottom:3px;">🔥 عرض أول 100 مشترك في 2027 • وفر 67%</div>',
+          '<div class="alp-um-price-val"><span style="text-decoration:line-through;font-size:14px;color:#94a3b8;margin-left:6px;">300 ج.م</span>' + price + ' ج.م <span style="font-size:12px;font-weight:800;color:#6ee7b7;">• مدى الحياة</span></div>',
+          '<div class="alp-um-price-sub">دفع مرة واحدة بدون تجديد شهري • تفعيل فوري خلال 60 ثانية على واتساب</div>',
         '</div>',
         '<div class="alp-um-paybox">',
           '<div>',
@@ -663,5 +672,51 @@ window.PLATFORM_CONFIG = {
     document.addEventListener("DOMContentLoaded", applyUniversalLightMode);
   } else {
     applyUniversalLightMode();
+  }
+})();
+
+
+/* === ALP_V21_FLOATING_PRO_CONVERSION_PILL === */
+(function () {
+  function mountFloatProPill() {
+    if (window.ALP_AUTH && window.ALP_AUTH.isPro()) return;
+    if (document.getElementById("alpFloatProPill")) return;
+    try {
+      if (sessionStorage.getItem("alp_float_dismissed") === "1") return;
+    } catch (e) {}
+
+    var st = document.createElement("style");
+    st.textContent = [
+      "#alpFloatProPill{position:fixed;left:12px;bottom:78px;z-index:9200;display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#f5c542,#d4af37);color:#090d16;border-radius:999px;padding:7px 12px 7px 8px;box-shadow:0 12px 28px rgba(0,0,0,0.45);font-family:'Cairo',system-ui,sans-serif;direction:rtl;font-size:11.5px;font-weight:900;cursor:pointer;border:1px solid rgba(255,255,255,0.45);}",
+      "#alpFloatProPill button.alp-fp-x{background:rgba(0,0,0,0.16);border:none;color:#090d16;width:20px;height:20px;border-radius:50%;font-size:12px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;line-height:1;}",
+      "@media (min-width:900px){#alpFloatProPill{bottom:24px;left:24px;font-size:12.5px;padding:9px 15px 9px 10px;}}"
+    ].join("");
+    document.head.appendChild(st);
+
+    var pill = document.createElement("div");
+    pill.id = "alpFloatProPill";
+    pill.innerHTML = '<span>👑 افتح PRO مدى الحياة (100 ج.م)</span><button type="button" class="alp-fp-x" aria-label="إغلاق">×</button>';
+    pill.addEventListener("click", function (ev) {
+      if (ev.target && ev.target.classList && ev.target.classList.contains("alp-fp-x")) {
+        pill.remove();
+        try { sessionStorage.setItem("alp_float_dismissed", "1"); } catch (e) {}
+        return;
+      }
+      if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) {
+        window.ALP_AUTH.openUpgradeModal();
+      }
+    });
+    document.body.appendChild(pill);
+
+    window.addEventListener("alp:pro-unlocked", function () {
+      var el = document.getElementById("alpFloatProPill");
+      if (el) el.remove();
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountFloatProPill);
+  } else {
+    mountFloatProPill();
   }
 })();
