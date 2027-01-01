@@ -854,6 +854,10 @@
       }
 
       function selectLecture(idx) {
+        if (LECTURES[idx] && !LECTURES[idx].free && !hasPro()) {
+          if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) window.ALP_AUTH.openUpgradeModal();
+          return;
+        }
         if (LECTURES[idx]) activeLevelTab = LECTURES[idx].level;
         audio.pause();
         curLecIdx = idx;

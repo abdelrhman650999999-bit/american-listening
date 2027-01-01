@@ -1,4 +1,4 @@
-/* American Listening Pro — v27.0 Master Academy: 100 Full Chalkboard Lectures (A1 -> B2+, 25 per level) */
+/* American Listening Pro — v27.1 Master Academy: 100 Lectures (A1 -> B2+, First 2 Free, 98 PRO) */
 window.ALP_MASTER_COURSE = {
   "levels": [
     {
@@ -244,10 +244,10 @@ window.ALP_MASTER_COURSE = {
       "id": "l2",
       "num": 2,
       "level": "A1",
-      "free": false,
+      "free": true,
       "shortTitle": "الربط واختفاء H و T",
       "title": "المحاضرة 2: ربط الكلمات، اختفاء H، والتي الصامتة",
-      "sub": "A1 • 3 أسرار للسرعة الأمريكية على السبورة الحية",
+      "sub": "A1 • مجانية بالكامل • 3 أسرار للسرعة الأمريكية على السبورة الحية",
       "audio": "audio/course/l2.mp3",
       "strokes": [
         {
@@ -890,7 +890,7 @@ window.ALP_MASTER_COURSE = {
           "text": "اختصارات النفي (Negative Contractions)"
         },
         {
-          "t": 6.0,
+          "t": 6,
           "dur": 2.5,
           "type": "note",
           "text": "الـ T في آخر don't و didn't بتقف في الحلق أو تختفي!",
@@ -1170,7 +1170,7 @@ window.ALP_MASTER_COURSE = {
           "color": "#fbbf24"
         },
         {
-          "t": 10.0,
+          "t": 10,
           "dur": 2.8,
           "type": "pair",
           "book": "I'm just looking, thanks",
@@ -1352,7 +1352,7 @@ window.ALP_MASTER_COURSE = {
           "color": "#fbbf24"
         },
         {
-          "t": 10.0,
+          "t": 10,
           "dur": 2.8,
           "type": "pair",
           "book": "Wednesday / February",
@@ -1436,7 +1436,7 @@ window.ALP_MASTER_COURSE = {
           "text": "الدردشة والطقس (Weather Small Talk)"
         },
         {
-          "t": 5.0,
+          "t": 5,
           "dur": 2.5,
           "type": "note",
           "text": "الطقس هو مفتاح فتح أي كلام مع أمريكي في الأسانسير أو الشغل!",
@@ -1550,7 +1550,7 @@ window.ALP_MASTER_COURSE = {
           "ar": "إحنا واقفين في الزحمة"
         },
         {
-          "t": 19.0,
+          "t": 19,
           "dur": 2.5,
           "type": "box",
           "text": "تأكد دايماً: Keep the change = خلي الباقي عشانك!"
@@ -1625,7 +1625,7 @@ window.ALP_MASTER_COURSE = {
           "color": "#fbbf24"
         },
         {
-          "t": 8.0,
+          "t": 8,
           "dur": 2.8,
           "type": "pair",
           "book": "Do you have any siblings?",
@@ -1815,7 +1815,7 @@ window.ALP_MASTER_COURSE = {
           "ar": "زوري بيوجعني / محتقن"
         },
         {
-          "t": 13.0,
+          "t": 13,
           "dur": 2.8,
           "type": "pair",
           "book": "Do I need a prescription?",
@@ -1823,7 +1823,7 @@ window.ALP_MASTER_COURSE = {
           "ar": "محتاج روشتة؟"
         },
         {
-          "t": 18.0,
+          "t": 18,
           "dur": 2.5,
           "type": "box",
           "text": "معلومة مهمة: Over-the-counter (OTC) = دواء بدون روشتة!"
@@ -2270,7 +2270,7 @@ window.ALP_MASTER_COURSE = {
           "ar": "ولا يهمك / في أي وقت!"
         },
         {
-          "t": 13.0,
+          "t": 13,
           "dur": 2.8,
           "type": "pair",
           "book": "My pleasure / You bet!",
@@ -2888,7 +2888,7 @@ window.ALP_MASTER_COURSE = {
           "color": "#fbbf24"
         },
         {
-          "t": 11.0,
+          "t": 11,
           "dur": 2.8,
           "type": "pair",
           "book": "about / banana / today",
@@ -3063,7 +3063,7 @@ window.ALP_MASTER_COURSE = {
           "text": "اختصارات المسلسلات: sposta / tryna / oughta"
         },
         {
-          "t": 4.0,
+          "t": 4,
           "dur": 2.5,
           "type": "note",
           "text": "لو مش عارف التلاتة دول هتفتكرهم كلمات جديدة!",
@@ -3154,7 +3154,7 @@ window.ALP_MASTER_COURSE = {
           "text": "سقوط الـ G (G-Dropping in -ing)"
         },
         {
-          "t": 4.0,
+          "t": 4,
           "dur": 2.5,
           "type": "note",
           "text": "في الكلام اليومي الـ NG بتخف وتبقى N بس!",
@@ -3260,7 +3260,7 @@ window.ALP_MASTER_COURSE = {
           "ar": "شفايف مضمومة ➔ W خفيفة!"
         },
         {
-          "t": 17.0,
+          "t": 17,
           "dur": 2.8,
           "type": "pair",
           "book": "see it / I am / say it",
@@ -3427,7 +3427,7 @@ window.ALP_MASTER_COURSE = {
           "text": "أفعال مركبة يومية — الجزء 2"
         },
         {
-          "t": 4.0,
+          "t": 4,
           "dur": 2.5,
           "type": "note",
           "text": "احفظهم جوه جمل مش كلمات منفصلة!",
@@ -3533,7 +3533,7 @@ window.ALP_MASTER_COURSE = {
           "ar": "أحسن من إمبارح"
         },
         {
-          "t": 15.0,
+          "t": 15,
           "dur": 2.8,
           "type": "pair",
           "book": "as soon as possible",
@@ -4337,7 +4337,7 @@ window.ALP_MASTER_COURSE = {
           "text": "نفس الصوت.. معنى مختلف (Homophones)"
         },
         {
-          "t": 4.0,
+          "t": 4,
           "dur": 2.5,
           "type": "note",
           "text": "السياق (Context) هو اللي بيحسم المعنى في ثانية!",
@@ -4519,7 +4519,7 @@ window.ALP_MASTER_COURSE = {
           "text": "مكالمات التليفون (Phone Calls)"
         },
         {
-          "t": 4.0,
+          "t": 4,
           "dur": 2.5,
           "type": "note",
           "text": "مكالمة التليفون أصعب من الكلام وش لوش — احفظ جملها!",
@@ -4610,7 +4610,7 @@ window.ALP_MASTER_COURSE = {
           "text": "تخرج مستوى A2 بنجاح 🏆"
         },
         {
-          "t": 4.0,
+          "t": 4,
           "dur": 2.5,
           "type": "note",
           "text": "بقيت بتفهم Schwa + hafta/tryna + G-drop + W/Y Linking + Phrasal Verbs!",
@@ -4625,7 +4625,7 @@ window.ALP_MASTER_COURSE = {
           "ar": "بحاول أفهم الحل!"
         },
         {
-          "t": 14.0,
+          "t": 14,
           "dur": 2.8,
           "type": "pair",
           "book": "We ran out of time las' night",
@@ -5163,7 +5163,7 @@ window.ALP_MASTER_COURSE = {
           "ar": "النبرة بتنزل عند نهاية الفكرة"
         },
         {
-          "t": 42.0,
+          "t": 42,
           "dur": 2.5,
           "type": "box",
           "text": "السر: اسمع الجملة كـ Chunks (كتل معنى)!"
@@ -5254,7 +5254,7 @@ window.ALP_MASTER_COURSE = {
           "ar": "أكيد كنت هلكان تعب"
         },
         {
-          "t": 40.0,
+          "t": 40,
           "dur": 2.5,
           "type": "box",
           "text": "كمان: We oughta leave now = المفروض نمشي دلوقتي!"
@@ -5618,7 +5618,7 @@ window.ALP_MASTER_COURSE = {
           "ar": "أشهر جملة في اجتماعات الأونلاين!"
         },
         {
-          "t": 41.0,
+          "t": 41,
           "dur": 2.5,
           "type": "box",
           "text": "اسمع النطق السريع: about to die ➔ boutta die!"
@@ -6512,7 +6512,7 @@ window.ALP_MASTER_COURSE = {
           "color": "#fbbf24"
         },
         {
-          "t": 18.0,
+          "t": 18,
           "dur": 2.8,
           "type": "pair",
           "book": "Get in shape / Cut back on",
@@ -8128,14 +8128,14 @@ window.ALP_MASTER_COURSE = {
           "text": "العمل الريموت (Daily Standup)"
         },
         {
-          "t": 8.0,
+          "t": 8,
           "dur": 2.5,
           "type": "note",
           "text": "اجتماع الـ 10 دقايق اليومي ليه قاموسه الخاص!",
           "color": "#fbbf24"
         },
         {
-          "t": 17.0,
+          "t": 17,
           "dur": 2.8,
           "type": "pair",
           "book": "Blockers / Bandwidth",
@@ -8143,7 +8143,7 @@ window.ALP_MASTER_COURSE = {
           "ar": "I don't have the bandwidth this week"
         },
         {
-          "t": 28.0,
+          "t": 28,
           "dur": 2.8,
           "type": "pair",
           "book": "Deliverable / On track",
@@ -8151,7 +8151,7 @@ window.ALP_MASTER_COURSE = {
           "ar": "عكسها: behind schedule"
         },
         {
-          "t": 39.0,
+          "t": 39,
           "dur": 2.5,
           "type": "box",
           "text": "المصطلحات دي بتخليك تتكلم زي مهندسين وادي السيليكون!"
@@ -8226,7 +8226,7 @@ window.ALP_MASTER_COURSE = {
           "color": "#fbbf24"
         },
         {
-          "t": 18.0,
+          "t": 18,
           "dur": 2.8,
           "type": "pair",
           "book": "ASAP / FYI / EOD",
@@ -8424,7 +8424,7 @@ window.ALP_MASTER_COURSE = {
           "ar": "عبارة ذهبية في كل اجتماع!"
         },
         {
-          "t": 36.0,
+          "t": 36,
           "dur": 2.5,
           "type": "box",
           "text": "تفاوض مشروط: If you extend the deadline, we can include the extra feature."
@@ -8674,14 +8674,14 @@ window.ALP_MASTER_COURSE = {
           "text": "الروابط المتقدمة (Connectors)"
         },
         {
-          "t": 8.0,
+          "t": 8,
           "dur": 2.5,
           "type": "note",
           "text": "الرابط في أول الجملة بيكشفلك اتجاه المعنى من قبل ما تخلص!",
           "color": "#fbbf24"
         },
         {
-          "t": 17.0,
+          "t": 17,
           "dur": 2.8,
           "type": "pair",
           "book": "Despite the delay / Whereas",
