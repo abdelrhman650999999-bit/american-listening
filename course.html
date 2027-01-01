@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>الكورس الكامل بصوت الأستاذ | أكاديمية الاستماع الأمريكي</title>
+  <meta name="theme-color" content="#070a12" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070a12;
+      --card: rgba(15, 22, 38, 0.88);
+      --border: rgba(245, 197, 66, 0.22);
+      --gold: #f5c542;
+      --gold2: #fbbf24;
+      --emerald: #10b981;
+      --red: #f43f5e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --board: #091d17;
+      --board-border: rgba(16, 185, 129, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top center, #111c33 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 90px;
+      line-height: 1.65;
+    }
+    .en { font-family: 'Inter', sans-serif; direction: ltr; unicode-bidi: embed; }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(7, 10, 18, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      text-decoration: none; color: var(--text); font-weight: 700; font-size: 14px;
+      background: rgba(255,255,255,0.07); padding: 7px 14px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .top-badge {
+      font-size: 12px; font-weight: 800; color: var(--gold);
+      background: rgba(245,197,66,0.12); border: 1px solid rgba(245,197,66,0.3);
+      padding: 5px 12px; border-radius: 999px;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 18px 14px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(145deg, rgba(245,197,66,0.14), rgba(16,185,129,0.08) 55%, rgba(15,22,38,0.95));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+    }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 800; color: var(--gold);
+      background: rgba(245,197,66,0.14); padding: 4px 12px; border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: 24px; font-weight: 900; line-height: 1.35; margin-bottom: 8px; }
+    .hero h1 span { color: var(--gold); }
+    .hero p { font-size: 14px; color: #cbd5e1; margin-bottom: 14px; }
+    .prog-row {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #e2e8f0;
+    }
+    .prog-track {
+      height: 10px; background: rgba(255,255,255,0.09); border-radius: 999px; overflow: hidden; margin-bottom: 16px;
+    }
+    .prog-fill {
+      height: 100%; width: 0%; background: linear-gradient(90deg, var(--emerald), var(--gold));
+      border-radius: 999px; transition: width 0.4s ease;
+    }
+    .hero-btn {
+      width: 100%; border: none; cursor: pointer;
+      background: linear-gradient(135deg, #f5c542, #d97706);
+      color: #070a12; font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 16px;
+      padding: 13px 18px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 8px 24px rgba(245,197,66,0.28);
+    }
+
+    /* Interactive Teacher Classroom */
+    .classroom {
+      background: var(--card);
+      border: 1.5px solid var(--board-border);
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 22px;
+      box-shadow: 0 18px 46px rgba(0,0,0,0.55);
+    }
+    .class-head {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+      padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .teacher-avatar {
+      width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, #f5c542, #10b981);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; box-shadow: 0 0 0 3px rgba(245,197,66,0.25);
+      position: relative;
+    }
+    .teacher-avatar.speaking { animation: pulseRing 1.3s infinite; }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(245,197,66,0.55); }
+      70% { box-shadow: 0 0 0 12px rgba(245,197,66,0); }
+      100% { box-shadow: 0 0 0 0 rgba(245,197,66,0); }
+    }
+    .class-title { font-size: 16px; font-weight: 900; color: #fff; }
+    .class-sub { font-size: 12px; color: var(--emerald); font-weight: 700; }
+
+    /* Scene Tabs */
+    .scene-tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px;
+    }
+    .scene-tab {
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04); color: #cbd5e1;
+      font-family: 'Cairo', sans-serif; font-size: 12px; font-weight: 800;
+      padding: 8px 4px; border-radius: 10px; cursor: pointer; text-align: center;
+      transition: all 0.2s;
+    }
+    .scene-tab.active {
+      background: rgba(245,197,66,0.18); border-color: var(--gold); color: var(--gold);
+    }
+
+    /* Chalkboard */
+    .blackboard {
+      background: radial-gradient(circle at top left, #0f2f25 0%, var(--board) 75%);
+      border: 2px solid #1e4d3e;
+      border-radius: 16px;
+      padding: 18px 15px;
+      min-height: 235px;
+      margin-bottom: 14px;
+      position: relative;
+      box-shadow: inset 0 0 28px rgba(0,0,0,0.65);
+    }
+    .board-tag {
+      display: inline-block; font-size: 11px; font-weight: 800;
+      color: var(--gold); background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(245,197,66,0.35);
+      padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .board-h { font-size: 18px; font-weight: 900; color: #fff; margin-bottom: 10px; }
+    .board-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(0,0,0,0.32); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; flex-wrap: wrap;
+    }
+    .book-en { color: #94a3b8; text-decoration: line-through; font-size: 14px; font-weight: 600; }
+    .real-en { color: var(--gold); font-size: 16px; font-weight: 800; }
+    .red-hi { color: #fb7185; font-weight: 900; }
+    .ar-note { font-size: 13px; color: #d1fae5; width: 100%; margin-top: 2px; }
+
+    /* Audio Bar */
+    .audio-bar {
+      background: rgba(0,0,0,0.38); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px; padding: 12px;
+    }
+    .wave-bars {
+      display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 22px; margin-bottom: 8px;
+    }
+    .wave-bars span {
+      width: 4px; height: 6px; border-radius: 4px; background: var(--gold); opacity: 0.4;
+      transition: height 0.15s ease;
+    }
+    .wave-bars.playing span {
+      opacity: 1; animation: eqBounce 0.65s infinite ease-in-out alternate;
+    }
+    .wave-bars.playing span:nth-child(2n) { animation-delay: 0.15s; background: var(--emerald); }
+    .wave-bars.playing span:nth-child(3n) { animation-delay: 0.3s; }
+    @keyframes eqBounce { from { height: 5px; } to { height: 22px; } }
+
+    .ctrl-row {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .play-btn {
+      flex: 1; min-width: 145px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      color: #fff; font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 15px;
+      padding: 10px 14px; border-radius: 12px;
+    }
+    .mini-btn {
+      border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06);
+      color: #f8fafc; font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 13px;
+      padding: 10px 12px; border-radius: 12px; cursor: pointer;
+    }
+    .seek-wrap {
+      display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; color: var(--muted);
+    }
+    .seek-wrap input[type=range] { flex: 1; accent-color: var(--gold); }
+
+    /* Quiz */
+    .quiz-q {
+      background: rgba(0,0,0,0.34); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    }
+    .quiz-q p { font-size: 14px; font-weight: 800; margin-bottom: 8px; color: #fff; }
+    .quiz-opts { display: grid; gap: 6px; }
+    .q-opt {
+      text-align: right; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05); color: #e2e8f0;
+      font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: 700;
+      padding: 9px 12px; border-radius: 10px; cursor: pointer;
+    }
+    .q-opt.correct { background: rgba(16,185,129,0.22); border-color: var(--emerald); color: #6ee7b7; }
+    .q-opt.wrong { background: rgba(244,63,94,0.22); border-color: var(--red); color: #fda4af; }
+    .quiz-res {
+      text-align: center; padding: 12px; border-radius: 12px; font-weight: 900; font-size: 15px;
+      margin-top: 8px; display: none;
+    }
+
+    /* Roadmap Levels */
+    .sec-head {
+      font-size: 18px; font-weight: 900; margin: 22px 0 12px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .level-card {
+      background: var(--card); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px; padding: 15px; margin-bottom: 14px;
+    }
+    .level-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;
+    }
+    .level-tag {
+      font-size: 11px; font-weight: 900; padding: 4px 10px; border-radius: 999px;
+      background: rgba(245,197,66,0.15); color: var(--gold); border: 1px solid rgba(245,197,66,0.3);
+    }
+    .level-tag.free { background: rgba(16,185,129,0.16); color: #6ee7b7; border-color: rgba(16,185,129,0.35); }
+    .level-title { font-size: 16px; font-weight: 900; }
+    .unit-list { display: grid; gap: 8px; }
+    .unit-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 13px; padding: 11px 12px; text-decoration: none; color: #fff;
+      cursor: pointer; transition: border-color 0.2s;
+    }
+    .unit-item:hover { border-color: rgba(245,197,66,0.45); }
+    .unit-item.done { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.07); }
+    .unit-meta strong { display: block; font-size: 14px; font-weight: 800; }
+    .unit-meta span { font-size: 12px; color: var(--muted); }
+    .unit-pill {
+      flex-shrink: 0; font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px;
+      background: rgba(245,197,66,0.15); color: var(--gold);
+    }
+    .unit-pill.locked { background: rgba(255,255,255,0.08); color: #94a3b8; }
+    .unit-pill.done { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="back-btn">← الرئيسية</a>
+    <span class="top-badge">🎓 الكورس الكامل v22</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-kicker">👨‍🏫 شرح حي بصوت الأستاذ + سبورة تفاعلية + اختبارات</div>
+      <h1>الكورس الكامل لإتقان <span>الاستماع الأمريكي</span></h1>
+      <p>منهج متدرج من 4 مستويات (12 وحدة) — يبدأ بالمحاضرة الأولى مجاناً بصوت الأستاذ والسبورة الحية، وينقلك من الصفر لحد جاهزية الكول سنتر.</p>
+      <div class="prog-row">
+        <span>تقدمك في الكورس الكامل</span>
+        <span id="coursePctText">0 / 12 وحدة (0%)</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="courseProgFill"></div></div>
+      <button class="hero-btn" id="jumpToClassBtn">▶ ابدأ المحاضرة الأولى مع الأستاذ الآن (مجاناً)</button>
+    </section>
+
+    <!-- Live Interactive Teacher Classroom -->
+    <section class="classroom" id="classroomSection">
+      <div class="class-head">
+        <div class="teacher-avatar" id="teacherAvatar">👨‍🏫</div>
+        <div>
+          <div class="class-title">المحاضرة 1: سر اختفاء الحروف (Flap T &amp; Reductions)</div>
+          <div class="class-sub">● أستاذ الأكاديمية — شرح صوتي بشري + سبورة متزامنة</div>
+        </div>
+      </div>
+
+      <div class="scene-tabs" id="sceneTabs">
+        <button class="scene-tab active" data-scene="0">1. المقدمة</button>
+        <button class="scene-tab" data-scene="1">2. سر Flap T</button>
+        <button class="scene-tab" data-scene="2">3. الدمج السريع</button>
+        <button class="scene-tab" data-scene="3">4. اختبار الفصل</button>
+      </div>
+
+      <div class="blackboard" id="blackboardContent"></div>
+
+      <div class="audio-bar">
+        <div class="wave-bars" id="waveBars">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="ctrl-row">
+          <button class="play-btn" id="playPauseBtn">▶ شغّل شرح الأستاذ</button>
+          <button class="mini-btn" id="rewindBtn">⏪ -5ث</button>
+          <button class="mini-btn" id="speedBtn">1.0x</button>
+          <button class="mini-btn" id="nextSceneBtn">اللوحة التالية ←</button>
+        </div>
+        <div class="seek-wrap">
+          <span id="curTime">0:00</span>
+          <input type="range" id="seekBar" min="0" max="100" value="0" />
+          <span id="durTime">0:00</span>
+        </div>
+      </div>
+      <audio id="lectureAudio" preload="metadata"></audio>
+    </section>
+
+    <!-- 4-Level 12-Unit Master Roadmap -->
+    <div class="sec-head">
+      <span>🗺️ منهج الكورس الكامل (12 وحدة)</span>
+    </div>
+    <div id="roadmapContainer"></div>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const SCENES = [
+        {
+          audio: 'audio/course/l1_s1.mp3',
+          tag: 'اللوحة 1 من 4 • ليه مش بتفهم الأمريكان؟',
+          title: 'إنجليزي الكتب vs الكلام المتصل الأمريكي',
+          html: `
+            <div class="board-row">
+              <span class="book-en en">What are you doing?</span>
+              <span class="real-en en">➔ Whatcha doin'?</span>
+              <div class="ar-note">في الكتب 4 كلمات منفصلة — في الشارع الأمريكي صوتين بس!</div>
+            </div>
+            <div class="board-row">
+              <span class="book-en en">Did you eat yet?</span>
+              <span class="real-en en">➔ Jeet yet?</span>
+              <div class="ar-note">الأمريكي بيدمج الكلمات عشان لسانه يتحرك بأسرع وأسهل طريقة.</div>
+            </div>
+            <div class="board-row">
+              <div class="ar-note" style="color:#f5c542;font-weight:800;">🎯 هدف محاضرة النهاردة: نفك أول سرّين بيوقعوا 80% من المتعلمين!</div>
+            </div>
+          `
+        },
+        {
+          audio: 'audio/course/l1_s2.mp3',
+          tag: 'اللوحة 2 من 4 • السر الأول',
+          title: 'قاعدة الـ Flap T (التي بتتحول لدال خفيفة)',
+          html: `
+            <div class="board-row">
+              <span class="en" style="font-size:16px;font-weight:800;">wa<span class="red-hi">t</span>er</span>
+              <span class="real-en en">➔ wader</span>
+            </div>
+            <div class="board-row">
+              <span class="en" style="font-size:16px;font-weight:800;">be<span class="red-hi">tt</span>er / li<span class="red-hi">tt</span>le</span>
+              <span class="real-en en">➔ bedder / liddle</span>
+            </div>
+            <div class="board-row">
+              <span class="book-en en">What a great idea!</span>
+              <span class="real-en en">➔ Whadda great idea!</span>
+              <div class="ar-note">بتحصل كمان بين كلمتين لو التي وقعت بين حرفين متحركين!</div>
+            </div>
+            <div class="board-row">
+              <span class="book-en en">Get out of here</span>
+              <span class="real-en en">➔ Ged oudda here</span>
+            </div>
+          `
+        },
+        {
+          audio: 'audio/course/l1_s3.mp3',
+          tag: 'اللوحة 3 من 4 • السر التاني',
+          title: 'الدمج السريع (American Reductions)',
+          html: `
+            <div class="board-row">
+              <span class="book-en en">going to / want to / got to</span>
+              <span class="real-en en">➔ gonna / wanna / gotta</span>
+            </div>
+            <div class="board-row">
+              <span class="book-en en">What are you doing?</span>
+              <span class="real-en en">➔ Whatcha doin'?</span>
+            </div>
+            <div class="board-row" style="border-color:rgba(245,197,66,0.45);">
+              <div class="ar-note" style="color:#f5c542;font-weight:800;">🔥 جملة التحدي السريعة (اسمعها من الأستاذ):</div>
+              <div class="real-en en" style="width:100%;font-size:15px;">"I gotta go, I wanna grab some water."</div>
+            </div>
+          `
+        },
+        {
+          audio: 'audio/course/l1_s4.mp3',
+          tag: 'اللوحة 4 من 4 • اختبار الفصل الفوري',
+          title: 'اختبر ودنك عشان تفتح الوحدة التانية',
+          isQuiz: true
+        }
+      ];
+
+      const QUIZ = [
+        {
+          q: '1) لما أمريكي يقول بسرعة "Whadda great idea" — يقصد إيه؟',
+          opts: ['What a great idea', 'Where is the great idea', 'Why a great idea'],
+          ans: 0
+        },
+        {
+          q: '2) حرف الـ T في كلمة "water" بيتنطق في اللهجة الأمريكية كأنه:',
+          opts: ['T تقيلة واضحة جداً', 'دال سريعة وخفيفة (Flap T)', 'حرف S'],
+          ans: 1
+        },
+        {
+          q: '3) جملة "I gotta go, I wanna grab some water" معناها:',
+          opts: ['لازم أمشي، عايز أجيب شوية ميه', 'أنا رايح أشتري كتاب', 'مش عايز أروح دلوقتي'],
+          ans: 0
+        }
+      ];
+
+      const LEVELS = [
+        {
+          badge: 'المستوى 1 • A1 (تأسيس الأذن)',
+          free: true,
+          units: [
+            { id: 'u1', title: 'الوحدة 1: المحاضرة الحية — سر الـ Flap T والدمج', desc: 'شرح صوتي من الأستاذ + سبورة تفاعلية + اختبار', action: 'classroom', free: true },
+            { id: 'u2', title: 'الوحدة 2: أسرار اللهجة الأمريكية الـ 25', desc: 'فك شفرة باقي الحروف المختفية مع أمثلة صوتية', href: 'accent.html', free: true },
+            { id: 'u3', title: 'الوحدة 3: أول 40 موقف حياتي يومي (A1)', desc: 'استماع بطيء 0.75x وسريع + حفظ في الفلاش كاردز', href: 'a1.html', free: true }
+          ]
+        },
+        {
+          badge: 'المستوى 2 • A2 (الفهم بدون ترجمة)',
+          free: false,
+          units: [
+            { id: 'u4', title: 'الوحدة 4: مواقف السفر والعمل والمطاعم (A2)', desc: '40 درس استوديو كامل باللهجة الأمريكية', href: 'a2.html' },
+            { id: 'u5', title: 'الوحدة 5: معمل الإملاء السريع (Dictation)', desc: 'اكتب الكلمات اللي ودنك بتفوتها وصححها فوراً', href: 'dictation.html' },
+            { id: 'u6', title: 'الوحدة 6: قواعد الكلام الحقيقي + القصص المتدرجة', desc: 'جرامر الشارع الأمريكي مش جرامر المدارس', href: 'grammar.html' }
+          ]
+        },
+        {
+          badge: 'المستوى 3 • B1 (طلاقة الشارع والأفلام)',
+          free: false,
+          units: [
+            { id: 'u7', title: 'الوحدة 7: استماع B1 المتقدم والمواقف المعقدة', desc: 'محادثات طويلة بسرعة الأمريكي العادي', href: 'b1.html' },
+            { id: 'u8', title: 'الوحدة 8: استوديو الـ Shadowing والسينما', desc: 'قلّد نبرة ونغمة المتحدث الأمريكي جملة بجملة', href: 'shadowing.html' },
+            { id: 'u9', title: 'الوحدة 9: محاكاة حوارات تفاعلية (Roleplay)', desc: 'رد بصوتك في مواقف أمريكية حقيقية', href: 'roleplay.html' }
+          ]
+        },
+        {
+          badge: 'المستوى 4 • B2 (الاحتراف والكول سنتر)',
+          free: false,
+          units: [
+            { id: 'u10', title: 'الوحدة 10: استماع B2 السريع والأخبار والعمل', desc: 'تدريب الأذن على أعلى سرعة بدون ترجمة', href: 'b2.html' },
+            { id: 'u11', title: 'الوحدة 11: اختبار جاهزية الكول سنتر والإنترفيو', desc: 'مكالمات عملاء + 12 سؤال HR بإجابات نموذجية', href: 'callcenter.html?mode=exam', free: true },
+            { id: 'u12', title: 'الوحدة 12: شهادة التخرج من الأكاديمية', desc: 'استخرج شهادتك الرسمية باسمك بعد إتمام الكورس', href: 'certificate.html' }
+          ]
+        }
+      ];
+
+      let curScene = 0;
+      let speeds = [1.0, 0.85, 1.15];
+      let speedIdx = 0;
+      let quizAnswers = {};
+
+      const audio = document.getElementById('lectureAudio');
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const waveBars = document.getElementById('waveBars');
+      const teacherAvatar = document.getElementById('teacherAvatar');
+      const seekBar = document.getElementById('seekBar');
+      const curTimeEl = document.getElementById('curTime');
+      const durTimeEl = document.getElementById('durTime');
+      const boardEl = document.getElementById('blackboardContent');
+
+      function getDoneUnits() {
+        try { return JSON.parse(localStorage.getItem('alp_course_done') || '[]'); }
+        catch (e) { return []; }
+      }
+      function markUnitDone(id) {
+        const arr = getDoneUnits();
+        if (!arr.includes(id)) {
+          arr.push(id);
+          localStorage.setItem('alp_course_done', JSON.stringify(arr));
+        }
+        renderRoadmap();
+      }
+      function hasPro() {
+        return !!(window.ALP_AUTH && window.ALP_AUTH.isPro && window.ALP_AUTH.isPro());
+      }
+      function fmtTime(s) {
+        if (!s || isNaN(s)) return '0:00';
+        const m = Math.floor(s / 60);
+        const sec = Math.floor(s % 60);
+        return m + ':' + (sec < 10 ? '0' : '') + sec;
+      }
+
+      function renderQuiz() {
+        let h = `<span class="board-tag">${SCENES[3].tag}</span><div class="board-h">${SCENES[3].title}</div>`;
+        QUIZ.forEach((item, qi) => {
+          h += `<div class="quiz-q"><p>${item.q}</p><div class="quiz-opts">`;
+          item.opts.forEach((opt, oi) => {
+            let cls = 'q-opt';
+            if (quizAnswers[qi] !== undefined) {
+              if (oi === item.ans) cls += ' correct';
+              else if (oi === quizAnswers[qi]) cls += ' wrong';
+            }
+            h += `<button class="${cls}" data-qi="${qi}" data-oi="${oi}">${opt}</button>`;
+          });
+          h += `</div></div>`;
+        });
+        h += `<div class="quiz-res" id="quizRes"></div>`;
+        boardEl.innerHTML = h;
+        boardEl.querySelectorAll('.q-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qi = Number(btn.dataset.qi);
+            const oi = Number(btn.dataset.oi);
+            quizAnswers[qi] = oi;
+            renderQuiz();
+            checkQuizResult();
+          });
+        });
+        checkQuizResult();
+      }
+
+      function checkQuizResult() {
+        const answered = Object.keys(quizAnswers).length;
+        if (answered < QUIZ.length) return;
+        let score = 0;
+        QUIZ.forEach((q, i) => { if (quizAnswers[i] === q.ans) score++; });
+        const res = document.getElementById('quizRes');
+        if (!res) return;
+        res.style.display = 'block';
+        if (score >= 2) {
+          res.style.background = 'rgba(16,185,129,0.2)';
+          res.style.color = '#6ee7b7';
+          res.style.border = '1px solid #10b981';
+          res.innerHTML = `🎉 ممتاز! نتيجتك ${score}/${QUIZ.length} — تم تسجيل إتمام الوحدة الأولى بنجاح!`;
+          markUnitDone('u1');
+        } else {
+          res.style.background = 'rgba(244,63,94,0.2)';
+          res.style.color = '#fda4af';
+          res.style.border = '1px solid #f43f5e';
+          res.innerHTML = `نتيجتك ${score}/${QUIZ.length} — اسمع اللوحة 2 و 3 تاني وجرّب مرة كمان!`;
+        }
+      }
+
+      function loadScene(idx, autoPlay) {
+        curScene = idx;
+        document.querySelectorAll('.scene-tab').forEach((t, i) => {
+          t.classList.toggle('active', i === idx);
+        });
+        const sc = SCENES[idx];
+        if (sc.isQuiz) {
+          renderQuiz();
+        } else {
+          boardEl.innerHTML = `<span class="board-tag">${sc.tag}</span><div class="board-h">${sc.title}</div>${sc.html}`;
+        }
+        audio.src = sc.audio;
+        audio.playbackRate = speeds[speedIdx];
+        seekBar.value = 0;
+        curTimeEl.textContent = '0:00';
+        durTimeEl.textContent = '0:00';
+        if (autoPlay) {
+          audio.play().catch(() => {});
+        } else {
+          setPlayingUI(false);
+        }
+      }
+
+      function setPlayingUI(playing) {
+        playPauseBtn.textContent = playing ? '⏸ إيقاف مؤقت' : '▶ شغّل شرح الأستاذ';
+        waveBars.classList.toggle('playing', playing);
+        teacherAvatar.classList.toggle('speaking', playing);
+      }
+
+      audio.addEventListener('play', () => setPlayingUI(true));
+      audio.addEventListener('pause', () => setPlayingUI(false));
+      audio.addEventListener('loadedmetadata', () => { durTimeEl.textContent = fmtTime(audio.duration); });
+      audio.addEventListener('timeupdate', () => {
+        curTimeEl.textContent = fmtTime(audio.currentTime);
+        if (audio.duration) seekBar.value = Math.floor((audio.currentTime / audio.duration) * 100);
+      });
+      audio.addEventListener('ended', () => {
+        setPlayingUI(false);
+        if (curScene < SCENES.length - 1) {
+          loadScene(curScene + 1, true);
+        }
+      });
+
+      playPauseBtn.addEventListener('click', () => {
+        if (audio.paused) audio.play().catch(() => {});
+        else audio.pause();
+      });
+      document.getElementById('rewindBtn').addEventListener('click', () => {
+        audio.currentTime = Math.max(0, audio.currentTime - 5);
+      });
+      document.getElementById('speedBtn').addEventListener('click', (e) => {
+        speedIdx = (speedIdx + 1) % speeds.length;
+        audio.playbackRate = speeds[speedIdx];
+        e.target.textContent = speeds[speedIdx] + 'x';
+      });
+      document.getElementById('nextSceneBtn').addEventListener('click', () => {
+        loadScene((curScene + 1) % SCENES.length, false);
+      });
+      seekBar.addEventListener('input', () => {
+        if (audio.duration) audio.currentTime = (seekBar.value / 100) * audio.duration;
+      });
+      document.querySelectorAll('.scene-tab').forEach(btn => {
+        btn.addEventListener('click', () => loadScene(Number(btn.dataset.scene), false));
+      });
+      document.getElementById('jumpToClassBtn').addEventListener('click', () => {
+        document.getElementById('classroomSection').scrollIntoView({ behavior: 'smooth' });
+        if (audio.paused) audio.play().catch(() => {});
+      });
+
+      function renderRoadmap() {
+        const done = getDoneUnits();
+        const pro = hasPro();
+        const pct = Math.round((done.length / 12) * 100);
+        document.getElementById('coursePctText').textContent = `${done.length} / 12 وحدة (${pct}%)`;
+        document.getElementById('courseProgFill').style.width = pct + '%';
+
+        const box = document.getElementById('roadmapContainer');
+        box.innerHTML = '';
+        LEVELS.forEach(lvl => {
+          const card = document.createElement('div');
+          card.className = 'level-card';
+          let html = `
+            <div class="level-head">
+              <div class="level-title">${lvl.badge}</div>
+              <span class="level-tag ${lvl.free ? 'free' : ''}">${lvl.free ? 'مجاني بالكامل' : (pro ? 'مفتوح PRO ✓' : '🔒 نسخة PRO')}</span>
+            </div>
+            <div class="unit-list">
+          `;
+          lvl.units.forEach(u => {
+            const isDone = done.includes(u.id);
+            const unlocked = u.free || pro;
+            const pillCls = isDone ? 'done' : (unlocked ? '' : 'locked');
+            const pillTxt = isDone ? '✓ مكتملة' : (unlocked ? 'ابدأ ←' : '🔒 PRO');
+            html += `
+              <div class="unit-item ${isDone ? 'done' : ''}" data-uid="${u.id}" data-href="${u.href || ''}" data-action="${u.action || ''}" data-unlocked="${unlocked ? '1' : '0'}">
+                <div class="unit-meta">
+                  <strong>${u.title}</strong>
+                  <span>${u.desc}</span>
+                </div>
+                <span class="unit-pill ${pillCls}">${pillTxt}</span>
+              </div>
+            `;
+          });
+          html += `</div>`;
+          card.innerHTML = html;
+          box.appendChild(card);
+        });
+
+        box.querySelectorAll('.unit-item').forEach(el => {
+          el.addEventListener('click', () => {
+            if (el.dataset.unlocked !== '1') {
+              if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) {
+                window.ALP_AUTH.openUpgradeModal();
+              }
+              return;
+            }
+            if (el.dataset.action === 'classroom') {
+              document.getElementById('classroomSection').scrollIntoView({ behavior: 'smooth' });
+              audio.play().catch(() => {});
+              return;
+            }
+            if (el.dataset.href) {
+              markUnitDone(el.dataset.uid);
+              window.location.href = el.dataset.href;
+            }
+          });
+        });
+      }
+
+      window.addEventListener('alp:pro-unlocked', renderRoadmap);
+      loadScene(0, false);
+      renderRoadmap();
+    })();
+  </script>
+</body>
+</html>
