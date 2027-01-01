@@ -170,17 +170,17 @@
   </header>
 
   <main class="wrap">
+    <div class="cc-mode-bar" id="ccModeBar">
+      <button class="cc-mode-btn" id="ccTabExam">🎯 اختبار الجاهزية (مجاني)</button>
+      <button class="cc-mode-btn active" id="ccTabPractice">📞 محاكي المكالمات لايف</button>
+    </div>
+
     <section class="pro-wall hidden" id="proWall">
       <div style="font-size:44px;margin-bottom:8px;">📞🔒</div>
       <div style="font-size:17px;font-weight:900;color:var(--gold-l);margin-bottom:6px;">محاكي مكالمات الكول سنتر الأمريكية لايف — حصري PRO</div>
       <div style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;">استقبل مكالمات حقيقية من عملاء أمريكيين غاضبين ومديري HR بأصوات استوديو طبيعية، ورد عليهم بالمايك مع تقييم فوري لجودة المكالمة (QA Score)!</div>
       <button class="btn gold" id="unlockCallBtn" style="padding:12px 24px;font-size:14px;">👑 فتح PRO الآن (100 ج.م مدى الحياة)</button>
     </section>
-
-    <div class="cc-mode-bar" id="ccModeBar">
-      <button class="cc-mode-btn active" id="ccTabPractice">📞 التدريب العملي لايف</button>
-      <button class="cc-mode-btn" id="ccTabExam">🎯 اختبار جاهزية الكول سنتر (100%)</button>
-    </div>
 
     <section class="exam-box hidden" id="ccExamBox">
       <div id="ccExamIntro" style="text-align:center;">
@@ -205,6 +205,10 @@
         <div class="exam-score" id="ccExamScorePct">0%</div>
         <div id="ccExamVerdict" style="font-size:16px;font-weight:900;color:#10b981;margin-bottom:6px;"></div>
         <p id="ccExamAdvice" style="font-size:13px;color:#cbd5e1;line-height:1.65;margin:0 0 14px;"></p>
+        <div id="ccExamProBox" class="hidden" style="background:rgba(245,197,66,0.10);border:1px solid rgba(245,197,66,0.45);border-radius:16px;padding:14px;margin-bottom:12px;">
+          <div id="ccExamProTitle" style="font-size:13.5px;font-weight:900;color:#f5c542;margin-bottom:8px;line-height:1.6;"></div>
+          <button class="btn gold" id="ccExamUnlockBtn" style="width:100%;padding:12px 16px;font-size:14px;">👑 افتح محاكي المكالمات لايف الآن (100 ج.م مدى الحياة)</button>
+        </div>
         <button class="btn gold" id="ccExamCertBtn" style="width:100%;margin-bottom:8px;">📸 تحميل شهادة الجاهزية (PNG)</button>
         <button class="btn" id="ccExamRetryBtn" style="width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(148,163,184,0.25);color:#f8fafc;">🔄 إعادة الاختبار</button>
       </div>
@@ -499,19 +503,39 @@
       const tabP = document.getElementById("ccTabPractice");
       const tabE = document.getElementById("ccTabExam");
       const callBody = document.getElementById("callBody");
+      const proWallEl = document.getElementById("proWall");
       const examBox = document.getElementById("ccExamBox");
       const intro = document.getElementById("ccExamIntro");
       const play = document.getElementById("ccExamPlay");
       const resBox = document.getElementById("ccExamResult");
       const exAudio = document.getElementById("ccExamAudio");
+      const examProBox = document.getElementById("ccExamProBox");
+      const examProTitle = document.getElementById("ccExamProTitle");
+      const examUnlockBtn = document.getElementById("ccExamUnlockBtn");
 
-      let qi = 0, sc = 0, answered = false;
+      let qi = 0, sc = 0, answered = false, currentIsExam = false;
+
+      function hasProAccess() {
+        return window.ALP_AUTH ? window.ALP_AUTH.isPro() : (localStorage.getItem("alp_vip_unlocked") === "true");
+      }
 
       function switchTab(isExam) {
+        currentIsExam = isExam;
         tabP.classList.toggle("active", !isExam);
         tabE.classList.toggle("active", isExam);
-        if (callBody) callBody.classList.toggle("hidden", isExam);
         examBox.classList.toggle("hidden", !isExam);
+        if (isExam) {
+          if (callBody) callBody.classList.add("hidden");
+          if (proWallEl) proWallEl.classList.add("hidden");
+        } else {
+          if (hasProAccess()) {
+            if (proWallEl) proWallEl.classList.add("hidden");
+            if (callBody) callBody.classList.remove("hidden");
+          } else {
+            if (proWallEl) proWallEl.classList.remove("hidden");
+            if (callBody) callBody.classList.add("hidden");
+          }
+        }
       }
 
       tabP.onclick = () => switchTab(false);
@@ -576,6 +600,15 @@
         document.getElementById("ccExamVerdict").textContent = verdict;
         document.getElementById("ccExamAdvice").textContent = advice;
 
+        if (examProBox && !hasProAccess()) {
+          examProTitle.textContent = pct >= 80
+            ? "👑 مستواك قوي! تدرّب الآن على مكالمات العملاء الغاضبين ومقابلات الـ HR لايف بالمايك"
+            : "🔥 ارفع جاهزيتك لـ 100% — تدرّب على مكالمات أمريكية لايف + معمل اللهجة + 160 درس";
+          examProBox.classList.remove("hidden");
+        } else if (examProBox) {
+          examProBox.classList.add("hidden");
+        }
+
         document.getElementById("ccExamCertBtn").onclick = () => {
           const cv = document.createElement("canvas");
           cv.width = 1080; cv.height = 1350;
@@ -621,7 +654,25 @@
         document.getElementById("ccStartExamBtn").click();
       };
 
-      if (location.search.indexOf("mode=exam") !== -1) {
+      if (examUnlockBtn) {
+        examUnlockBtn.onclick = () => {
+          if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) {
+            window.ALP_AUTH.openUpgradeModal("افتح محاكي مكالمات الكول سنتر الأمريكية لايف + الـ 160 درس + الـ 200 قصة بـ 100 ج.م مدى الحياة.", () => {
+              if (examProBox) examProBox.classList.add("hidden");
+              switchTab(false);
+            });
+          } else {
+            switchTab(false);
+          }
+        };
+      }
+
+      window.addEventListener("alp:pro-unlocked", () => {
+        if (examProBox) examProBox.classList.add("hidden");
+        if (!currentIsExam) switchTab(false);
+      });
+
+      if (location.search.indexOf("mode=exam") !== -1 || !hasProAccess()) {
         switchTab(true);
       }
     })();
