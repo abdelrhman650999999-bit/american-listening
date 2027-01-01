@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>الكورس الكامل بصوت الأستاذ | أكاديمية الاستماع الأمريكي</title>
+  <title>الأكاديمية الكاملة — 12 محاضرة على السبورة الحية | أكاديمية الاستماع الأمريكي</title>
   <meta name="theme-color" content="#070a12" />
   <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,15 +12,13 @@
   <style>
     :root {
       --bg: #070a12;
-      --card: rgba(15, 22, 38, 0.9);
-      --border: rgba(245, 197, 66, 0.24);
+      --card: rgba(15, 22, 38, 0.92);
+      --border: rgba(245, 197, 66, 0.25);
       --gold: #f5c542;
       --emerald: #10b981;
       --red: #f43f5e;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --board: #081c16;
-      --board-border: rgba(16, 185, 129, 0.42);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
@@ -29,14 +27,14 @@
       color: var(--text);
       min-height: 100vh;
       padding-bottom: 96px;
-      line-height: 1.65;
+      line-height: 1.6;
     }
     .en { font-family: 'Inter', sans-serif; direction: ltr; unicode-bidi: embed; }
     .topbar {
       position: sticky; top: 0; z-index: 40;
       display: flex; align-items: center; justify-content: space-between;
       padding: 12px 16px;
-      background: rgba(7, 10, 18, 0.94);
+      background: rgba(7, 10, 18, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
@@ -51,14 +49,14 @@
       background: rgba(245,197,66,0.12); border: 1px solid rgba(245,197,66,0.32);
       padding: 5px 12px; border-radius: 999px;
     }
-    .wrap { max-width: 800px; margin: 0 auto; padding: 16px 14px; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 16px 14px; }
 
     /* Hero */
     .hero {
       background: linear-gradient(145deg, rgba(245,197,66,0.15), rgba(16,185,129,0.1) 55%, rgba(15,22,38,0.96));
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 20px 16px;
+      padding: 18px 16px;
       margin-bottom: 16px;
       box-shadow: 0 16px 40px rgba(0,0,0,0.48);
     }
@@ -66,18 +64,16 @@
       display: inline-flex; align-items: center; gap: 6px;
       font-size: 12px; font-weight: 800; color: #6ee7b7;
       background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.35);
-      padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 8px;
     }
-    .hero h1 { font-size: 23px; font-weight: 900; line-height: 1.35; margin-bottom: 6px; }
+    .hero h1 { font-size: 22px; font-weight: 900; line-height: 1.35; margin-bottom: 6px; }
     .hero h1 span { color: var(--gold); }
-    .hero p { font-size: 13.5px; color: #cbd5e1; margin-bottom: 14px; }
+    .hero p { font-size: 13.5px; color: #cbd5e1; margin-bottom: 12px; }
     .prog-row {
       display: flex; align-items: center; justify-content: space-between;
       font-size: 13px; font-weight: 800; margin-bottom: 6px; color: #e2e8f0;
     }
-    .prog-track {
-      height: 10px; background: rgba(255,255,255,0.09); border-radius: 999px; overflow: hidden;
-    }
+    .prog-track { height: 10px; background: rgba(255,255,255,0.09); border-radius: 999px; overflow: hidden; }
     .prog-fill {
       height: 100%; width: 0%; background: linear-gradient(90deg, var(--emerald), var(--gold));
       border-radius: 999px; transition: width 0.4s ease;
@@ -93,135 +89,100 @@
       background: var(--gold); color: #070a12; padding: 7px 18px; border-radius: 999px; font-weight: 900;
     }
 
-    /* 6-Lecture Horizontal Strip */
-    .lec-strip {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px;
-    }
-    @media (max-width: 520px) { .lec-strip { grid-template-columns: repeat(2, 1fr); } }
-    .lec-chip {
-      background: var(--card); border: 1.5px solid rgba(255,255,255,0.1);
-      border-radius: 14px; padding: 10px; cursor: pointer; text-align: right;
-      color: #fff; font-family: 'Cairo', sans-serif; transition: all 0.2s;
-      position: relative;
-    }
-    .lec-chip.active {
-      border-color: var(--gold); background: rgba(245,197,66,0.12);
-      box-shadow: 0 0 0 2px rgba(245,197,66,0.18);
-    }
-    .lec-chip.done { border-color: rgba(16,185,129,0.55); }
-    .lec-chip-top {
-      display: flex; align-items: center; justify-content: space-between;
-      font-size: 11px; font-weight: 800; margin-bottom: 4px;
-    }
-    .tag-free { color: #6ee7b7; }
-    .tag-pro { color: var(--gold); }
-    .tag-done { color: #34d399; }
-    .lec-chip-title { font-size: 13px; font-weight: 800; line-height: 1.35; }
-
-    /* Classroom Stage */
+    /* Live Chalkboard Classroom */
     .classroom {
       background: var(--card);
-      border: 1.5px solid var(--board-border);
+      border: 1.5px solid rgba(245,197,66,0.35);
       border-radius: 22px;
-      padding: 16px;
+      padding: 15px;
       margin-bottom: 20px;
-      box-shadow: 0 18px 48px rgba(0,0,0,0.55);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
     }
     .class-head {
       display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
-      padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.08);
     }
     .teacher-avatar {
-      width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+      width: 50px; height: 50px; border-radius: 50%; flex-shrink: 0;
       background: linear-gradient(135deg, #f5c542, #10b981);
       display: flex; align-items: center; justify-content: center;
-      font-size: 26px; box-shadow: 0 0 0 3px rgba(245,197,66,0.25);
+      font-size: 25px; box-shadow: 0 0 0 3px rgba(245,197,66,0.25);
     }
-    .teacher-avatar.speaking { animation: pulseRing 1.3s infinite; }
+    .teacher-avatar.speaking { animation: pulseRing 1.25s infinite; }
     @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(245,197,66,0.55); }
+      0% { box-shadow: 0 0 0 0 rgba(245,197,66,0.6); }
       70% { box-shadow: 0 0 0 12px rgba(245,197,66,0); }
       100% { box-shadow: 0 0 0 0 rgba(245,197,66,0); }
     }
-    .class-title { font-size: 16px; font-weight: 900; color: #fff; }
+    .class-title { font-size: 15.5px; font-weight: 900; color: #fff; }
     .class-sub { font-size: 12px; color: var(--emerald); font-weight: 700; }
 
     /* Mode Tabs */
-    .mode-tabs {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px;
-    }
+    .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
     .mode-tab {
-      border: 1px solid rgba(255,255,255,0.12);
-      background: rgba(255,255,255,0.04); color: #cbd5e1;
-      font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: 800;
-      padding: 9px 6px; border-radius: 12px; cursor: pointer; text-align: center;
+      border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: #cbd5e1;
+      font-family: 'Cairo', sans-serif; font-size: 12.5px; font-weight: 800;
+      padding: 9px 4px; border-radius: 12px; cursor: pointer; text-align: center;
     }
-    .mode-tab.active {
-      background: rgba(245,197,66,0.18); border-color: var(--gold); color: var(--gold);
-    }
+    .mode-tab.active { background: rgba(245,197,66,0.18); border-color: var(--gold); color: var(--gold); }
 
-    /* Sub-scene pills (Lecture 1) */
-    .sub-scenes {
-      display: none; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px;
-    }
+    .sub-scenes { display: none; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
     .sub-scenes.show { display: grid; }
     .sub-pill {
-      border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.28);
+      border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.3);
       color: #cbd5e1; font-family: 'Cairo', sans-serif; font-size: 11.5px; font-weight: 800;
       padding: 6px 4px; border-radius: 9px; cursor: pointer;
     }
-    .sub-pill.active { border-color: var(--emerald); color: #6ee7b7; background: rgba(16,185,129,0.16); }
+    .sub-pill.active { border-color: var(--emerald); color: #6ee7b7; background: rgba(16,185,129,0.18); }
 
-    /* Blackboard */
-    .blackboard {
-      background: radial-gradient(circle at top left, #0f2f25 0%, var(--board) 75%);
-      border: 2px solid #1e4d3e;
+    /* Live Chalkboard Canvas Frame */
+    .chalk-frame {
+      position: relative;
       border-radius: 16px;
-      padding: 16px 14px;
-      min-height: 225px;
-      margin-bottom: 14px;
-      box-shadow: inset 0 0 28px rgba(0,0,0,0.65);
+      padding: 6px;
+      background: linear-gradient(135deg, #5c3a21, #8b5a2b 50%, #3d2514);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.65), inset 0 1px 2px rgba(255,255,255,0.2);
+      margin-bottom: 12px;
     }
-    .board-tag {
-      display: inline-block; font-size: 11px; font-weight: 800;
-      color: var(--gold); background: rgba(0,0,0,0.35);
-      border: 1px solid rgba(245,197,66,0.35);
-      padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+    #chalkCanvas {
+      display: block;
+      width: 100%;
+      height: 360px;
+      border-radius: 11px;
+      background: #082018;
+      cursor: pointer;
     }
-    .board-h { font-size: 17px; font-weight: 900; color: #fff; margin-bottom: 10px; }
-    .board-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: rgba(0,0,0,0.34); border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; flex-wrap: wrap;
+    @media (max-width: 520px) { #chalkCanvas { height: 320px; } }
+    .live-pill {
+      position: absolute; top: 14px; left: 14px;
+      background: rgba(0,0,0,0.55); border: 1px solid rgba(245,197,66,0.45);
+      color: var(--gold); font-size: 11px; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px; pointer-events: none;
     }
-    .book-en { color: #94a3b8; text-decoration: line-through; font-size: 14px; font-weight: 600; }
-    .real-en { color: var(--gold); font-size: 15.5px; font-weight: 800; }
-    .red-hi { color: #fb7185; font-weight: 900; }
-    .ar-note { font-size: 13px; color: #d1fae5; width: 100%; margin-top: 2px; }
 
-    /* Audio Bar */
+    /* Interactive HTML area for Dictation & Quiz */
+    .interactive-box {
+      display: none;
+      background: radial-gradient(circle at top left, #0f2f25 0%, #081c16 75%);
+      border: 2px solid #1e4d3e; border-radius: 16px; padding: 15px; margin-bottom: 12px;
+    }
+    .interactive-box.show { display: block; }
+
+    /* Audio Controls */
     .audio-bar {
       background: rgba(0,0,0,0.42); border: 1px solid rgba(255,255,255,0.1);
       border-radius: 14px; padding: 12px;
     }
-    .wave-bars {
-      display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 22px; margin-bottom: 8px;
-    }
-    .wave-bars span { width: 4px; height: 6px; border-radius: 4px; background: var(--gold); opacity: 0.35; }
-    .wave-bars.playing span { opacity: 1; animation: eqBounce 0.6s infinite ease-in-out alternate; }
-    .wave-bars.playing span:nth-child(2n) { animation-delay: 0.14s; background: var(--emerald); }
-    .wave-bars.playing span:nth-child(3n) { animation-delay: 0.28s; }
-    @keyframes eqBounce { from { height: 5px; } to { height: 22px; } }
-
     .ctrl-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .play-btn {
-      flex: 1; min-width: 150px; border: none; cursor: pointer;
+      flex: 1; min-width: 165px; border: none; cursor: pointer;
       background: linear-gradient(135deg, var(--emerald), #059669);
       color: #fff; font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 15px;
-      padding: 10px 14px; border-radius: 12px;
+      padding: 11px 14px; border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(16,185,129,0.3);
     }
     .mini-btn {
-      border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.06);
       color: #f8fafc; font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 13px;
       padding: 10px 12px; border-radius: 12px; cursor: pointer;
     }
@@ -230,30 +191,23 @@
     }
     .seek-wrap input[type=range] { flex: 1; accent-color: var(--gold); }
 
-    /* Dictation */
-    .dict-card {
-      background: rgba(0,0,0,0.34); border: 1px solid rgba(245,197,66,0.28);
-      border-radius: 12px; padding: 13px; margin-bottom: 10px;
+    /* Dictation & Quiz */
+    .dict-card, .quiz-q {
+      background: rgba(0,0,0,0.34); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px; padding: 12px; margin-bottom: 10px;
     }
-    .dict-street { font-size: 17px; font-weight: 900; color: var(--gold); margin: 6px 0; }
+    .dict-street { font-size: 17px; font-weight: 900; color: var(--gold); margin: 5px 0; }
     .dict-input {
       width: 100%; padding: 10px 12px; border-radius: 10px;
       border: 1.5px solid rgba(255,255,255,0.18); background: rgba(7,10,18,0.85);
-      color: #fff; font-family: 'Inter', sans-serif; font-size: 15px; direction: ltr;
-      margin-bottom: 8px;
+      color: #fff; font-family: 'Inter', sans-serif; font-size: 15px; direction: ltr; margin-bottom: 8px;
     }
     .dict-btn {
       border: none; cursor: pointer; background: var(--gold); color: #070a12;
-      font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 13.5px;
+      font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 13px;
       padding: 8px 16px; border-radius: 10px;
     }
-    .dict-fb { margin-top: 8px; font-size: 13px; font-weight: 800; }
-
-    /* Quiz */
-    .quiz-q {
-      background: rgba(0,0,0,0.34); border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 12px; padding: 12px; margin-bottom: 10px;
-    }
+    .dict-fb { margin-top: 7px; font-size: 13px; font-weight: 800; }
     .quiz-q p { font-size: 14px; font-weight: 800; margin-bottom: 8px; color: #fff; }
     .quiz-opts { display: grid; gap: 6px; }
     .q-opt {
@@ -264,12 +218,37 @@
     }
     .q-opt.correct { background: rgba(16,185,129,0.22); border-color: var(--emerald); color: #6ee7b7; }
     .q-opt.wrong { background: rgba(244,63,94,0.22); border-color: var(--red); color: #fda4af; }
-    .quiz-res {
-      text-align: center; padding: 12px; border-radius: 12px; font-weight: 900; font-size: 14.5px;
-      margin-top: 8px; display: none;
-    }
+    .quiz-res { text-align: center; padding: 12px; border-radius: 12px; font-weight: 900; font-size: 14.5px; margin-top: 8px; display: none; }
 
-    /* Mistakes Vault & Practice Links */
+    /* 4-Level Vertical Roadmap */
+    .sec-title { font-size: 18px; font-weight: 900; margin: 18px 0 12px; }
+    .level-box {
+      background: var(--card); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px; padding: 14px; margin-bottom: 14px;
+    }
+    .level-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .level-name { font-size: 15.5px; font-weight: 900; }
+    .level-desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .lec-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(255,255,255,0.035); border: 1.5px solid rgba(255,255,255,0.08);
+      border-radius: 13px; padding: 11px 12px; margin-bottom: 8px; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lec-row:last-child { margin-bottom: 0; }
+    .lec-row.active { border-color: var(--gold); background: rgba(245,197,66,0.11); }
+    .lec-row.done { border-color: rgba(16,185,129,0.5); background: rgba(16,185,129,0.08); }
+    .lec-row-meta strong { display: block; font-size: 13.5px; font-weight: 800; }
+    .lec-row-meta span { font-size: 11.5px; color: var(--muted); }
+    .lec-badge {
+      flex-shrink: 0; font-size: 11.5px; font-weight: 900; padding: 4px 10px; border-radius: 999px;
+      background: rgba(245,197,66,0.16); color: var(--gold);
+    }
+    .lec-badge.free { background: rgba(16,185,129,0.18); color: #6ee7b7; }
+    .lec-badge.done { background: rgba(16,185,129,0.25); color: #34d399; }
+    .lec-badge.locked { background: rgba(255,255,255,0.08); color: #94a3b8; }
+
+    /* Mistakes Panel */
     .panel {
       background: var(--card); border: 1px solid rgba(255,255,255,0.1);
       border-radius: 18px; padding: 15px; margin-bottom: 16px;
@@ -285,53 +264,43 @@
       font-family: 'Cairo', sans-serif; font-size: 12px; font-weight: 800;
       padding: 5px 10px; border-radius: 999px; cursor: pointer; flex-shrink: 0;
     }
-    .lab-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .lab-link {
-      display: block; text-decoration: none; color: #fff;
-      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09);
-      border-radius: 13px; padding: 11px; font-size: 13px; font-weight: 800;
-    }
-    .lab-link span { display: block; font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <a href="index.html" class="back-btn">← الرئيسية</a>
-    <span class="top-badge">🎓 الكورس الكامل v23</span>
+    <span class="top-badge">🎓 الأكاديمية v24 • 12 محاضرة</span>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <div class="hero-kicker">👨‍🏫 6 محاضرات كاملة بصوت الأستاذ البشري + سبورة تفاعلية + إملاء + اختبارات</div>
-      <h1>الكورس الكامل لإتقان <span>الاستماع الأمريكي</span></h1>
-      <p>منهج متدرج من الصفر لحد إنترفيو الكول سنتر — المحاضرة الأولى مجانية بالكامل عشان تسمع الشرح بنفسك، وباقي الكورس يفتح فوراً مع نسخة PRO.</p>
+      <div class="hero-kicker">✍️ سبورة حية تكتب أمامك لحظة بلحظة + صوت أستاذ حقيقي</div>
+      <h1>الكورس الكامل: <span>12 محاضرة من A1 إلى B2</span></h1>
+      <p>اضغط تشغيل وشاهد الأستاذ بيشرح ويكتب القواعد والأمثلة بالطبشور على السبورة في نفس الثانية — مع إملاء، 36 سؤال اختبار، وبنك أخطاء شخصي.</p>
       <div class="prog-row">
-        <span>إنجازك في الكورس</span>
-        <span id="coursePctText">0 / 6 محاضرات (0%)</span>
+        <span>تقدمك في المسار الكامل</span>
+        <span id="coursePctText">0 / 12 محاضرة (0%)</span>
       </div>
       <div class="prog-track"><div class="prog-fill" id="courseProgFill"></div></div>
       <div class="grad-banner" id="gradBanner">
-        🏆 مبروك! أتممت الـ 6 محاضرات كاملة بنجاح وأصبحت جاهزاً للتخرج!
+        🏆 مبروك! أتممت الـ 12 محاضرة كاملة وأصبحت جاهزاً للتخرج!
         <br /><a href="certificate.html">استخرج شهادة التخرج الرسمية ←</a>
       </div>
     </section>
 
-    <!-- 6 Master Lectures Switcher -->
-    <div class="lec-strip" id="lecStrip"></div>
-
-    <!-- Interactive Teacher Classroom -->
+    <!-- Live Chalkboard Classroom -->
     <section class="classroom" id="classroomSection">
       <div class="class-head">
         <div class="teacher-avatar" id="teacherAvatar">👨‍🏫</div>
         <div>
           <div class="class-title" id="classTitle">...</div>
-          <div class="class-sub" id="classSub">● شرح صوتي بشري + سبورة تفاعلية</div>
+          <div class="class-sub" id="classSub">● سبورة حية تفاعلية + صوت الأستاذ</div>
         </div>
       </div>
 
       <div class="mode-tabs" id="modeTabs">
-        <button class="mode-tab active" data-mode="board">🧑‍🏫 السبورة والشرح</button>
-        <button class="mode-tab" data-mode="dictation">✍️ تحدي الإملاء</button>
+        <button class="mode-tab active" data-mode="board">✍️ السبورة الحية</button>
+        <button class="mode-tab" data-mode="dictation">📝 تحدي الإملاء</button>
         <button class="mode-tab" data-mode="quiz">✅ اختبار المحاضرة</button>
       </div>
 
@@ -342,16 +311,19 @@
         <button class="sub-pill" data-s="3">4. الملخص</button>
       </div>
 
-      <div class="blackboard" id="blackboardContent"></div>
+      <div class="chalk-frame" id="chalkFrame">
+        <canvas id="chalkCanvas"></canvas>
+        <div class="live-pill" id="livePill">✍️ سبورة حية متزامنة</div>
+      </div>
+
+      <div class="interactive-box" id="interactiveBox"></div>
 
       <div class="audio-bar">
-        <div class="wave-bars" id="waveBars">
-          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-        </div>
         <div class="ctrl-row">
-          <button class="play-btn" id="playPauseBtn">▶ شغّل شرح الأستاذ</button>
+          <button class="play-btn" id="playPauseBtn">▶ شغّل الشرح والكتابة الحية</button>
           <button class="mini-btn" id="rewindBtn">⏪ -5ث</button>
           <button class="mini-btn" id="speedBtn">1.0x</button>
+          <button class="mini-btn" id="showAllBtn">👁️ أظهر الكل</button>
         </div>
         <div class="seek-wrap">
           <span id="curTime">0:00</span>
@@ -362,254 +334,71 @@
       <audio id="lectureAudio" preload="metadata"></audio>
     </section>
 
+    <!-- 4-Level 12-Lecture Master Roadmap -->
+    <div class="sec-title">🗺️ المسار الكامل (4 مستويات • 12 محاضرة)</div>
+    <div id="roadmapContainer"></div>
+
     <!-- Personal Mistake Vault -->
-    <section class="panel" id="mistakesPanel">
+    <section class="panel">
       <h2>
         <span>📌 بنك أخطائي الشخصية</span>
         <span id="mistakeCount" style="font-size:12px;color:#94a3b8;">0 أخطاء</span>
       </h2>
       <div id="mistakesList"></div>
     </section>
-
-    <!-- Deep Practice Labs -->
-    <section class="panel">
-      <h2>🛠️ معامل التطبيق العملي بعد المحاضرة</h2>
-      <div class="lab-grid">
-        <a href="accent.html" class="lab-link">🔥 أسرار اللهجة الـ 25<span>تطبيق على المحاضرة 1 و 2</span></a>
-        <a href="dictation.html" class="lab-link">✍️ معمل الإملاء السريع<span>تطبيق على المحاضرة 3 و 4</span></a>
-        <a href="shadowing.html" class="lab-link">🎙️ استوديو الـ Shadowing<span>تطبيق على المحاضرة 5</span></a>
-        <a href="callcenter.html?mode=exam" class="lab-link">🎯 اختبار جاهزية الكول سنتر<span>تطبيق على المحاضرة 6</span></a>
-      </div>
-    </section>
   </main>
 
   <script src="config.js"></script>
+  <script src="course-data.js"></script>
   <script>
     (function () {
-      const LECTURES = [
-        {
-          id: 'l1',
-          num: 1,
-          free: true,
-          shortTitle: 'سر الـ Flap T والدمج',
-          title: 'المحاضرة 1: سر اختفاء الحروف (Flap T & Reductions)',
-          sub: 'المستوى A1 • مجانية بالكامل • 4 لوحات مشروحة بصوت الأستاذ',
-          scenes: [
-            {
-              audio: 'audio/course/l1_s1.mp3',
-              tag: 'اللوحة 1 من 4 • ليه مش بتفهم الأمريكان؟',
-              title: 'إنجليزي الكتب vs الكلام المتصل الأمريكي',
-              html: `
-                <div class="board-row"><span class="book-en en">What are you doing?</span><span class="real-en en">➔ Whatcha doin'?</span><div class="ar-note">في الكتب 4 كلمات — في الشارع الأمريكي صوتين بس!</div></div>
-                <div class="board-row"><span class="book-en en">Did you eat yet?</span><span class="real-en en">➔ Jeet yet?</span><div class="ar-note">الأمريكي بيدمج الكلمات عشان لسانه يتحرك بأسرع طريقة.</div></div>`
-            },
-            {
-              audio: 'audio/course/l1_s2.mp3',
-              tag: 'اللوحة 2 من 4 • السر الأول',
-              title: 'قاعدة الـ Flap T (التي بتتحول لدال خفيفة)',
-              html: `
-                <div class="board-row"><span class="en" style="font-weight:800;">wa<span class="red-hi">t</span>er / be<span class="red-hi">tt</span>er / li<span class="red-hi">tt</span>le</span><span class="real-en en">➔ wader / bedder / liddle</span></div>
-                <div class="board-row"><span class="book-en en">What a great idea!</span><span class="real-en en">➔ Whadda great idea!</span></div>
-                <div class="board-row"><span class="book-en en">Get out of here</span><span class="real-en en">➔ Ged oudda here</span></div>`
-            },
-            {
-              audio: 'audio/course/l1_s3.mp3',
-              tag: 'اللوحة 3 من 4 • السر التاني',
-              title: 'الدمج السريع (Gonna / Wanna / Gotta)',
-              html: `
-                <div class="board-row"><span class="book-en en">going to / want to / got to</span><span class="real-en en">➔ gonna / wanna / gotta</span></div>
-                <div class="board-row" style="border-color:rgba(245,197,66,0.45);"><div class="ar-note" style="color:#f5c542;font-weight:800;">🔥 جملة التحدي (اسمعها من الأستاذ):</div><div class="real-en en" style="width:100%;">"I gotta go, I wanna grab some water."</div></div>`
-            },
-            {
-              audio: 'audio/course/l1_s4.mp3',
-              tag: 'اللوحة 4 من 4 • جاهز للاختبار؟',
-              title: 'ملخص المحاضرة الأولى',
-              html: `
-                <div class="board-row"><div class="ar-note">✅ أي T بين حرفين متحركين = دال خفيفة (Flap T).</div></div>
-                <div class="board-row"><div class="ar-note">✅ الدمج السريع: gonna / wanna / gotta / whatcha.</div></div>
-                <div class="board-row"><div class="ar-note" style="color:#f5c542;font-weight:800;">اضغط على تبويب "✍️ تحدي الإملاء" ثم "✅ اختبار المحاضرة" فوق لتثبيت الدرس!</div></div>`
-            }
-          ],
-          dictation: [
-            { street: "Whadda great idea!", answer: "what a great idea", hint: "فك كلمة Whadda لأصلها (4 كلمات)" },
-            { street: "I wanna grab some water", answer: "i want to grab some water", hint: "اكتب الجملة كاملة بالإنجليزي الرسمي بدون اختصار" }
-          ],
-          quiz: [
-            { q: '1) لما أمريكي يقول بسرعة "Whadda great idea" يقصد:', opts: ['What a great idea', 'Where is the idea', 'Why a great idea'], ans: 0, rule: 'What a ➔ Whadda (Flap T)' },
-            { q: '2) حرف الـ T في "water" بيتنطق في الأمريكي كأنه:', opts: ['T تقيلة واضحة', 'دال سريعة خفيفة (Flap T)', 'حرف S'], ans: 1, rule: 'water ➔ wader (Flap T)' },
-            { q: '3) "Whatcha doin?" أصلها:', opts: ['What are you doing?', 'Where are you going?', 'Who are you calling?'], ans: 0, rule: 'What are you ➔ Whatcha' }
-          ]
-        },
-        {
-          id: 'l2',
-          num: 2,
-          free: false,
-          shortTitle: 'الربط واختفاء H و T',
-          title: 'المحاضرة 2: ربط الكلمات، اختفاء حرف H، والتي الصامتة',
-          sub: 'المستوى A1–A2 • محاضرة صوتية كاملة + سبورة تفاعلية',
-          audio: 'audio/course/l2.mp3',
-          boardTag: 'المحاضرة 2 • 3 أسرار للسرعة الأمريكية',
-          boardTitle: 'Linking + Dropping H + Silent T',
-          boardHtml: `
-            <div class="board-row"><span class="book-en en">check it out / turn it off</span><span class="real-en en">➔ chekidaout / turnidoff</span><div class="ar-note">ربط الساكن بالمتحرك يخلي الجملة تتسمع كأنها كلمة واحدة!</div></div>
-            <div class="board-row"><span class="book-en en">tell <span class="red-hi">h</span>im / ask <span class="red-hi">h</span>er / give t<span class="red-hi">h</span>em</span><span class="real-en en">➔ tellim / asker / givem</span><div class="ar-note">حرف الـ H في الضمائر بيختفي تماماً في الكلام السريع.</div></div>
-            <div class="board-row"><span class="book-en en">in<span class="red-hi">t</span>ernet / in<span class="red-hi">t</span>erview / twen<span class="red-hi">t</span>y</span><span class="real-en en">➔ innernet / innerview / twenny</span><div class="ar-note">التي بعد حرف الـ N غالباً بتسقط — و I don't know ➔ I dunno!</div></div>`,
-          dictation: [
-            { street: "Callim an' tellim I saw-er", answer: "call him and tell him i saw her", hint: "رجّع حروف الـ H المختفية في الجملة" },
-            { street: "I dunno where it is", answer: "i do not know where it is", alt: "i don't know where it is", hint: "فك اختصار I dunno" }
-          ],
-          quiz: [
-            { q: '1) لما تسمع "Tellim to wait" المقصود:', opts: ['Tell him to wait', 'Tell them to wait', 'Tell me to wait'], ans: 0, rule: 'Tell him ➔ Tellim (اختفاء H)' },
-            { q: '2) الأمريكان غالباً بينطقوا كلمة "interview" إزاي؟', opts: ['إنترفيو بـ T تقيلة', 'innerview (بتسقط الـ T)', 'underview'], ans: 1, rule: 'Silent T after N: interview ➔ innerview' },
-            { q: '3) جملة "Chekidaout" أصلها:', opts: ['Check it out', 'Take it out', 'Shake it out'], ans: 0, rule: 'Linking: check it out ➔ chekidaout' }
-          ]
-        },
-        {
-          id: 'l3',
-          num: 3,
-          free: false,
-          shortTitle: 'Weak Forms & Can/Can\'t',
-          title: 'المحاضرة 3: الكلمات الضعيفة والفرق السري بين Can و Can\'t',
-          sub: 'المستوى A2 • حل المشكلة اللي بتغلط 95% من العرب',
-          audio: 'audio/course/l3.mp3',
-          boardTag: 'المحاضرة 3 • إيقاع الكلام الأمريكي',
-          boardTitle: 'Weak Forms + Can vs. Can\'t',
-          boardHtml: `
-            <div class="board-row"><span class="book-en en">cup of coffee / wait for me</span><span class="real-en en">➔ cuppa coffee / wait fer me</span><div class="ar-note">كلمات of / for / to / and بتتخطف بسرعة كهمس قصير.</div></div>
-            <div class="board-row"><span class="book-en en">bread and butter</span><span class="real-en en">➔ bread 'n budder</span></div>
-            <div class="board-row" style="border-color:rgba(245,197,66,0.45);"><span class="real-en en">I kn do it (سريعة ومخطوفة = CAN)</span><span class="en red-hi">I CAN'T do it (طويلة ومضغوطة = CAN'T)</span><div class="ar-note">الفرق مش في حرف الـ T — الفرق في طول الصوت والضغط!</div></div>`,
-          dictation: [
-            { street: "I want a cuppa coffee", answer: "i want a cup of coffee", hint: "فك cuppa لأصلها" },
-            { street: "Wait fer me", answer: "wait for me", hint: "فك fer لأصلها" }
-          ],
-          quiz: [
-            { q: '1) إزاي تفرق في السمع الأمريكي بين I can و I can\'t؟', opts: ['حرف الـ T دايماً واضح جداً', 'can مخطوفة وسريعة (kn)، و can\'t طويلة ومضغوطة', 'مفيش أي فرق'], ans: 1, rule: 'Can (kn سريعة) vs Can\'t (مضغوطة وطويلة)' },
-            { q: '2) "Cuppa coffee" أصلها:', opts: ['Cup of coffee', 'Couple of coffees', 'Keep a coffee'], ans: 0, rule: 'cup of ➔ cuppa' },
-            { q: '3) كلمة "and" في "rock \'n roll" بتتسمع:', opts: ['كاملة أند', 'حرف N خفيف بس', 'بتتحول لـ or'], ans: 1, rule: 'and ➔ \'n' }
-          ]
-        },
-        {
-          id: 'l4',
-          num: 4,
-          free: false,
-          shortTitle: 'Coulda / Shoulda / Woulda',
-          title: 'المحاضرة 4: اختصارات الأفلام والمحادثات (Coulda / Shoulda / Outta)',
-          sub: 'المستوى B1 • مفتاح فهم الأفلام والمسلسلات الأمريكية',
-          audio: 'audio/course/l4.mp3',
-          boardTag: 'المحاضرة 4 • لغة الأفلام الحقيقية',
-          boardTitle: 'Coulda / Shoulda / Woulda / Lemme / Gimme',
-          boardHtml: `
-            <div class="board-row"><span class="book-en en">could have / should have / would have</span><span class="real-en en">➔ coulda / shoulda / woulda</span><div class="ar-note">كلمة have بتدوب لصوت "أه" خفيف في الآخر!</div></div>
-            <div class="board-row"><span class="book-en en">out of / a lot of / sort of</span><span class="real-en en">➔ outta / alotta / sorta</span></div>
-            <div class="board-row"><span class="book-en en">give me / let me</span><span class="real-en en">➔ gimme / lemme</span><div class="ar-note">مثال: "Lemme tell ya, you shoulda been there, it was alotta fun!"</div></div>`,
-          dictation: [
-            { street: "You shoulda told me", answer: "you should have told me", hint: "فك shoulda لأصلها" },
-            { street: "Lemme check that", answer: "let me check that", hint: "فك Lemme لأصلها" }
-          ],
-          quiz: [
-            { q: '1) "I\'m outta here" معناها:', opts: ['أنا خارج من هنا / ماشي', 'أنا قاعد هنا', 'أنا وصلت دلوقتي'], ans: 0, rule: 'out of ➔ outta' },
-            { q: '2) "You shoulda been there" أصلها:', opts: ['You should have been there', 'You should go there', 'You shall be there'], ans: 0, rule: 'should have ➔ shoulda' },
-            { q: '3) "Gimme a second" أصلها:', opts: ['Give me a second', 'Get me a second', 'Go in a second'], ans: 0, rule: 'give me ➔ gimme' }
-          ]
-        },
-        {
-          id: 'l5',
-          num: 5,
-          free: false,
-          shortTitle: 'الأفلام بدون ترجمة',
-          title: 'المحاضرة 5: إزاي تفهم الأفلام والبودكاست بدون ترجمة (Shadowing)',
-          sub: 'المستوى B1–B2 • قاعدة الكلمات المفتاحية وطريقة الـ 3 مرات',
-          audio: 'audio/course/l5.mp3',
-          boardTag: 'المحاضرة 5 • تدريب العقل والأذن',
-          boardTitle: 'Content Words + طريقة الـ 3 خطوات السحرية',
-          boardHtml: `
-            <div class="board-row"><div class="ar-note" style="color:#f5c542;font-weight:800;">⚡ القاعدة الذهبية: وقف الترجمة كلمة كلمة — القط الـ Content Words بس!</div><div class="ar-note">(الأسماء + الأفعال الأساسية + الصفات) هي اللي المتحدث بيضغط عليها ويعلي صوته فيها.</div></div>
-            <div class="board-row"><div class="ar-note"><strong>1️⃣ المرة الأولى:</strong> اسمع المشهد بدون ترجمة والقط الفكرة العامة بس.</div></div>
-            <div class="board-row"><div class="ar-note"><strong>2️⃣ المرة التانية:</strong> اسمع بالنص الإنجليزي وعلم على الجمل اللي فاتتك.</div></div>
-            <div class="board-row"><div class="ar-note"><strong>3️⃣ المرة التالتة (Shadowing):</strong> اقفل النص وقلّد صوت ونبرة الممثل في نفس الثانية!</div></div>`,
-          dictation: [
-            { street: "Content Words carry the meaning", answer: "content words carry the meaning", hint: "اكتب الجملة كما هي لتثبيت القاعدة" }
-          ],
-          quiz: [
-            { q: '1) إيه أكبر غلطة بتخليك تتوه أثناء سماع فيلم أمريكي؟', opts: ['إنك تركز على الفكرة العامة', 'محاولة ترجمة كل كلمة للعربي في دماغك', 'إنك تسمع المقطع 3 مرات'], ans: 1, rule: 'توقف عن الترجمة الفورية والقط Content Words' },
-            { q: '2) الكلمات اللي المتحدث الأمريكي بيضغط عليها وبتشيل المعنى هي:', opts: ['حروف الجر (in/on/to)', 'الأسماء والأفعال الأساسية والصفات (Content Words)', 'أدوات التعريف (a/the)'], ans: 1, rule: 'Content Words = Nouns, Main Verbs, Adjectives' },
-            { q: '3) في خطوة الـ Shadowing بتعمل إيه؟', opts: ['بتقفل النص وتقلّد صوت ونغمة المتحدث في نفس اللحظة', 'بتقرأ بصمت في سرك', 'بتشغل ترجمة عربي'], ans: 0, rule: 'Shadowing = تقليد الصوت والنبرة فوراً بدون نص' }
-          ]
-        },
-        {
-          id: 'l6',
-          num: 6,
-          free: false,
-          shortTitle: 'الكول سنتر والإنترفيو',
-          title: 'المحاضرة 6: الكول سنتر والإنترفيو الحقيقي (العميل الأمريكي)',
-          sub: 'المستوى B2 • محاضرة التخرج وجاهزية الشغل',
-          audio: 'audio/course/l6.mp3',
-          boardTag: 'المحاضرة 6 • مستوى التعيين الفعلي',
-          boardTitle: 'الأرقام + العميل الغاضب + جمل التهدئة الاحترافية',
-          boardHtml: `
-            <div class="board-row"><span class="en" style="font-weight:800;">405 ➔ four-<span class="red-hi">oh</span>-five</span><span class="real-en en">thirTEEN vs. THIRdy</span><div class="ar-note">الصفر بيتقال Oh، والفرق بين 13 و 30 في مكان الضغط والـ Flap T!</div></div>
-            <div class="board-row"><div class="ar-note" style="color:#fda4af;font-weight:800;">😤 جمل العميل الغاضب:</div><div class="en" style="width:100%;font-size:13.5px;">"I've been on hold for 20 mins" • "Can you waive the fee?"</div></div>
-            <div class="board-row" style="border-color:rgba(16,185,129,0.45);"><div class="ar-note" style="color:#6ee7b7;font-weight:800;">🛡️ ردك الاحترافي (Empathy + Action):</div><div class="real-en en" style="width:100%;font-size:13.5px;">"I completely understand your frustration, let me look into this right away."</div></div>`,
-          dictation: [
-            { street: "Can you waive the fee?", answer: "can you waive the fee", hint: "اكتب جملة العميل (إلغاء الرسوم)" },
-            { street: "Let me look into this right away", answer: "let me look into this right away", hint: "اكتب جملة التهدئة الاحترافية" }
-          ],
-          quiz: [
-            { q: '1) لما عميل أمريكي يمليك رقم الغرفة 405 غالباً هيقوله:', opts: ['four-oh-five', 'four-null-five', 'forty-five'], ans: 0, rule: 'الرقم 0 في الأرقام الأمريكية بيتقال Oh' },
-            { q: '2) لما عميل يقولك "Can you waive the fee?" عايز إيه؟', opts: ['يسألك عن اسمك', 'يلغي أو يشيل الرسوم الإضافية', 'يقفل المكالمة'], ans: 1, rule: 'waive the fee = إلغاء الرسوم' },
-            { q: '3) إيه أفضل رد احترافي على عميل متعصب؟', opts: ['Calm down please', 'I completely understand your frustration, let me look into this right away', 'Not my problem'], ans: 1, rule: 'قاعدة الكول سنتر: تعاطف (Empathy) + تحرك فوري (Action)' }
-          ]
-        }
-      ];
+      const DATA = window.ALP_MASTER_COURSE;
+      const LECTURES = DATA.lectures;
 
       let curLecIdx = 0;
       let curMode = 'board';
       let l1SceneIdx = 0;
       let speeds = [1.0, 0.85, 1.15];
       let speedIdx = 0;
+      let showAllPreview = false;
       let quizState = {};
+      let rafId = null;
 
       const audio = document.getElementById('lectureAudio');
+      const canvas = document.getElementById('chalkCanvas');
+      const ctx = canvas.getContext('2d');
+      const chalkFrame = document.getElementById('chalkFrame');
+      const interactiveBox = document.getElementById('interactiveBox');
       const playPauseBtn = document.getElementById('playPauseBtn');
-      const waveBars = document.getElementById('waveBars');
       const teacherAvatar = document.getElementById('teacherAvatar');
       const seekBar = document.getElementById('seekBar');
       const curTimeEl = document.getElementById('curTime');
       const durTimeEl = document.getElementById('durTime');
-      const boardEl = document.getElementById('blackboardContent');
+      const livePill = document.getElementById('livePill');
       const l1ScenesEl = document.getElementById('l1Scenes');
 
-      function hasPro() {
-        return !!(window.ALP_AUTH && window.ALP_AUTH.isPro && window.ALP_AUTH.isPro());
-      }
-      function getDone() {
-        try { return JSON.parse(localStorage.getItem('alp_course_v23_done') || '[]'); }
-        catch (e) { return []; }
-      }
+      function hasPro() { return !!(window.ALP_AUTH && window.ALP_AUTH.isPro && window.ALP_AUTH.isPro()); }
+      function getDone() { try { return JSON.parse(localStorage.getItem('alp_course_v24_done') || '[]'); } catch (e) { return []; } }
       function markDone(id) {
         const arr = getDone();
         if (!arr.includes(id)) {
           arr.push(id);
-          localStorage.setItem('alp_course_v23_done', JSON.stringify(arr));
+          localStorage.setItem('alp_course_v24_done', JSON.stringify(arr));
         }
-        renderHeaderProgress();
-        renderStrip();
+        renderProgress();
+        renderRoadmap();
       }
-      function getMistakes() {
-        try { return JSON.parse(localStorage.getItem('alp_course_mistakes') || '[]'); }
-        catch (e) { return []; }
-      }
+      function getMistakes() { try { return JSON.parse(localStorage.getItem('alp_course_mistakes') || '[]'); } catch (e) { return []; } }
       function addMistake(rule) {
         const arr = getMistakes();
         if (rule && !arr.includes(rule)) {
           arr.unshift(rule);
-          localStorage.setItem('alp_course_mistakes', JSON.stringify(arr.slice(0, 20)));
+          localStorage.setItem('alp_course_mistakes', JSON.stringify(arr.slice(0, 25)));
           renderMistakes();
         }
       }
       function removeMistake(rule) {
-        const arr = getMistakes().filter(r => r !== rule);
-        localStorage.setItem('alp_course_mistakes', JSON.stringify(arr));
+        localStorage.setItem('alp_course_mistakes', JSON.stringify(getMistakes().filter(r => r !== rule)));
         renderMistakes();
       }
       function fmtTime(s) {
@@ -619,36 +408,288 @@
         return m + ':' + (sec < 10 ? '0' : '') + sec;
       }
 
-      function renderHeaderProgress() {
+      function getActiveStrokes() {
+        const lec = LECTURES[curLecIdx];
+        if (lec.scenes) return lec.scenes[l1SceneIdx].strokes;
+        return lec.strokes || [];
+      }
+      function getActiveAudio() {
+        const lec = LECTURES[curLecIdx];
+        if (lec.scenes) return lec.scenes[l1SceneIdx].audio;
+        return lec.audio;
+      }
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawChalkboard();
+      }
+
+      function drawChalkPen(x, y, nowMs) {
+        const wobble = Math.sin(nowMs * 0.03) * 1.5;
+        ctx.save();
+        ctx.translate(x, y + wobble);
+        // Glowing chalk tip
+        ctx.beginPath();
+        ctx.arc(0, 0, 6, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(245, 197, 66, 0.35)';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(0, 0, 2.8, 0, Math.PI * 2);
+        ctx.fillStyle = '#fffbeb';
+        ctx.fill();
+        // Slanted chalk stick
+        ctx.rotate(-0.65);
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(2, -3.5, 22, 7);
+        ctx.fillStyle = '#f5c542';
+        ctx.fillRect(14, -3.5, 6, 7);
+        // Tiny chalk dust sparks
+        for (let i = 0; i < 3; i++) {
+          const dx = (Math.sin(nowMs * 0.05 + i * 2) * 8);
+          const dy = 4 + ((nowMs * 0.04 + i * 5) % 10);
+          ctx.fillStyle = 'rgba(255,255,255,0.5)';
+          ctx.fillRect(dx, dy, 1.8, 1.8);
+        }
+        ctx.restore();
+      }
+
+      function drawChalkboard() {
+        const W = canvas.clientWidth;
+        const H = canvas.clientHeight;
+        if (!W || !H) return;
+
+        // Slate chalkboard background
+        const grad = ctx.createRadialGradient(W * 0.25, H * 0.15, 20, W * 0.5, H * 0.5, W * 0.9);
+        grad.addColorStop(0, '#10362a');
+        grad.addColorStop(0.7, '#082018');
+        grad.addColorStop(1, '#051510');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle chalk dust smudge lines
+        ctx.strokeStyle = 'rgba(255,255,255,0.03)';
+        ctx.lineWidth = 1;
+        for (let gy = 48; gy < H - 20; gy += 48) {
+          ctx.beginPath(); ctx.moveTo(14, gy); ctx.lineTo(W - 14, gy); ctx.stroke();
+        }
+
+        // Bottom chalk ledge & colored chalk pieces
+        ctx.fillStyle = 'rgba(0,0,0,0.35)';
+        ctx.fillRect(0, H - 14, W, 14);
+        ctx.fillStyle = '#f8fafc'; ctx.fillRect(W - 58, H - 9, 24, 4);
+        ctx.fillStyle = '#f5c542'; ctx.fillRect(W - 92, H - 9, 26, 4);
+        ctx.fillStyle = '#fb7185'; ctx.fillRect(W - 122, H - 9, 22, 4);
+
+        const strokes = getActiveStrokes();
+        const tNow = showAllPreview ? 9999 : (audio.currentTime || 0);
+        const nowMs = performance.now();
+
+        // Idle prompt before pressing Play
+        if (!showAllPreview && tNow < 0.3 && audio.paused) {
+          const lec = LECTURES[curLecIdx];
+          ctx.direction = 'rtl';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#f5c542';
+          ctx.font = '800 18px Cairo, sans-serif';
+          ctx.fillText(lec.shortTitle, W / 2, H * 0.38);
+          ctx.fillStyle = '#e2e8f0';
+          ctx.font = '700 14px Cairo, sans-serif';
+          ctx.fillText('اضغط "▶ شغّل الشرح" عشان الأستاذ يبدأ يكتب قدامك بالطبشور', W / 2, H * 0.52);
+          ctx.fillStyle = 'rgba(16,185,129,0.22)';
+          ctx.beginPath(); ctx.arc(W / 2, H * 0.72, 26, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#6ee7b7';
+          ctx.font = '900 22px sans-serif';
+          ctx.fillText('▶', W / 2 + 2, H * 0.72 + 8);
+          return;
+        }
+
+        const padX = 18;
+        let y = 42;
+        const rowGap = Math.max(52, Math.floor((H - 64) / Math.max(strokes.length, 4)));
+        let penX = null, penY = null;
+
+        for (let i = 0; i < strokes.length; i++) {
+          const s = strokes[i];
+          if (tNow < s.t) break;
+          const p = Math.min(1, Math.max(0, (tNow - s.t) / (s.dur || 2.2)));
+          const writingNow = p > 0 && p < 1;
+
+          if (s.type === 'header') {
+            const txt = s.text.slice(0, Math.ceil(s.text.length * p));
+            ctx.direction = 'rtl';
+            ctx.textAlign = 'right';
+            ctx.font = '900 16.5px Cairo, sans-serif';
+            ctx.fillStyle = '#f5c542';
+            ctx.fillText(txt, W - padX, y);
+            const tw = ctx.measureText(txt).width;
+            // Chalk underline
+            ctx.strokeStyle = 'rgba(245,197,66,0.6)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(W - padX, y + 7);
+            ctx.lineTo(W - padX - tw, y + 7);
+            ctx.stroke();
+            if (writingNow) { penX = W - padX - tw; penY = y - 4; }
+            y += 42;
+          } else if (s.type === 'note') {
+            const txt = s.text.slice(0, Math.ceil(s.text.length * p));
+            ctx.direction = 'rtl';
+            ctx.textAlign = 'right';
+            ctx.font = '700 13.5px Cairo, sans-serif';
+            ctx.fillStyle = s.color || '#e2e8f0';
+            ctx.fillText('• ' + txt, W - padX, y);
+            if (writingNow) {
+              const tw = ctx.measureText('• ' + txt).width;
+              penX = Math.max(padX, W - padX - tw); penY = y - 3;
+            }
+            y += Math.min(44, rowGap - 6);
+          } else if (s.type === 'pair') {
+            // Phase 1 (0..0.4): write textbook English + red strike
+            // Phase 2 (0.4..0.75): draw golden arrow + street English
+            // Phase 3 (0.75..1): write Arabic note below
+            const p1 = Math.min(1, p / 0.4);
+            const p2 = Math.min(1, Math.max(0, (p - 0.38) / 0.37));
+            const p3 = Math.min(1, Math.max(0, (p - 0.72) / 0.28));
+
+            const bookTxt = s.book.slice(0, Math.ceil(s.book.length * p1));
+            ctx.direction = 'ltr';
+            ctx.textAlign = 'left';
+            ctx.font = '700 13px Inter, Cairo, sans-serif';
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillText(bookTxt, padX, y);
+            const bw = ctx.measureText(bookTxt).width;
+
+            if (p1 >= 0.85) {
+              const sp = Math.min(1, (p1 - 0.85) / 0.15);
+              ctx.strokeStyle = '#fb7185';
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(padX - 2, y - 4);
+              ctx.lineTo(padX + bw * sp + 2, y - 4);
+              ctx.stroke();
+            }
+
+            if (p2 > 0) {
+              const arrowStart = padX + bw + 8;
+              const arrowEnd = arrowStart + 18 * Math.min(1, p2 * 2.5);
+              ctx.strokeStyle = '#f5c542';
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(arrowStart, y - 4);
+              ctx.lineTo(arrowEnd, y - 4);
+              ctx.stroke();
+
+              const stTxt = s.street.slice(0, Math.ceil(s.street.length * p2));
+              ctx.font = '800 14.5px Inter, Cairo, sans-serif';
+              ctx.fillStyle = '#f5c542';
+              ctx.fillText(stTxt, arrowStart + 22, y);
+              const sw = ctx.measureText(stTxt).width;
+              if (writingNow && p3 === 0) { penX = Math.min(W - padX, arrowStart + 22 + sw); penY = y - 4; }
+            } else if (writingNow) {
+              penX = Math.min(W - padX, padX + bw); penY = y - 4;
+            }
+
+            if (p3 > 0 && s.ar) {
+              const arTxt = s.ar.slice(0, Math.ceil(s.ar.length * p3));
+              ctx.direction = 'rtl';
+              ctx.textAlign = 'right';
+              ctx.font = '600 12.5px Cairo, sans-serif';
+              ctx.fillStyle = '#a7f3d0';
+              ctx.fillText(arTxt, W - padX, y + 20);
+              if (writingNow) {
+                const aw = ctx.measureText(arTxt).width;
+                penX = Math.max(padX, W - padX - aw); penY = y + 17;
+              }
+            }
+            y += rowGap;
+          } else if (s.type === 'box') {
+            const boxH = 38;
+            const boxW = W - padX * 2;
+            ctx.fillStyle = 'rgba(245, 197, 66, 0.1)';
+            ctx.fillRect(padX, y - 22, boxW * p, boxH);
+            ctx.strokeStyle = '#f5c542';
+            ctx.lineWidth = 1.8;
+            ctx.strokeRect(padX, y - 22, boxW * p, boxH);
+            const txt = s.text.slice(0, Math.ceil(s.text.length * p));
+            ctx.direction = 'rtl';
+            ctx.textAlign = 'center';
+            ctx.font = '800 13px Cairo, Inter, sans-serif';
+            ctx.fillStyle = '#fef08a';
+            ctx.fillText(txt, W / 2, y + 2);
+            if (writingNow) { penX = padX + boxW * p; penY = y - 2; }
+            y += 50;
+          }
+        }
+
+        if (penX !== null && !showAllPreview && !audio.paused) {
+          drawChalkPen(penX, penY, nowMs);
+        }
+      }
+
+      function tickLoop() {
+        drawChalkboard();
+        if (!audio.paused) {
+          rafId = requestAnimationFrame(tickLoop);
+        }
+      }
+
+      function renderProgress() {
         const done = getDone();
         const pct = Math.round((done.length / LECTURES.length) * 100);
-        document.getElementById('coursePctText').textContent = `${done.length} / ${LECTURES.length} محاضرات (${pct}%)`;
+        document.getElementById('coursePctText').textContent = `${done.length} / ${LECTURES.length} محاضرة (${pct}%)`;
         document.getElementById('courseProgFill').style.width = pct + '%';
         document.getElementById('gradBanner').style.display = done.length >= LECTURES.length ? 'block' : 'none';
       }
 
-      function renderStrip() {
+      function renderRoadmap() {
         const done = getDone();
         const pro = hasPro();
-        const strip = document.getElementById('lecStrip');
-        strip.innerHTML = '';
-        LECTURES.forEach((lec, idx) => {
-          const isDone = done.includes(lec.id);
-          const unlocked = lec.free || pro;
-          const btn = document.createElement('button');
-          btn.className = 'lec-chip' + (idx === curLecIdx ? ' active' : '') + (isDone ? ' done' : '');
-          const tagHtml = isDone
-            ? '<span class="tag-done">✓ مكتملة</span>'
-            : (lec.free ? '<span class="tag-free">مجانية</span>' : (unlocked ? '<span class="tag-free">مفتوحة</span>' : '<span class="tag-pro">🔒 PRO</span>'));
-          btn.innerHTML = `<div class="lec-chip-top"><span>محاضرة ${lec.num}</span>${tagHtml}</div><div class="lec-chip-title">${lec.shortTitle}</div>`;
-          btn.addEventListener('click', () => {
-            if (!unlocked) {
+        const box = document.getElementById('roadmapContainer');
+        box.innerHTML = '';
+        DATA.levels.forEach(lvl => {
+          const card = document.createElement('div');
+          card.className = 'level-box';
+          const lecs = LECTURES.filter(l => l.level === lvl.id);
+          let html = `
+            <div class="level-hdr">
+              <div class="level-name" style="color:${lvl.color};">${lvl.name}</div>
+            </div>
+            <div class="level-desc">${lvl.desc}</div>
+          `;
+          lecs.forEach(lec => {
+            const idx = LECTURES.indexOf(lec);
+            const isDone = done.includes(lec.id);
+            const unlocked = lec.free || pro;
+            const bCls = isDone ? 'done' : (lec.free ? 'free' : (unlocked ? 'free' : 'locked'));
+            const bTxt = isDone ? '✓ مكتملة' : (lec.free ? 'مجانية' : (unlocked ? 'مفتوحة' : '🔒 PRO'));
+            html += `
+              <div class="lec-row ${idx === curLecIdx ? 'active' : ''} ${isDone ? 'done' : ''}" data-idx="${idx}" data-unlocked="${unlocked ? '1' : '0'}">
+                <div class="lec-row-meta">
+                  <strong>محاضرة ${lec.num}: ${lec.shortTitle}</strong>
+                  <span>${lec.sub}</span>
+                </div>
+                <span class="lec-badge ${bCls}">${bTxt}</span>
+              </div>
+            `;
+          });
+          card.innerHTML = html;
+          box.appendChild(card);
+        });
+
+        box.querySelectorAll('.lec-row').forEach(row => {
+          row.addEventListener('click', () => {
+            if (row.dataset.unlocked !== '1') {
               if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) window.ALP_AUTH.openUpgradeModal();
               return;
             }
-            selectLecture(idx);
+            selectLecture(Number(row.dataset.idx));
+            document.getElementById('classroomSection').scrollIntoView({ behavior: 'smooth' });
           });
-          strip.appendChild(btn);
         });
       }
 
@@ -657,7 +698,7 @@
         document.getElementById('mistakeCount').textContent = arr.length + ' أخطاء';
         const box = document.getElementById('mistakesList');
         if (!arr.length) {
-          box.innerHTML = '<div style="font-size:13px;color:#94a3b8;">ممتاز! مفيش أخطاء مسجلة دلوقتي — أي سؤال تغلط فيه في الاختبار هيتحفظ هنا أوتوماتيك عشان تراجعه.</div>';
+          box.innerHTML = '<div style="font-size:13px;color:#94a3b8;">ممتاز! أي خطأ في الإملاء أو الاختبارات بيتسجل هنا أوتوماتيك عشان تراجعه.</div>';
           return;
         }
         box.innerHTML = '';
@@ -670,45 +711,10 @@
         });
       }
 
-      function loadAudioSrc(src) {
-        if (audio.getAttribute('data-src') === src) return;
-        audio.setAttribute('data-src', src);
-        audio.src = src;
-        audio.playbackRate = speeds[speedIdx];
-        seekBar.value = 0;
-        curTimeEl.textContent = '0:00';
-        durTimeEl.textContent = '0:00';
-        setPlayingUI(false);
-      }
-
-      function renderStage() {
+      function renderInteractiveMode() {
         const lec = LECTURES[curLecIdx];
-        document.getElementById('classTitle').textContent = lec.title;
-        document.getElementById('classSub').textContent = '● ' + lec.sub;
-
-        document.querySelectorAll('.mode-tab').forEach(t => {
-          t.classList.toggle('active', t.dataset.mode === curMode);
-        });
-
-        const showL1Scenes = (curLecIdx === 0 && curMode === 'board');
-        l1ScenesEl.classList.toggle('show', showL1Scenes);
-
-        if (curLecIdx === 0) {
-          loadAudioSrc(lec.scenes[l1SceneIdx].audio);
-          l1ScenesEl.querySelectorAll('.sub-pill').forEach((p, i) => p.classList.toggle('active', i === l1SceneIdx));
-        } else {
-          loadAudioSrc(lec.audio);
-        }
-
-        if (curMode === 'board') {
-          if (curLecIdx === 0) {
-            const sc = lec.scenes[l1SceneIdx];
-            boardEl.innerHTML = `<span class="board-tag">${sc.tag}</span><div class="board-h">${sc.title}</div>${sc.html}`;
-          } else {
-            boardEl.innerHTML = `<span class="board-tag">${lec.boardTag}</span><div class="board-h">${lec.boardTitle}</div>${lec.boardHtml}`;
-          }
-        } else if (curMode === 'dictation') {
-          let h = `<span class="board-tag">✍️ تحدي الإملاء السريع — محاضرة ${lec.num}</span><div class="board-h">حوّل كلام الشارع الأمريكي لإنجليزي كامل:</div>`;
+        if (curMode === 'dictation') {
+          let h = `<div style="font-size:15px;font-weight:900;color:#f5c542;margin-bottom:10px;">📝 تحدي الإملاء السريع — محاضرة ${lec.num}</div>`;
           lec.dictation.forEach((d, di) => {
             h += `
               <div class="dict-card">
@@ -719,8 +725,8 @@
                 <div class="dict-fb" id="dictFb_${di}"></div>
               </div>`;
           });
-          boardEl.innerHTML = h;
-          boardEl.querySelectorAll('.dict-btn').forEach(btn => {
+          interactiveBox.innerHTML = h;
+          interactiveBox.querySelectorAll('.dict-btn').forEach(btn => {
             btn.addEventListener('click', () => {
               const di = Number(btn.dataset.di);
               const d = lec.dictation[di];
@@ -740,7 +746,7 @@
           });
         } else if (curMode === 'quiz') {
           const qs = quizState[lec.id] || {};
-          let h = `<span class="board-tag">✅ اختبار المحاضرة ${lec.num}</span><div class="board-h">جاوب صح (2 من 3 على الأقل) لإتمام المحاضرة:</div>`;
+          let h = `<div style="font-size:15px;font-weight:900;color:#f5c542;margin-bottom:10px;">✅ اختبار المحاضرة ${lec.num} (نجاح 2 من 3)</div>`;
           lec.quiz.forEach((item, qi) => {
             h += `<div class="quiz-q"><p>${item.q}</p><div class="quiz-opts">`;
             item.opts.forEach((opt, oi) => {
@@ -754,19 +760,18 @@
             h += `</div></div>`;
           });
           h += `<div class="quiz-res" id="quizRes"></div>`;
-          boardEl.innerHTML = h;
-          boardEl.querySelectorAll('.q-opt').forEach(btn => {
+          interactiveBox.innerHTML = h;
+          interactiveBox.querySelectorAll('.q-opt').forEach(btn => {
             btn.addEventListener('click', () => {
               const qi = Number(btn.dataset.qi);
               const oi = Number(btn.dataset.oi);
               if (!quizState[lec.id]) quizState[lec.id] = {};
               quizState[lec.id][qi] = oi;
               if (oi !== lec.quiz[qi].ans) addMistake(lec.quiz[qi].rule);
-              renderStage();
+              renderInteractiveMode();
             });
           });
-          const answered = Object.keys(qs).length;
-          if (answered >= lec.quiz.length) {
+          if (Object.keys(qs).length >= lec.quiz.length) {
             let score = 0;
             lec.quiz.forEach((q, i) => { if (qs[i] === q.ans) score++; });
             const res = document.getElementById('quizRes');
@@ -781,9 +786,41 @@
               res.style.background = 'rgba(244,63,94,0.2)';
               res.style.color = '#fda4af';
               res.style.border = '1px solid #f43f5e';
-              res.innerHTML = `نتيجتك ${score}/${lec.quiz.length} — اسمع شرح الأستاذ تاني وجرّب مرة كمان!`;
+              res.innerHTML = `نتيجتك ${score}/${lec.quiz.length} — راجع السبورة وجرّب تاني!`;
             }
           }
+        }
+      }
+
+      function renderStage() {
+        const lec = LECTURES[curLecIdx];
+        document.getElementById('classTitle').textContent = lec.title;
+        document.getElementById('classSub').textContent = '● ' + lec.sub;
+
+        document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('active', t.dataset.mode === curMode));
+        const isBoard = curMode === 'board';
+        chalkFrame.style.display = isBoard ? 'block' : 'none';
+        interactiveBox.classList.toggle('show', !isBoard);
+        l1ScenesEl.classList.toggle('show', isBoard && !!lec.scenes);
+        if (lec.scenes) {
+          l1ScenesEl.querySelectorAll('.sub-pill').forEach((p, i) => p.classList.toggle('active', i === l1SceneIdx));
+        }
+
+        const src = getActiveAudio();
+        if (audio.getAttribute('data-src') !== src) {
+          audio.setAttribute('data-src', src);
+          audio.src = src;
+          audio.playbackRate = speeds[speedIdx];
+          seekBar.value = 0;
+          curTimeEl.textContent = '0:00';
+          durTimeEl.textContent = '0:00';
+          setPlayingUI(false);
+        }
+
+        if (isBoard) {
+          resizeCanvas();
+        } else {
+          renderInteractiveMode();
         }
       }
 
@@ -792,16 +829,29 @@
         curLecIdx = idx;
         curMode = 'board';
         l1SceneIdx = 0;
-        renderStrip();
+        showAllPreview = false;
+        renderRoadmap();
         renderStage();
       }
 
       function setPlayingUI(playing) {
-        playPauseBtn.textContent = playing ? '⏸ إيقاف مؤقت' : '▶ شغّل شرح الأستاذ';
-        waveBars.classList.toggle('playing', playing);
+        playPauseBtn.textContent = playing ? '⏸ إيقاف مؤقت' : '▶ شغّل الشرح والكتابة الحية';
         teacherAvatar.classList.toggle('speaking', playing);
+        livePill.textContent = playing ? '🔴 الأستاذ يكتب الآن...' : '✍️ سبورة حية متزامنة';
+        if (playing) {
+          showAllPreview = false;
+          cancelAnimationFrame(rafId);
+          tickLoop();
+        } else {
+          cancelAnimationFrame(rafId);
+          drawChalkboard();
+        }
       }
 
+      canvas.addEventListener('click', () => {
+        if (audio.paused) audio.play().catch(() => {});
+        else audio.pause();
+      });
       audio.addEventListener('play', () => setPlayingUI(true));
       audio.addEventListener('pause', () => setPlayingUI(false));
       audio.addEventListener('loadedmetadata', () => { durTimeEl.textContent = fmtTime(audio.duration); });
@@ -811,7 +861,8 @@
       });
       audio.addEventListener('ended', () => {
         setPlayingUI(false);
-        if (curLecIdx === 0 && curMode === 'board' && l1SceneIdx < 3) {
+        const lec = LECTURES[curLecIdx];
+        if (lec.scenes && curMode === 'board' && l1SceneIdx < lec.scenes.length - 1) {
           l1SceneIdx++;
           renderStage();
           audio.play().catch(() => {});
@@ -824,31 +875,35 @@
       });
       document.getElementById('rewindBtn').addEventListener('click', () => {
         audio.currentTime = Math.max(0, audio.currentTime - 5);
+        drawChalkboard();
       });
       document.getElementById('speedBtn').addEventListener('click', (e) => {
         speedIdx = (speedIdx + 1) % speeds.length;
         audio.playbackRate = speeds[speedIdx];
         e.target.textContent = speeds[speedIdx] + 'x';
       });
+      document.getElementById('showAllBtn').addEventListener('click', () => {
+        showAllPreview = !showAllPreview;
+        drawChalkboard();
+      });
       seekBar.addEventListener('input', () => {
-        if (audio.duration) audio.currentTime = (seekBar.value / 100) * audio.duration;
+        if (audio.duration) {
+          audio.currentTime = (seekBar.value / 100) * audio.duration;
+          showAllPreview = false;
+          drawChalkboard();
+        }
       });
       document.querySelectorAll('.mode-tab').forEach(btn => {
-        btn.addEventListener('click', () => {
-          curMode = btn.dataset.mode;
-          renderStage();
-        });
+        btn.addEventListener('click', () => { curMode = btn.dataset.mode; renderStage(); });
       });
       l1ScenesEl.querySelectorAll('.sub-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          l1SceneIdx = Number(btn.dataset.s);
-          renderStage();
-        });
+        btn.addEventListener('click', () => { l1SceneIdx = Number(btn.dataset.s); showAllPreview = false; renderStage(); });
       });
 
-      window.addEventListener('alp:pro-unlocked', () => { renderStrip(); renderStage(); });
-      renderHeaderProgress();
-      renderStrip();
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('alp:pro-unlocked', () => { renderRoadmap(); renderStage(); });
+      renderProgress();
+      renderRoadmap();
       renderMistakes();
       renderStage();
     })();
