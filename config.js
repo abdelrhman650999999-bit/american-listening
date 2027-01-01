@@ -624,3 +624,44 @@ window.PLATFORM_CONFIG = {
   checkIncomingMagicSync();
 
 })();
+
+
+// =========================================================================
+// v20.1 Universal Light Mode Engine (syncs alp_theme across all 26+ pages)
+// =========================================================================
+(function () {
+  function applyUniversalLightMode() {
+    if (localStorage.getItem("alp_theme") !== "light") return;
+    if (!document.body) return;
+    document.body.classList.add("light-mode");
+
+    // If page already has dedicated light-mode CSS, don't override it
+    var styles = document.querySelectorAll("style");
+    for (var i = 0; i < styles.length; i++) {
+      if (styles[i].textContent && styles[i].textContent.indexOf("light-mode") !== -1) {
+        return;
+      }
+    }
+    if (document.getElementById("alpUniversalLightCss")) return;
+
+    var st = document.createElement("style");
+    st.id = "alpUniversalLightCss";
+    st.textContent = [
+      "body.light-mode{--bg:#f8fafc;--bg-2:#f1f5f9;--surface:#ffffff;--surface-2:#f1f5f9;--card:#ffffff;--card2:#f1f5f9;--text:#0f172a;--ink:#0f172a;--muted:#475569;--border:rgba(15,23,42,0.12);--gold:#b45309;--gold-l:#b45309;--gold-soft:rgba(217,155,24,0.12);background:#f8fafc !important;color:#0f172a !important;}",
+      "body.light-mode header,body.light-mode .topbar,body.light-mode .nav,body.light-mode .top-bar{background:rgba(255,255,255,0.94) !important;border-bottom-color:rgba(15,23,42,0.12) !important;color:#0f172a !important;}",
+      "body.light-mode .card,body.light-mode .panel,body.light-mode .reader-card,body.light-mode .phone-screen,body.light-mode .exam-box,body.light-mode .player-card,body.light-mode .story-card,body.light-mode .sec-card,body.light-mode .quiz-card,body.light-mode .voc-pop,body.light-mode .pro-wall{background:#ffffff !important;border-color:rgba(15,23,42,0.12) !important;color:#0f172a !important;box-shadow:0 8px 24px rgba(15,23,42,0.06) !important;}",
+      "body.light-mode h1,body.light-mode h2,body.light-mode h3,body.light-mode .title,body.light-mode .track-title,body.light-mode .caller-name{color:#0f172a !important;}",
+      "body.light-mode p,body.light-mode .muted,body.light-mode .sub,body.light-mode .track-sub,body.light-mode small{color:#475569 !important;}",
+      "body.light-mode .back-btn,body.light-mode .m-btn,body.light-mode .q-btn,body.light-mode .t-btn,body.light-mode .p-pill,body.light-mode .cc-mode-btn,body.light-mode .exam-opt,body.light-mode .mode-card,body.light-mode .q-item,body.light-mode .c-btn{background:#f1f5f9 !important;border-color:rgba(15,23,42,0.14) !important;color:#0f172a !important;}",
+      "body.light-mode .m-btn.primary,body.light-mode .btn-gold,body.light-mode .btn.gold,body.light-mode .c-play{background:linear-gradient(135deg,#f5c542,#d99b18) !important;color:#0f172a !important;border-color:transparent !important;}",
+      "body.light-mode .p-pill.active,body.light-mode .cc-mode-btn.active,body.light-mode .mode-card.active,body.light-mode .q-item.active{background:rgba(245,197,66,0.18) !important;border-color:#d99b18 !important;color:#92400e !important;}",
+      "body.light-mode input,body.light-mode select,body.light-mode textarea{background:#ffffff !important;color:#0f172a !important;border-color:rgba(15,23,42,0.18) !important;}"
+    ].join("");
+    document.head.appendChild(st);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyUniversalLightMode);
+  } else {
+    applyUniversalLightMode();
+  }
+})();
