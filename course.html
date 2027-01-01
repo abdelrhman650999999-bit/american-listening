@@ -114,7 +114,7 @@
       70% { box-shadow: 0 0 0 12px rgba(245,197,66,0); }
       100% { box-shadow: 0 0 0 0 rgba(245,197,66,0); }
     }
-    .class-title { font-size: 15.5px; font-weight: 900; color: #fff; }
+    .class-title { font-size: 15.5px; font-weight: 900; color: #fff; user-select: none; cursor: pointer; }
     .class-sub { font-size: 12px; color: var(--emerald); font-weight: 700; }
 
     /* Mode Tabs */
@@ -135,6 +135,35 @@
     }
     .sub-pill.active { border-color: var(--emerald); color: #6ee7b7; background: rgba(16,185,129,0.18); }
 
+    /* Board Smart Toolbar */
+    .board-tools {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .btool-btn {
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05);
+      color: #e2e8f0;
+      font-family: 'Cairo', sans-serif;
+      font-size: 11.5px; font-weight: 800;
+      padding: 6px 10px; border-radius: 10px;
+      cursor: pointer; transition: all 0.2s;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btool-btn:hover { background: rgba(255,255,255,0.1); }
+    .btool-btn.active {
+      border-color: var(--gold); color: var(--gold);
+      background: rgba(245,197,66,0.14);
+    }
+    .btool-btn.reels-secret {
+      display: none;
+      border-color: rgba(244,63,94,0.65);
+      background: linear-gradient(135deg, rgba(244,63,94,0.25), rgba(245,197,66,0.2));
+      color: #fecdd3;
+      margin-right: auto;
+    }
+    .btool-btn.reels-secret.unlocked { display: inline-flex; }
+
     /* Live Chalkboard Canvas Frame */
     .chalk-frame {
       position: relative;
@@ -142,23 +171,149 @@
       padding: 6px;
       background: linear-gradient(135deg, #5c3a21, #8b5a2b 50%, #3d2514);
       box-shadow: 0 12px 32px rgba(0,0,0,0.65), inset 0 1px 2px rgba(255,255,255,0.2);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      transition: background 0.3s ease;
+    }
+    .chalk-frame.theme-black {
+      background: linear-gradient(135deg, #1e293b, #334155 50%, #0f172a);
     }
     #chalkCanvas {
       display: block;
       width: 100%;
-      height: 360px;
+      height: 380px;
       border-radius: 11px;
       background: #082018;
       cursor: pointer;
     }
-    @media (max-width: 520px) { #chalkCanvas { height: 320px; } }
+    @media (max-width: 520px) { #chalkCanvas { height: 345px; } }
     .live-pill {
       position: absolute; top: 14px; left: 14px;
-      background: rgba(0,0,0,0.55); border: 1px solid rgba(245,197,66,0.45);
+      background: rgba(0,0,0,0.58); border: 1px solid rgba(245,197,66,0.45);
       color: var(--gold); font-size: 11px; font-weight: 800;
       padding: 3px 10px; border-radius: 999px; pointer-events: none;
     }
+    .tap-hint {
+      text-align: center; font-size: 11.5px; color: #94a3b8;
+      margin: -4px 0 10px; font-weight: 700;
+    }
+
+    /* Secret Reels Mode (Owner-Only 9:16 Studio) */
+    .reels-hook-bar {
+      display: none;
+      width: 100%;
+      text-align: center;
+      padding: 12px 14px 8px;
+    }
+    .reels-hook-input {
+      width: 100%;
+      background: rgba(245,197,66,0.14);
+      border: 1.5px solid rgba(245,197,66,0.65);
+      color: #fef08a;
+      font-family: 'Cairo', sans-serif;
+      font-size: 17px; font-weight: 900;
+      text-align: center;
+      padding: 9px 12px;
+      border-radius: 14px;
+      outline: none;
+      line-height: 1.35;
+    }
+    .reels-hook-input::placeholder { color: rgba(254,240,138,0.55); }
+    .reels-footer-brand {
+      display: none;
+      text-align: center;
+      padding: 8px 12px 10px;
+      font-size: 13px; font-weight: 900; color: #f5c542;
+      letter-spacing: 0.2px;
+    }
+    .reels-footer-brand span { color: #6ee7b7; }
+    .reels-ctrl-bar {
+      display: none;
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      z-index: 120;
+      background: rgba(7, 10, 18, 0.92);
+      border: 1px solid rgba(245,197,66,0.4);
+      border-radius: 999px;
+      padding: 6px 10px;
+      gap: 6px;
+      align-items: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.75);
+      backdrop-filter: blur(10px);
+    }
+    .reels-ctrl-btn {
+      border: none; cursor: pointer;
+      background: rgba(255,255,255,0.1); color: #fff;
+      font-family: 'Cairo', sans-serif; font-size: 12px; font-weight: 800;
+      padding: 7px 11px; border-radius: 999px; white-space: nowrap;
+    }
+    .reels-ctrl-btn.primary { background: var(--emerald); color: #fff; }
+    .reels-ctrl-btn.danger { background: rgba(244,63,94,0.28); color: #fda4af; }
+    .reels-unhide-zone {
+      display: none;
+      position: fixed; top: 0; left: 0; width: 64px; height: 64px;
+      z-index: 130; background: transparent;
+    }
+
+    body.reels-active {
+      overflow: hidden;
+      padding: 0;
+      background: #04070d;
+    }
+    body.reels-active .topbar,
+    body.reels-active .hero,
+    body.reels-active .class-head,
+    body.reels-active .mode-tabs,
+    body.reels-active .sub-scenes,
+    body.reels-active .board-tools,
+    body.reels-active .tap-hint,
+    body.reels-active .audio-bar,
+    body.reels-active .sec-title,
+    body.reels-active .lvl-tabs,
+    body.reels-active #roadmapContainer,
+    body.reels-active .panel {
+      display: none !important;
+    }
+    body.reels-active .wrap {
+      max-width: 460px;
+      height: 100dvh;
+      margin: 0 auto;
+      padding: 8px 8px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    body.reels-active .classroom {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      margin: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    body.reels-active .reels-hook-bar { display: block; }
+    body.reels-active .reels-footer-brand { display: block; }
+    body.reels-active .chalk-frame {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 4px;
+      min-height: 0;
+    }
+    body.reels-active #chalkCanvas {
+      width: 100%;
+      height: 100%;
+      flex: 1;
+    }
+    body.reels-active .reels-ctrl-bar { display: flex; }
+    body.reels-active.reels-clean .reels-ctrl-bar { display: none !important; }
+    body.reels-active.reels-clean .reels-unhide-zone { display: block; }
+    body.reels-active.reels-clean .reels-hook-input {
+      border-color: rgba(245,197,66,0.35);
+      pointer-events: none;
+    }
+    body.reels-active.reels-clean .reels-hook-input:placeholder-shown { display: none; }
 
     /* Interactive HTML area for Dictation & Quiz */
     .interactive-box {
@@ -220,7 +375,6 @@
     .q-opt.wrong { background: rgba(244,63,94,0.22); border-color: var(--red); color: #fda4af; }
     .quiz-res { text-align: center; padding: 12px; border-radius: 12px; font-weight: 900; font-size: 14.5px; margin-top: 8px; display: none; }
 
-    
     /* Level Filter Tabs for 100 Lectures */
     .lvl-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 12px; }
     .lvl-tab {
@@ -280,7 +434,7 @@
 <body>
   <header class="topbar">
     <a href="index.html" class="back-btn">← الرئيسية</a>
-    <span class="top-badge">🎓 الأكاديمية v27 • 100 محاضرة (A1 ➔ B2+)</span>
+    <span class="top-badge">🎓 الأكاديمية v28 • 100 محاضرة (A1 ➔ B2+)</span>
   </header>
 
   <main class="wrap">
@@ -322,10 +476,32 @@
         <button class="sub-pill" data-s="3">4. الملخص</button>
       </div>
 
+      <!-- Board Smart Toolbar -->
+      <div class="board-tools" id="boardTools">
+        <button class="btool-btn" id="themeBtn" title="تغيير لون السبورة">🎨 سوداء ليلية</button>
+        <button class="btool-btn" id="toggleArBtn" title="إخفاء أو إظهار الترجمة العربية">🌐 إخفاء العربي</button>
+        <button class="btool-btn" id="saveBoardBtn" title="حفظ السبورة كصورة ملخص">📸 حفظ ملخص</button>
+        <button class="btool-btn reels-secret" id="reelsBtn" title="وضع تصوير الريلز السري">🎬 وضع الريلز</button>
+      </div>
+
+      <!-- Secret Reels Hook Input (only visible inside Reels Mode) -->
+      <div class="reels-hook-bar">
+        <input type="text" class="reels-hook-input" id="reelsHookInput"
+          value="ليه بتفهم الإنجليزي مكتوب بس لما الأمريكي يتكلم بتتوه؟ 🇺🇸"
+          placeholder="اكتب عنوان الهوك هنا (أو سيبه فاضي لإخفائه)..." />
+      </div>
+
       <div class="chalk-frame" id="chalkFrame">
         <canvas id="chalkCanvas"></canvas>
         <div class="live-pill" id="livePill">✍️ سبورة حية متزامنة</div>
       </div>
+
+      <!-- Secret Reels Footer Brand (only visible inside Reels Mode) -->
+      <div class="reels-footer-brand">
+        🎓 أكاديمية الاستماع الأمريكي • <span>جرب أول محاضرتين مجاناً في اللينك 👇</span>
+      </div>
+
+      <div class="tap-hint" id="tapHint">👆 اضغط على أي سطر مكتوب على السبورة لإعادة نطقه فوراً</div>
 
       <div class="interactive-box" id="interactiveBox"></div>
 
@@ -345,7 +521,16 @@
       <audio id="lectureAudio" preload="metadata"></audio>
     </section>
 
-    <!-- 4-Level 12-Lecture Master Roadmap -->
+    <!-- Secret Reels Floating Controls (Owner-Only) -->
+    <div class="reels-ctrl-bar" id="reelsCtrlBar">
+      <button class="reels-ctrl-btn primary" id="reelsRecordBtn">▶ ابدأ بدون أزرار</button>
+      <button class="reels-ctrl-btn" id="reelsRestartBtn">↺ من الأول</button>
+      <button class="reels-ctrl-btn" id="reelsThemeBtn">🎨 لون</button>
+      <button class="reels-ctrl-btn danger" id="reelsExitBtn">✕ خروج</button>
+    </div>
+    <div class="reels-unhide-zone" id="reelsUnhideZone" title="اضغط هنا لإظهار أزرار الريلز"></div>
+
+    <!-- 4-Level 100-Lecture Master Roadmap -->
     <div class="sec-title">🗺️ المسار الكامل (4 مستويات • 100 محاضرة (25 لكل مستوى • A1 ➔ B2+))</div>
     <div class="lvl-tabs" id="lvlTabs"></div>
     <div id="roadmapContainer"></div>
@@ -376,10 +561,26 @@
       let quizState = {};
       let rafId = null;
 
+      // New Upgraded Chalkboard States
+      let boardTheme = localStorage.getItem('alp_board_theme') || 'green'; // 'green' | 'black'
+      let hideAr = false;
+      let strokeHitboxes = [];
+      let tapFlash = null; // { yTop, yBottom, until }
+      let tempPillUntil = 0;
+      let tempPillText = '';
+
+      // Secret Reels Mode State (Owner-Only)
+      let reelsUnlocked = false;
+      let reelsActive = false;
+      let secretTapCount = 0;
+      let secretTapTimer = null;
+
       const audio = document.getElementById('lectureAudio');
       const canvas = document.getElementById('chalkCanvas');
       const ctx = canvas.getContext('2d');
       const chalkFrame = document.getElementById('chalkFrame');
+      const boardTools = document.getElementById('boardTools');
+      const tapHint = document.getElementById('tapHint');
       const interactiveBox = document.getElementById('interactiveBox');
       const playPauseBtn = document.getElementById('playPauseBtn');
       const teacherAvatar = document.getElementById('teacherAvatar');
@@ -388,6 +589,11 @@
       const durTimeEl = document.getElementById('durTime');
       const livePill = document.getElementById('livePill');
       const l1ScenesEl = document.getElementById('l1Scenes');
+      const themeBtn = document.getElementById('themeBtn');
+      const toggleArBtn = document.getElementById('toggleArBtn');
+      const saveBoardBtn = document.getElementById('saveBoardBtn');
+      const reelsBtn = document.getElementById('reelsBtn');
+      const classTitleEl = document.getElementById('classTitle');
 
       function hasPro() { return !!(window.ALP_AUTH && window.ALP_AUTH.isPro && window.ALP_AUTH.isPro()); }
       function getDone() { try { return JSON.parse(localStorage.getItem('alp_course_v24_done') || '[]'); } catch (e) { return []; } }
@@ -431,6 +637,49 @@
         return lec.audio;
       }
 
+      function applyBoardThemeUI() {
+        chalkFrame.classList.toggle('theme-black', boardTheme === 'black');
+        themeBtn.textContent = boardTheme === 'black' ? '🎨 خضراء كلاسيك' : '🎨 سوداء ليلية';
+        themeBtn.classList.toggle('active', boardTheme === 'black');
+      }
+
+      function unlockReelsMode(silent) {
+        reelsUnlocked = true;
+        try { sessionStorage.setItem('alp_reels_unlocked', '1'); } catch (e) {}
+        reelsBtn.classList.add('unlocked');
+        if (!silent) {
+          showTempPill('🎬 تم تفعيل وضع الريلز السري لك!');
+        }
+      }
+
+      function checkInitialReelsUnlock() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('reels') === '1' || sessionStorage.getItem('alp_reels_unlocked') === '1') {
+          unlockReelsMode(true);
+        }
+      }
+
+      function showTempPill(msg, ms) {
+        tempPillText = msg;
+        tempPillUntil = performance.now() + (ms || 1800);
+        livePill.textContent = msg;
+        setTimeout(() => {
+          if (performance.now() >= tempPillUntil - 30) {
+            livePill.textContent = !audio.paused ? '🔴 الأستاذ يكتب الآن...' : '✍️ سبورة حية متزامنة';
+          }
+        }, ms || 1800);
+      }
+
+      function fitFont(c, text, maxW, baseSize, weight, family) {
+        let sz = baseSize;
+        c.font = `${weight} ${sz}px ${family}`;
+        while (sz > 10 && c.measureText(text).width > maxW) {
+          sz -= 0.8;
+          c.font = `${weight} ${sz}px ${family}`;
+        }
+        return sz;
+      }
+
       function resizeCanvas() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const rect = canvas.getBoundingClientRect();
@@ -441,88 +690,129 @@
         drawChalkboard();
       }
 
-      function drawChalkPen(x, y, nowMs) {
-        const wobble = Math.sin(nowMs * 0.03) * 1.5;
-        ctx.save();
-        ctx.translate(x, y + wobble);
+      function drawChalkPen(c, x, y, nowMs) {
+        const wobble = Math.sin(nowMs * 0.035) * 1.6;
+        c.save();
+        c.translate(x, y + wobble);
         // Glowing chalk tip
-        ctx.beginPath();
-        ctx.arc(0, 0, 6, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(245, 197, 66, 0.35)';
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(0, 0, 2.8, 0, Math.PI * 2);
-        ctx.fillStyle = '#fffbeb';
-        ctx.fill();
+        c.beginPath();
+        c.arc(0, 0, 7, 0, Math.PI * 2);
+        c.fillStyle = 'rgba(245, 197, 66, 0.38)';
+        c.fill();
+        c.beginPath();
+        c.arc(0, 0, 3, 0, Math.PI * 2);
+        c.fillStyle = '#fffbeb';
+        c.fill();
         // Slanted chalk stick
-        ctx.rotate(-0.65);
-        ctx.fillStyle = '#f8fafc';
-        ctx.fillRect(2, -3.5, 22, 7);
-        ctx.fillStyle = '#f5c542';
-        ctx.fillRect(14, -3.5, 6, 7);
+        c.rotate(-0.65);
+        c.fillStyle = '#f8fafc';
+        c.fillRect(2, -3.5, 23, 7);
+        c.fillStyle = '#f5c542';
+        c.fillRect(14, -3.5, 6, 7);
         // Tiny chalk dust sparks
-        for (let i = 0; i < 3; i++) {
-          const dx = (Math.sin(nowMs * 0.05 + i * 2) * 8);
-          const dy = 4 + ((nowMs * 0.04 + i * 5) % 10);
-          ctx.fillStyle = 'rgba(255,255,255,0.5)';
-          ctx.fillRect(dx, dy, 1.8, 1.8);
+        for (let i = 0; i < 4; i++) {
+          const dx = Math.sin(nowMs * 0.055 + i * 1.9) * 9;
+          const dy = 4 + ((nowMs * 0.045 + i * 4.5) % 12);
+          c.fillStyle = 'rgba(255,255,255,0.55)';
+          c.fillRect(dx, dy, 1.8, 1.8);
         }
-        ctx.restore();
+        c.restore();
       }
 
-      function drawChalkboard() {
-        const W = canvas.clientWidth;
-        const H = canvas.clientHeight;
-        if (!W || !H) return;
+      function drawBoardScene(c, W, H, opts) {
+        const isExport = !!(opts && opts.isExport);
+        const isReels = !!(opts && opts.isReels);
+        const forceAll = !!(opts && opts.forceAll);
+        const theme = (opts && opts.theme) || boardTheme;
+        const tNow = forceAll ? 9999 : (audio.currentTime || 0);
+        const nowMs = performance.now();
+        const strokes = getActiveStrokes();
+        const lec = LECTURES[curLecIdx];
 
-        // Slate chalkboard background
-        const grad = ctx.createRadialGradient(W * 0.25, H * 0.15, 20, W * 0.5, H * 0.5, W * 0.9);
-        grad.addColorStop(0, '#10362a');
-        grad.addColorStop(0.7, '#082018');
-        grad.addColorStop(1, '#051510');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, W, H);
+        // Slate or Night Black background
+        const grad = c.createRadialGradient(W * 0.25, H * 0.15, 20, W * 0.5, H * 0.5, Math.max(W, H) * 0.95);
+        if (theme === 'black') {
+          grad.addColorStop(0, '#171d2a');
+          grad.addColorStop(0.68, '#0b0e16');
+          grad.addColorStop(1, '#05070c');
+        } else {
+          grad.addColorStop(0, '#113a2d');
+          grad.addColorStop(0.7, '#082018');
+          grad.addColorStop(1, '#04120d');
+        }
+        c.fillStyle = grad;
+        c.fillRect(0, 0, W, H);
 
-        // Subtle chalk dust smudge lines
-        ctx.strokeStyle = 'rgba(255,255,255,0.03)';
-        ctx.lineWidth = 1;
+        // Subtle chalk dust guide lines
+        c.strokeStyle = theme === 'black' ? 'rgba(255,255,255,0.035)' : 'rgba(255,255,255,0.03)';
+        c.lineWidth = 1;
         for (let gy = 48; gy < H - 20; gy += 48) {
-          ctx.beginPath(); ctx.moveTo(14, gy); ctx.lineTo(W - 14, gy); ctx.stroke();
+          c.beginPath(); c.moveTo(14, gy); c.lineTo(W - 14, gy); c.stroke();
         }
 
         // Bottom chalk ledge & colored chalk pieces
-        ctx.fillStyle = 'rgba(0,0,0,0.35)';
-        ctx.fillRect(0, H - 14, W, 14);
-        ctx.fillStyle = '#f8fafc'; ctx.fillRect(W - 58, H - 9, 24, 4);
-        ctx.fillStyle = '#f5c542'; ctx.fillRect(W - 92, H - 9, 26, 4);
-        ctx.fillStyle = '#fb7185'; ctx.fillRect(W - 122, H - 9, 22, 4);
+        if (!isExport) {
+          c.fillStyle = 'rgba(0,0,0,0.38)';
+          c.fillRect(0, H - 14, W, 14);
+          c.fillStyle = '#f8fafc'; c.fillRect(W - 58, H - 9, 24, 4);
+          c.fillStyle = '#f5c542'; c.fillRect(W - 92, H - 9, 26, 4);
+          c.fillStyle = '#fb7185'; c.fillRect(W - 122, H - 9, 22, 4);
+        }
 
-        const strokes = getActiveStrokes();
-        const tNow = showAllPreview ? 9999 : (audio.currentTime || 0);
-        const nowMs = performance.now();
+        if (!isExport) strokeHitboxes = [];
 
         // Idle prompt before pressing Play
-        if (!showAllPreview && tNow < 0.3 && audio.paused) {
-          const lec = LECTURES[curLecIdx];
-          ctx.direction = 'rtl';
-          ctx.textAlign = 'center';
-          ctx.fillStyle = '#f5c542';
-          ctx.font = '800 18px Cairo, sans-serif';
-          ctx.fillText(lec.shortTitle, W / 2, H * 0.38);
-          ctx.fillStyle = '#e2e8f0';
-          ctx.font = '700 14px Cairo, sans-serif';
-          ctx.fillText('اضغط "▶ شغّل الشرح" عشان الأستاذ يبدأ يكتب قدامك بالطبشور', W / 2, H * 0.52);
-          ctx.fillStyle = 'rgba(16,185,129,0.22)';
-          ctx.beginPath(); ctx.arc(W / 2, H * 0.72, 26, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#6ee7b7';
-          ctx.font = '900 22px sans-serif';
-          ctx.fillText('▶', W / 2 + 2, H * 0.72 + 8);
+        if (!forceAll && !isExport && tNow < 0.3 && audio.paused) {
+          c.direction = 'rtl';
+          c.textAlign = 'center';
+          c.fillStyle = '#f5c542';
+          fitFont(c, lec.shortTitle, W - 36, isReels ? 21 : 18, 900, 'Cairo, sans-serif');
+          c.fillText(lec.shortTitle, W / 2, H * 0.38);
+          c.fillStyle = '#e2e8f0';
+          const idleMsg = 'اضغط "▶ شغّل الشرح" عشان الأستاذ يبدأ يكتب قدامك بالطبشور';
+          fitFont(c, idleMsg, W - 34, isReels ? 15.5 : 14, 700, 'Cairo, sans-serif');
+          c.fillText(idleMsg, W / 2, H * 0.51);
+          c.fillStyle = 'rgba(16,185,129,0.22)';
+          c.beginPath(); c.arc(W / 2, H * 0.70, 28, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = 'rgba(110,231,183,0.5)';
+          c.lineWidth = 2;
+          c.stroke();
+          c.fillStyle = '#6ee7b7';
+          c.font = '900 22px sans-serif';
+          c.fillText('▶', W / 2 + 2, H * 0.70 + 8);
           return;
         }
 
-        const padX = 18;
-        let y = 42;
-        const rowGap = Math.max(52, Math.floor((H - 64) / Math.max(strokes.length, 4)));
+        // Determine currently active (spoken) stroke for Live Highlight
+        let activeIdx = -1;
+        if (!forceAll && !isExport) {
+          for (let i = 0; i < strokes.length; i++) {
+            if (tNow >= strokes[i].t) activeIdx = i;
+          }
+        }
+
+        const padX = isExport ? 32 : 18;
+        const maxContentW = W - padX * 2;
+        const scale = isExport ? 1.25 : (isReels ? 1.12 : 1.0);
+        let y = isExport ? 96 : (isReels ? 56 : 44);
+
+        // Export Header Banner
+        if (isExport) {
+          c.direction = 'rtl';
+          c.textAlign = 'right';
+          c.fillStyle = 'rgba(245,197,66,0.14)';
+          c.fillRect(padX, 24, maxContentW, 48);
+          c.strokeStyle = 'rgba(245,197,66,0.45)';
+          c.lineWidth = 1.5;
+          c.strokeRect(padX, 24, maxContentW, 48);
+          c.fillStyle = '#f5c542';
+          fitFont(c, `ملخص محاضرة ${lec.num}: ${lec.shortTitle}`, maxContentW - 24, 20, 900, 'Cairo, sans-serif');
+          c.fillText(`ملخص محاضرة ${lec.num}: ${lec.shortTitle}`, W - padX - 14, 55);
+          y = 112;
+        }
+
+        const availH = H - y - (isExport ? 74 : 26);
+        const rowGap = Math.max(Math.round(52 * scale), Math.min(Math.round(78 * scale), Math.floor(availH / Math.max(strokes.length, 4))));
         let penX = null, penY = null;
 
         for (let i = 0; i < strokes.length; i++) {
@@ -530,122 +820,237 @@
           if (tNow < s.t) break;
           const p = Math.min(1, Math.max(0, (tNow - s.t) / (s.dur || 2.2)));
           const writingNow = p > 0 && p < 1;
+          const isCurrent = (i === activeIdx && !audio.paused);
+          const yStart = y - Math.round(22 * scale);
+          let rowHeight = rowGap;
+
+          // Subtle Live Highlight behind the currently spoken stroke
+          if (isCurrent) {
+            const pulse = 0.08 + Math.sin(nowMs * 0.008) * 0.03;
+            c.fillStyle = `rgba(245, 197, 66, ${pulse.toFixed(3)})`;
+            c.fillRect(padX - 6, yStart, maxContentW + 12, Math.min(rowGap - 4, 54 * scale));
+            c.fillStyle = '#f5c542';
+            c.fillRect(W - padX + 3, yStart + 3, 3, Math.min(rowGap - 10, 48 * scale));
+          }
+
+          // Tap-to-Replay flash feedback
+          if (!isExport && tapFlash && nowMs < tapFlash.until && Math.abs(yStart - tapFlash.yTop) < 8) {
+            c.fillStyle = 'rgba(16, 185, 129, 0.22)';
+            c.fillRect(padX - 6, yStart, maxContentW + 12, tapFlash.yBottom - tapFlash.yTop);
+          }
 
           if (s.type === 'header') {
             const txt = s.text.slice(0, Math.ceil(s.text.length * p));
-            ctx.direction = 'rtl';
-            ctx.textAlign = 'right';
-            ctx.font = '900 16.5px Cairo, sans-serif';
-            ctx.fillStyle = '#f5c542';
-            ctx.fillText(txt, W - padX, y);
-            const tw = ctx.measureText(txt).width;
-            // Chalk underline
-            ctx.strokeStyle = 'rgba(245,197,66,0.6)';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(W - padX, y + 7);
-            ctx.lineTo(W - padX - tw, y + 7);
-            ctx.stroke();
+            c.direction = 'rtl';
+            c.textAlign = 'right';
+            fitFont(c, s.text, maxContentW, Math.round(16.5 * scale), 900, 'Cairo, sans-serif');
+            c.fillStyle = isCurrent ? '#fef08a' : '#f5c542';
+            c.fillText(txt, W - padX, y);
+            const tw = c.measureText(txt).width;
+            c.strokeStyle = isCurrent ? '#fef08a' : 'rgba(245,197,66,0.65)';
+            c.lineWidth = 2;
+            c.beginPath();
+            c.moveTo(W - padX, y + 7);
+            c.lineTo(W - padX - tw, y + 7);
+            c.stroke();
             if (writingNow) { penX = W - padX - tw; penY = y - 4; }
-            y += 42;
+            rowHeight = Math.round(42 * scale);
           } else if (s.type === 'note') {
-            const txt = s.text.slice(0, Math.ceil(s.text.length * p));
-            ctx.direction = 'rtl';
-            ctx.textAlign = 'right';
-            ctx.font = '700 13.5px Cairo, sans-serif';
-            ctx.fillStyle = s.color || '#e2e8f0';
-            ctx.fillText('• ' + txt, W - padX, y);
+            const fullTxt = '• ' + s.text;
+            const txt = '• ' + s.text.slice(0, Math.ceil(s.text.length * p));
+            c.direction = 'rtl';
+            c.textAlign = 'right';
+            fitFont(c, fullTxt, maxContentW, Math.round(13.5 * scale), 700, 'Cairo, sans-serif');
+            c.fillStyle = isCurrent ? '#ffffff' : (s.color || '#e2e8f0');
+            c.fillText(txt, W - padX, y);
             if (writingNow) {
-              const tw = ctx.measureText('• ' + txt).width;
+              const tw = c.measureText(txt).width;
               penX = Math.max(padX, W - padX - tw); penY = y - 3;
             }
-            y += Math.min(44, rowGap - 6);
+            rowHeight = Math.min(Math.round(44 * scale), rowGap - 4);
           } else if (s.type === 'pair') {
-            // Phase 1 (0..0.4): write textbook English + red strike
-            // Phase 2 (0.4..0.75): draw golden arrow + street English
-            // Phase 3 (0.75..1): write Arabic note below
             const p1 = Math.min(1, p / 0.4);
             const p2 = Math.min(1, Math.max(0, (p - 0.38) / 0.37));
             const p3 = Math.min(1, Math.max(0, (p - 0.72) / 0.28));
 
+            const pairFull = `${s.book}   →   ${s.street}`;
+            const pairBaseSz = Math.round(13.5 * scale);
+            const fittedSz = fitFont(c, pairFull, maxContentW - 14, pairBaseSz, 800, 'Inter, Cairo, sans-serif');
+
             const bookTxt = s.book.slice(0, Math.ceil(s.book.length * p1));
-            ctx.direction = 'ltr';
-            ctx.textAlign = 'left';
-            ctx.font = '700 13px Inter, Cairo, sans-serif';
-            ctx.fillStyle = '#94a3b8';
-            ctx.fillText(bookTxt, padX, y);
-            const bw = ctx.measureText(bookTxt).width;
+            c.direction = 'ltr';
+            c.textAlign = 'left';
+            c.font = `700 ${Math.max(10.5, fittedSz - 0.5)}px Inter, Cairo, sans-serif`;
+            c.fillStyle = '#94a3b8';
+            c.fillText(bookTxt, padX, y);
+            const bw = c.measureText(bookTxt).width;
 
             if (p1 >= 0.85) {
               const sp = Math.min(1, (p1 - 0.85) / 0.15);
-              ctx.strokeStyle = '#fb7185';
-              ctx.lineWidth = 2;
-              ctx.beginPath();
-              ctx.moveTo(padX - 2, y - 4);
-              ctx.lineTo(padX + bw * sp + 2, y - 4);
-              ctx.stroke();
+              c.strokeStyle = '#fb7185';
+              c.lineWidth = 2;
+              c.beginPath();
+              c.moveTo(padX - 2, y - 4);
+              c.lineTo(padX + bw * sp + 2, y - 4);
+              c.stroke();
             }
 
             if (p2 > 0) {
               const arrowStart = padX + bw + 8;
-              const arrowEnd = arrowStart + 18 * Math.min(1, p2 * 2.5);
-              ctx.strokeStyle = '#f5c542';
-              ctx.lineWidth = 2;
-              ctx.beginPath();
-              ctx.moveTo(arrowStart, y - 4);
-              ctx.lineTo(arrowEnd, y - 4);
-              ctx.stroke();
+              const arrowLen = Math.round(18 * scale);
+              const arrowEnd = arrowStart + arrowLen * Math.min(1, p2 * 2.5);
+              c.strokeStyle = '#f5c542';
+              c.lineWidth = 2;
+              c.beginPath();
+              c.moveTo(arrowStart, y - 4);
+              c.lineTo(arrowEnd, y - 4);
+              c.stroke();
 
               const stTxt = s.street.slice(0, Math.ceil(s.street.length * p2));
-              ctx.font = '800 14.5px Inter, Cairo, sans-serif';
-              ctx.fillStyle = '#f5c542';
-              ctx.fillText(stTxt, arrowStart + 22, y);
-              const sw = ctx.measureText(stTxt).width;
-              if (writingNow && p3 === 0) { penX = Math.min(W - padX, arrowStart + 22 + sw); penY = y - 4; }
+              c.font = `800 ${Math.min(18, fittedSz + 1)}px Inter, Cairo, sans-serif`;
+              c.fillStyle = isCurrent ? '#fef08a' : '#f5c542';
+              const stX = arrowStart + arrowLen + 4;
+              c.fillText(stTxt, stX, y);
+              const sw = c.measureText(stTxt).width;
+
+              // Hand-drawn chalk emphasis underline / oval on the street English rule
+              if (p2 >= 0.92 && isCurrent) {
+                c.strokeStyle = 'rgba(244, 63, 94, 0.82)';
+                c.lineWidth = 1.8;
+                c.beginPath();
+                c.ellipse(stX + sw / 2, y - 4, sw / 2 + 6, Math.round(11 * scale), 0, 0, Math.PI * 2);
+                c.stroke();
+              } else if (p2 >= 0.95) {
+                c.strokeStyle = 'rgba(245, 197, 66, 0.45)';
+                c.lineWidth = 1.5;
+                c.beginPath();
+                c.moveTo(stX, y + 4);
+                c.lineTo(stX + sw, y + 4);
+                c.stroke();
+              }
+
+              if (writingNow && p3 === 0) { penX = Math.min(W - padX, stX + sw); penY = y - 4; }
             } else if (writingNow) {
               penX = Math.min(W - padX, padX + bw); penY = y - 4;
             }
 
-            if (p3 > 0 && s.ar) {
+            if (p3 > 0 && s.ar && !hideAr) {
               const arTxt = s.ar.slice(0, Math.ceil(s.ar.length * p3));
-              ctx.direction = 'rtl';
-              ctx.textAlign = 'right';
-              ctx.font = '600 12.5px Cairo, sans-serif';
-              ctx.fillStyle = '#a7f3d0';
-              ctx.fillText(arTxt, W - padX, y + 20);
+              c.direction = 'rtl';
+              c.textAlign = 'right';
+              fitFont(c, s.ar, maxContentW, Math.round(12.5 * scale), 600, 'Cairo, sans-serif');
+              c.fillStyle = isCurrent ? '#6ee7b7' : '#a7f3d0';
+              c.fillText(arTxt, W - padX, y + Math.round(20 * scale));
               if (writingNow) {
-                const aw = ctx.measureText(arTxt).width;
-                penX = Math.max(padX, W - padX - aw); penY = y + 17;
+                const aw = c.measureText(arTxt).width;
+                penX = Math.max(padX, W - padX - aw); penY = y + Math.round(17 * scale);
               }
             }
-            y += rowGap;
+            rowHeight = hideAr ? Math.round(rowGap * 0.78) : rowGap;
           } else if (s.type === 'box') {
-            const boxH = 38;
-            const boxW = W - padX * 2;
-            ctx.fillStyle = 'rgba(245, 197, 66, 0.1)';
-            ctx.fillRect(padX, y - 22, boxW * p, boxH);
-            ctx.strokeStyle = '#f5c542';
-            ctx.lineWidth = 1.8;
-            ctx.strokeRect(padX, y - 22, boxW * p, boxH);
+            const boxH = Math.round(38 * scale);
+            const boxW = maxContentW;
+            c.fillStyle = isCurrent ? 'rgba(245, 197, 66, 0.18)' : 'rgba(245, 197, 66, 0.1)';
+            c.fillRect(padX, y - Math.round(22 * scale), boxW * p, boxH);
+            c.strokeStyle = isCurrent ? '#fef08a' : '#f5c542';
+            c.lineWidth = isCurrent ? 2.2 : 1.8;
+            c.strokeRect(padX, y - Math.round(22 * scale), boxW * p, boxH);
             const txt = s.text.slice(0, Math.ceil(s.text.length * p));
-            ctx.direction = 'rtl';
-            ctx.textAlign = 'center';
-            ctx.font = '800 13px Cairo, Inter, sans-serif';
-            ctx.fillStyle = '#fef08a';
-            ctx.fillText(txt, W / 2, y + 2);
+            c.direction = 'rtl';
+            c.textAlign = 'center';
+            fitFont(c, s.text, boxW - 18, Math.round(13 * scale), 800, 'Cairo, Inter, sans-serif');
+            c.fillStyle = '#fef08a';
+            c.fillText(txt, W / 2, y + Math.round(2 * scale));
             if (writingNow) { penX = padX + boxW * p; penY = y - 2; }
-            y += 50;
+            rowHeight = Math.round(50 * scale);
           }
+
+          if (!isExport) {
+            strokeHitboxes.push({ idx: i, t: s.t, yTop: yStart, yBottom: yStart + rowHeight });
+          }
+          y += rowHeight;
         }
 
-        if (penX !== null && !showAllPreview && !audio.paused) {
-          drawChalkPen(penX, penY, nowMs);
+        // Hidden Arabic indicator badge on board
+        if (hideAr && !isExport) {
+          c.direction = 'rtl';
+          c.textAlign = 'right';
+          c.fillStyle = 'rgba(245,197,66,0.18)';
+          c.fillRect(W - 122, H - 36, 110, 20);
+          c.fillStyle = '#f5c542';
+          c.font = '800 10.5px Cairo, sans-serif';
+          c.fillText('🔒 العربي مخفي', W - 20, H - 22);
+        }
+
+        // Export Watermark Footer
+        if (isExport) {
+          c.fillStyle = 'rgba(0,0,0,0.45)';
+          c.fillRect(0, H - 56, W, 56);
+          c.strokeStyle = 'rgba(245,197,66,0.4)';
+          c.lineWidth = 1;
+          c.beginPath(); c.moveTo(0, H - 56); c.lineTo(W, H - 56); c.stroke();
+          c.direction = 'rtl';
+          c.textAlign = 'center';
+          c.fillStyle = '#f5c542';
+          c.font = '900 16px Cairo, sans-serif';
+          c.fillText('🎓 أكاديمية الاستماع الأمريكي  •  American Listening Pro', W / 2, H - 22);
+        }
+
+        if (!isExport && penX !== null && !forceAll && !audio.paused) {
+          drawChalkPen(c, penX, penY, nowMs);
+        }
+      }
+
+      function drawChalkboard() {
+        const W = canvas.clientWidth;
+        const H = canvas.clientHeight;
+        if (!W || !H) return;
+        drawBoardScene(ctx, W, H, {
+          isExport: false,
+          isReels: reelsActive,
+          forceAll: showAllPreview,
+          theme: boardTheme
+        });
+      }
+
+      function saveChalkboardImage() {
+        const lec = LECTURES[curLecIdx];
+        const strokes = getActiveStrokes();
+        const W = 900;
+        const estH = Math.max(700, 220 + strokes.length * 88);
+        const off = document.createElement('canvas');
+        off.width = W * 2;
+        off.height = estH * 2;
+        const octx = off.getContext('2d');
+        octx.scale(2, 2);
+        drawBoardScene(octx, W, estH, {
+          isExport: true,
+          isReels: false,
+          forceAll: true,
+          theme: boardTheme
+        });
+        try {
+          const link = document.createElement('a');
+          link.download = `american-listening-lecture-${lec.num}.png`;
+          link.href = off.toDataURL('image/png');
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          const orig = saveBoardBtn.textContent;
+          saveBoardBtn.textContent = '✓ تم حفظ الصورة!';
+          saveBoardBtn.classList.add('active');
+          setTimeout(() => {
+            saveBoardBtn.textContent = orig;
+            saveBoardBtn.classList.remove('active');
+          }, 1800);
+        } catch (e) {
+          alert('تعذر حفظ الصورة على هذا المتصفح.');
         }
       }
 
       function tickLoop() {
         drawChalkboard();
-        if (!audio.paused) {
+        if (!audio.paused || (tapFlash && performance.now() < tapFlash.until)) {
           rafId = requestAnimationFrame(tickLoop);
         }
       }
@@ -823,12 +1228,14 @@
 
       function renderStage() {
         const lec = LECTURES[curLecIdx];
-        document.getElementById('classTitle').textContent = lec.title;
+        classTitleEl.textContent = lec.title;
         document.getElementById('classSub').textContent = '● ' + lec.sub;
 
         document.querySelectorAll('.mode-tab').forEach(t => t.classList.toggle('active', t.dataset.mode === curMode));
         const isBoard = curMode === 'board';
-        chalkFrame.style.display = isBoard ? 'block' : 'none';
+        chalkFrame.style.display = isBoard ? (reelsActive ? 'flex' : 'block') : 'none';
+        boardTools.style.display = isBoard ? 'flex' : 'none';
+        tapHint.style.display = isBoard ? 'block' : 'none';
         interactiveBox.classList.toggle('show', !isBoard);
         l1ScenesEl.classList.toggle('show', isBoard && !!lec.scenes);
         if (lec.scenes) {
@@ -871,7 +1278,9 @@
       function setPlayingUI(playing) {
         playPauseBtn.textContent = playing ? '⏸ إيقاف مؤقت' : '▶ شغّل الشرح والكتابة الحية';
         teacherAvatar.classList.toggle('speaking', playing);
-        livePill.textContent = playing ? '🔴 الأستاذ يكتب الآن...' : '✍️ سبورة حية متزامنة';
+        if (performance.now() >= tempPillUntil) {
+          livePill.textContent = playing ? '🔴 الأستاذ يكتب الآن...' : '✍️ سبورة حية متزامنة';
+        }
         if (playing) {
           showAllPreview = false;
           cancelAnimationFrame(rafId);
@@ -882,10 +1291,114 @@
         }
       }
 
-      canvas.addEventListener('click', () => {
-        if (audio.paused) audio.play().catch(() => {});
-        else audio.pause();
+      // Tap-to-Replay on any line OR Play/Pause on empty space
+      canvas.addEventListener('click', (e) => {
+        if (reelsActive && document.body.classList.contains('reels-clean')) {
+          if (audio.paused) audio.play().catch(() => {});
+          else audio.pause();
+          return;
+        }
+        const rect = canvas.getBoundingClientRect();
+        const clickY = e.clientY - rect.top;
+        const tNow = showAllPreview ? 9999 : (audio.currentTime || 0);
+
+        // If on idle screen, just play
+        if (!showAllPreview && tNow < 0.3 && audio.paused) {
+          audio.play().catch(() => {});
+          return;
+        }
+
+        // Check if tapped on a drawn stroke
+        const hit = strokeHitboxes.find(b => clickY >= b.yTop && clickY <= b.yBottom);
+        if (hit) {
+          showAllPreview = false;
+          audio.currentTime = Math.max(0, hit.t + 0.02);
+          tapFlash = { yTop: hit.yTop, yBottom: hit.yBottom, until: performance.now() + 550 };
+          showTempPill('🔁 إعادة نطق السطر...', 1300);
+          audio.play().catch(() => {});
+          cancelAnimationFrame(rafId);
+          tickLoop();
+        } else {
+          if (audio.paused) audio.play().catch(() => {});
+          else audio.pause();
+        }
       });
+
+      // Secret 5-tap unlock on Classroom Title
+      classTitleEl.addEventListener('click', () => {
+        if (reelsUnlocked) return;
+        secretTapCount++;
+        clearTimeout(secretTapTimer);
+        if (secretTapCount >= 5) {
+          secretTapCount = 0;
+          unlockReelsMode(false);
+        } else {
+          secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 2200);
+        }
+      });
+
+      // Board Toolbar Buttons
+      themeBtn.addEventListener('click', () => {
+        boardTheme = boardTheme === 'green' ? 'black' : 'green';
+        localStorage.setItem('alp_board_theme', boardTheme);
+        applyBoardThemeUI();
+        drawChalkboard();
+      });
+
+      toggleArBtn.addEventListener('click', () => {
+        hideAr = !hideAr;
+        toggleArBtn.textContent = hideAr ? '🌐 إظهار العربي' : '🌐 إخفاء العربي';
+        toggleArBtn.classList.toggle('active', hideAr);
+        drawChalkboard();
+      });
+
+      saveBoardBtn.addEventListener('click', saveChalkboardImage);
+
+      // Secret Reels Mode Controls
+      function enterReelsMode() {
+        if (!reelsUnlocked) return;
+        reelsActive = true;
+        curMode = 'board';
+        document.body.classList.add('reels-active');
+        document.body.classList.remove('reels-clean');
+        chalkFrame.style.display = 'flex';
+        setTimeout(resizeCanvas, 60);
+      }
+
+      function exitReelsMode() {
+        reelsActive = false;
+        document.body.classList.remove('reels-active', 'reels-clean');
+        chalkFrame.style.display = curMode === 'board' ? 'block' : 'none';
+        setTimeout(resizeCanvas, 60);
+      }
+
+      reelsBtn.addEventListener('click', enterReelsMode);
+      document.getElementById('reelsExitBtn').addEventListener('click', exitReelsMode);
+      document.getElementById('reelsRestartBtn').addEventListener('click', () => {
+        showAllPreview = false;
+        audio.currentTime = 0;
+        audio.play().catch(() => {});
+      });
+      document.getElementById('reelsThemeBtn').addEventListener('click', () => {
+        boardTheme = boardTheme === 'green' ? 'black' : 'green';
+        localStorage.setItem('alp_board_theme', boardTheme);
+        applyBoardThemeUI();
+        drawChalkboard();
+      });
+      document.getElementById('reelsRecordBtn').addEventListener('click', () => {
+        document.body.classList.add('reels-clean');
+        showAllPreview = false;
+        audio.currentTime = 0;
+        setTimeout(() => {
+          resizeCanvas();
+          audio.play().catch(() => {});
+        }, 120);
+      });
+      document.getElementById('reelsUnhideZone').addEventListener('click', () => {
+        document.body.classList.remove('reels-clean');
+        setTimeout(resizeCanvas, 60);
+      });
+
       audio.addEventListener('play', () => setPlayingUI(true));
       audio.addEventListener('pause', () => setPlayingUI(false));
       audio.addEventListener('loadedmetadata', () => { durTimeEl.textContent = fmtTime(audio.duration); });
@@ -936,6 +1449,9 @@
 
       window.addEventListener('resize', resizeCanvas);
       window.addEventListener('alp:pro-unlocked', () => { renderRoadmap(); renderStage(); });
+
+      applyBoardThemeUI();
+      checkInitialReelsUnlock();
       renderProgress();
       renderRoadmap();
       renderMistakes();
