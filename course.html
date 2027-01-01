@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>الأكاديمية الكاملة — 20 محاضرة (A1 إلى B2+) على السبورة الحية | أكاديمية الاستماع الأمريكي</title>
+  <title>الأكاديمية الكاملة — 100 محاضرة (A1 إلى B2+) على السبورة الحية | أكاديمية الاستماع الأمريكي</title>
   <meta name="theme-color" content="#070a12" />
   <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -220,6 +220,17 @@
     .q-opt.wrong { background: rgba(244,63,94,0.22); border-color: var(--red); color: #fda4af; }
     .quiz-res { text-align: center; padding: 12px; border-radius: 12px; font-weight: 900; font-size: 14.5px; margin-top: 8px; display: none; }
 
+    
+    /* Level Filter Tabs for 100 Lectures */
+    .lvl-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 12px; }
+    .lvl-tab {
+      border: 1.5px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04);
+      color: #cbd5e1; font-family: 'Cairo', sans-serif; font-size: 12.5px; font-weight: 800;
+      padding: 9px 4px; border-radius: 12px; cursor: pointer; text-align: center; transition: all 0.2s;
+    }
+    .lvl-tab span { display: block; font-size: 10.5px; opacity: 0.8; font-weight: 700; }
+    .lvl-tab.active { background: rgba(245,197,66,0.18); border-color: var(--gold); color: var(--gold); }
+
     /* 4-Level Vertical Roadmap */
     .sec-title { font-size: 18px; font-weight: 900; margin: 18px 0 12px; }
     .level-box {
@@ -269,21 +280,21 @@
 <body>
   <header class="topbar">
     <a href="index.html" class="back-btn">← الرئيسية</a>
-    <span class="top-badge">🎓 الأكاديمية v26 • A1 ➔ B2+</span>
+    <span class="top-badge">🎓 الأكاديمية v27 • 100 محاضرة (A1 ➔ B2+)</span>
   </header>
 
   <main class="wrap">
     <section class="hero">
       <div class="hero-kicker">✍️ سبورة حية تكتب أمامك لحظة بلحظة + صوت أستاذ حقيقي</div>
-      <h1>الكورس الكامل: <span>20 محاضرة من A1 إلى B2+</span></h1>
-      <p>اضغط تشغيل وشاهد الأستاذ بيشرح ويكتب القواعد والأمثلة بالطبشور على السبورة في نفس الثانية — مع إملاء، 60 سؤال اختبار، وبنك أخطاء شخصي.</p>
+      <h1>الكورس الكامل: <span>100 محاضرة من A1 إلى B2+</span></h1>
+      <p>اضغط تشغيل وشاهد الأستاذ بيشرح ويكتب القواعد والأمثلة بالطبشور على السبورة في نفس الثانية — مع إملاء، 300 سؤال اختبار، وبنك أخطاء شخصي.</p>
       <div class="prog-row">
         <span>تقدمك في المسار الكامل</span>
-        <span id="coursePctText">0 / 20 محاضرة (0%)</span>
+        <span id="coursePctText">0 / 100 محاضرة (0%)</span>
       </div>
       <div class="prog-track"><div class="prog-fill" id="courseProgFill"></div></div>
       <div class="grad-banner" id="gradBanner">
-        🏆 مبروك! أتممت الـ 20 محاضرة كاملة (A1 ➔ B2+) وأصبحت جاهزاً للتخرج!
+        🏆 مبروك! أتممت الـ 100 محاضرة كاملة (A1 ➔ B2+) وأصبحت جاهزاً للتخرج!
         <br /><a href="certificate.html">استخرج شهادة التخرج الرسمية ←</a>
       </div>
     </section>
@@ -335,7 +346,8 @@
     </section>
 
     <!-- 4-Level 12-Lecture Master Roadmap -->
-    <div class="sec-title">🗺️ المسار الكامل (4 مستويات • 20 محاضرة (5 لكل مستوى • A1 ➔ B2+))</div>
+    <div class="sec-title">🗺️ المسار الكامل (4 مستويات • 100 محاضرة (25 لكل مستوى • A1 ➔ B2+))</div>
+    <div class="lvl-tabs" id="lvlTabs"></div>
     <div id="roadmapContainer"></div>
 
     <!-- Personal Mistake Vault -->
@@ -646,12 +658,29 @@
         document.getElementById('gradBanner').style.display = done.length >= LECTURES.length ? 'block' : 'none';
       }
 
+      let activeLevelTab = 'A1';
       function renderRoadmap() {
         const done = getDone();
         const pro = hasPro();
+        const tabsBox = document.getElementById('lvlTabs');
+        if (tabsBox) {
+          tabsBox.innerHTML = '';
+          DATA.levels.forEach(lvl => {
+            const lecs = LECTURES.filter(l => l.level === lvl.id);
+            const doneCnt = lecs.filter(l => done.includes(l.id)).length;
+            const btn = document.createElement('button');
+            btn.className = 'lvl-tab' + (activeLevelTab === lvl.id ? ' active' : '');
+            btn.innerHTML = `${lvl.id}<span>${doneCnt}/${lecs.length}</span>`;
+            btn.addEventListener('click', () => {
+              activeLevelTab = lvl.id;
+              renderRoadmap();
+            });
+            tabsBox.appendChild(btn);
+          });
+        }
         const box = document.getElementById('roadmapContainer');
         box.innerHTML = '';
-        DATA.levels.forEach(lvl => {
+        DATA.levels.filter(lvl => lvl.id === activeLevelTab).forEach(lvl => {
           const card = document.createElement('div');
           card.className = 'level-box';
           const lecs = LECTURES.filter(l => l.level === lvl.id);
@@ -825,6 +854,7 @@
       }
 
       function selectLecture(idx) {
+        if (LECTURES[idx]) activeLevelTab = LECTURES[idx].level;
         audio.pause();
         curLecIdx = idx;
         curMode = 'board';
