@@ -9,7 +9,7 @@ window.PLATFORM_CONFIG = {
   vodafoneCashNumber: "01098872363",
   priceProEgp: 100,
   supportMessage:
-    "أهلاً، جرّبت الدروس المجانية في أكاديمية الاستماع الأمريكي وعايز أفعّل باقة PRO (100 ج.م مدى الحياة) عبر فودافون كاش / إنستاباي (01098872363).",
+    "أهلاً، جرّبت الدروس المجانية في أكاديمية الاستماع الأمريكي وعايز أفعّل باقة PRO (100 ج.م مدى الحياة) عبر فودافون كاش (01098872363).",
 
   // 3. إعدادات القفل والتجربة المجانية الذكية (تذوّق مجاني من كل مستوى وأداة)
   enablePaywall: true,
@@ -214,7 +214,7 @@ window.PLATFORM_CONFIG = {
         '</div>',
         '<div class="alp-um-paybox">',
           '<div>',
-            '<div style="font-size:11px;color:#94a3b8;font-weight:700;">فودافون كاش / إنستاباي:</div>',
+            '<div style="font-size:11px;color:#94a3b8;font-weight:700;">فودافون كاش:</div>',
             '<span class="alp-um-paynum" id="alpUmCashNum">' + cashNum + '</span>',
           '</div>',
           '<button type="button" class="alp-um-copy" id="alpUmCopyBtn">📋 نسخ الرقم</button>',
