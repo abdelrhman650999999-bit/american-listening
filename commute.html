@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#03050a" />
+  <title>وضع المواصلات والنوم | أكاديمية الاستماع الأمريكي</title>
+  <link rel="icon" type="image/png" href="icon-192.png.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #03050a;
+      --card: rgba(13, 19, 33, 0.92);
+      --card2: rgba(7, 10, 19, 0.95);
+      --gold: #f5c542;
+      --gold-soft: rgba(245, 197, 66, 0.14);
+      --gold-border: rgba(245, 197, 66, 0.38);
+      --blue: #38bdf8;
+      --green: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0 0 36px;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.08), transparent 45%), var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', system-ui, sans-serif;
+      min-height: 100vh;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 16px;
+      background: rgba(3, 5, 10, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .back-btn {
+      text-decoration: none; color: var(--text);
+      background: var(--card2); border: 1px solid var(--border);
+      padding: 7px 13px; border-radius: 11px; font-size: 13px; font-weight: 800;
+    }
+    .top-title { font-size: 15px; font-weight: 900; color: var(--gold); }
+    .wrap { max-width: 560px; margin: 0 auto; padding: 16px 14px; }
+
+    .playlist-pills {
+      display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .playlist-pills::-webkit-scrollbar { display: none; }
+    .p-pill {
+      border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      border-radius: 999px; padding: 8px 14px; font-size: 12.5px; font-weight: 800;
+      font-family: inherit; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .p-pill.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+
+    .player-card {
+      background: linear-gradient(165deg, rgba(245, 197, 66, 0.09), var(--card) 45%, #070b14);
+      border: 1px solid var(--gold-border);
+      border-radius: 26px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+      margin-bottom: 14px;
+    }
+    .orb {
+      width: 96px; height: 96px; margin: 0 auto 14px; border-radius: 26px;
+      background: radial-gradient(circle at 30% 30%, rgba(245, 197, 66, 0.25), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--gold-border);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 32px rgba(245, 197, 66, 0.16);
+      position: relative;
+    }
+    .orb img { width: 68px; height: 68px; border-radius: 16px; object-fit: cover; }
+    .orb.playing { animation: pulse 2s infinite ease-in-out; }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 24px rgba(245, 197, 66, 0.2); transform: scale(1); }
+      50% { box-shadow: 0 0 42px rgba(56, 189, 248, 0.42); transform: scale(1.03); }
+    }
+
+    .phase-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--blue); font-size: 12px; font-weight: 800;
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .track-title { font-size: 18px; font-weight: 900; margin: 0 0 4px; }
+    .track-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 16px; }
+
+    .scrub-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; direction: ltr; }
+    .scrub-wrap span { font-size: 11.5px; color: var(--muted); font-family: 'Plus Jakarta Sans', monospace; min-width: 36px; }
+    .scrub-wrap input { flex: 1; accent-color: var(--gold); cursor: pointer; }
+
+    .big-ctrls {
+      display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 16px;
+    }
+    .c-btn {
+      width: 54px; height: 54px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--card2); color: var(--text);
+      font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .c-play {
+      width: 76px; height: 76px; border-radius: 50%; border: none;
+      background: linear-gradient(135deg, #f5c542, #d99b18); color: #060911;
+      font-size: 28px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 10px 28px rgba(245, 197, 66, 0.35);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .c-btn:active, .c-play:active { transform: scale(0.94); }
+
+    .quick-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .q-btn {
+      border: 1px solid var(--border); background: var(--card2); color: var(--text);
+      border-radius: 12px; padding: 10px; font-size: 12.5px; font-weight: 800;
+      font-family: inherit; cursor: pointer;
+    }
+    .q-btn.active { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
+
+    .panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 14px; margin-bottom: 12px;
+    }
+    .panel-title { font-size: 13.5px; font-weight: 900; margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center; }
+    .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mode-card {
+      border: 1px solid var(--border); background: var(--card2);
+      border-radius: 13px; padding: 11px 10px; text-align: right; cursor: pointer; color: var(--text);
+      font-family: inherit;
+    }
+    .mode-card.active { border-color: var(--gold); background: var(--gold-soft); }
+    .mode-card strong { display: block; font-size: 13px; color: var(--gold); margin-bottom: 3px; }
+    .mode-card span { font-size: 11.5px; color: var(--muted); line-height: 1.4; display: block; }
+
+    .timer-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .t-btn {
+      border: 1px solid var(--border); background: var(--card2); color: var(--muted);
+      border-radius: 10px; padding: 9px 4px; font-size: 12px; font-weight: 800;
+      font-family: inherit; cursor: pointer;
+    }
+    .t-btn.active { border-color: var(--blue); background: rgba(56, 189, 248, 0.14); color: var(--blue); }
+
+    .queue-list { display: flex; flex-direction: column; gap: 6px; max-height: 240px; overflow-y: auto; }
+    .q-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 11px; border-radius: 11px; background: var(--card2);
+      border: 1px solid transparent; cursor: pointer; font-size: 13px; font-weight: 700;
+    }
+    .q-item.active { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
+    .q-item small { color: var(--muted); font-size: 11px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="back-btn">→ الرئيسية</a>
+    <div class="top-title">🎧 وضع المواصلات والنوم</div>
+    <a href="plan30.html" class="back-btn" style="color:var(--gold);border-color:var(--gold-border);">🔥 30 يوم</a>
+  </header>
+
+  <main class="wrap">
+    <div class="playlist-pills" id="plPills">
+      <button class="p-pill active" data-pl="a1">📘 دروس A1 (40)</button>
+      <button class="p-pill" data-pl="a2">📗 دروس A2 (40)</button>
+      <button class="p-pill" data-pl="b1">📙 دروس B1 (40)</button>
+      <button class="p-pill" data-pl="b2">📕 دروس B2 (40)</button>
+      <button class="p-pill" data-pl="stories">📚 قصص قصيرة</button>
+    </div>
+
+    <section class="player-card">
+      <div class="orb" id="orb"><img src="icon-192.png.png" alt="ALP" /></div>
+      <div class="phase-badge" id="phaseBadge">🎧 جاهز للتشغيل من شاشة القفل والسماعة</div>
+      <h1 class="track-title" id="trackTitle">درس 1 — المستوى A1</h1>
+      <p class="track-sub" id="trackSub">المقطع 1 من 40 • استماع أمريكي استوديو بدون شاشة</p>
+
+      <div class="scrub-wrap">
+        <span id="curT">0:00</span>
+        <input type="range" id="scrub" min="0" max="100" value="0" />
+        <span id="durT">0:00</span>
+      </div>
+
+      <div class="big-ctrls">
+        <button class="c-btn" id="prevBtn" title="السابق">⏮</button>
+        <button class="c-play" id="playBtn" title="تشغيل / إيقاف">▶</button>
+        <button class="c-btn" id="nextBtn" title="التالي">⏭</button>
+      </div>
+
+      <div class="quick-row">
+        <button class="q-btn" id="slowRewBtn">⏪ -5ث بطيء (0.75x)</button>
+        <button class="q-btn" id="spdBtn">⚡ السرعة: 1.0x</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span>🧠 نظام التكرار الذكي</span></div>
+      <div class="mode-grid">
+        <button class="mode-card active" id="modeSmart">
+          <strong>🔥 دورة تدريب الأذن</strong>
+          <span>عادي (1.0x) ← بطيء (0.78x) ← 3ث للترديد ← التالي</span>
+        </button>
+        <button class="mode-card" id="modeFlow">
+          <strong>🌙 تشغيل متواصل</strong>
+          <span>يشغّل المقاطع ورا بعض بسلاسة للتركيز أو قبل النوم</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <span>🌙 مؤقت النوم التلقائي</span>
+        <small id="timerStatus" style="color:var(--blue);"></small>
+      </div>
+      <div class="timer-row" id="timerRow">
+        <button class="t-btn active" data-min="0">إيقاف</button>
+        <button class="t-btn" data-min="10">10 د</button>
+        <button class="t-btn" data-min="20">20 د</button>
+        <button class="t-btn" data-min="30">30 د</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span>🎵 قائمة التشغيل الحالية</span><small id="qCount" style="color:var(--muted);"></small></div>
+      <div class="queue-list" id="queueList"></div>
+    </section>
+  </main>
+
+  <audio id="audioEl" preload="none"></audio>
+  <script src="config.js"></script>
+  <script src="stories-data.js"></script>
+  <script>
+    (function () {
+      const audio = document.getElementById("audioEl");
+      const orb = document.getElementById("orb");
+      const phaseBadge = document.getElementById("phaseBadge");
+      const trackTitle = document.getElementById("trackTitle");
+      const trackSub = document.getElementById("trackSub");
+      const curT = document.getElementById("curT");
+      const durT = document.getElementById("durT");
+      const scrub = document.getElementById("scrub");
+      const playBtn = document.getElementById("playBtn");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const slowRewBtn = document.getElementById("slowRewBtn");
+      const spdBtn = document.getElementById("spdBtn");
+      const queueList = document.getElementById("queueList");
+      const timerStatus = document.getElementById("timerStatus");
+
+      const speeds = [0.75, 0.9, 1.0, 1.15];
+      let spdIdx = 2;
+      let activePl = "a1";
+      let tracks = [];
+      let curIdx = 0;
+      let smartLoop = true; // true = Normal -> Slow(0.78x) -> 3s pause -> Next
+      let loopStep = 0;     // 0 = Normal, 1 = Slow
+      let pauseTimer = null;
+      let sleepEndAt = 0;
+      let sleepInterval = null;
+      let slowRewTimeout = null;
+
+      function isPro() {
+        return window.ALP_AUTH && window.ALP_AUTH.isPro ? window.ALP_AUTH.isPro() : true;
+      }
+
+      function fmt(s) {
+        if (!isFinite(s) || s < 0) return "0:00";
+        const m = Math.floor(s / 60);
+        const sec = Math.floor(s % 60);
+        return m + ":" + String(sec).padStart(2, "0");
+      }
+
+      function buildPlaylist(key) {
+        activePl = key;
+        if (key === "stories") {
+          const raw = window.ALP_STORIES_DATA || [];
+          tracks = raw.slice(0, 60).map((st, i) => ({
+            title: st.titleAr || ("قصة " + (i + 1)),
+            sub: (st.level || "A1") + " • " + (st.genre || "قصة أمريكية"),
+            audio: st.audio
+          }));
+        } else {
+          const up = key.toUpperCase();
+          tracks = [];
+          for (let i = 1; i <= 40; i++) {
+            const num = String(i).padStart(2, "0");
+            tracks.push({
+              title: "درس " + i + " — المستوى " + up,
+              sub: "صوت استوديو أمريكي • " + up,
+              audio: "audio/" + key + "/" + key + "_" + num + ".mp3"
+            });
+          }
+        }
+        curIdx = 0;
+        loopStep = 0;
+        renderQueue();
+        loadTrack(0, false);
+      }
+
+      function updateMediaSession(t) {
+        if (!("mediaSession" in navigator)) return;
+        try {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: t.title,
+            artist: "أكاديمية الاستماع الأمريكي",
+            album: t.sub,
+            artwork: [{ src: "icon-512.png.png", sizes: "512x512", type: "image/png" }]
+          });
+          navigator.mediaSession.setActionHandler("play", () => audio.play().catch(() => {}));
+          navigator.mediaSession.setActionHandler("pause", () => audio.pause());
+          navigator.mediaSession.setActionHandler("previoustrack", () => stepTrack(-1));
+          navigator.mediaSession.setActionHandler("nexttrack", () => stepTrack(1));
+        } catch (e) {}
+      }
+
+      function loadTrack(idx, autoPlay) {
+        if (!tracks.length) return;
+        if (!isPro() && idx >= 3) {
+          audio.pause();
+          if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) {
+            window.ALP_AUTH.openUpgradeModal("أول 3 مقاطع مجانية — افتح وضع المواصلات والنوم لـ 480 درس وقصة بـ 100 ج.م مدى الحياة.", "commute");
+          }
+          return;
+        }
+        clearTimeout(pauseTimer);
+        curIdx = (idx + tracks.length) % tracks.length;
+        loopStep = 0;
+        const t = tracks[curIdx];
+        audio.src = t.audio;
+        audio.playbackRate = speeds[spdIdx];
+        trackTitle.textContent = t.title;
+        trackSub.textContent = "المقطع " + (curIdx + 1) + " من " + tracks.length + " • " + t.sub;
+        phaseBadge.textContent = smartLoop ? "🔊 المرحلة 1/2: استماع بالسرعة الطبيعية (1.0x)" : "🌙 تشغيل متواصل (" + speeds[spdIdx] + "x)";
+        updateMediaSession(t);
+        renderQueue();
+        if (autoPlay) audio.play().catch(() => {});
+      }
+
+      function stepTrack(delta) {
+        loadTrack(curIdx + delta, true);
+      }
+
+      function renderQueue() {
+        document.getElementById("qCount").textContent = tracks.length + " مقطع";
+        queueList.innerHTML = "";
+        const unlocked = isPro();
+        tracks.forEach((t, i) => {
+          const row = document.createElement("div");
+          row.className = "q-item" + (i === curIdx ? " active" : "");
+          const lock = !unlocked && i >= 3 ? " 🔒" : "";
+          row.innerHTML = "<span>" + (i + 1) + ". " + t.title + lock + "</span><small>" + (i === curIdx ? "يعمل الآن" : "تشغيل") + "</small>";
+          row.onclick = () => loadTrack(i, true);
+          queueList.appendChild(row);
+        });
+      }
+
+      playBtn.onclick = () => {
+        if (audio.paused) audio.play().catch(() => {});
+        else audio.pause();
+      };
+      prevBtn.onclick = () => stepTrack(-1);
+      nextBtn.onclick = () => stepTrack(1);
+
+      slowRewBtn.onclick = () => {
+        clearTimeout(slowRewTimeout);
+        const target = Math.max(0, (audio.currentTime || 0) - 5);
+        const origRate = speeds[spdIdx];
+        audio.currentTime = target;
+        audio.playbackRate = 0.75;
+        slowRewBtn.classList.add("active");
+        phaseBadge.textContent = "⏪ إعادة آخر 5 ثواني بالبطيء (0.75x)...";
+        audio.play().catch(() => {});
+        slowRewTimeout = setTimeout(() => {
+          audio.playbackRate = origRate;
+          slowRewBtn.classList.remove("active");
+          phaseBadge.textContent = smartLoop ? "🔊 استماع بالسرعة الطبيعية" : "🌙 تشغيل متواصل";
+        }, 6800);
+      };
+
+      spdBtn.onclick = () => {
+        spdIdx = (spdIdx + 1) % speeds.length;
+        audio.playbackRate = speeds[spdIdx];
+        spdBtn.textContent = "⚡ السرعة: " + speeds[spdIdx] + "x";
+      };
+
+      document.getElementById("modeSmart").onclick = () => {
+        smartLoop = true; loopStep = 0;
+        document.getElementById("modeSmart").classList.add("active");
+        document.getElementById("modeFlow").classList.remove("active");
+        phaseBadge.textContent = "🔥 دورة تدريب الأذن مفعّلة (عادي ← بطيء ← ترديد)";
+      };
+      document.getElementById("modeFlow").onclick = () => {
+        smartLoop = false; loopStep = 0;
+        document.getElementById("modeFlow").classList.add("active");
+        document.getElementById("modeSmart").classList.remove("active");
+        phaseBadge.textContent = "🌙 التشغيل المتواصل مفعّل";
+      };
+
+      document.querySelectorAll("#plPills .p-pill").forEach((b) => {
+        b.onclick = () => {
+          document.querySelectorAll("#plPills .p-pill").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          buildPlaylist(b.dataset.pl);
+        };
+      });
+
+      document.querySelectorAll("#timerRow .t-btn").forEach((b) => {
+        b.onclick = () => {
+          document.querySelectorAll("#timerRow .t-btn").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          const mins = Number(b.dataset.min);
+          clearInterval(sleepInterval);
+          if (!mins) {
+            sleepEndAt = 0;
+            timerStatus.textContent = "";
+            return;
+          }
+          sleepEndAt = Date.now() + mins * 60000;
+          sleepInterval = setInterval(() => {
+            const left = Math.max(0, sleepEndAt - Date.now());
+            timerStatus.textContent = "متبقي " + fmt(left / 1000);
+            if (left <= 0) {
+              clearInterval(sleepInterval);
+              audio.pause();
+              timerStatus.textContent = "🌙 تم الإيقاف تلقائياً";
+            }
+          }, 1000);
+        };
+      });
+
+      audio.addEventListener("play", () => {
+        playBtn.textContent = "⏸";
+        orb.classList.add("playing");
+      });
+      audio.addEventListener("pause", () => {
+        playBtn.textContent = "▶";
+        orb.classList.remove("playing");
+      });
+      audio.addEventListener("loadedmetadata", () => {
+        scrub.max = Math.floor(audio.duration || 100);
+        durT.textContent = fmt(audio.duration);
+      });
+      audio.addEventListener("timeupdate", () => {
+        scrub.value = Math.floor(audio.currentTime || 0);
+        curT.textContent = fmt(audio.currentTime);
+      });
+      scrub.addEventListener("input", () => {
+        audio.currentTime = Number(scrub.value);
+      });
+
+      audio.addEventListener("ended", () => {
+        if (smartLoop && loopStep === 0) {
+          loopStep = 1;
+          phaseBadge.textContent = "🐢 المرحلة 2/2: إعادة بطيئة لترسيخ النطق (0.78x)";
+          audio.currentTime = 0;
+          audio.playbackRate = 0.78;
+          audio.play().catch(() => {});
+          return;
+        }
+        if (smartLoop && loopStep === 1) {
+          loopStep = 0;
+          phaseBadge.textContent = "🗣️ 3 ثواني صمت — ردّد الجملة بصوتك الآن...";
+          pauseTimer = setTimeout(() => {
+            audio.playbackRate = speeds[spdIdx];
+            stepTrack(1);
+          }, 3000);
+          return;
+        }
+        stepTrack(1);
+      });
+
+      buildPlaylist("a1");
+      window.addEventListener("alp:pro-unlocked", renderQueue);
+    })();
+  </script>
+</body>
+</html>

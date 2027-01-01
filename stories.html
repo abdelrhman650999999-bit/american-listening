@@ -842,6 +842,8 @@
         </div>
         <div class="p-ctrls">
           <button class="m-btn" id="rewBtn">⏪ 10ث</button>
+          <button class="m-btn" id="slowRew5Btn">🐢 -5ث بطيء</button>
+          <button class="m-btn" id="saveStoryFlashBtn">⭐ بطاقاتي</button>
           <button class="m-btn primary" id="playBtn">▶ استمع الآن</button>
           <button class="m-btn" id="fwdBtn">10ث ⏩</button>
           <button class="m-btn" id="spdBtn">⚡ 1.0x</button>
@@ -1238,6 +1240,41 @@
       };
 
       scrub.oninput = () => { audio.currentTime = Number(scrub.value); };
+      let stSlowTimer = null;
+      const stSlowBtn = document.getElementById("slowRew5Btn");
+      if (stSlowBtn) {
+        stSlowBtn.onclick = () => {
+          clearTimeout(stSlowTimer);
+          const origRate = audio.playbackRate || 1;
+          audio.currentTime = Math.max(0, (audio.currentTime || 0) - 5);
+          audio.playbackRate = 0.75;
+          stSlowBtn.style.borderColor = "#f5c542";
+          audio.play().catch(() => {});
+          stSlowTimer = setTimeout(() => {
+            audio.playbackRate = origRate;
+            stSlowBtn.style.borderColor = "";
+          }, 6800);
+        };
+      }
+      const stSaveBtn = document.getElementById("saveStoryFlashBtn");
+      if (stSaveBtn) {
+        stSaveBtn.onclick = () => {
+          try {
+            const cur = DATA[curStoryIdx];
+            if (!cur) return;
+            const saved = JSON.parse(localStorage.getItem("alp_saved_vocab") || "[]");
+            const enText = (cur.titleEn || cur.title || cur.titleAr || "American Story").trim();
+            const arText = (cur.titleAr || "قصة أمريكية").trim();
+            const key = enText.toLowerCase();
+            if (!saved.some((x) => (x.en || "").toLowerCase() === key)) {
+              saved.unshift({ id: "st_" + Date.now(), en: enText, tip: arText, ar: arText, level: cur.level || "STORY", ctx: "" });
+              localStorage.setItem("alp_saved_vocab", JSON.stringify(saved));
+            }
+            stSaveBtn.textContent = "⭐ تم الحفظ!";
+            setTimeout(() => { stSaveBtn.textContent = "⭐ بطاقاتي"; }, 1800);
+          } catch (e) {}
+        };
+      }
       document.getElementById("rewBtn").onclick = () => { audio.currentTime = Math.max(0, audio.currentTime - 10); };
       document.getElementById("fwdBtn").onclick = () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10); };
       document.getElementById("spdBtn").onclick = function () {

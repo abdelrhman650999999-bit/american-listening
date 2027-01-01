@@ -466,7 +466,7 @@
           '<audio id="audioPlayer" preload="metadata"></audio>',
           '<div class="scrub-wrap"><span class="time-lbl" id="curTime">0:00</span><input type="range" id="scrubBar" class="scrub-bar" min="0" max="100" value="0" step="0.1" /><span class="time-lbl" id="durTime">0:00</span></div>',
           '<div class="player-main-btns" dir="ltr"><button class="skip-btn" id="skipBack">⏪ 10s</button><button class="play-fab" id="playFab">▶</button><button class="skip-btn" id="skipFwd">10s ⏩</button></div>',
-          '<div class="audio-tools-row"><div class="tool-group"><button class="ctrl-btn spd" data-rate="0.75">0.75x</button><button class="ctrl-btn spd active" data-rate="1">1x</button><button class="ctrl-btn spd" data-rate="1.25">1.25x</button><button class="ctrl-btn" id="advToolsToggle">⚙ أدوات الاستوديو</button></div><button class="done-btn" id="doneBtn">✓ تم الإنجاز</button><div class="adv-drawer" id="advDrawer"><button class="ctrl-btn" id="ladderBtn">🪜 سُلّم السرعة 👑</button><button class="ctrl-btn" id="offlineBtn">📥 حفظ بدون نت 👑</button><button class="ctrl-btn" id="abLoopBtn">🔁 تكرار A-B 👑</button><button class="ctrl-btn" id="autoPlayBtn">🚗 وضع المواصلات 👑</button><button class="ctrl-btn" id="sleepBtn">🌙 مؤقت نوم 👑</button></div></div>',
+          '<div class="audio-tools-row"><div class="tool-group"><button class="ctrl-btn spd" data-rate="0.75">0.75x</button><button class="ctrl-btn spd active" data-rate="1">1x</button><button class="ctrl-btn spd" data-rate="1.25">1.25x</button><button class="ctrl-btn" id="slowRew5Btn" title="إعادة آخر 5 ثواني بسرعة بطيئة">⏪ -5ث بطيء</button><button class="ctrl-btn" id="saveFlashBtn" title="حفظ الجملة في بطاقات المراجعة">⭐ بطاقاتي</button><button class="ctrl-btn" id="advToolsToggle">⚙ أدوات الاستوديو</button></div><button class="done-btn" id="doneBtn">✓ تم الإنجاز</button><div class="adv-drawer" id="advDrawer"><button class="ctrl-btn" id="ladderBtn">🪜 سُلّم السرعة 👑</button><button class="ctrl-btn" id="offlineBtn">📥 حفظ بدون نت 👑</button><button class="ctrl-btn" id="abLoopBtn">🔁 تكرار A-B 👑</button><button class="ctrl-btn" id="autoPlayBtn">🚗 وضع المواصلات 👑</button><button class="ctrl-btn" id="sleepBtn">🌙 مؤقت نوم 👑</button></div></div>',
         '</div>',
         '<div class="tabs" id="tabsBar">',
           '<button class="tab active" data-tab="0">1️⃣ الاستماع</button><button class="tab" data-tab="1">2️⃣ فخاخ النطق</button><button class="tab" data-tab="2">3️⃣ النص والترجمة</button><button class="tab" data-tab="3">4️⃣ ترديد AI</button><button class="tab" data-tab="4">5️⃣ الاختبار</button><button class="tab" data-tab="5">6️⃣ إملاء 👑</button>',
@@ -546,6 +546,42 @@
     audio.addEventListener("loadedmetadata", () => { scrubBar.max = audio.duration || 100; durTimeEl.textContent = fmtTime(audio.duration); });
     let xrayEnabled = true;
     const advToggle = document.getElementById("advToolsToggle");
+    
+    const slowRew5Btn = document.getElementById("slowRew5Btn");
+    let slowRew5Timer = null;
+    if (slowRew5Btn) {
+      slowRew5Btn.addEventListener("click", () => {
+        clearTimeout(slowRew5Timer);
+        const origRate = audio.playbackRate || 1;
+        audio.currentTime = Math.max(0, (audio.currentTime || 0) - 5);
+        audio.playbackRate = 0.75;
+        slowRew5Btn.classList.add("active");
+        audio.play().catch(() => {});
+        slowRew5Timer = setTimeout(() => {
+          audio.playbackRate = origRate;
+          slowRew5Btn.classList.remove("active");
+        }, 6800);
+      });
+    }
+    const saveFlashBtn = document.getElementById("saveFlashBtn");
+    if (saveFlashBtn) {
+      saveFlashBtn.addEventListener("click", () => {
+        try {
+          const cur = (typeof lessonsData !== "undefined" && lessonsData[currentNum - 1]) ? lessonsData[currentNum - 1] : null;
+          if (!cur) return;
+          const saved = JSON.parse(localStorage.getItem("alp_saved_vocab") || "[]");
+          const enText = (cur.title || ("Lesson " + currentNum)).trim();
+          const arText = (cur.subtitle || cur.titleAr || "درس استوديو أمريكي").trim();
+          const key = enText.toLowerCase();
+          if (!saved.some((x) => (x.en || "").toLowerCase() === key)) {
+            saved.unshift({ id: "lsn_" + Date.now(), en: enText, tip: arText, ar: arText, level: (typeof LEVEL_CODE !== "undefined" ? LEVEL_CODE : "PRO"), ctx: cur.en || "" });
+            localStorage.setItem("alp_saved_vocab", JSON.stringify(saved));
+          }
+          saveFlashBtn.textContent = "⭐ تم الحفظ!";
+          setTimeout(() => { saveFlashBtn.textContent = "⭐ بطاقاتي"; }, 1800);
+        } catch (e) {}
+      });
+    }
     const advDrawer = document.getElementById("advDrawer");
     if (advToggle && advDrawer) {
       advToggle.onclick = () => {

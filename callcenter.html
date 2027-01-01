@@ -151,6 +151,15 @@
     }
     html[data-theme="light"] .qa-card { background: #ffffff !important; }
     html[data-theme="light"] .pro-wall { background: linear-gradient(155deg, #fffbeb, #fef3c7) !important; }
+  
+    .cc-mode-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+    .cc-mode-btn{border:1px solid rgba(148,163,184,0.22);background:rgba(15,23,42,0.85);color:#94a3b8;border-radius:13px;padding:11px 8px;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer;}
+    .cc-mode-btn.active{border-color:#f5c542;background:rgba(245,197,66,0.14);color:#f5c542;}
+    .exam-box{background:rgba(15,23,42,0.92);border:1px solid rgba(245,197,66,0.38);border-radius:20px;padding:18px;margin-bottom:16px;}
+    .exam-opt{width:100%;text-align:right;margin-bottom:8px;padding:12px 13px;border-radius:12px;border:1px solid rgba(148,163,184,0.2);background:rgba(7,10,19,0.85);color:#f8fafc;font-size:13.5px;font-weight:700;font-family:inherit;cursor:pointer;line-height:1.5;}
+    .exam-opt.ok{border-color:#10b981;background:rgba(16,185,129,0.18);color:#6ee7b7;}
+    .exam-opt.bad{border-color:#f43f5e;background:rgba(244,63,94,0.18);color:#fda4af;}
+    .exam-score{font-size:52px;font-weight:900;color:#f5c542;line-height:1.1;margin:8px 0;}
   </style>
 </head>
 <body>
@@ -166,6 +175,40 @@
       <div style="font-size:17px;font-weight:900;color:var(--gold-l);margin-bottom:6px;">محاكي مكالمات الكول سنتر الأمريكية لايف — حصري PRO</div>
       <div style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;">استقبل مكالمات حقيقية من عملاء أمريكيين غاضبين ومديري HR بأصوات استوديو طبيعية، ورد عليهم بالمايك مع تقييم فوري لجودة المكالمة (QA Score)!</div>
       <button class="btn gold" id="unlockCallBtn" style="padding:12px 24px;font-size:14px;">👑 فتح PRO الآن (100 ج.م مدى الحياة)</button>
+    </section>
+
+    <div class="cc-mode-bar" id="ccModeBar">
+      <button class="cc-mode-btn active" id="ccTabPractice">📞 التدريب العملي لايف</button>
+      <button class="cc-mode-btn" id="ccTabExam">🎯 اختبار جاهزية الكول سنتر (100%)</button>
+    </div>
+
+    <section class="exam-box hidden" id="ccExamBox">
+      <div id="ccExamIntro" style="text-align:center;">
+        <div style="font-size:38px;margin-bottom:6px;">🎯🎧</div>
+        <h2 style="margin:0 0 6px;font-size:18px;font-weight:900;color:#f5c542;">اختبار جاهزية الكول سنتر (Concentrix / Teleperformance)</h2>
+        <p style="margin:0 0 14px;font-size:13px;color:#94a3b8;line-height:1.65;">5 مواقف استماع وقرارات حقيقية من مكالمات عملاء أمريكيين. هتعرف في 3 دقائق نسبة جاهزيتك من 100%، مستواك الفعلي، وهتطلعلك شهادة جاهزية جاهزة للتحميل.</p>
+        <button class="btn gold" id="ccStartExamBtn" style="padding:12px 24px;font-size:14px;">⚡ ابدأ اختبار الجاهزية الآن</button>
+      </div>
+      <div id="ccExamPlay" class="hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12.5px;font-weight:800;color:#f5c542;">
+          <span id="ccExamProg">سؤال 1 من 5</span>
+          <span id="ccExamTag">استماع + رد احترافي</span>
+        </div>
+        <p id="ccExamQ" style="font-size:14.5px;font-weight:800;line-height:1.6;margin:0 0 12px;"></p>
+        <button class="btn" id="ccExamPlayAudio" style="width:100%;margin-bottom:12px;background:rgba(56,189,248,0.16);border:1px solid rgba(56,189,248,0.45);color:#38bdf8;">🔊 اسمع العميل الأمريكي الآن</button>
+        <div id="ccExamOpts"></div>
+        <div id="ccExamFeedback" style="font-size:12.5px;line-height:1.6;margin-top:8px;color:#cbd5e1;"></div>
+        <button class="btn gold hidden" id="ccExamNextBtn" style="width:100%;margin-top:10px;">السؤال التالي ←</button>
+      </div>
+      <div id="ccExamResult" class="hidden" style="text-align:center;">
+        <div style="font-size:13px;font-weight:800;color:#38bdf8;">📊 تقرير جاهزية الكول سنتر</div>
+        <div class="exam-score" id="ccExamScorePct">0%</div>
+        <div id="ccExamVerdict" style="font-size:16px;font-weight:900;color:#10b981;margin-bottom:6px;"></div>
+        <p id="ccExamAdvice" style="font-size:13px;color:#cbd5e1;line-height:1.65;margin:0 0 14px;"></p>
+        <button class="btn gold" id="ccExamCertBtn" style="width:100%;margin-bottom:8px;">📸 تحميل شهادة الجاهزية (PNG)</button>
+        <button class="btn" id="ccExamRetryBtn" style="width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(148,163,184,0.25);color:#f8fafc;">🔄 إعادة الاختبار</button>
+      </div>
+      <audio id="ccExamAudio" preload="none"></audio>
     </section>
 
     <div id="callBody">
@@ -386,6 +429,201 @@
       };
       window.addEventListener("alp:pro-unlocked", syncGate);
       syncGate();
+    })();
+  
+    // === v20.0 Call Center Readiness Assessment (Concentrix / Teleperformance) ===
+    (function () {
+      const EXAM_QS = [
+        {
+          tag: "فهم شكوى عميل غاضب",
+          audio: "audio/roleplay/rp_2_1.mp3",
+          q: "اسمع مكالمة العميل جيداً: ما هي المشكلة الأساسية وكم مدة انتظاره على الخط؟",
+          opts: [
+            "الإنترنت فاصل من إمبارح بالليل ومنتظر على الخط بقله 20 دقيقة",
+            "الإنترنت بطيء من الصبح ومنتظر على الخط بقله 5 دقائق",
+            "عايز يلغي الفاتورة الشهرية بسبب خطأ في الخصم"
+          ],
+          ans: 0,
+          why: "العميل قال: 'waiting on hold for twenty minutes' و 'completely dead since last night'."
+        },
+        {
+          tag: "التعامل مع التصعيد الفني",
+          audio: "audio/roleplay/rp_2_2.mp3",
+          q: "العميل متوتر جداً — إيه سبب توتره وإيه الرد الاحترافي (Empathy + Action) الأنسب؟",
+          opts: [
+            "عنده اجتماع مهم بعد ساعة، والأصح أعتذرله وأعمل Reset للإشارة فوراً وأضيفله تعويض (Credit)",
+            "الراوتر بايظ، والأصح أقوله يروح يشتري راوتر جديد على حسابه",
+            "أطلب منه يرستر الراوتر مرة تالتة عشان أتأكد إنه شغال"
+          ],
+          ans: 0,
+          why: "في شركات الكول سنتر الأمريكية (Concentrix/TP) لازم Empathy الأول + حل فوري بدون تكرار خطوات عملها العميل بالفعل."
+        },
+        {
+          tag: "قياس رضا العميل (CSAT)",
+          audio: "audio/roleplay/rp_2_3.mp3",
+          q: "اسمع رد العميل في نهاية المكالمة: ما هو انطباعه النهائي؟",
+          opts: [
+            "لسه غاضب ومصمم يكلم المدير فوراً",
+            "مبسوط ومقدّر إنك فحصت الخط فعلاً وضفتله تعويض على الحساب",
+            "بيسأل عن سعر باقة جديدة للإنترنت المنزلي"
+          ],
+          ans: 1,
+          why: "قال بوضوح: 'I appreciate you actually checking my line and crediting my account'."
+        },
+        {
+          tag: "اختبار نبرة الاحترافية (HR)",
+          audio: "audio/challenge/c_1.mp3",
+          q: "اسمع الجملة الأمريكية السريعة: ما هو الموعد الصحيح اللي اتقال في المقطع؟",
+          opts: [
+            "مقابلة شغل الساعة 10:20 (twenty past ten)",
+            "مراجعة تقرير الساعة 10:12 (twelve past ten)",
+            "مقابلة شغل الساعة 9:40 (twenty to ten)"
+          ],
+          ans: 0,
+          why: "لاحظ الـ Silent T في interview (innerview) و twenty (twenny) — اختبار أساسي في إنترفيو الكول سنتر!"
+        },
+        {
+          tag: "فهم الكلام المترابط السريع",
+          audio: "audio/challenge/c_2.mp3",
+          q: "اسمع الجملة السريعة: العميل أو المدرب بيطلب منك إيه بالظبط؟",
+          opts: [
+            "Check it out and turn it off (افحصه واقفله)",
+            "Take it down and turn it on (نزّله وشغّله)",
+            "Check the house and turn it up (افحص البيت وعلّيه)"
+          ],
+          ans: 0,
+          why: "الربط السريع (Linking) بيخلي Check it out تتسمع Che-ki-dout و turn it off تتسمع tur-ni-doff."
+        }
+      ];
+
+      const tabP = document.getElementById("ccTabPractice");
+      const tabE = document.getElementById("ccTabExam");
+      const callBody = document.getElementById("callBody");
+      const examBox = document.getElementById("ccExamBox");
+      const intro = document.getElementById("ccExamIntro");
+      const play = document.getElementById("ccExamPlay");
+      const resBox = document.getElementById("ccExamResult");
+      const exAudio = document.getElementById("ccExamAudio");
+
+      let qi = 0, sc = 0, answered = false;
+
+      function switchTab(isExam) {
+        tabP.classList.toggle("active", !isExam);
+        tabE.classList.toggle("active", isExam);
+        if (callBody) callBody.classList.toggle("hidden", isExam);
+        examBox.classList.toggle("hidden", !isExam);
+      }
+
+      tabP.onclick = () => switchTab(false);
+      tabE.onclick = () => switchTab(true);
+
+      function renderQ() {
+        answered = false;
+        const item = EXAM_QS[qi];
+        document.getElementById("ccExamProg").textContent = "سؤال " + (qi + 1) + " من " + EXAM_QS.length;
+        document.getElementById("ccExamTag").textContent = item.tag;
+        document.getElementById("ccExamQ").textContent = item.q;
+        document.getElementById("ccExamFeedback").textContent = "";
+        document.getElementById("ccExamNextBtn").classList.add("hidden");
+        exAudio.src = item.audio;
+
+        const wrap = document.getElementById("ccExamOpts");
+        wrap.innerHTML = "";
+        item.opts.forEach((o, i) => {
+          const b = document.createElement("button");
+          b.className = "exam-opt";
+          b.textContent = o;
+          b.onclick = () => {
+            if (answered) return;
+            answered = true;
+            const all = wrap.querySelectorAll(".exam-opt");
+            if (i === item.ans) {
+              sc++;
+              b.classList.add("ok");
+              document.getElementById("ccExamFeedback").innerHTML = "<strong style='color:#10b981;'>✅ إجابة ممتازة!</strong> " + item.why;
+            } else {
+              b.classList.add("bad");
+              all[item.ans].classList.add("ok");
+              document.getElementById("ccExamFeedback").innerHTML = "<strong style='color:#f43f5e;'>❌ راجع النقطة دي:</strong> " + item.why;
+            }
+            document.getElementById("ccExamNextBtn").classList.remove("hidden");
+          };
+          wrap.appendChild(b);
+        });
+      }
+
+      document.getElementById("ccExamPlayAudio").onclick = () => {
+        exAudio.currentTime = 0;
+        exAudio.play().catch(() => {});
+      };
+
+      function showResult() {
+        play.classList.add("hidden");
+        resBox.classList.remove("hidden");
+        const pct = Math.round((sc / EXAM_QS.length) * 100);
+        document.getElementById("ccExamScorePct").textContent = pct + "%";
+        let verdict = "", advice = "";
+        if (pct >= 80) {
+          verdict = "🏆 جاهز للتقديم في Concentrix & Teleperformance (مستوى B2)";
+          advice = "أذنك الأمريكية ممتازة ورد فعلك الاحترافي مطابق لمعايير الـ QA. حافظ على التدريب اليومي 10 دقائق في قسم B2 والإنترفيو.";
+        } else if (pct >= 60) {
+          verdict = "⚡ قريب جداً من القبول (مستوى B1+)";
+          advice = "محتاج أسبوع واحد بس تركيز على ربط الكلمات السريع في معمل اللهجة و5 مكالمات عملية وهتعدي الإنترفيو بسهولة.";
+        } else {
+          verdict = "🎧 محتاج تأسيس أذن أولاً (مستوى A2)";
+          advice = "ابدأ بخطة الـ 30 يوم من الأسبوع الأول مع وضع المواصلات، وفي خلال 3 أسابيع هتلاحظ فرق ضخم في سرعة الفهم.";
+        }
+        document.getElementById("ccExamVerdict").textContent = verdict;
+        document.getElementById("ccExamAdvice").textContent = advice;
+
+        document.getElementById("ccExamCertBtn").onclick = () => {
+          const cv = document.createElement("canvas");
+          cv.width = 1080; cv.height = 1350;
+          const ctx = cv.getContext("2d");
+          const g = ctx.createLinearGradient(0, 0, 1080, 1350);
+          g.addColorStop(0, "#070b14"); g.addColorStop(1, "#0f172a");
+          ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1350);
+          ctx.strokeStyle = "#f5c542"; ctx.lineWidth = 8; ctx.strokeRect(46, 46, 988, 1258);
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#f5c542"; ctx.font = "900 42px Cairo, sans-serif";
+          ctx.fillText("أكاديمية الاستماع الأمريكي", 540, 180);
+          ctx.fillStyle = "#38bdf8"; ctx.font = "800 32px Cairo, sans-serif";
+          ctx.fillText("تقرير جاهزية الكول سنتر الأمريكي", 540, 245);
+          ctx.fillStyle = "#ffffff"; ctx.font = "900 160px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillText(pct + "%", 540, 560);
+          ctx.fillStyle = "#10b981"; ctx.font = "900 36px Cairo, sans-serif";
+          ctx.fillText(verdict, 540, 710);
+          ctx.fillStyle = "#cbd5e1"; ctx.font = "700 28px Cairo, sans-serif";
+          ctx.fillText("الدرجة: " + sc + " من " + EXAM_QS.length + " • " + new Date().toLocaleDateString("ar-EG"), 540, 820);
+          ctx.fillStyle = "#94a3b8"; ctx.font = "700 24px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillText("AMERICAN LISTENING PRO • CALL CENTER QA", 540, 1180);
+          const a = document.createElement("a");
+          a.download = "callcenter-readiness-" + pct + ".png";
+          a.href = cv.toDataURL("image/png");
+          a.click();
+        };
+      }
+
+      document.getElementById("ccStartExamBtn").onclick = () => {
+        qi = 0; sc = 0;
+        intro.classList.add("hidden");
+        resBox.classList.add("hidden");
+        play.classList.remove("hidden");
+        renderQ();
+      };
+      document.getElementById("ccExamNextBtn").onclick = () => {
+        exAudio.pause();
+        qi++;
+        if (qi < EXAM_QS.length) renderQ();
+        else showResult();
+      };
+      document.getElementById("ccExamRetryBtn").onclick = () => {
+        document.getElementById("ccStartExamBtn").click();
+      };
+
+      if (location.search.indexOf("mode=exam") !== -1) {
+        switchTab(true);
+      }
     })();
   </script>
 </body>

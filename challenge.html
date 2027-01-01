@@ -362,33 +362,118 @@
         const shareText = "🔥 جبت " + pct + "% في تحدي الـ 60 ثانية للأذن الأمريكية (" + rank + ")! تفتكر تقدر تجيب أكتر مني؟ جرّب مجاناً من هنا: " + location.href;
         document.getElementById("shareWaBtn").href = "https://wa.me/?text=" + encodeURIComponent(shareText);
 
-        document.getElementById("downloadCardBtn").onclick = () => {
+        document.getElementById("downloadCardBtn").onclick = async () => {
+          const btn = document.getElementById("downloadCardBtn");
+          const prevTxt = btn.textContent;
+          btn.textContent = "✨ جاري تصميم بطاقة الستوري HD...";
           const c = document.createElement("canvas");
-          c.width = 540; c.height = 960;
+          c.width = 1080; c.height = 1920;
           const ctx = c.getContext("2d");
-          const g = ctx.createLinearGradient(0, 0, 540, 960);
-          g.addColorStop(0, "#10172a"); g.addColorStop(1, "#030408");
-          ctx.fillStyle = g; ctx.fillRect(0, 0, 540, 960);
-          ctx.strokeStyle = "#d4af37"; ctx.lineWidth = 4; ctx.strokeRect(24, 24, 492, 912);
+
+          // Luxury dark titanium + gold radial studio backdrop
+          const g = ctx.createLinearGradient(0, 0, 1080, 1920);
+          g.addColorStop(0, "#0b1224"); g.addColorStop(0.5, "#070b14"); g.addColorStop(1, "#03050a");
+          ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
+
+          const glow = ctx.createRadialGradient(540, 760, 40, 540, 760, 520);
+          glow.addColorStop(0, "rgba(245, 197, 66, 0.22)");
+          glow.addColorStop(0.5, "rgba(56, 189, 248, 0.10)");
+          glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+          ctx.fillStyle = glow; ctx.fillRect(0, 0, 1080, 1920);
+
+          // Double luxury gold frame
+          ctx.strokeStyle = "rgba(245, 197, 66, 0.65)"; ctx.lineWidth = 6;
+          ctx.strokeRect(48, 48, 984, 1824);
+          ctx.strokeStyle = "rgba(245, 197, 66, 0.22)"; ctx.lineWidth = 2;
+          ctx.strokeRect(70, 70, 940, 1780);
+
+          // Load crystal-orb icon cleanly
+          await new Promise((resolve) => {
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.onload = () => {
+              ctx.save();
+              ctx.beginPath();
+              ctx.roundRect(455, 130, 170, 170, 38);
+              ctx.clip();
+              ctx.drawImage(img, 455, 130, 170, 170);
+              ctx.restore();
+              ctx.strokeStyle = "#f5c542"; ctx.lineWidth = 4;
+              ctx.beginPath(); ctx.roundRect(455, 130, 170, 170, 38); ctx.stroke();
+              resolve();
+            };
+            img.onerror = resolve;
+            img.src = "icon-512.png.png";
+          });
+
           ctx.textAlign = "center";
-          ctx.fillStyle = "#f6df96"; ctx.font = "bold 26px Cairo, sans-serif";
-          ctx.fillText("أكاديمية الاستماع الأمريكي", 270, 115);
-          ctx.fillStyle = "#38bdf8"; ctx.font = "bold 22px Cairo, sans-serif";
-          ctx.fillText("تحدي الـ 60 ثانية للأذن الأمريكية", 270, 165);
-          ctx.fillStyle = "#ffffff"; ctx.font = "bold 96px Plus Jakarta Sans, sans-serif";
-          ctx.fillText(pct + "%", 270, 385);
-          ctx.fillStyle = "#f6df96"; ctx.font = "bold 28px Cairo, sans-serif";
-          ctx.fillText(rank, 270, 470);
-          ctx.fillStyle = "#cbd5e1"; ctx.font = "bold 24px Cairo, sans-serif";
-          ctx.fillText("النتيجة: " + score + " من " + ROUNDS.length + " جولات", 270, 535);
-          ctx.fillStyle = "#6ee7b7"; ctx.font = "bold 22px Cairo, sans-serif";
-          ctx.fillText("تفتكر أذنك تفهم الأمريكان أسرع مني؟", 270, 760);
-          ctx.fillStyle = "#94a3b8"; ctx.font = "bold 18px Plus Jakarta Sans, sans-serif";
-          ctx.fillText("AMERICAN LISTENING PRO", 270, 865);
+          ctx.fillStyle = "#f5c542"; ctx.font = "900 44px Cairo, sans-serif";
+          ctx.fillText("أكاديمية الاستماع الأمريكي", 540, 375);
+          ctx.fillStyle = "#38bdf8"; ctx.font = "800 32px Cairo, sans-serif";
+          ctx.fillText("نتيجتي في تحدي الـ 60 ثانية للأذن الأمريكية", 540, 435);
+
+          // Glowing circular progress ring
+          const cx = 540, cy = 790, r = 235;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.18)";
+          ctx.lineWidth = 26;
+          ctx.stroke();
+
+          const ringGrad = ctx.createLinearGradient(cx - r, cy, cx + r, cy);
+          ringGrad.addColorStop(0, "#f5c542"); ringGrad.addColorStop(1, "#10b981");
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * Math.max(5, pct) / 100));
+          ctx.strokeStyle = ringGrad;
+          ctx.lineWidth = 26;
+          ctx.lineCap = "round";
+          ctx.stroke();
+
+          ctx.fillStyle = "#ffffff"; ctx.font = "900 156px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillText(pct + "%", cx, cy + 45);
+          ctx.fillStyle = "#94a3b8"; ctx.font = "700 34px Cairo, sans-serif";
+          ctx.fillText(score + " من " + ROUNDS.length + " جولات صحيحة", cx, cy + 115);
+
+          // Rank pill
+          ctx.fillStyle = "rgba(245, 197, 66, 0.14)";
+          ctx.beginPath(); ctx.roundRect(140, 1105, 800, 115, 28); ctx.fill();
+          ctx.strokeStyle = "rgba(245, 197, 66, 0.5)"; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.roundRect(140, 1105, 800, 115, 28); ctx.stroke();
+          ctx.fillStyle = "#f5c542"; ctx.font = "900 46px Cairo, sans-serif";
+          ctx.fillText("🏆 " + rank, 540, 1178);
+
+          // Viral challenge CTA
+          ctx.fillStyle = "#e2e8f0"; ctx.font = "800 38px Cairo, sans-serif";
+          ctx.fillText("تفتكر أذنك تفهم الأمريكان أسرع مني؟ 🎧🇺🇸", 540, 1380);
+          ctx.fillStyle = "#10b981"; ctx.font = "800 34px Cairo, sans-serif";
+          ctx.fillText("جرّب تحدي الـ 60 ثانية مجاناً الآن", 540, 1455);
+
+          ctx.fillStyle = "rgba(255,255,255,0.06)";
+          ctx.beginPath(); ctx.roundRect(190, 1560, 700, 96, 24); ctx.fill();
+          ctx.fillStyle = "#cbd5e1"; ctx.font = "700 30px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillText("AMERICAN LISTENING PRO", 540, 1620);
+
+          // Native Web Share API to WhatsApp Status / Stories, with automatic PNG download fallback
+          const blob = await new Promise((res) => c.toBlob(res, "image/png"));
+          if (blob && navigator.canShare && navigator.share) {
+            try {
+              const file = new File([blob], "american-ear-story-" + pct + ".png", { type: "image/png" });
+              if (navigator.canShare({ files: [file] })) {
+                await navigator.share({
+                  files: [file],
+                  title: "نتيجتي في اختبار الأذن الأمريكية: " + pct + "%",
+                  text: "جبت " + pct + "% في تحدي الـ 60 ثانية للأذن الأمريكية! تقدر تعديني؟ 🎧🇺🇸"
+                });
+                btn.textContent = prevTxt;
+                return;
+              }
+            } catch (e) {}
+          }
           const a = document.createElement("a");
-          a.download = "american-ear-score-" + pct + ".png";
+          a.download = "american-ear-story-" + pct + ".png";
           a.href = c.toDataURL("image/png");
           a.click();
+          btn.textContent = prevTxt;
         };
       }
 

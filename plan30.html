@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#050811" />
+  <title>خطة تحويل أذنك في 30 يوم | أكاديمية الاستماع الأمريكي</title>
+  <link rel="icon" type="image/png" href="icon-192.png.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050811;
+      --card: rgba(15, 22, 38, 0.9);
+      --card2: rgba(9, 13, 24, 0.92);
+      --gold: #f5c542;
+      --gold-soft: rgba(245, 197, 66, 0.14);
+      --gold-border: rgba(245, 197, 66, 0.36);
+      --blue: #38bdf8;
+      --green: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+    }
+    body.light-mode {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --card2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.12);
+      --gold-soft: rgba(217, 155, 24, 0.12);
+      --gold-border: rgba(217, 155, 24, 0.42);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0 0 42px;
+      background: radial-gradient(circle at top center, rgba(245, 197, 66, 0.08), transparent 45%), var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', system-ui, sans-serif;
+      min-height: 100vh;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 16px;
+      background: rgba(5, 8, 17, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    body.light-mode .topbar { background: rgba(255, 255, 255, 0.92); }
+    .back-btn {
+      text-decoration: none; color: var(--text);
+      background: var(--card2); border: 1px solid var(--border);
+      padding: 7px 13px; border-radius: 11px; font-size: 13px; font-weight: 800;
+    }
+    .top-title { font-size: 15px; font-weight: 900; color: var(--gold); }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 16px 14px; }
+
+    .hero-card {
+      background: linear-gradient(155deg, rgba(245, 197, 66, 0.14), rgba(16, 185, 129, 0.07) 55%, var(--card));
+      border: 1px solid var(--gold-border);
+      border-radius: 22px;
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.3);
+    }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--gold-soft); border: 1px solid var(--gold-border);
+      color: var(--gold); font-size: 12px; font-weight: 800;
+      padding: 4px 11px; border-radius: 999px;
+    }
+    .streak-pill {
+      background: rgba(249, 115, 22, 0.16); border: 1px solid rgba(249, 115, 22, 0.42);
+      color: #fb923c; font-size: 12px; font-weight: 900;
+      padding: 4px 11px; border-radius: 999px;
+    }
+    .hero-card h1 { margin: 10px 0 6px; font-size: 21px; font-weight: 900; line-height: 1.35; }
+    .hero-card p { margin: 0 0 14px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .prog-row { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 800; margin-bottom: 6px; }
+    .prog-track {
+      height: 10px; background: rgba(148,163,184,0.18); border-radius: 999px; overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #f5c542, #10b981);
+      border-radius: 999px; transition: width 0.35s ease;
+    }
+
+    .week-tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      margin-bottom: 14px;
+    }
+    .w-tab {
+      border: 1px solid var(--border); background: var(--card);
+      color: var(--muted); border-radius: 13px; padding: 10px 6px;
+      font-size: 12px; font-weight: 800; font-family: inherit;
+      cursor: pointer; text-align: center; transition: all 0.18s ease;
+    }
+    .w-tab.active {
+      background: var(--gold-soft); border-color: var(--gold); color: var(--gold);
+    }
+
+    .week-banner {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 13px 15px; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .week-banner h2 { margin: 0; font-size: 15px; font-weight: 900; }
+    .week-banner span { font-size: 12px; color: var(--muted); }
+
+    .days-grid { display: flex; flex-direction: column; gap: 10px; }
+    .day-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 15px;
+      transition: border-color 0.2s ease;
+    }
+    .day-card.done { border-color: rgba(16, 185, 129, 0.5); }
+    .day-card.today { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(245, 197, 66, 0.25); }
+    .day-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .day-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .day-num {
+      width: 38px; height: 38px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 14px;
+      background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border);
+      flex-shrink: 0;
+    }
+    .day-card.done .day-num { background: rgba(16, 185, 129, 0.16); color: var(--green); border-color: rgba(16, 185, 129, 0.45); }
+    .day-name { font-size: 14.5px; font-weight: 900; }
+    .day-sub { font-size: 11.5px; color: var(--muted); }
+    .day-status {
+      font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+      background: var(--card2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .day-card.done .day-status { background: rgba(16, 185, 129, 0.16); color: var(--green); border-color: rgba(16, 185, 129, 0.4); }
+    .day-card.today .day-status { background: var(--gold-soft); color: var(--gold); border-color: var(--gold-border); }
+
+    .tasks { display: flex; flex-direction: column; gap: 7px; }
+    .task-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--card2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 9px 11px;
+    }
+    .task-left { display: flex; align-items: center; gap: 9px; flex: 1; min-width: 0; }
+    .task-chk {
+      width: 22px; height: 22px; border-radius: 7px;
+      border: 2px solid var(--border); background: transparent;
+      display: flex; align-items: center; justify-content: center;
+      color: #052e16; font-weight: 900; font-size: 13px; cursor: pointer; flex-shrink: 0;
+    }
+    .task-chk.checked { background: var(--green); border-color: var(--green); color: #fff; }
+    .task-txt { font-size: 13px; font-weight: 700; line-height: 1.4; }
+    .task-txt.checked { text-decoration: line-through; opacity: 0.65; }
+    .task-go {
+      text-decoration: none; font-size: 12px; font-weight: 800;
+      color: var(--gold); background: var(--gold-soft); border: 1px solid var(--gold-border);
+      padding: 5px 10px; border-radius: 9px; white-space: nowrap; flex-shrink: 0;
+    }
+
+    .cert-card {
+      margin-top: 18px;
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.14), rgba(245, 197, 66, 0.12));
+      border: 1px solid var(--gold-border);
+      border-radius: 20px; padding: 18px; text-align: center;
+    }
+    .cert-card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 900; color: var(--gold); }
+    .cert-card p { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
+    .cert-input {
+      width: 100%; max-width: 300px; padding: 10px 12px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--card2); color: var(--text);
+      font-family: inherit; font-size: 13.5px; text-align: center; margin-bottom: 10px;
+    }
+    .btn-gold {
+      border: none; border-radius: 12px; padding: 12px 20px;
+      background: linear-gradient(135deg, #f5c542, #d99b18); color: #090d16;
+      font-size: 14px; font-weight: 900; font-family: inherit; cursor: pointer;
+    }
+    .btn-gold:disabled { opacity: 0.45; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="back-btn">→ الرئيسية</a>
+    <div class="top-title">🔥 خطة الـ 30 يوم</div>
+    <a href="commute.html" class="back-btn" style="color:var(--gold);border-color:var(--gold-border);">🎧 المواصلات</a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero-card">
+      <div class="hero-top">
+        <span class="hero-badge">🎯 مهمة يومية • 10–12 دقيقة فقط</span>
+        <span class="streak-pill" id="streakBadge">🔥 0 أيام مكتملة</span>
+      </div>
+      <h1>خطة تحويل أذنك للإنجليزي الأمريكي في 30 يوم</h1>
+      <p>بدل ما تتوه وسط 480 درس وقصة، امشي خطوة بخطوة كل يوم: درس استوديو + سر نطق أو قصة + تطبيق سريع. أول 3 أيام مجاناً بالكامل.</p>
+      <div class="prog-row">
+        <span id="progLabel">اليوم الحالي: اليوم 1</span>
+        <span id="progPct" style="color:var(--gold);">0%</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    </section>
+
+    <div class="week-tabs" id="weekTabs">
+      <button class="w-tab active" data-w="0">الأسبوع 1<br><small>A1 تأسيس</small></button>
+      <button class="w-tab" data-w="1">الأسبوع 2<br><small>A2 ربط</small></button>
+      <button class="w-tab" data-w="2">الأسبوع 3<br><small>B1 سرعة</small></button>
+      <button class="w-tab" data-w="3">الأسبوع 4<br><small>B2 كول سنتر</small></button>
+    </div>
+
+    <div class="week-banner" id="weekBanner">
+      <div>
+        <h2 id="weekTitle">الأسبوع 1: كسر حاجز الخوف (A1)</h2>
+        <span id="weekDesc">تأسيس الأذن على الإيقاع الأمريكي الطبيعي بدون ترجمة حرفية.</span>
+      </div>
+    </div>
+
+    <div class="days-grid" id="daysGrid"></div>
+
+    <section class="cert-card">
+      <h3>🏆 شهادة إتمام تحدي الـ 30 يوم</h3>
+      <p id="certHint">أكمل الـ 30 يوم (أو 25 يوم على الأقل) لفتح تحميل شهادتك الرسمية باسمك.</p>
+      <input type="text" id="certName" class="cert-input" placeholder="اكتب اسمك كما تحب أن يظهر في الشهادة" />
+      <br />
+      <button class="btn-gold" id="certBtn">📸 تحميل شهادة الـ 30 يوم (PNG)</button>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      if (localStorage.getItem("alp_theme") === "light") document.body.classList.add("light-mode");
+
+      const STORAGE_KEY = "alp_plan30_v1";
+      const WEEKS = [
+        { title: "الأسبوع 1: كسر حاجز الخوف (A1)", desc: "أول 7 أيام لتعويد أذنك على النطق الأمريكي البسيط والـ Silent T." },
+        { title: "الأسبوع 2: فهم الكلام المترابط (A2)", desc: "إتقان الربط بين الكلمات (Linking) واختصارات الشارع اليومية." },
+        { title: "الأسبوع 3: سرعة الشارع والقصص (B1)", desc: "الاستماع المتواصل لقصص وروايات بدون توقف مع تقليد النبرة." },
+        { title: "الأسبوع 4: الطلاقة وجاهزية الكول سنتر (B2)", desc: "المكالمات السريعة، الإنترفيو، والتقييم النهائي للأذن الأمريكية." }
+      ];
+
+      function buildDays() {
+        const list = [];
+        for (let d = 1; d <= 30; d++) {
+          let lvl, page, title, t1, t2, t3;
+          if (d <= 7) {
+            lvl = "A1"; page = "a1.html";
+            const startL = (d - 1) * 2 + 1;
+            title = "تأسيس الأذن — يوم " + d;
+            t1 = { text: "اسمع درسين من A1 (درس " + startL + " و " + (startL + 1) + ")", href: page };
+            t2 = { text: "اتعلّم سر نطق جديد في معمل اللهجة", href: "accent.html" };
+            t3 = d === 1
+              ? { text: "اختبر أذنك في تحدي الـ 60 ثانية", href: "challenge.html" }
+              : { text: "اسمع قصة قصيرة مستوى A1", href: "stories.html" };
+          } else if (d <= 14) {
+            lvl = "A2"; page = "a2.html";
+            const idx = d - 7;
+            const startL = (idx - 1) * 2 + 1;
+            title = "ربط الكلمات — يوم " + d;
+            t1 = { text: "اسمع درسين من A2 (درس " + startL + " و " + (startL + 1) + ")", href: page };
+            t2 = { text: "10 دقائق استماع في وضع المواصلات", href: "commute.html" };
+            t3 = { text: "راجع بطاقات الكلمات الذهبية (5 دقائق)", href: "flashcards.html" };
+          } else if (d <= 21) {
+            lvl = "B1"; page = "b1.html";
+            const idx = d - 14;
+            const startL = (idx - 1) * 2 + 1;
+            title = "سرعة الشارع — يوم " + d;
+            t1 = { text: "اسمع درسين من B1 (درس " + startL + " و " + (startL + 1) + ")", href: page };
+            t2 = { text: "اسمع فصل من رواية أمريكية بالسرعة الطبيعية", href: "stories.html" };
+            t3 = { text: "تمرين تقليد النبرة (Shadowing) لـ 3 جمل", href: "shadowing.html" };
+          } else {
+            lvl = "B2"; page = "b2.html";
+            const idx = d - 21;
+            const startL = (idx - 1) * 2 + 1;
+            title = d === 30 ? "يوم التخرج والتقييم النهائي 🏆" : ("الطلاقة والكول سنتر — يوم " + d);
+            t1 = { text: "اسمع درسين من B2 (درس " + startL + " و " + (startL + 1) + ")", href: page };
+            t2 = { text: "مكالمة عملية في محاكي الكول سنتر", href: "callcenter.html" };
+            t3 = d === 30
+              ? { text: "اجتز اختبار جاهزية الكول سنتر واحفظ شهادتك!", href: "callcenter.html?mode=exam" }
+              : { text: "سؤالين في مختبر إنترفيو الكول سنتر", href: "interview.html" };
+          }
+          list.push({ day: d, week: d <= 7 ? 0 : d <= 14 ? 1 : d <= 21 ? 2 : 3, lvl, title, tasks: [t1, t2, t3] });
+        }
+        return list;
+      }
+
+      const DAYS = buildDays();
+      let state = {};
+      try { state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (e) {}
+      if (!state.checks) state.checks = {};
+
+      let activeWeek = 0;
+
+      function isPro() {
+        return window.ALP_AUTH && window.ALP_AUTH.isPro ? window.ALP_AUTH.isPro() : true;
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function isDayDone(d) {
+        return !!(state.checks[d + "_0"] && state.checks[d + "_1"] && state.checks[d + "_2"]);
+      }
+
+      function getSummary() {
+        let doneDays = 0;
+        let currentDay = 1;
+        let foundIncomplete = false;
+        for (let d = 1; d <= 30; d++) {
+          if (isDayDone(d)) {
+            doneDays++;
+          } else if (!foundIncomplete) {
+            currentDay = d;
+            foundIncomplete = true;
+          }
+        }
+        if (!foundIncomplete) currentDay = 30;
+        return { doneDays, currentDay, pct: Math.round((doneDays / 30) * 100) };
+      }
+
+      function render() {
+        const sum = getSummary();
+        document.getElementById("streakBadge").textContent = "🔥 " + sum.doneDays + " / 30 يوم مكتمل";
+        document.getElementById("progLabel").textContent = sum.doneDays === 30 ? "🏆 أتممت خطة الـ 30 يوم!" : ("مهمتك الحالية: اليوم " + sum.currentDay + " من 30");
+        document.getElementById("progPct").textContent = sum.pct + "%";
+        document.getElementById("progFill").style.width = sum.pct + "%";
+
+        const wMeta = WEEKS[activeWeek];
+        document.getElementById("weekTitle").textContent = wMeta.title;
+        document.getElementById("weekDesc").textContent = wMeta.desc;
+
+        document.querySelectorAll(".w-tab").forEach((b) => {
+          b.classList.toggle("active", Number(b.dataset.w) === activeWeek);
+        });
+
+        const grid = document.getElementById("daysGrid");
+        grid.innerHTML = "";
+        const unlocked = isPro();
+
+        DAYS.filter((x) => x.week === activeWeek).forEach((item) => {
+          const done = isDayDone(item.day);
+          const isToday = item.day === sum.currentDay && !done;
+          const locked = !unlocked && item.day > 3;
+
+          const card = document.createElement("div");
+          card.className = "day-card" + (done ? " done" : "") + (isToday ? " today" : "");
+
+          const statusText = done ? "✅ مكتمل" : (locked ? "🔒 PRO" : (isToday ? "⭐ يومك الحالي" : item.lvl));
+          card.innerHTML =
+            '<div class="day-head">' +
+              '<div class="day-title-wrap">' +
+                '<div class="day-num">' + (done ? "✓" : item.day) + '</div>' +
+                '<div><div class="day-name">' + item.title + '</div><div class="day-sub">المستوى ' + item.lvl + ' • ~10 دقائق</div></div>' +
+              '</div>' +
+              '<span class="day-status">' + statusText + '</span>' +
+            '</div>';
+
+          const tasksWrap = document.createElement("div");
+          tasksWrap.className = "tasks";
+
+          item.tasks.forEach((tk, idx) => {
+            const key = item.day + "_" + idx;
+            const checked = !!state.checks[key];
+            const row = document.createElement("div");
+            row.className = "task-row";
+
+            const left = document.createElement("div");
+            left.className = "task-left";
+
+            const chk = document.createElement("button");
+            chk.type = "button";
+            chk.className = "task-chk" + (checked ? " checked" : "");
+            chk.textContent = checked ? "✓" : "";
+            chk.onclick = () => {
+              if (locked) {
+                if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) {
+                  window.ALP_AUTH.openUpgradeModal("افتح خطة الـ 30 يوم كاملة + 160 درس و200 قصة بـ 100 ج.م مدى الحياة.", "plan30");
+                }
+                return;
+              }
+              state.checks[key] = !state.checks[key];
+              saveState();
+              render();
+            };
+
+            const txt = document.createElement("div");
+            txt.className = "task-txt" + (checked ? " checked" : "");
+            txt.textContent = tk.text;
+
+            left.appendChild(chk);
+            left.appendChild(txt);
+
+            const go = document.createElement("a");
+            go.className = "task-go";
+            go.href = locked ? "#" : tk.href;
+            go.textContent = locked ? "🔒 فتح" : "ابدأ ←";
+            if (locked) {
+              go.onclick = (e) => {
+                e.preventDefault();
+                if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) {
+                  window.ALP_AUTH.openUpgradeModal("افتح خطة الـ 30 يوم كاملة بـ 100 ج.م مدى الحياة.", "plan30");
+                }
+              };
+            }
+
+            row.appendChild(left);
+            row.appendChild(go);
+            tasksWrap.appendChild(row);
+          });
+
+          card.appendChild(tasksWrap);
+          grid.appendChild(card);
+        });
+
+        const certBtn = document.getElementById("certBtn");
+        const certHint = document.getElementById("certHint");
+        if (sum.doneDays >= 25) {
+          certBtn.disabled = false;
+          certHint.textContent = "🎉 مبروك! أنجزت " + sum.doneDays + " يوم — اكتب اسمك وحمّل شهادتك الرسمية الآن.";
+        } else {
+          certBtn.disabled = true;
+          certHint.textContent = "باقي " + (25 - sum.doneDays) + " يوم لفتح شهادة إتمام تحدي الـ 30 يوم الرسمية.";
+        }
+      }
+
+      document.querySelectorAll(".w-tab").forEach((b) => {
+        b.onclick = () => { activeWeek = Number(b.dataset.w); render(); };
+      });
+
+      document.getElementById("certBtn").onclick = () => {
+        const name = (document.getElementById("certName").value || "متدرّب أكاديمية الاستماع الأمريكي").trim();
+        const cv = document.createElement("canvas");
+        cv.width = 1080; cv.height = 1350;
+        const ctx = cv.getContext("2d");
+
+        const g = ctx.createLinearGradient(0, 0, 1080, 1350);
+        g.addColorStop(0, "#070b14"); g.addColorStop(0.5, "#111827"); g.addColorStop(1, "#050811");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1350);
+
+        ctx.strokeStyle = "#f5c542"; ctx.lineWidth = 8;
+        ctx.strokeRect(46, 46, 988, 1258);
+        ctx.strokeStyle = "rgba(245,197,66,0.35)"; ctx.lineWidth = 2;
+        ctx.strokeRect(66, 66, 948, 1218);
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#f5c542";
+        ctx.font = "900 40px Cairo, sans-serif";
+        ctx.fillText("أكاديمية الاستماع الأمريكي", 540, 180);
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "700 24px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText("AMERICAN LISTENING PRO • 30-DAY CHALLENGE", 540, 228);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 62px Cairo, sans-serif";
+        ctx.fillText("شهادة إتمام تحدي الـ 30 يوم", 540, 380);
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "700 32px Cairo, sans-serif";
+        ctx.fillText("تشهد الأكاديمية بأن المتدرّب", 540, 490);
+
+        ctx.fillStyle = "#f5c542";
+        ctx.font = "900 64px Cairo, sans-serif";
+        ctx.fillText(name, 540, 600);
+
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = "700 32px Cairo, sans-serif";
+        ctx.fillText("أتمّ بنجاح برنامج تحويل الأذن للإنجليزية الأمريكية", 540, 720);
+        ctx.fillText("(A1 → B2 • النطق السريع والقصص والكول سنتر)", 540, 775);
+
+        ctx.fillStyle = "#10b981";
+        ctx.font = "900 44px Cairo, sans-serif";
+        ctx.fillText("✓ مُعتمد رسمياً — " + new Date().toLocaleDateString("ar-EG"), 540, 940);
+
+        ctx.fillStyle = "#64748b";
+        ctx.font = "700 24px 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText("American Listening Pro • Official Completion Record", 540, 1180);
+
+        const a = document.createElement("a");
+        a.href = cv.toDataURL("image/png");
+        a.download = "american-listening-30day-certificate.png";
+        a.click();
+      };
+
+      // Jump automatically to current active week
+      const initSum = getSummary();
+      activeWeek = initSum.currentDay <= 7 ? 0 : initSum.currentDay <= 14 ? 1 : initSum.currentDay <= 21 ? 2 : 3;
+      render();
+      window.addEventListener("alp:pro-unlocked", render);
+    })();
+  </script>
+</body>
+</html>
