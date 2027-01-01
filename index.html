@@ -615,7 +615,26 @@
       <div id="alpLiveDash" style="margin:14px auto 0;max-width:680px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);font-size:12px;font-weight:800;">
         <a href="plan30.html" style="text-decoration:none;color:#f5c542;background:rgba(245,197,66,0.12);border:1px solid rgba(245,197,66,0.3);padding:5px 10px;border-radius:999px;">📅 خطة 30 يوم: <span id="dashPlanDays">0</span>/30</a>
         <a href="flashcards.html" style="text-decoration:none;color:#38bdf8;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);padding:5px 10px;border-radius:999px;">⭐ بطاقاتي: <span id="dashVocabCnt">0</span></a>
+        <span id="dashStreakPill" style="color:#fb923c;background:rgba(251,146,60,0.14);border:1px solid rgba(251,146,60,0.35);padding:5px 10px;border-radius:999px;">🔥 سلسلة: <span id="dashStreakDays">1</span> يوم</span>
+        <button type="button" id="dashShareBtn" style="border:1px solid rgba(167,139,250,0.45);background:rgba(167,139,250,0.14);color:#ddd6fe;padding:5px 10px;border-radius:999px;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;">📤 شارك إنجازك</button>
         <button type="button" id="dashProBadge" style="border:1px solid rgba(16,185,129,0.4);background:rgba(16,185,129,0.14);color:#6ee7b7;padding:5px 11px;border-radius:999px;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;">👑 عرض PRO: 100 ج.م مدى الحياة</button>
+      </div>
+
+      <!-- ALP v29 PRO: Instant American Pronunciation Accuracy Lab + Smart en-US Voice Picker -->
+      <div id="alpMicLabV29" style="margin:14px auto 0;max-width:680px;padding:14px;border-radius:20px;background:linear-gradient(135deg,rgba(16,185,129,0.10),rgba(15,23,42,0.92),rgba(245,197,66,0.10));border:1px solid rgba(245,197,66,0.34);text-align:right;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <div style="font-size:13px;font-weight:900;color:#fde68a;">🎙️ اختبر دقة نطقك الأمريكي بالمايك الآن (مجاناً)</div>
+          <span id="micVoiceBadgeV29" style="font-size:10.5px;font-weight:800;color:#6ee7b7;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.35);padding:3px 9px;border-radius:999px;">🔊 أفضل صوت en-US</span>
+        </div>
+        <div id="micSentenceEnV29" dir="ltr" style="font-size:16px;font-weight:900;color:#ffffff;background:rgba(0,0,0,0.42);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:11px 13px;text-align:left;line-height:1.5;">I'm gonna grab a cup of coffee.</div>
+        <div id="micSentenceArV29" style="font-size:11.5px;font-weight:700;color:rgba(255,255,255,0.72);margin:6px 2px 10px;">النطق السريع: آيم جَنا جراب أ كاب أوف كوفي • (هروح أجيب كوباية قهوة)</div>
+        <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;">
+          <button type="button" id="micListenBtnV29" style="flex:1;min-width:110px;border:1px solid rgba(56,189,248,0.45);background:rgba(56,189,248,0.15);color:#bae6fd;padding:9px 10px;border-radius:12px;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;">🔊 اسمعها طبيعي</button>
+          <button type="button" id="micSlowBtnV29" style="border:1px solid rgba(245,197,66,0.4);background:rgba(245,197,66,0.13);color:#fde68a;padding:9px 10px;border-radius:12px;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;">🐢 0.75x</button>
+          <button type="button" id="micSpeakBtnV29" style="flex:1.2;min-width:130px;border:1px solid rgba(16,185,129,0.55);background:linear-gradient(135deg,#10b981,#059669);color:#022c22;padding:9px 12px;border-radius:12px;font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer;">🎤 انطق وقيس دقتك</button>
+          <button type="button" id="micNextBtnV29" style="border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.07);color:#f8fafc;padding:9px 10px;border-radius:12px;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer;">🔄 جملة تانية</button>
+        </div>
+        <div id="micResultBoxV29" style="display:none;margin-top:10px;padding:10px 12px;border-radius:13px;background:rgba(2,6,23,0.75);border:1px solid rgba(255,255,255,0.14);font-size:12px;font-weight:800;line-height:1.6;"></div>
       </div>
 
       <div class="stats-strip">
@@ -977,7 +996,7 @@
             <div class="tool-title">مختبر إنترفيو الكول سنتر والشغل</div>
             <span class="tool-pill pro-lock" data-state-for="interview">🔒 PRO</span>
           </div>
-          <div class="tool-sub">12 سؤال HR حقيقي بالصوت + إجابات نموذجية B2/C1 + تقييم نطقك بالمايك</div>
+          <div class="tool-sub">12 سؤال HR حقيقي بالصوت + إجابات نموذجية B2+ + تقييم نطقك بالمايك</div>
           <div class="prog-row">
             <div class="bar-bg"><div class="bar-fill bf-b1" id="intBar"></div></div>
             <span style="font-size:10.5px;font-weight:800;color:var(--emerald);" id="intProg" dir="ltr">0 / 12</span>
@@ -1623,6 +1642,228 @@
       }
       syncLiveDash();
       window.addEventListener("alp:pro-unlocked", syncLiveDash);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      // --- ALP v29 PRO: Daily Streak Tracker ---
+      var STREAK_KEY = "alp_streak_v29";
+      function getTodayKey() {
+        var d = new Date();
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+      function updateStreakV29() {
+        var today = getTodayKey();
+        var data = { count: 1, best: 1, lastDate: today };
+        try {
+          var saved = JSON.parse(localStorage.getItem(STREAK_KEY) || "null");
+          if (saved && saved.lastDate) {
+            if (saved.lastDate === today) {
+              data = saved;
+            } else {
+              var prev = new Date(saved.lastDate + "T00:00:00");
+              var cur = new Date(today + "T00:00:00");
+              var diffDays = Math.round((cur - prev) / 86400000);
+              var nextCount = diffDays === 1 ? (saved.count || 1) + 1 : 1;
+              data = {
+                count: nextCount,
+                best: Math.max(saved.best || 1, nextCount),
+                lastDate: today
+              };
+            }
+          }
+          localStorage.setItem(STREAK_KEY, JSON.stringify(data));
+        } catch (e) {}
+        var el = document.getElementById("dashStreakDays");
+        if (el) el.textContent = String(data.count || 1);
+        return data;
+      }
+      var streakData = updateStreakV29();
+
+      // --- ALP v29 PRO: 1-Tap Native / WhatsApp Achievement Share ---
+      var shareBtn = document.getElementById("dashShareBtn");
+      if (shareBtn) {
+        shareBtn.addEventListener("click", function () {
+          var daysEl = document.getElementById("dashPlanDays");
+          var cardsEl = document.getElementById("dashVocabCnt");
+          var msg =
+            "🔥 وصلت لسلسلة التزام " + (streakData.count || 1) + " يوم في أكاديمية الاستماع الأمريكي!\n" +
+            "📅 الخطة: " + (daysEl ? daysEl.textContent : "0") + "/30 يوم • ⭐ بطاقاتي: " + (cardsEl ? cardsEl.textContent : "0") + "\n" +
+            "🎧 جرّب أول درسين استوديو مجاناً الآن:\nhttps://abdelrhman650999999-bit.github.io/american-listening/";
+          if (navigator.share) {
+            navigator.share({ title: "أكاديمية الاستماع الأمريكي", text: msg }).catch(function () {});
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(msg).then(function () {
+              shareBtn.textContent = "✅ تم نسخ رسالة الإنجاز!";
+              setTimeout(function () { shareBtn.textContent = "📤 شارك إنجازك"; }, 2200);
+            }).catch(function () {});
+          }
+        });
+      }
+
+      // --- ALP v29 PRO: Smart Best American English Voice Picker ---
+      var selectedUsVoice = null;
+      function pickBestAmericanVoiceV29() {
+        if (!window.speechSynthesis || !window.speechSynthesis.getVoices) return null;
+        var voices = window.speechSynthesis.getVoices() || [];
+        var usVoices = voices.filter(function (v) {
+          return v.lang && v.lang.toLowerCase().indexOf("en-us") === 0;
+        });
+        var preferredPatterns = [
+          /google us english/i,
+          /natural/i,
+          /aria|guy|jenny|samantha|alex/i,
+          /en-us/i
+        ];
+        for (var i = 0; i < preferredPatterns.length; i++) {
+          for (var j = 0; j < usVoices.length; j++) {
+            if (preferredPatterns[i].test(usVoices[j].name || "")) {
+              selectedUsVoice = usVoices[j];
+              break;
+            }
+          }
+          if (selectedUsVoice) break;
+        }
+        if (!selectedUsVoice && usVoices.length) selectedUsVoice = usVoices[0];
+        var badge = document.getElementById("micVoiceBadgeV29");
+        if (badge && selectedUsVoice) {
+          var shortName = (selectedUsVoice.name || "en-US").replace(/Microsoft |Google /i, "").slice(0, 22);
+          badge.textContent = "🔊 " + shortName;
+        }
+        return selectedUsVoice;
+      }
+      if (window.speechSynthesis) {
+        pickBestAmericanVoiceV29();
+        if (typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+          window.speechSynthesis.onvoiceschanged = pickBestAmericanVoiceV29;
+        }
+      }
+
+      // --- ALP v29 PRO: Interactive American Pronunciation Accuracy Lab ---
+      var DRILLS_V29 = [
+        { en: "I'm gonna grab a cup of coffee.", ar: "النطق السريع: آيم جَنا جراب أ كاب أوف كوفي • (هروح أجيب كوباية قهوة) [A1]" },
+        { en: "What are you gonna do tonight?", ar: "النطق السريع: وَدَريو جَنا دو تونايت؟ • (هتعمل إيه النهارده بالليل؟) [A2]" },
+        { en: "Do you wanna hang out later?", ar: "النطق السريع: ديو وَنا هانج آوت ليتر؟ • (تحب نتقابل بعدين؟) [A2]" },
+        { en: "Could you let me know as soon as possible?", ar: "النطق السريع: كودجو ليت مي نو أز سون أز بوسيبول؟ • (ممكن تبلغني في أقرب وقت؟) [B1]" },
+        { en: "I should've told you earlier.", ar: "النطق السريع: آي شوداف تولدجو إيرليير • (كان المفروض أقولك بدري) [B2]" },
+        { en: "I've been meaning to call you all week.", ar: "النطق السريع: آيف بن مينينج تو كول يو أول ويك • (كان نفسي أكلمك طول الأسبوع) [B2+]" }
+      ];
+      var drillIdx = 0;
+      var enEl = document.getElementById("micSentenceEnV29");
+      var arEl = document.getElementById("micSentenceArV29");
+      var resEl = document.getElementById("micResultBoxV29");
+      var listenBtn = document.getElementById("micListenBtnV29");
+      var slowBtn = document.getElementById("micSlowBtnV29");
+      var speakBtn = document.getElementById("micSpeakBtnV29");
+      var nextBtn = document.getElementById("micNextBtnV29");
+
+      function renderDrillV29() {
+        var item = DRILLS_V29[drillIdx];
+        if (enEl) enEl.textContent = item.en;
+        if (arEl) arEl.textContent = item.ar;
+        if (resEl) { resEl.style.display = "none"; resEl.innerHTML = ""; }
+      }
+
+      function speakDrillV29(rate) {
+        if (!window.speechSynthesis) return;
+        try {
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(DRILLS_V29[drillIdx].en);
+          u.lang = "en-US";
+          u.rate = rate || 0.96;
+          var v = selectedUsVoice || pickBestAmericanVoiceV29();
+          if (v) u.voice = v;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      function normalizeWords(str) {
+        return String(str || "")
+          .toLowerCase()
+          .replace(/[^a-z0-9'\s]/g, " ")
+          .replace(/going to/g, "gonna")
+          .replace(/want to/g, "wanna")
+          .replace(/should have/g, "should've")
+          .replace(/i am/g, "i'm")
+          .replace(/i have/g, "i've")
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean);
+      }
+
+      if (listenBtn) listenBtn.addEventListener("click", function () { speakDrillV29(0.96); });
+      if (slowBtn) slowBtn.addEventListener("click", function () { speakDrillV29(0.72); });
+      if (nextBtn) {
+        nextBtn.addEventListener("click", function () {
+          drillIdx = (drillIdx + 1) % DRILLS_V29.length;
+          renderDrillV29();
+        });
+      }
+
+      var activeRecV29 = null;
+      if (speakBtn) {
+        speakBtn.addEventListener("click", function () {
+          var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SR) {
+            if (resEl) {
+              resEl.style.display = "block";
+              resEl.innerHTML = "<span style='color:#fbbf24;'>⚠️ متصفحك لا يدعم تقييم المايك — افتح التطبيق على Google Chrome للاستمتاع بالميزة.</span>";
+            }
+            return;
+          }
+          if (activeRecV29) {
+            try { activeRecV29.stop(); } catch (e) {}
+            activeRecV29 = null;
+            speakBtn.textContent = "🎤 انطق وقيس دقتك";
+            return;
+          }
+          try {
+            var rec = new SR();
+            activeRecV29 = rec;
+            rec.lang = "en-US";
+            rec.interimResults = false;
+            rec.maxAlternatives = 1;
+            speakBtn.textContent = "🔴 جاري الاستماع لصوتك...";
+            rec.onresult = function (ev) {
+              var spoken = (ev.results && ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || "";
+              var targetWords = normalizeWords(DRILLS_V29[drillIdx].en);
+              var spokenWords = normalizeWords(spoken);
+              var matched = 0;
+              var highlighted = targetWords.map(function (w) {
+                var ok = spokenWords.indexOf(w) !== -1;
+                if (ok) matched++;
+                return "<span style='display:inline-block;margin:2px 3px;padding:2px 7px;border-radius:8px;background:" +
+                  (ok ? "rgba(16,185,129,0.22);color:#6ee7b7;border:1px solid rgba(16,185,129,0.45)" : "rgba(244,63,94,0.2);color:#fda4af;border:1px solid rgba(244,63,94,0.45)") +
+                  ";'>" + w + "</span>";
+              }).join(" ");
+              var pct = targetWords.length ? Math.round((matched / targetWords.length) * 100) : 0;
+              var verdict = pct >= 85 ? "👑 نطق أمريكي ممتاز جدًا!" : pct >= 60 ? "💪 قريب جدًا — جرّب تاني بالسرعة البطيئة!" : "🎧 اسمع الجملة بـ 0.75x وحاول مرة تانية!";
+              if (resEl) {
+                resEl.style.display = "block";
+                resEl.innerHTML =
+                  "<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;'><span style='color:#fde68a;'>" + verdict + "</span><span style='color:" + (pct >= 80 ? "#6ee7b7" : "#fbbf24") + ";font-size:14px;font-weight:900;'>دقتك: " + pct + "%</span></div>" +
+                  "<div dir='ltr' style='text-align:left;margin-bottom:5px;'>" + highlighted + "</div>" +
+                  "<div style='font-size:11px;color:rgba(255,255,255,0.65);'>اللي المايك سمعه: <span dir='ltr' style='color:#e2e8f0;'>" + spoken + "</span></div>";
+              }
+            };
+            rec.onerror = function () {
+              if (resEl) {
+                resEl.style.display = "block";
+                resEl.innerHTML = "<span style='color:#fda4af;'>⚠️ لم يتم التقاط الصوت — تأكد من السماح بصلاحية الميكروفون وحاول تاني.</span>";
+              }
+            };
+            rec.onend = function () {
+              activeRecV29 = null;
+              speakBtn.textContent = "🎤 انطق وقيس دقتك";
+            };
+            rec.start();
+          } catch (e) {
+            activeRecV29 = null;
+            speakBtn.textContent = "🎤 انطق وقيس دقتك";
+          }
+        });
+      }
     })();
   </script>
 </body>
