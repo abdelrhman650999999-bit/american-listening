@@ -381,7 +381,7 @@ window.PLATFORM_CONFIG = {
   function injectGlobalStyles() {
     if (document.getElementById("alpV42Styles")) return;
     var page = getPageName();
-    var isSubpage = ["challenge.html", "interview.html", "roleplay.html", "shadowing.html", "decoder.html", "cinema.html", "stories.html", "podcast.html", "coach.html", "flashcards.html", "dictation.html", "reels.html", "callcenter.html", "accent.html", "grammar.html", "reading.html", "placement.html", "certificate.html", "vault.html"].indexOf(page) !== -1;
+    var isSubpage = ["interview.html", "roleplay.html", "shadowing.html", "stories.html", "podcast.html", "coach.html", "flashcards.html", "dictation.html", "reels.html", "callcenter.html", "accent.html", "grammar.html", "reading.html", "placement.html", "certificate.html", "vault.html"].indexOf(page) !== -1;
 
     var css = "";
     if (isSubpage) {
@@ -525,7 +525,7 @@ window.PLATFORM_CONFIG = {
 
   function injectSubpageDock() {
     var page = getPageName();
-    var subpages = ["challenge.html", "interview.html", "roleplay.html", "shadowing.html", "decoder.html", "cinema.html", "stories.html", "accent.html", "grammar.html", "reading.html", "placement.html", "certificate.html", "vault.html"];
+    var subpages = ["interview.html", "roleplay.html", "shadowing.html", "stories.html", "accent.html", "grammar.html", "reading.html", "placement.html", "certificate.html", "vault.html"];
     if (subpages.indexOf(page) === -1 || document.getElementById("alpSubDock")) return;
     var isLight = document.documentElement.getAttribute("data-theme") === "light";
     var nav = document.createElement("nav");
@@ -534,7 +534,7 @@ window.PLATFORM_CONFIG = {
     nav.setAttribute("aria-label", "التنقل السريع");
     nav.innerHTML =
       '<a href="index.html" class="alp-sd-item"><span class="alp-sd-ico">🏠</span><span>الرئيسية</span></a>' +
-      '<a href="challenge.html" class="alp-sd-item' + (page === "challenge.html" ? " active" : "") + '"><span class="alp-sd-ico">⚡</span><span>التحدي</span></a>' +
+      '<a href="callcenter.html" class="alp-sd-item' + (page === "callcenter.html" ? " active" : "") + '"><span class="alp-sd-ico">🎧</span><span>كول سنتر</span></a>' +
       '<a href="interview.html" class="alp-sd-item' + (page === "interview.html" ? " active" : "") + '"><span class="alp-sd-ico">💼</span><span>المقابلات</span></a>' +
       '<a href="vault.html" class="alp-sd-item' + (page === "vault.html" ? " active" : "") + '"><span class="alp-sd-ico">🗂️</span><span>الخزنة</span></a>' +
       '<button type="button" class="alp-sd-item" id="alpDockBackup"><span class="alp-sd-ico">💾</span><span>حفظ</span></button>' +
