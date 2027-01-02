@@ -393,17 +393,61 @@
         recognition.onend = () => {
           isListening = false;
           speakBtn.classList.remove("rec");
-          const spoken = (finalTxt || document.getElementById("agentHeard").textContent || "").toLowerCase();
-          const words = spoken.replace(/[^a-z\s]/g, " ").split(/\s+/).filter(Boolean);
-          const politeKeys = ["sorry", "apologize", "understand", "happy", "help", "assist", "check", "welcome", "calm", "listen", "solution", "thank"];
-          const politeHits = politeKeys.filter((k) => words.includes(k)).length;
-          const score = Math.min(99, Math.max(45, 50 + Math.min(30, words.length * 2) + politeHits * 7));
+          const rawHeard = (finalTxt || "").trim() || (document.getElementById("agentHeard").textContent || "").trim();
+          const isPlaceholder = rawHeard.indexOf("تحدث الآن") !== -1 || rawHeard.indexOf("لم يتم التقاط") !== -1;
+          const spoken = isPlaceholder ? "" : rawHeard.toLowerCase();
+          const words = spoken.replace(/[^a-z\s']/g, " ").split(/\s+/).filter((w) => w.length > 0);
+          const uniqWords = Array.from(new Set(words));
+
+          if (words.length === 0) {
+            document.getElementById("agentHeard").textContent = "لم يتم التقاط أي كلام إنجليزي — اضغط المايك وتحدث بوضوح.";
+            document.getElementById("qaTitle").textContent = "❌ تقييم الجودة (Call Center QA): 0%";
+            document.getElementById("qaDesc").textContent = "لم نسمع أي كلام إنجليزي! اضغط على زر المايك واتكلم بصوت واضح قرب المايك بجملة كاملة بالإنجليزي عشان يتقيّم أداؤك بواقعية.";
+            qaCard.classList.add("show");
+            return;
+          }
+
+          // 1) Fluency & Completeness (0..40 pts — based on real spoken word count)
+          const fluencyPts = words.length < 3
+            ? words.length * 5
+            : Math.min(40, Math.round(12 + (words.length - 2) * 2.5));
+
+          // 2) Call Center Empathy & Resolution Keywords (0..35 pts)
+          const politeKeys = [
+            "sorry", "apologize", "understand", "frustrating", "happy", "glad",
+            "help", "assist", "check", "checking", "immediately", "right", "away",
+            "resolve", "fix", "solution", "thank", "appreciate", "patience",
+            "sure", "certainly", "account", "connection", "line", "service",
+            "please", "welcome", "calm", "listen", "definitely", "moment", "verify"
+          ];
+          const politeHits = politeKeys.filter((k) => uniqWords.includes(k)).length;
+          const empathyPts = Math.min(35, politeHits * 7);
+
+          // 3) Relevance to Scenario Model Answer (0..25 pts)
+          const stopWords = new Set(["the","a","an","is","are","i","you","to","for","and","of","in","it","on","this","that","your","my","am","im","i'm"]);
+          const modelWords = String((CALLS[curIdx] && CALLS[curIdx].model) || "")
+            .toLowerCase().replace(/[^a-z\s']/g, " ").split(/\s+/)
+            .filter((w) => w.length > 2 && !stopWords.has(w));
+          const uniqModel = Array.from(new Set(modelWords));
+          const matchedModel = uniqModel.filter((w) => uniqWords.includes(w)).length;
+          const relevancePts = uniqModel.length
+            ? Math.min(25, Math.round((matchedModel / Math.max(4, uniqModel.length * 0.6)) * 25))
+            : 0;
+
+          const score = Math.min(100, Math.max(5, fluencyPts + empathyPts + relevancePts));
           qaScores[CALLS[curIdx].id] = Math.max(qaScores[CALLS[curIdx].id] || 0, score);
           try { localStorage.setItem("alp_call_qa", JSON.stringify(qaScores)); } catch (e) {}
-          document.getElementById("qaTitle").textContent = "🏆 تقييم الجودة (Call Center QA): " + score + "%";
-          document.getElementById("qaDesc").textContent = score >= 85
-            ? "ممتاز جداً! نبرة مهذبة واحترافية وجاهز تماماً لأكونتات أمريكا وكندا."
-            : "جيد! حاول تستخدم كلمات تعاطف وحل سريع زي (apologize / understand / check right away) عشان ترفع تقييم الـ QA فوق 90%.";
+
+          const icon = score >= 85 ? "🏆" : score >= 70 ? "✅" : score >= 50 ? "⚡" : "⚠️";
+          document.getElementById("qaTitle").textContent = icon + " تقييم الجودة (Call Center QA): " + score + "%";
+          document.getElementById("qaDesc").textContent =
+            score >= 85
+              ? "ممتاز جداً! رد احترافي كامل وفيه تعاطف وحل سريع — جاهز لأكونتات أمريكا وكندا."
+              : score >= 70
+              ? "جيد جداً! قريب من مستوى القبول — أضف جملة حل أوضح زي (I'm checking your connection right away) عشان تعدي 85%."
+              : score >= 50
+              ? "مقبول كبداية (" + words.length + " كلمات)، لكن محتاج رد أطول وكلمات تعاطف زي (apologize / understand / check right away)."
+              : "ضعيف (" + words.length + " كلمات فقط) — حاول تقول جملة كاملة بتعتذر فيها للعميل وتعرض الحل زي الرد النموذجي فوق.";
           qaCard.classList.add("show");
           renderTabs();
         };
