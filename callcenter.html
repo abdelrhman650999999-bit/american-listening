@@ -160,6 +160,22 @@
     .exam-opt.ok{border-color:#10b981;background:rgba(16,185,129,0.18);color:#6ee7b7;}
     .exam-opt.bad{border-color:#f43f5e;background:rgba(244,63,94,0.18);color:#fda4af;}
     .exam-score{font-size:52px;font-weight:900;color:#f5c542;line-height:1.1;margin:8px 0;}
+
+    .turn-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:11.5px;font-weight:900;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.4);color:#7dd3fc;margin-bottom:8px;}
+    .turn-pill.t2{background:rgba(245,197,66,0.16);border-color:rgba(245,197,66,0.48);color:#fde68a;}
+    .react-banner{display:none;margin:0 auto 10px;padding:8px 12px;border-radius:12px;font-size:12px;font-weight:800;line-height:1.5;max-width:460px;}
+    .react-banner.show{display:block;}
+    .react-banner.good{background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;}
+    .react-banner.warn{background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.45);color:#fde68a;}
+    .reply-fallback{margin-top:12px;display:flex;gap:8px;align-items:center;}
+    .reply-inp{flex:1;background:rgba(2,6,23,0.85);border:1px solid rgba(148,163,184,0.3);border-radius:12px;padding:10px 12px;color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:13px;outline:none;direction:ltr;}
+    .reply-inp:focus{border-color:#38bdf8;}
+    .reply-send{border:none;border-radius:12px;padding:10px 14px;background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap;}
+    .qa-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0 12px;}
+    .qa-metric{background:rgba(2,6,23,0.65);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:8px 10px;text-align:center;}
+    .qa-metric strong{display:block;font-size:15px;color:#fde68a;}
+    .qa-metric span{font-size:11px;color:#94a3b8;font-weight:700;}
+    .ctab.locked{opacity:0.82;border-style:dashed;}
   </style>
 </head>
 <body>
@@ -174,13 +190,6 @@
       <button class="cc-mode-btn" id="ccTabExam">🎯 اختبار الجاهزية (مجاني)</button>
       <button class="cc-mode-btn active" id="ccTabPractice">📞 محاكي المكالمات لايف</button>
     </div>
-
-    <section class="pro-wall hidden" id="proWall">
-      <div style="font-size:44px;margin-bottom:8px;">📞🔒</div>
-      <div style="font-size:17px;font-weight:900;color:var(--gold-l);margin-bottom:6px;">محاكي مكالمات الكول سنتر الأمريكية لايف — حصري PRO</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;">استقبل مكالمات حقيقية من عملاء أمريكيين غاضبين ومديري HR بأصوات استوديو طبيعية، ورد عليهم بالمايك مع تقييم فوري لجودة المكالمة (QA Score)!</div>
-      <button class="btn gold" id="unlockCallBtn" style="padding:12px 24px;font-size:14px;">👑 فتح PRO الآن (100 ج.م مدى الحياة)</button>
-    </section>
 
     <section class="exam-box hidden" id="ccExamBox">
       <div id="ccExamIntro" style="text-align:center;">
@@ -221,31 +230,35 @@
       <section class="phone-screen">
         <div class="call-badge" id="callBadge">📲 مكالمة واردة من الولايات المتحدة</div>
         <div class="caller-ava" id="callerAva">🇺🇸</div>
-        <div class="caller-name" id="callerName">Michael Carter</div>
-        <div class="caller-num" id="callerNum">+1 (212) 555-0194</div>
-        <div class="caller-loc" id="callerLoc">New York, NY • Tech Support Escalation</div>
+        <div class="caller-name" id="callerName">Mark Dawson</div>
+        <div class="caller-num" id="callerNum">+1 (312) 555-0182</div>
+        <div class="caller-loc" id="callerLoc">Chicago, IL • Billing Support</div>
 
         <div id="ringView">
           <button class="answer-btn" id="answerBtn" aria-label="رد على المكالمة">📞</button>
-          <div style="font-size:12.5px;font-weight:800;color:#6ee7b7;margin-top:10px;">اضغط للرد على العميل الأمريكي فوراً</div>
+          <div style="font-size:12.5px;font-weight:800;color:#6ee7b7;margin-top:10px;" id="ringHint">اضغط للرد على العميل الأمريكي فوراً (تجربة مجانية)</div>
         </div>
 
         <div id="activeView" class="hidden">
           <div class="call-timer" id="callTimer">00:00</div>
+          <div class="turn-pill" id="turnPill">الرد 1 من 2 • اسمع الشكوى ورد</div>
+          <div class="react-banner" id="reactBanner"></div>
 
-          <div style="display:flex;justify-content:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-            <button class="btn" id="replayCallerBtn">🔊 إعادة كلام المتصل</button>
-            <button class="btn" id="toggleScriptBtn">👁️ إظهار/إخفاء النص</button>
+          <div style="display:flex;justify-content:center;gap:7px;margin-bottom:10px;flex-wrap:wrap;">
+            <button class="btn" id="replayCallerBtn">🔊 إعادة (1.0x)</button>
+            <button class="btn" id="slowCallerBtn">🐢 بطيء (0.78x)</button>
+            <button class="btn" id="toggleScriptBtn">👁️ إظهار كلام العميل</button>
+            <button class="btn" id="toggleHintBtn">💡 إظهار رد مقترح</button>
           </div>
 
-          <div class="script-box" id="callerScriptBox">
+          <div class="script-box hidden" id="callerScriptBox">
             <div style="font-size:11px;font-weight:900;color:#38bdf8;margin-bottom:4px;">🗣️ كلام المتصل الأمريكي:</div>
             <div class="sc-en" id="callerEn"></div>
             <div class="sc-ar" id="callerAr"></div>
           </div>
 
-          <div class="agent-hint">
-            <div style="font-size:11px;font-weight:900;color:var(--gold-l);margin-bottom:4px;">🎯 ردك الاحترافي المقترح (اقرأه أو رد بأسلوبك في المايك):</div>
+          <div class="agent-hint hidden" id="agentHintBox">
+            <div style="font-size:11px;font-weight:900;color:var(--gold-l);margin-bottom:4px;">🎯 رد احترافي مقترح (للمساعدة فقط):</div>
             <div class="sc-en" id="agentModel" style="color:#fde68a;"></div>
           </div>
 
@@ -254,11 +267,17 @@
             <button class="hangup-btn" id="hangupBtn" aria-label="إنهاء المكالمة">📵</button>
           </div>
           <div id="agentHeard" style="margin-top:10px;font-family:'Plus Jakarta Sans',sans-serif;direction:ltr;font-size:13.5px;font-weight:700;color:#7dd3fc;min-height:20px;"></div>
+
+          <div class="reply-fallback">
+            <input type="text" id="textReplyInput" class="reply-inp" placeholder="أو اكتب ردك بالإنجليزي هنا لو المايك مش متاح..." autocomplete="off" />
+            <button type="button" id="sendTextReplyBtn" class="reply-send">إرسال ↵</button>
+          </div>
         </div>
       </section>
 
       <section class="qa-card" id="qaCard">
         <div style="font-size:15px;font-weight:900;color:#6ee7b7;margin-bottom:6px;" id="qaTitle">✅ تقرير جودة المكالمة (Call Center QA)</div>
+        <div class="qa-grid" id="qaGrid"></div>
         <div style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:12px;" id="qaDesc"></div>
         <button class="btn gold" id="nextCallBtn">📲 استقبل المكالمة التالية ⬅</button>
       </section>
@@ -269,26 +288,147 @@
   <script>
     (function () {
       const CALLS = [
-        { id: 1, tag: "عميل غاضب #1", ava: "😠", name: "David Miller", num: "+1 (212) 555-0194", loc: "New York, NY • Internet Outage", audio: "audio/roleplay/rp_2_1.mp3", en: "Look, I've been waiting on hold for twenty minutes and my internet has been completely dead since last night!", ar: "أنا مستني على الانتظار بقالي 20 دقيقة والإنترنت فاصل تماماً من إمبارح بالليل!", model: "I sincerely apologize for the long wait, Mr. Miller. I completely understand how frustrating this is, and I'm checking your connection right away." },
-        { id: 2, tag: "تصعيد فني #2", ava: "💼", name: "David Miller", num: "+1 (212) 555-0194", loc: "New York, NY • Work From Home Emergency", audio: "audio/roleplay/rp_2_2.mp3", en: "I already restarted the router twice! I work from home and I have a huge client meeting in an hour. What are you gonna do about it?", ar: "أنا رسترت الراوتر مرتين! بشتغل من البيت وعندي اجتماع مهم بعد ساعة، هتعمل إيه؟", model: "I hear you completely and I know how important your meeting is. Let me reset your signal from our end right now and apply a credit to your account." },
-        { id: 3, tag: "إغلاق راقي #3", ava: "😊", name: "David Miller", num: "+1 (212) 555-0194", loc: "New York, NY • Resolution & CSAT", audio: "audio/roleplay/rp_2_3.mp3", en: "Alright, I appreciate you actually checking my line and crediting my account. Thanks for taking care of this quickly.", ar: "تمام، أقدر إنك راجعت الخط وعملتلي رصيد تعويض، شكراً لسرعة الحل.", model: "You're very welcome, Mr. Miller! Is there anything else I can assist you with today? Thank you for calling and have a great meeting!" },
-        { id: 4, tag: "HR هاتفية #4", ava: "👩‍💼", name: "Sarah Jenkins (HR)", num: "+1 (312) 555-0148", loc: "Chicago, IL • Teleperformance US Account", audio: "audio/interview/iq_1.mp3", en: "Tell me a little bit about yourself.", ar: "احكيلي شوية عن نفسك.", model: "I'm a detail-oriented communicator who enjoys solving customer problems calmly and clearly with strong American English listening skills." },
-        { id: 5, tag: "HR هاتفية #5", ava: "👩‍💼", name: "Sarah Jenkins (HR)", num: "+1 (312) 555-0148", loc: "Chicago, IL • Customer Service Fit", audio: "audio/interview/iq_3.mp3", en: "How would you handle an angry or upset customer?", ar: "إزاي بتتعامل مع عميل غاضب أو متضايق؟", model: "First, I stay calm and listen without interrupting so the customer feels heard. Then I empathize sincerely and focus immediately on a clear solution." }
+        {
+          id: 1, free: true, tag: "خصم مكرر #1", ava: "💳",
+          name: "Mark Dawson", num: "+1 (312) 555-0182", loc: "Chicago, IL • Billing Support",
+          turns: [
+            {
+              audio: "audio/callcenter/cc_1_1.mp3",
+              en: "Hey, I just checked my bank statement and you guys charged my credit card twice for forty-nine dollars this morning! Can you fix this right now?",
+              ar: "أهلاً، لسه مراجع كشف حساب البنك ولقيتكم خصمتوا 49 دولار مرتين من الفيزا النهاردة الصبح! ممكن تصلّحوا ده دلوقتي حالاً؟",
+              model: "I sincerely apologize for the double charge, Mr. Dawson. I completely understand your concern, and I am reviewing your account right now to process a refund for the extra charge."
+            },
+            {
+              audio: "audio/callcenter/cc_1_2.mp3",
+              en: "Okay, how long is the refund gonna take to show back up in my bank account, and will I get a confirmation email?",
+              ar: "تمام، الاسترجاع هياخد قد إيه عشان يظهر في حسابي البنكي، وهيجيلي إيميل تأكيد؟",
+              model: "Your refund will appear within three to five business days, and I have already sent a confirmation email with your reference number. Is there anything else I can help you with today?"
+            }
+          ]
+        },
+        {
+          id: 2, free: false, tag: "شحنة مفقودة #2", ava: "📦",
+          name: "Jason Brooks", num: "+1 (512) 555-0147", loc: "Austin, TX • Order & Delivery",
+          turns: [
+            {
+              audio: "audio/callcenter/cc_2_1.mp3",
+              en: "Hi, my tracking says my package was delivered two hours ago, but there is nothing at my front door. It is a birthday gift I need for tonight!",
+              ar: "أهلاً، التتبع بيقول إن الشحنة اتسلمت من ساعتين بس مفيش حاجة قدام باب البيت، ودي هدية عيد ميلاد محتاجها النهاردة بالليل!",
+              model: "I'm so sorry about that, Mr. Brooks, especially since it's a birthday gift for tonight. Let me check the carrier delivery photo and your order details right away."
+            },
+            {
+              audio: "audio/callcenter/cc_2_2.mp3",
+              en: "Wait, I already checked with my neighbors and around the porch. Can you either send a replacement overnight or refund my order today?",
+              ar: "استنى، أنا فعلاً سألت الجيران ودورت حوالين المدخل. تقدر تبعت بديل شحن سريع لبكرة أو ترجعلي الفلوس النهاردة؟",
+              model: "I completely understand. I can issue a full refund right now or ship a free overnight replacement immediately—whichever you prefer. Which option works best for you?"
+            }
+          ]
+        },
+        {
+          id: 3, free: false, tag: "إلغاء رحلة #3", ava: "✈️",
+          name: "Kevin Hayes", num: "+1 (404) 555-0193", loc: "Atlanta, GA • US Airlines Desk",
+          turns: [
+            {
+              audio: "audio/callcenter/cc_3_1.mp3",
+              en: "I just got a text that my flight to Boston was canceled! I have a business presentation tomorrow morning at nine, so I need to get on another flight tonight.",
+              ar: "لسه واصلتني رسالة إن رحلتي لبوسطن اتلغت! عندي عرض شغل مهم بكرة الصبح الساعة 9 ولازم أطلع على رحلة تانية النهاردة بالليل.",
+              model: "I sincerely apologize for the disruption, Mr. Hayes. I know how important your morning presentation is, so let me check the next available flights to Boston tonight right away."
+            },
+            {
+              audio: "audio/callcenter/cc_3_2.mp3",
+              en: "Alright, if you can put me on the seven thirty flight, is there any extra fee for changing it, and will my checked bag transfer automatically?",
+              ar: "تمام، لو حجزتلي على رحلة 7 ونص، هل في أي رسوم إضافية للتغيير، وشنطتي هتتنقل تلقائي؟",
+              model: "There is zero change fee since the flight was canceled, and your checked bag will transfer automatically to the seven thirty flight. I've confirmed your seat and sent your updated boarding pass."
+            }
+          ]
+        },
+        {
+          id: 4, free: false, tag: "انقطاع نت #4", ava: "📡",
+          name: "Daniel Reed", num: "+1 (206) 555-0164", loc: "Seattle, WA • Tech Support",
+          turns: [
+            {
+              audio: "audio/callcenter/cc_4_1.mp3",
+              en: "My home internet has been cutting out every ten minutes since noon, and I work from home. I already restarted the modem twice and the light is still blinking orange.",
+              ar: "الإنترنت المنزلي بيفصل كل 10 دقايق من الضهر وأنا بشتغل من البيت. رسترت المودم مرتين واللمبة لسه بتنور برتقالي.",
+              model: "I'm really sorry for the trouble, Mr. Reed, especially while you're working from home. Let me run a remote line diagnostic and reset your signal from our end right now."
+            },
+            {
+              audio: "audio/callcenter/cc_4_2.mp3",
+              en: "Okay, if you reset the line from your end, how long will I be offline, and can you schedule a technician if it drops again?",
+              ar: "تمام، لو عملت ريسيت للخط من عندك، هفضل أوفلاين قد إيه، وممكن تحجزلي فني لو فصل تاني؟",
+              model: "The reset takes about two minutes, and if the connection drops again I will immediately schedule a priority technician visit at no charge and note it on your account."
+            }
+          ]
+        },
+        {
+          id: 5, free: false, tag: "إلغاء اشتراك #5", ava: "💼",
+          name: "Brian Foster", num: "+1 (303) 555-0129", loc: "Denver, CO • Retention Specialist",
+          turns: [
+            {
+              audio: "audio/callcenter/cc_5_1.mp3",
+              en: "Hi, I am calling to cancel my monthly plan. The price just went up by fifteen dollars and honestly I barely use half the features anymore.",
+              ar: "أهلاً، بتصل عشان ألغي الباقة الشهرية. السعر زاد 15 دولار وبصراحة أنا بالكاد بستخدم نص المميزات.",
+              model: "I completely understand, Mr. Foster, and thank you for being a loyal customer. Before I cancel, I can offer you a thirty percent loyalty discount for the next three months to lower your bill."
+            },
+            {
+              audio: "audio/callcenter/cc_5_2.mp3",
+              en: "Hmm, a thirty percent discount for three months sounds fair, actually. Just make sure there is no contract and I can still cancel anytime, okay?",
+              ar: "همم، خصم 30% لمدة 3 شهور معقول فعلاً. بس اتأكدلي إن مفيش عقد وأقدر ألغي في أي وقت، تمام؟",
+              model: "Absolutely, there is no contract at all and you can cancel anytime with one click. I have applied the thirty percent discount now and emailed you the updated billing summary."
+            }
+          ]
+        },
+        {
+          id: 6, free: false, tag: "احتيال بنكي #6", ava: "🛡️",
+          name: "Robert Grant", num: "+1 (305) 555-0175", loc: "Miami, FL • Bank Fraud Dept",
+          turns: [
+            {
+              audio: "audio/callcenter/cc_6_1.mp3",
+              en: "I just got a fraud alert for a three hundred dollar purchase in California, and I am sitting here in Florida! Please tell me you can freeze my card right now.",
+              ar: "لسه جايلي تنبيه احتيال لعملية شراء بـ 300 دولار في كاليفورنيا وأنا قاعد هنا في فلوريدا! قولي إنك تقدر تجمد الكارت حالاً.",
+              model: "I have frozen your card immediately, Mr. Grant, so no further charges can go through. Let me verify your account and open a fraud dispute for that three hundred dollar transaction right away."
+            },
+            {
+              audio: "audio/callcenter/cc_6_2.mp3",
+              en: "Thank goodness. When will the new replacement card arrive, and am I going to be responsible for that three hundred dollar charge?",
+              ar: "الحمد لله. الكارت البديل هيوصل إمتى، وهل أنا هتحمل مبلغ الـ 300 دولار ده؟",
+              model: "You have zero liability for unauthorized charges, so we are reversing the three hundred dollars immediately. Your new replacement card will arrive via express mail within two to three business days."
+            }
+          ]
+        }
       ];
 
-      let curIdx = 0, callSec = 0, timerId = null, curAudio = null, showScript = true, qaScores = {};
+      let curIdx = 0, turnIdx = 0, callSec = 0, timerId = null, curAudio = null;
+      let showScript = false, showHint = false;
+      let qaScores = {}, turnScores = [], turnReadyAt = 0;
       let recognition = null, isListening = false;
-      try { qaScores = JSON.parse(localStorage.getItem("alp_call_qa") || "{}"); } catch (e) {}
+      try { qaScores = JSON.parse(localStorage.getItem("alp_call_qa_v2") || "{}"); } catch (e) {}
 
-      const proWall = document.getElementById("proWall");
       const callBody = document.getElementById("callBody");
       const ringView = document.getElementById("ringView");
       const activeView = document.getElementById("activeView");
       const qaCard = document.getElementById("qaCard");
       const speakBtn = document.getElementById("speakAgentBtn");
+      const textInput = document.getElementById("textReplyInput");
+      const sendTextBtn = document.getElementById("sendTextReplyBtn");
+      const turnPill = document.getElementById("turnPill");
+      const reactBanner = document.getElementById("reactBanner");
 
       function isPro() {
         return window.ALP_AUTH ? window.ALP_AUTH.isPro() : (localStorage.getItem("alp_vip_unlocked") === "true");
+      }
+
+      function canAccessCall(call) {
+        return !!call.free || isPro();
+      }
+
+      function promptUnlock(call) {
+        if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) {
+          window.ALP_AUTH.openUpgradeModal(
+            "افتح باقي مكالمات الكول سنتر الأمريكية (6 مواقف تفاعلية بـ 12 صوت استوديو) + كل الدروس والقصص بـ 100 ج.م مدى الحياة.",
+            function () { renderTabs(); loadCall(curIdx); }
+          );
+        }
       }
 
       function updateQaPill() {
@@ -301,36 +441,73 @@
         const box = document.getElementById("callTabs");
         box.innerHTML = "";
         CALLS.forEach((c, i) => {
+          const unlocked = canAccessCall(c);
           const b = document.createElement("button");
-          b.className = "ctab" + (i === curIdx ? " active" : "");
-          b.textContent = (qaScores[c.id] >= 70 ? "✅ " : "📞 ") + c.tag;
-          b.onclick = () => { endCall(); loadCall(i); };
+          b.className = "ctab" + (i === curIdx ? " active" : "") + (!unlocked ? " locked" : "");
+          const prefix = !unlocked ? "🔒 " : (qaScores[c.id] >= 70 ? "✅ " : (c.free ? "🆓 " : "📞 "));
+          b.textContent = prefix + c.tag;
+          b.onclick = () => {
+            if (!canAccessCall(c)) { promptUnlock(c); return; }
+            endCall();
+            loadCall(i);
+          };
           box.appendChild(b);
         });
         updateQaPill();
       }
 
+      function syncRevealBoxes() {
+        document.getElementById("callerScriptBox").classList.toggle("hidden", !showScript);
+        document.getElementById("agentHintBox").classList.toggle("hidden", !showHint);
+        document.getElementById("toggleScriptBtn").textContent = showScript ? "🙈 إخفاء كلام العميل" : "👁️ إظهار كلام العميل";
+        document.getElementById("toggleHintBtn").textContent = showHint ? "🙈 إخفاء الرد المقترح" : "💡 إظهار رد مقترح";
+      }
+
+      function loadTurnUI() {
+        const turn = CALLS[curIdx].turns[turnIdx];
+        showScript = false;
+        showHint = false;
+        syncRevealBoxes();
+        document.getElementById("callerEn").textContent = turn.en;
+        document.getElementById("callerAr").textContent = turn.ar;
+        document.getElementById("agentModel").textContent = turn.model;
+        document.getElementById("agentHeard").textContent = "";
+        textInput.value = "";
+        turnPill.className = "turn-pill" + (turnIdx === 1 ? " t2" : "");
+        turnPill.textContent = turnIdx === 0
+          ? "الرد 1 من 2 • اسمع شكوى العميل ورد"
+          : "الرد 2 من 2 • العميل بيرد عليك — اقفل المكالمة باحترافية";
+      }
+
       function loadCall(i) {
         curIdx = i;
+        turnIdx = 0;
+        turnScores = [];
         const c = CALLS[i];
         document.getElementById("callerAva").textContent = c.ava;
         document.getElementById("callerName").textContent = c.name;
         document.getElementById("callerNum").textContent = c.num;
         document.getElementById("callerLoc").textContent = c.loc;
-        document.getElementById("callerEn").textContent = c.en;
-        document.getElementById("callerAr").textContent = c.ar;
-        document.getElementById("agentModel").textContent = c.model;
-        document.getElementById("agentHeard").textContent = "";
+        document.getElementById("ringHint").textContent = c.free
+          ? "اضغط للرد على العميل الأمريكي فوراً (تجربة مجانية بالكامل)"
+          : "اضغط للرد على العميل الأمريكي فوراً";
         document.getElementById("callBadge").textContent = "📲 مكالمة واردة من الولايات المتحدة";
+        reactBanner.className = "react-banner";
+        reactBanner.textContent = "";
+        loadTurnUI();
         ringView.classList.remove("hidden");
         activeView.classList.add("hidden");
         qaCard.classList.remove("show");
         renderTabs();
       }
 
-      function playCaller() {
+      function playCaller(rate) {
+        const turn = CALLS[curIdx].turns[turnIdx];
         if (curAudio) { curAudio.pause(); curAudio.currentTime = 0; }
-        curAudio = new Audio(CALLS[curIdx].audio);
+        curAudio = new Audio(turn.audio);
+        curAudio.playbackRate = rate || 1.0;
+        curAudio.onended = () => { turnReadyAt = Date.now(); };
+        turnReadyAt = Date.now();
         curAudio.play().catch(() => {});
       }
 
@@ -343,34 +520,136 @@
       }
 
       document.getElementById("answerBtn").onclick = () => {
-        if (!isPro()) return;
+        const c = CALLS[curIdx];
+        if (!canAccessCall(c)) { promptUnlock(c); return; }
         try { if (navigator.vibrate) navigator.vibrate([120, 80, 120]); } catch (e) {}
         callSec = 0;
+        turnIdx = 0;
+        turnScores = [];
+        loadTurnUI();
         document.getElementById("callTimer").textContent = "00:00";
         document.getElementById("callBadge").textContent = "🟢 مكالمة جارية الآن • LIVE";
         ringView.classList.add("hidden");
         activeView.classList.remove("hidden");
+        qaCard.classList.remove("show");
         timerId = setInterval(() => {
           callSec++;
           document.getElementById("callTimer").textContent =
             String(Math.floor(callSec / 60)).padStart(2, "0") + ":" + String(callSec % 60).padStart(2, "0");
         }, 1000);
-        playCaller();
+        playCaller(1.0);
       };
 
-      document.getElementById("replayCallerBtn").onclick = playCaller;
-      document.getElementById("toggleScriptBtn").onclick = () => {
-        showScript = !showScript;
-        document.getElementById("callerScriptBox").classList.toggle("hidden", !showScript);
-      };
+      document.getElementById("replayCallerBtn").onclick = () => playCaller(1.0);
+      document.getElementById("slowCallerBtn").onclick = () => playCaller(0.78);
+      document.getElementById("toggleScriptBtn").onclick = () => { showScript = !showScript; syncRevealBoxes(); };
+      document.getElementById("toggleHintBtn").onclick = () => { showHint = !showHint; syncRevealBoxes(); };
       document.getElementById("hangupBtn").onclick = () => { endCall(); loadCall(curIdx); };
 
+      function evaluateAgentReply(rawText) {
+        const respSec = turnReadyAt ? Math.max(1, Math.round((Date.now() - turnReadyAt) / 1000)) : 8;
+        const spoken = String(rawText || "").trim().toLowerCase();
+        const words = spoken.replace(/[^a-z\s']/g, " ").split(/\s+/).filter((w) => w.length > 0);
+        const uniqWords = Array.from(new Set(words));
+
+        if (words.length === 0) {
+          document.getElementById("agentHeard").textContent = "لم يتم التقاط أي كلام إنجليزي — اتكلم بالمايك أو اكتب ردك بالإنجليزي تحت.";
+          document.getElementById("qaTitle").textContent = "❌ تقييم الجودة (Call Center QA): 0%";
+          document.getElementById("qaGrid").innerHTML =
+            '<div class="qa-metric"><strong>0/30</strong><span>الطلاقة</span></div>' +
+            '<div class="qa-metric"><strong>0/30</strong><span>التعاطف</span></div>' +
+            '<div class="qa-metric"><strong>0/25</strong><span>دقة الحل</span></div>' +
+            '<div class="qa-metric"><strong>0/15</strong><span>سرعة الرد</span></div>';
+          document.getElementById("qaDesc").textContent = "اكتب أو قول جملة إنجليزية كاملة فيها اعتذار وحل للعميل عشان يتقيّم أداؤك.";
+          qaCard.classList.add("show");
+          return;
+        }
+
+        // 1) Fluency (0..30)
+        const fluencyPts = words.length < 3 ? words.length * 4 : Math.min(30, Math.round(10 + (words.length - 2) * 1.9));
+
+        // 2) Empathy & Call Center Professionalism (0..30)
+        const politeKeys = [
+          "sorry", "apologize", "understand", "concern", "frustrating", "trouble",
+          "happy", "glad", "help", "assist", "check", "checking", "reviewing",
+          "immediately", "right", "away", "resolve", "fix", "refund", "credit",
+          "replace", "replacement", "confirm", "confirmation", "email", "thank",
+          "appreciate", "patience", "sure", "certainly", "absolutely", "freeze",
+          "frozen", "reset", "schedule", "discount", "cancel", "anytime", "zero", "fee"
+        ];
+        const politeHits = politeKeys.filter((k) => uniqWords.includes(k)).length;
+        const empathyPts = Math.min(30, politeHits * 6);
+
+        // 3) Resolution Match with current turn model (0..25)
+        const stopWords = new Set(["the","a","an","is","are","i","you","to","for","and","of","in","it","on","this","that","your","my","am","im","i'm","will","can","be","with"]);
+        const modelWords = String(CALLS[curIdx].turns[turnIdx].model || "")
+          .toLowerCase().replace(/[^a-z\s']/g, " ").split(/\s+/)
+          .filter((w) => w.length > 2 && !stopWords.has(w));
+        const uniqModel = Array.from(new Set(modelWords));
+        const matchedModel = uniqModel.filter((w) => uniqWords.includes(w)).length;
+        const relevancePts = uniqModel.length
+          ? Math.min(25, Math.round((matchedModel / Math.max(4, uniqModel.length * 0.55)) * 25))
+          : 0;
+
+        // 4) Response Speed (0..15)
+        const speedPts = respSec <= 10 ? 15 : respSec <= 18 ? 11 : respSec <= 30 ? 7 : 4;
+
+        const score = Math.min(100, Math.max(5, fluencyPts + empathyPts + relevancePts + speedPts));
+        turnScores.push({ score, fluencyPts, empathyPts, relevancePts, speedPts, wordsCount: words.length, respSec });
+
+        if (turnIdx === 0) {
+          // Advance interactively to Turn 2 with realistic customer reaction!
+          reactBanner.className = "react-banner show " + (score >= 60 ? "good" : "warn");
+          reactBanner.textContent = score >= 60
+            ? "✅ ردك الأول قوي (" + score + "%) — العميل هدي شوية وبيسألك سؤال المتابعة دلوقتي..."
+            : "⚡ ردك الأول محتاج تعاطف وحل أوضح (" + score + "%) — العميل لسه متوتر وبيسألك تاني...";
+          turnIdx = 1;
+          loadTurnUI();
+          setTimeout(() => playCaller(1.0), 450);
+          return;
+        }
+
+        // Final combined 2-turn QA report
+        endCall();
+        const avg = (k) => Math.round(turnScores.reduce((s, x) => s + x[k], 0) / turnScores.length);
+        const finalScore = avg("score");
+        qaScores[CALLS[curIdx].id] = Math.max(qaScores[CALLS[curIdx].id] || 0, finalScore);
+        try { localStorage.setItem("alp_call_qa_v2", JSON.stringify(qaScores)); } catch (e) {}
+
+        const icon = finalScore >= 85 ? "🏆" : finalScore >= 70 ? "✅" : finalScore >= 50 ? "⚡" : "⚠️";
+        document.getElementById("qaTitle").textContent = icon + " التقرير النهائي للمكالمة (QA): " + finalScore + "%";
+        document.getElementById("qaGrid").innerHTML =
+          '<div class="qa-metric"><strong>' + avg("fluencyPts") + '/30</strong><span>الطلاقة</span></div>' +
+          '<div class="qa-metric"><strong>' + avg("empathyPts") + '/30</strong><span>التعاطف</span></div>' +
+          '<div class="qa-metric"><strong>' + avg("relevancePts") + '/25</strong><span>دقة الحل</span></div>' +
+          '<div class="qa-metric"><strong>' + avg("speedPts") + '/15</strong><span>سرعة الرد</span></div>';
+        document.getElementById("qaDesc").textContent =
+          finalScore >= 85
+            ? "ممتاز جداً! أدرت المكالمة كاملة (ردّين متتاليين) بتعاطف وحل واضح وسرعة استجابة ممتازة — جاهز لأكونتات أمريكا."
+            : finalScore >= 70
+            ? "جيد جداً! قريب من مستوى القبول — أضف تفاصيل الحل والتأكيد (email / days / zero fee) عشان تعدي 85%."
+            : "محتاج تدريب أكتر على الجمل الجاهزة للحل والتعاطف. جرّب تسمع العميل تاني بالسرعة البطيئة (0.78x) وترد بجمل كاملة.";
+        qaCard.classList.add("show");
+        renderTabs();
+      }
+
+      sendTextBtn.onclick = () => {
+        const val = textInput.value.trim();
+        if (!val) return;
+        if (curAudio) curAudio.pause();
+        document.getElementById("agentHeard").textContent = val;
+        evaluateAgentReply(val);
+      };
+      textInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); sendTextBtn.click(); }
+      });
+
       speakBtn.onclick = () => {
-        if (!isPro()) return;
         if (isListening) { if (recognition) recognition.stop(); return; }
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SR) {
-          document.getElementById("agentHeard").textContent = "استخدم Chrome أو Brave لتفعيل الرد بالمايك.";
+          document.getElementById("agentHeard").textContent = "المايك غير مدعوم في هذا المتصفح — اكتب ردك بالإنجليزي في الخانة تحت واضغط إرسال.";
+          textInput.focus();
           return;
         }
         if (curAudio) curAudio.pause();
@@ -395,90 +674,25 @@
           speakBtn.classList.remove("rec");
           const rawHeard = (finalTxt || "").trim() || (document.getElementById("agentHeard").textContent || "").trim();
           const isPlaceholder = rawHeard.indexOf("تحدث الآن") !== -1 || rawHeard.indexOf("لم يتم التقاط") !== -1;
-          const spoken = isPlaceholder ? "" : rawHeard.toLowerCase();
-          const words = spoken.replace(/[^a-z\s']/g, " ").split(/\s+/).filter((w) => w.length > 0);
-          const uniqWords = Array.from(new Set(words));
-
-          if (words.length === 0) {
-            document.getElementById("agentHeard").textContent = "لم يتم التقاط أي كلام إنجليزي — اضغط المايك وتحدث بوضوح.";
-            document.getElementById("qaTitle").textContent = "❌ تقييم الجودة (Call Center QA): 0%";
-            document.getElementById("qaDesc").textContent = "لم نسمع أي كلام إنجليزي! اضغط على زر المايك واتكلم بصوت واضح قرب المايك بجملة كاملة بالإنجليزي عشان يتقيّم أداؤك بواقعية.";
-            qaCard.classList.add("show");
-            return;
-          }
-
-          // 1) Fluency & Completeness (0..40 pts — based on real spoken word count)
-          const fluencyPts = words.length < 3
-            ? words.length * 5
-            : Math.min(40, Math.round(12 + (words.length - 2) * 2.5));
-
-          // 2) Call Center Empathy & Resolution Keywords (0..35 pts)
-          const politeKeys = [
-            "sorry", "apologize", "understand", "frustrating", "happy", "glad",
-            "help", "assist", "check", "checking", "immediately", "right", "away",
-            "resolve", "fix", "solution", "thank", "appreciate", "patience",
-            "sure", "certainly", "account", "connection", "line", "service",
-            "please", "welcome", "calm", "listen", "definitely", "moment", "verify"
-          ];
-          const politeHits = politeKeys.filter((k) => uniqWords.includes(k)).length;
-          const empathyPts = Math.min(35, politeHits * 7);
-
-          // 3) Relevance to Scenario Model Answer (0..25 pts)
-          const stopWords = new Set(["the","a","an","is","are","i","you","to","for","and","of","in","it","on","this","that","your","my","am","im","i'm"]);
-          const modelWords = String((CALLS[curIdx] && CALLS[curIdx].model) || "")
-            .toLowerCase().replace(/[^a-z\s']/g, " ").split(/\s+/)
-            .filter((w) => w.length > 2 && !stopWords.has(w));
-          const uniqModel = Array.from(new Set(modelWords));
-          const matchedModel = uniqModel.filter((w) => uniqWords.includes(w)).length;
-          const relevancePts = uniqModel.length
-            ? Math.min(25, Math.round((matchedModel / Math.max(4, uniqModel.length * 0.6)) * 25))
-            : 0;
-
-          const score = Math.min(100, Math.max(5, fluencyPts + empathyPts + relevancePts));
-          qaScores[CALLS[curIdx].id] = Math.max(qaScores[CALLS[curIdx].id] || 0, score);
-          try { localStorage.setItem("alp_call_qa", JSON.stringify(qaScores)); } catch (e) {}
-
-          const icon = score >= 85 ? "🏆" : score >= 70 ? "✅" : score >= 50 ? "⚡" : "⚠️";
-          document.getElementById("qaTitle").textContent = icon + " تقييم الجودة (Call Center QA): " + score + "%";
-          document.getElementById("qaDesc").textContent =
-            score >= 85
-              ? "ممتاز جداً! رد احترافي كامل وفيه تعاطف وحل سريع — جاهز لأكونتات أمريكا وكندا."
-              : score >= 70
-              ? "جيد جداً! قريب من مستوى القبول — أضف جملة حل أوضح زي (I'm checking your connection right away) عشان تعدي 85%."
-              : score >= 50
-              ? "مقبول كبداية (" + words.length + " كلمات)، لكن محتاج رد أطول وكلمات تعاطف زي (apologize / understand / check right away)."
-              : "ضعيف (" + words.length + " كلمات فقط) — حاول تقول جملة كاملة بتعتذر فيها للعميل وتعرض الحل زي الرد النموذجي فوق.";
-          qaCard.classList.add("show");
-          renderTabs();
+          evaluateAgentReply(isPlaceholder ? "" : rawHeard);
         };
         try { recognition.start(); } catch (e) { isListening = false; speakBtn.classList.remove("rec"); }
       };
 
       document.getElementById("nextCallBtn").onclick = () => {
+        const nextIdx = (curIdx + 1) % CALLS.length;
+        if (!canAccessCall(CALLS[nextIdx])) {
+          promptUnlock(CALLS[nextIdx]);
+          return;
+        }
         endCall();
-        loadCall((curIdx + 1) % CALLS.length);
+        loadCall(nextIdx);
       };
 
-      function syncGate() {
-        if (isPro()) {
-          proWall.classList.add("hidden");
-          callBody.classList.remove("hidden");
-          loadCall(curIdx);
-        } else {
-          proWall.classList.remove("hidden");
-          callBody.classList.add("hidden");
-        }
-      }
-
-      document.getElementById("unlockCallBtn").onclick = () => {
-        if (window.ALP_AUTH && window.ALP_AUTH.openUpgradeModal) {
-          window.ALP_AUTH.openUpgradeModal("افتح محاكي مكالمات الكول سنتر الأمريكية + الـ 200 قصة + الـ 20 رواية وكل الاستوديوهات بـ 100 ج.م مدى الحياة.", syncGate);
-        }
-      };
-      window.addEventListener("alp:pro-unlocked", syncGate);
-      syncGate();
+      window.addEventListener("alp:pro-unlocked", () => { renderTabs(); });
+      loadCall(0);
     })();
-  
+
     // === v20.0 Call Center Readiness Assessment (Concentrix / Teleperformance) ===
     (function () {
       const EXAM_QS = [
@@ -568,18 +782,7 @@
         tabP.classList.toggle("active", !isExam);
         tabE.classList.toggle("active", isExam);
         examBox.classList.toggle("hidden", !isExam);
-        if (isExam) {
-          if (callBody) callBody.classList.add("hidden");
-          if (proWallEl) proWallEl.classList.add("hidden");
-        } else {
-          if (hasProAccess()) {
-            if (proWallEl) proWallEl.classList.add("hidden");
-            if (callBody) callBody.classList.remove("hidden");
-          } else {
-            if (proWallEl) proWallEl.classList.remove("hidden");
-            if (callBody) callBody.classList.add("hidden");
-          }
-        }
+        if (callBody) callBody.classList.toggle("hidden", isExam);
       }
 
       tabP.onclick = () => switchTab(false);
@@ -639,7 +842,7 @@
           advice = "محتاج أسبوع واحد بس تركيز على ربط الكلمات السريع في معمل اللهجة و5 مكالمات عملية وهتعدي الإنترفيو بسهولة.";
         } else {
           verdict = "🎧 محتاج تأسيس أذن أولاً (مستوى A2)";
-          advice = "ابدأ بخطة الـ 30 يوم من الأسبوع الأول مع وضع المواصلات، وفي خلال 3 أسابيع هتلاحظ فرق ضخم في سرعة الفهم.";
+          advice = "ابدأ بخطة الـ 30 يوم من الأسبوع الأول مع راديو البث الأمريكي، وفي خلال 3 أسابيع هتلاحظ فرق ضخم في سرعة الفهم.";
         }
         document.getElementById("ccExamVerdict").textContent = verdict;
         document.getElementById("ccExamAdvice").textContent = advice;
@@ -716,7 +919,7 @@
         if (!currentIsExam) switchTab(false);
       });
 
-      if (location.search.indexOf("mode=exam") !== -1 || !hasProAccess()) {
+      if (location.search.indexOf("mode=exam") !== -1) {
         switchTab(true);
       }
     })();
