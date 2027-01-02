@@ -720,3 +720,585 @@ window.PLATFORM_CONFIG = {
     mountFloatProPill();
   }
 })();
+
+
+/* === ALP_V297_SECRET_20TAP_REEL_STUDIO === */
+(function () {
+  if (window.__ALP_SECRET_REEL_INIT) return;
+  window.__ALP_SECRET_REEL_INIT = true;
+
+  // 1) Silently track the last played studio MP3 URL across ALL 27 pages
+  window.__alpLastAudioUrl = "";
+  try {
+    var origPlay = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      try {
+        var src = this.currentSrc || this.src || "";
+        if (src && /\.mp3(\?|$)/i.test(src)) {
+          window.__alpLastAudioUrl = src;
+        }
+      } catch (e) {}
+      return origPlay.apply(this, arguments);
+    };
+  } catch (e) {}
+
+  // 2) Secret 20-tap detector (resets if idle > 950ms or tapping inputs)
+  var tapCount = 0;
+  var lastTapTime = 0;
+  var lastTargetEl = null;
+  var hintTimer = null;
+
+  function showHint(text) {
+    try {
+      var el = document.getElementById("alpSecretTapHint");
+      if (!el) {
+        el = document.createElement("div");
+        el.id = "alpSecretTapHint";
+        el.style.cssText =
+          "position:fixed;bottom:88px;right:14px;z-index:9998;background:rgba(15,23,42,0.92);border:1px solid rgba(245,200,76,0.55);color:#fde68a;padding:5px 11px;border-radius:999px;font-family:'Cairo',system-ui,sans-serif;font-size:11.5px;font-weight:800;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,0.45);direction:rtl;";
+        document.body.appendChild(el);
+      }
+      el.textContent = text;
+      el.style.display = "block";
+      clearTimeout(hintTimer);
+      hintTimer = setTimeout(function () {
+        if (el) el.style.display = "none";
+      }, 900);
+    } catch (e) {}
+  }
+
+  function extractFromTarget(el) {
+    var enParts = [];
+    var arParts = [];
+    var audioUrl = window.__alpLastAudioUrl || "";
+
+    // Find a meaningful card container near what the user tapped
+    var node = el;
+    var best = null;
+    for (var depth = 0; depth < 6 && node && node !== document.body; depth++) {
+      var txt = (node.innerText || "").trim();
+      if (txt.length >= 18 && txt.length <= 1600) {
+        best = node;
+        if (node.matches && node.matches("article, section, .card, .lesson-card, .story-card, .qa-card, .rule-card, .passage-card, [data-audio]")) {
+          break;
+        }
+      }
+      node = node.parentElement;
+    }
+    var srcEl = best || el;
+
+    // Look for explicit audio attribute inside the card
+    try {
+      if (srcEl && srcEl.querySelector) {
+        var aEl = srcEl.querySelector("audio[src], [data-audio]");
+        if (aEl) {
+          audioUrl = aEl.getAttribute("src") || aEl.getAttribute("data-audio") || audioUrl;
+        }
+      }
+    } catch (e) {}
+
+    // Split visible lines into English & Arabic
+    var rawText = (srcEl && srcEl.innerText) ? srcEl.innerText : "";
+    var lines = rawText.split(/\n+/).map(function (s) { return s.trim(); }).filter(function (s) {
+      return s.length >= 6 && s.length <= 360;
+    });
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i];
+      if (/^(🔊|🎧|⏸|▶️|📋|⬇️|🔓|👑)/.test(ln) && ln.length < 28) continue;
+      var enCount = (ln.match(/[A-Za-z]/g) || []).length;
+      var arCount = (ln.match(/[\u0600-\u06FF]/g) || []).length;
+      if (enCount >= 10 && enCount > arCount * 1.4 && enParts.length < 3) {
+        enParts.push(ln);
+      } else if (arCount >= 8 && arCount >= enCount && arParts.length < 2) {
+        if (!/(نسخ|تفعيل|اشتراك|100 ج\.م|واتساب|تشغيل|إيقاف)/.test(ln)) {
+          arParts.push(ln);
+        }
+      }
+    }
+
+    var pageTitle = (document.title || "American Listening Pro").split("|")[0].trim();
+    return {
+      title: pageTitle.slice(0, 42),
+      en: enParts.join(" ").slice(0, 260) || "I have a job interview at twenty past ten.",
+      ar: arParts.join(" ").slice(0, 200) || "عندي مقابلة شغل الساعة عشرة وتلت.",
+      audioUrl: audioUrl
+    };
+  }
+
+  document.addEventListener("pointerdown", function (e) {
+    var tgt = e.target;
+    if (!tgt) return;
+    if (tgt.closest && tgt.closest("#alpSecretReelModal")) return;
+    if (tgt.tagName === "INPUT" || tgt.tagName === "TEXTAREA" || tgt.tagName === "SELECT") return;
+
+    var now = Date.now();
+    if (now - lastTapTime > 950) {
+      tapCount = 1;
+    } else {
+      tapCount++;
+    }
+    lastTapTime = now;
+    lastTargetEl = tgt;
+
+    if (tapCount >= 15 && tapCount < 20) {
+      showHint("🎬 باقي " + (20 - tapCount) + " ضغطات لفتح استوديو الريلز");
+    } else if (tapCount >= 20) {
+      tapCount = 0;
+      lastTapTime = 0;
+      openSecretReelStudio(extractFromTarget(lastTargetEl));
+    }
+  }, true);
+
+  function wrapCanvasText(ctx, text, maxW) {
+    var words = String(text || "").trim().split(/\s+/);
+    var lines = [];
+    var cur = "";
+    for (var i = 0; i < words.length; i++) {
+      var cand = (cur ? cur + " " : "") + words[i];
+      if (ctx.measureText(cand).width <= maxW || !cur) {
+        cur = cand;
+      } else {
+        lines.push(cur);
+        cur = words[i];
+      }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function drawRoundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function ensureModal() {
+    if (document.getElementById("alpSecretReelModal")) return;
+    var st = document.createElement("style");
+    st.textContent = [
+      "#alpSecretReelModal{position:fixed;inset:0;z-index:10060;background:rgba(2,4,10,0.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:14px;direction:rtl;font-family:'Cairo',system-ui,sans-serif;}",
+      "#alpSecretReelModal.open{display:flex;}",
+      ".alp-sr-card{width:100%;max-width:440px;max-height:92vh;overflow-y:auto;background:linear-gradient(160deg,#111827,#070a12);border:1px solid rgba(245,200,76,0.52);border-radius:22px;padding:18px;color:#f8fafc;box-shadow:0 30px 70px rgba(0,0,0,0.85);}",
+      ".alp-sr-lbl{display:block;font-size:11.5px;font-weight:800;color:#fde68a;margin:8px 0 4px;}",
+      ".alp-sr-inp,.alp-sr-txt{width:100%;box-sizing:border-box;background:#04060c;border:1px solid rgba(255,255,255,0.18);border-radius:11px;padding:9px 11px;color:#fff;font-family:inherit;font-size:13px;outline:none;}",
+      ".alp-sr-txt{min-height:60px;resize:vertical;}",
+      ".alp-sr-btn{width:100%;border:none;border-radius:12px;padding:12px;font-family:inherit;font-size:13.5px;font-weight:900;cursor:pointer;margin-top:10px;background:linear-gradient(135deg,#f5c84c,#d4af37);color:#090702;}",
+      ".alp-sr-btn-green{background:linear-gradient(135deg,#10b981,#059669);color:#fff;text-decoration:none;display:block;text-align:center;box-sizing:border-box;}",
+      ".alp-sr-btn-sec{background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.4);color:#7dd3fc;}",
+      ".alp-sr-close{background:transparent;border:none;color:#94a3b8;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;width:100%;margin-top:8px;padding:6px;}"
+    ].join("");
+    document.head.appendChild(st);
+
+    var wrap = document.createElement("div");
+    wrap.id = "alpSecretReelModal";
+    wrap.innerHTML = [
+      '<div class="alp-sr-card">',
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">',
+          '<h3 style="margin:0;font-size:16px;font-weight:900;color:#fde68a;">🎬 استوديو الريلز السري</h3>',
+          '<span style="font-size:10px;font-weight:800;color:#6ee7b7;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.4);padding:2px 8px;border-radius:999px;">9:16 عمودي</span>',
+        '</div>',
+        '<div style="font-size:11.5px;color:#cbd5e1;line-height:1.5;margin-bottom:8px;">التقطت المحتوى اللي دست عليه 20 مرة! عدّل أي كلمة لو حابب وبعدين اضغط تصدير فيديو جاهز للنشر.</div>',
+        '<label class="alp-sr-lbl">العنوان فوق الفيديو:</label>',
+        '<input id="alpSrTitle" class="alp-sr-inp" />',
+        '<label class="alp-sr-lbl">الجملة الإنجليزي:</label>',
+        '<textarea id="alpSrEn" class="alp-sr-txt" dir="ltr"></textarea>',
+        '<label class="alp-sr-lbl">الترجمة / المعنى بالعربي:</label>',
+        '<textarea id="alpSrAr" class="alp-sr-txt"></textarea>',
+        '<label class="alp-sr-lbl">ملف الصوت (MP3 من التطبيق — اختياري):</label>',
+        '<input id="alpSrAudio" class="alp-sr-inp" dir="ltr" placeholder="audio/..." />',
+        '<div id="alpSrStatus" style="font-size:12px;font-weight:800;color:#7dd3fc;margin-top:8px;min-height:18px;text-align:center;"></div>',
+        '<div id="alpSrProgWrap" style="display:none;height:8px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden;margin-top:6px;"><div id="alpSrProgBar" style="height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#f5c84c);transition:width .2s;"></div></div>',
+        '<button type="button" id="alpSrRenderBtn" class="alp-sr-btn">🎬 توليد وتصدير الفيديو الآن</button>',
+        '<video id="alpSrPreview" controls playsinline style="display:none;width:100%;max-height:300px;border-radius:14px;margin-top:10px;background:#000;border:1px solid rgba(255,255,255,0.16);"></video>',
+        '<a id="alpSrDownload" class="alp-sr-btn alp-sr-btn-green" style="display:none;" download="american-listening-reel.mp4">⬇️ تحميل الفيديو جاهز للنشر</a>',
+        '<button type="button" id="alpSrCopyCap" class="alp-sr-btn alp-sr-btn-sec">📋 نسخ وصف الريل الجاهز</button>',
+        '<button type="button" id="alpSrClose" class="alp-sr-close">إغلاق الاستوديو</button>',
+      '</div>'
+    ].join("");
+    document.body.appendChild(wrap);
+
+    document.getElementById("alpSrClose").onclick = function () {
+      wrap.classList.remove("open");
+    };
+    document.getElementById("alpSrCopyCap").onclick = function () {
+      var cap =
+        "فهمت كام في المية من أول مرة قبل ما تظهر الترجمة؟ 🎧\n" +
+        "لو فهمت أقل من 70% المشكلة إن ودنك لسه ما اتعودتش على السرعة الأمريكية الطبيعية.\n\n" +
+        "اكتب تم في التعليقات وهبعتلك تطبيق أكاديمية الاستماع الأمريكي (أندرويد وآيفون) تجربه مجاناً 👇\n\n" +
+        "#تعلم_الانجليزية #اللهجة_الأمريكية #انجليزي #استماع_انجليزي #كول_سنتر";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cap).then(function () {
+          document.getElementById("alpSrCopyCap").textContent = "✅ تم نسخ الوصف!";
+          setTimeout(function () {
+            document.getElementById("alpSrCopyCap").textContent = "📋 نسخ وصف الريل الجاهز";
+          }, 2000);
+        });
+      }
+    };
+  }
+
+  function openSecretReelStudio(data) {
+    ensureModal();
+    var modal = document.getElementById("alpSecretReelModal");
+    document.getElementById("alpSrTitle").value = data.title || "تحدي الاستماع الأمريكي";
+    document.getElementById("alpSrEn").value = data.en || "";
+    document.getElementById("alpSrAr").value = data.ar || "";
+    document.getElementById("alpSrAudio").value = data.audioUrl || "";
+    document.getElementById("alpSrStatus").textContent = "";
+    document.getElementById("alpSrProgWrap").style.display = "none";
+    document.getElementById("alpSrPreview").style.display = "none";
+    document.getElementById("alpSrDownload").style.display = "none";
+
+    var renderBtn = document.getElementById("alpSrRenderBtn");
+    renderBtn.disabled = false;
+    renderBtn.onclick = function () {
+      startReelExport({
+        title: document.getElementById("alpSrTitle").value.trim() || "تحدي الاستماع الأمريكي",
+        en: document.getElementById("alpSrEn").value.trim(),
+        ar: document.getElementById("alpSrAr").value.trim(),
+        audioUrl: document.getElementById("alpSrAudio").value.trim()
+      });
+    };
+    modal.classList.add("open");
+  }
+
+  function pickRecorderMime() {
+    var candidates = [
+      "video/mp4;codecs=avc1.42E01E,mp4a.40.2",
+      "video/mp4;codecs=avc1,mp4a.40.2",
+      "video/mp4",
+      "video/webm;codecs=vp9,opus",
+      "video/webm;codecs=vp8,opus",
+      "video/webm"
+    ];
+    if (typeof MediaRecorder === "undefined") return "";
+    for (var i = 0; i < candidates.length; i++) {
+      try {
+        if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(candidates[i])) {
+          return candidates[i];
+        }
+      } catch (e) {}
+    }
+    return "";
+  }
+
+  function startReelExport(payload) {
+    var statusEl = document.getElementById("alpSrStatus");
+    var progWrap = document.getElementById("alpSrProgWrap");
+    var progBar = document.getElementById("alpSrProgBar");
+    var renderBtn = document.getElementById("alpSrRenderBtn");
+    var previewEl = document.getElementById("alpSrPreview");
+    var dlEl = document.getElementById("alpSrDownload");
+
+    if (!payload.en) {
+      statusEl.textContent = "اكتب الجملة الإنجليزي الأول.";
+      return;
+    }
+
+    var mime = pickRecorderMime();
+    if (!mime || !HTMLCanvasElement.prototype.captureStream) {
+      statusEl.textContent = "متصفحك لا يدعم تسجيل الفيديو المباشر — افتح التطبيق في Chrome أو Safari الحديث.";
+      return;
+    }
+
+    renderBtn.disabled = true;
+    progWrap.style.display = "block";
+    progBar.style.width = "2%";
+    previewEl.style.display = "none";
+    dlEl.style.display = "none";
+    statusEl.textContent = "⏳ جاري تجهيز الصوت وتصميم الفيديو...";
+
+    var W = 720, H = 1280; // Crisp 9:16 mobile-safe 60fps/30fps encode speed on Realme/iPhone
+    var canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    var ctx = canvas.getContext("2d");
+
+    // Pre-decode optional real studio MP3 via Web Audio API so audio bakes into the exported video
+    var audioCtx = null;
+    var audioBuffer = null;
+    var loadAudioPromise = Promise.resolve(null);
+
+    if (payload.audioUrl) {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+        loadAudioPromise = fetch(payload.audioUrl)
+          .then(function (r) { if (!r.ok) throw new Error("fetch"); return r.arrayBuffer(); })
+          .then(function (ab) { return audioCtx.decodeAudioData(ab); })
+          .then(function (buf) { audioBuffer = buf; })
+          .catch(function () { audioBuffer = null; });
+      } catch (e) {}
+    }
+
+    loadAudioPromise.then(function () {
+      var clipDur = audioBuffer ? Math.min(9.5, Math.max(4.5, audioBuffer.duration)) : 5.0;
+      var s1End = clipDur;
+      var s2End = clipDur * 2 + 0.35;
+      var totalDur = s2End + 3.4;
+
+      var stream = canvas.captureStream(30);
+      var dest = null;
+      if (audioCtx && audioBuffer && audioCtx.createMediaStreamDestination) {
+        dest = audioCtx.createMediaStreamDestination();
+        dest.stream.getAudioTracks().forEach(function (tr) { stream.addTrack(tr); });
+      }
+
+      var chunks = [];
+      var rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 2500000 });
+      rec.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+      rec.onstop = function () {
+        try { if (audioCtx) audioCtx.close(); } catch (e) {}
+        var isMp4 = mime.indexOf("mp4") !== -1;
+        var ext = isMp4 ? "mp4" : "webm";
+        var blob = new Blob(chunks, { type: isMp4 ? "video/mp4" : "video/webm" });
+        var url = URL.createObjectURL(blob);
+        previewEl.src = url;
+        previewEl.style.display = "block";
+        dlEl.href = url;
+        dlEl.download = "american-listening-reel." + ext;
+        dlEl.style.display = "block";
+        progBar.style.width = "100%";
+        statusEl.textContent = "✅ الفيديو جاهز! (" + (blob.size / (1024 * 1024)).toFixed(2) + " MB • " + ext.toUpperCase() + ")";
+        renderBtn.disabled = false;
+      };
+
+      function scheduleAudio(offsetSec) {
+        if (!audioCtx || !audioBuffer || !dest) return;
+        try {
+          var src = audioCtx.createBufferSource();
+          src.buffer = audioBuffer;
+          src.connect(dest);
+          src.start(audioCtx.currentTime + offsetSec, 0, clipDur);
+        } catch (e) {}
+      }
+
+      rec.start(250);
+      scheduleAudio(0.05);
+      scheduleAudio(s1End + 0.35);
+
+      var t0 = performance.now();
+      function drawFrame(now) {
+        var t = (now - t0) / 1000;
+        var pct = Math.min(99, Math.round((t / totalDur) * 100));
+        progBar.style.width = pct + "%";
+        statusEl.textContent = "⏳ جاري التصدير... " + pct + "%";
+
+        // Background gradient (dark midnight navy to obsidian)
+        var bg = ctx.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, "#101a35");
+        bg.addColorStop(0.5, "#080d1d");
+        bg.addColorStop(1, "#05070f");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Top subtle glow
+        var glow = ctx.createRadialGradient(W / 2, 260, 20, W / 2, 260, 340);
+        glow.addColorStop(0, "rgba(245,200,76,0.16)");
+        glow.addColorStop(1, "rgba(245,200,76,0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, 620);
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        if (t < s1End) {
+          // PHASE 1: Listen without subtitles + smooth real countdown
+          drawRoundRect(ctx, W / 2 - 200, 72, 400, 52, 26);
+          ctx.fillStyle = "rgba(245,200,76,0.16)";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(245,200,76,0.6)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = "#fde68a";
+          ctx.font = "800 22px Cairo, system-ui, sans-serif";
+          ctx.fillText("تحدي الاستماع الأمريكي", W / 2, 99);
+
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "900 40px Cairo, system-ui, sans-serif";
+          ctx.fillText("اسمع بدون ترجمة الأول", W / 2, 185);
+          ctx.fillStyle = "#f5c84c";
+          ctx.fillText("هتفهم كام في المية؟", W / 2, 245);
+
+          // Waveform bars
+          for (var b = 0; b < 24; b++) {
+            var dist = Math.abs(b - 11.5) / 11.5;
+            var amp = Math.max(0.2, 1 - dist * 0.72);
+            var h = 16 + Math.abs(Math.sin(t * 7.5 + b * 0.55)) * 78 * amp;
+            var bx = W / 2 - 24 * 12 + b * 24 + 4;
+            ctx.fillStyle = b % 2 === 0 ? "#38bdf8" : "#7dd3fc";
+            drawRoundRect(ctx, bx, 355 - h / 2, 12, h, 6);
+            ctx.fill();
+          }
+
+          // Real smooth countdown ring
+          var rem = Math.max(1, Math.ceil(s1End - t));
+          var prog = Math.min(1, t / s1End);
+          var cx = W / 2, cy = 630, rad = 128;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(12,20,40,0.88)";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(56,189,248,0.28)";
+          ctx.lineWidth = 14;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - prog));
+          ctx.strokeStyle = "#f5c84c";
+          ctx.lineWidth = 14;
+          ctx.stroke();
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "900 96px system-ui, sans-serif";
+          ctx.fillText(String(rem), cx, cy - 10);
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "700 22px Cairo, system-ui, sans-serif";
+          ctx.fillText("ثانية للإعادة", cx, cy + 56);
+
+          drawRoundRect(ctx, 64, 835, W - 128, 136, 24);
+          ctx.fillStyle = "rgba(15,23,42,0.86)";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(56,189,248,0.4)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "800 28px Cairo, system-ui, sans-serif";
+          ctx.fillText("ركز مع الصوت الأمريكي فقط", W / 2, 882);
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "700 22px Cairo, system-ui, sans-serif";
+          ctx.fillText("هنعيد نفس الجملة حالاً بالنص والترجمة", W / 2, 932);
+        } else if (t < s2End) {
+          // PHASE 2: Replay with full text reveal
+          drawRoundRect(ctx, W / 2 - 245, 72, 490, 52, 26);
+          ctx.fillStyle = "rgba(16,185,129,0.18)";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(16,185,129,0.65)";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = "#6ee7b7";
+          ctx.font = "800 22px Cairo, system-ui, sans-serif";
+          ctx.fillText("الإعادة بالكشف الكامل • قارن اللي سمعته", W / 2, 99);
+
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "900 40px Cairo, system-ui, sans-serif";
+          ctx.fillText("شوف اللي اتقال فعلاً", W / 2, 185);
+
+          for (var b2 = 0; b2 < 24; b2++) {
+            var d2 = Math.abs(b2 - 11.5) / 11.5;
+            var a2 = Math.max(0.2, 1 - d2 * 0.72);
+            var h2 = 16 + Math.abs(Math.sin(t * 7.5 + b2 * 0.55)) * 72 * a2;
+            var bx2 = W / 2 - 24 * 12 + b2 * 24 + 4;
+            ctx.fillStyle = b2 % 2 === 0 ? "#10b981" : "#6ee7b7";
+            drawRoundRect(ctx, bx2, 290 - h2 / 2, 12, h2, 6);
+            ctx.fill();
+          }
+
+          drawRoundRect(ctx, 48, 375, W - 96, 610, 28);
+          ctx.fillStyle = "rgba(15,23,42,0.9)";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(245,200,76,0.5)";
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          ctx.fillStyle = "#f5c84c";
+          ctx.font = "800 24px Cairo, system-ui, sans-serif";
+          ctx.fillText("النص الإنجليزي", W / 2, 425);
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "800 30px system-ui, sans-serif";
+          var enLines = wrapCanvasText(ctx, payload.en, W - 160).slice(0, 5);
+          var ey = 490;
+          for (var i = 0; i < enLines.length; i++) {
+            ctx.fillText(enLines[i], W / 2, ey);
+            ey += 44;
+          }
+
+          ctx.strokeStyle = "rgba(245,200,76,0.35)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(96, ey + 20);
+          ctx.lineTo(W - 96, ey + 20);
+          ctx.stroke();
+
+          ctx.fillStyle = "#6ee7b7";
+          ctx.font = "800 24px Cairo, system-ui, sans-serif";
+          ctx.fillText("المعنى بالعربي", W / 2, ey + 64);
+
+          ctx.fillStyle = "#fde68a";
+          ctx.font = "800 28px Cairo, system-ui, sans-serif";
+          var arLines = wrapCanvasText(ctx, payload.ar, W - 160).slice(0, 4);
+          var ay = ey + 118;
+          for (var j = 0; j < arLines.length; j++) {
+            ctx.fillText(arLines[j], W / 2, ay);
+            ay += 44;
+          }
+        } else {
+          // PHASE 3: Clean Brand CTA End Card
+          ctx.fillStyle = "#f5c84c";
+          ctx.font = "900 44px Cairo, system-ui, sans-serif";
+          ctx.fillText("أكاديمية الاستماع الأمريكي", W / 2, 290);
+          ctx.fillStyle = "#7dd3fc";
+          ctx.font = "800 24px system-ui, sans-serif";
+          ctx.fillText("AMERICAN LISTENING PRO  •  A1 – B2+", W / 2, 355);
+
+          var feats = ["160 درس استوديو أمريكي", "200 قصة + محاكي كول سنتر", "شغال على أندرويد وآيفون"];
+          for (var f = 0; f < feats.length; f++) {
+            drawRoundRect(ctx, 84, 445 + f * 86, W - 168, 66, 18);
+            ctx.fillStyle = "rgba(15,23,42,0.88)";
+            ctx.fill();
+            ctx.strokeStyle = "rgba(56,189,248,0.45)";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "800 26px Cairo, system-ui, sans-serif";
+            ctx.fillText(feats[f], W / 2, 478 + f * 86);
+          }
+
+          drawRoundRect(ctx, 84, 765, W - 168, 102, 28);
+          ctx.fillStyle = "#10b981";
+          ctx.fill();
+          ctx.strokeStyle = "#fde68a";
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          ctx.fillStyle = "#06140d";
+          ctx.font = "900 34px Cairo, system-ui, sans-serif";
+          ctx.fillText("اكتب تم في التعليقات", W / 2, 816);
+
+          ctx.fillStyle = "#fde68a";
+          ctx.font = "800 26px Cairo, system-ui, sans-serif";
+          ctx.fillText("وهبعتلك رابط التجربة المجانية فوراً", W / 2, 922);
+        }
+
+        // Clean persistent footer
+        drawRoundRect(ctx, 48, 1138, W - 96, 92, 22);
+        ctx.fillStyle = "rgba(13,20,38,0.9)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(245,200,76,0.4)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = "#fde68a";
+        ctx.font = "800 24px Cairo, system-ui, sans-serif";
+        ctx.fillText("أكاديمية الاستماع الأمريكي PRO", W / 2, 1170);
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "700 16px system-ui, sans-serif";
+        ctx.fillText("UPTODOWN (ANDROID)  •  WEB APP (iPHONE)", W / 2, 1205);
+
+        if (t < totalDur) {
+          requestAnimationFrame(drawFrame);
+        } else {
+          try { rec.stop(); } catch (e) {}
+        }
+      }
+      requestAnimationFrame(drawFrame);
+    });
+  }
+
+  window.ALP_SECRET_REEL = {
+    open: function () { openSecretReelStudio(extractFromTarget(document.body)); }
+  };
+})();
