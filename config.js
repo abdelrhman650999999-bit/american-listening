@@ -381,7 +381,7 @@ window.PLATFORM_CONFIG = {
   function injectGlobalStyles() {
     if (document.getElementById("alpV42Styles")) return;
     var page = getPageName();
-    var isSubpage = ["interview.html", "roleplay.html", "shadowing.html", "stories.html", "podcast.html", "coach.html", "flashcards.html", "dictation.html", "reels.html", "callcenter.html", "accent.html", "grammar.html", "reading.html", "placement.html", "certificate.html", "vault.html"].indexOf(page) !== -1;
+    var isSubpage = ["interview.html", "roleplay.html", "shadowing.html", "stories.html", "podcast.html", "coach.html", "flashcards.html", "dictation.html", "reels.html", "callcenter.html", "accent.html", "grammar.html", "reading.html", "placement.html", "certificate.html"].indexOf(page) !== -1;
 
     var css = "";
     if (isSubpage) {
@@ -525,7 +525,7 @@ window.PLATFORM_CONFIG = {
 
   function injectSubpageDock() {
     var page = getPageName();
-    var subpages = ["interview.html", "roleplay.html", "shadowing.html", "stories.html", "accent.html", "grammar.html", "reading.html", "placement.html", "certificate.html", "vault.html"];
+    var subpages = ["interview.html", "roleplay.html", "shadowing.html", "stories.html", "accent.html", "grammar.html", "reading.html", "placement.html", "certificate.html"];
     if (subpages.indexOf(page) === -1 || document.getElementById("alpSubDock")) return;
     var isLight = document.documentElement.getAttribute("data-theme") === "light";
     var nav = document.createElement("nav");
@@ -536,7 +536,7 @@ window.PLATFORM_CONFIG = {
       '<a href="index.html" class="alp-sd-item"><span class="alp-sd-ico">🏠</span><span>الرئيسية</span></a>' +
       '<a href="callcenter.html" class="alp-sd-item' + (page === "callcenter.html" ? " active" : "") + '"><span class="alp-sd-ico">🎧</span><span>كول سنتر</span></a>' +
       '<a href="interview.html" class="alp-sd-item' + (page === "interview.html" ? " active" : "") + '"><span class="alp-sd-ico">💼</span><span>المقابلات</span></a>' +
-      '<a href="vault.html" class="alp-sd-item' + (page === "vault.html" ? " active" : "") + '"><span class="alp-sd-ico">🗂️</span><span>الخزنة</span></a>' +
+      '<a href="stories.html" class="alp-sd-item' + (page === "stories.html" ? " active" : "") + '"><span class="alp-sd-ico">📖</span><span>القصص</span></a>' +
       '<button type="button" class="alp-sd-item" id="alpDockBackup"><span class="alp-sd-ico">💾</span><span>حفظ</span></button>' +
       '<button type="button" class="alp-sd-item" id="alpDockTheme"><span class="alp-sd-ico" id="alpDockThemeIco">' + (isLight ? "🌙" : "☀️") + '</span><span id="alpDockThemeLbl">' + (isLight ? "غامق" : "فاتح") + '</span></button>';
     document.body.appendChild(nav);
@@ -721,30 +721,13 @@ window.PLATFORM_CONFIG = {
   }
 })();
 
-/* === ALP_V298_EXACT_CONTENT_REEL_EXPORT === */
+/* === ALP_V300_SECRET_30TAP_REELS === */
 (function () {
-  if (window.__ALP_SECRET_REEL_INIT) return;
-  window.__ALP_SECRET_REEL_INIT = true;
+  if (window.__ALP_SECRET_30TAP_INIT) return;
+  window.__ALP_SECRET_30TAP_INIT = true;
 
-  // 1) Silently track the last played audio URL across ALL 27 pages
-  window.__alpLastAudioUrl = "";
-  try {
-    var origPlay = HTMLMediaElement.prototype.play;
-    HTMLMediaElement.prototype.play = function () {
-      try {
-        var src = this.currentSrc || this.src || "";
-        if (src && /\.mp3(\?|$)/i.test(src)) {
-          window.__alpLastAudioUrl = src;
-        }
-      } catch (e) {}
-      return origPlay.apply(this, arguments);
-    };
-  } catch (e) {}
-
-  // 2) Secret 20-tap detector on ANY element you opened
   var tapCount = 0;
   var lastTapTime = 0;
-  var lastTargetEl = null;
   var hintTimer = null;
 
   function showHint(text) {
@@ -766,111 +749,11 @@ window.PLATFORM_CONFIG = {
     } catch (e) {}
   }
 
-  function isUiNoiseLine(line) {
-    var s = line.trim();
-    if (!s) return true;
-    if (s.length <= 1) return true;
-    // Strip pure button / nav labels only
-    if (/^(تشغيل|إيقاف|إيقاف مؤقت|نسخ|تحميل|رجوع|إغلاق|حفظ|تعديل|التالي|السابق|تفعيل|اشتراك|ابعت|واتساب|فودافون كاش)$/i.test(s)) return true;
-    if (/^(Play|Pause|Stop|Copy|Next|Back|Prev|Close|Reset|Save|Slow|Normal|Fast|0\.75x|0\.78x|1x|1\.0x|1\.25x|1\.5x)$/i.test(s)) return true;
-    if (/^[\u2190-\u2BFF\u2600-\u27BF\uFE0F\uD83C-\uDBFF\uDC00-\uDFFF\s•|/\-]+$/.test(s)) return true;
-    return false;
-  }
-
-  function extractExactFromTarget(el) {
-    var audioUrl = window.__alpLastAudioUrl || "";
-
-    // Prefer any currently playing <audio> on screen
-    try {
-      var allAudios = document.querySelectorAll("audio");
-      for (var k = 0; k < allAudios.length; k++) {
-        if (!allAudios[k].paused && (allAudios[k].currentSrc || allAudios[k].src)) {
-          audioUrl = allAudios[k].currentSrc || allAudios[k].src;
-          break;
-        }
-      }
-    } catch (e) {}
-
-    // Find the exact card/box/container the user tapped (never grab header/nav/footer)
-    var node = el;
-    var best = null;
-    for (var depth = 0; depth < 8 && node && node !== document.body; depth++) {
-      var tag = (node.tagName || "").toUpperCase();
-      if (tag === "HEADER" || tag === "NAV" || tag === "FOOTER") break;
-      var txt = (node.innerText || "").trim();
-      if (txt.length >= 10) {
-        best = node;
-        if (
-          node.matches &&
-          node.matches(
-            "article, .card, .lesson-card, .story-card, .story-box, .dialogue-box, .dialogue-card, .qa-card, .rule-card, .passage-card, .scenario-card, .modal-card, .modal-content, .sheet, [data-audio], section"
-          ) &&
-          txt.length <= 4500
-        ) {
-          break;
-        }
-        if (txt.length > 1800) break;
-      }
-      node = node.parentElement;
-    }
-
-    var srcEl = best || el;
-
-    // Look for an audio source inside the tapped card
-    try {
-      if (srcEl && srcEl.querySelector) {
-        var aEl = srcEl.querySelector("audio[src], [data-audio]");
-        if (aEl) {
-          var foundSrc = aEl.getAttribute("src") || aEl.getAttribute("data-audio") || "";
-          if (foundSrc) audioUrl = foundSrc;
-        }
-      }
-    } catch (e) {}
-
-    // Extract exact visible heading/title from the card itself if present
-    var cardTitle = "";
-    try {
-      if (srcEl && srcEl.querySelector) {
-        var hEl = srcEl.querySelector("h1, h2, h3, h4, .card-title, .story-title, .title");
-        if (hEl && hEl.innerText) {
-          cardTitle = hEl.innerText.trim().split("\n")[0].trim();
-        }
-      }
-    } catch (e) {}
-    if (!cardTitle) {
-      cardTitle = (document.title || "American Listening Pro").split("|")[0].trim();
-    }
-
-    // Preserve ALL real visible lines in exact order (no arbitrary 260-char truncation)
-    var rawText = (srcEl && srcEl.innerText) ? srcEl.innerText : "";
-    var rawLines = rawText.split(/\n+/);
-    var lines = [];
-    var seen = {};
-    for (var i = 0; i < rawLines.length; i++) {
-      var ln = rawLines[i].replace(/\s+/g, " ").trim();
-      if (isUiNoiseLine(ln)) continue;
-      if (cardTitle && ln === cardTitle && lines.length === 0) continue;
-      if (seen[ln]) continue;
-      seen[ln] = true;
-      lines.push(ln);
-    }
-
-    // If user tapped a tiny element with no lines, keep its raw text
-    if (!lines.length && rawText.trim()) {
-      lines.push(rawText.replace(/\s+/g, " ").trim());
-    }
-
-    return {
-      title: cardTitle.slice(0, 64),
-      body: lines.join("\n"),
-      audioUrl: audioUrl
-    };
-  }
-
   document.addEventListener("pointerdown", function (e) {
+    var path = (window.location.pathname || "").toLowerCase();
+    if (path.indexOf("reels.html") !== -1) return;
     var tgt = e.target;
     if (!tgt) return;
-    if (tgt.closest && tgt.closest("#alpSecretReelModal")) return;
     if (tgt.tagName === "INPUT" || tgt.tagName === "TEXTAREA" || tgt.tagName === "SELECT") return;
 
     var now = Date.now();
@@ -880,418 +763,13 @@ window.PLATFORM_CONFIG = {
       tapCount++;
     }
     lastTapTime = now;
-    lastTargetEl = tgt;
 
-    if (tapCount >= 15 && tapCount < 20) {
-      showHint("🎬 باقي " + (20 - tapCount) + " ضغطات لتصدير ده فيديو");
-    } else if (tapCount >= 20) {
+    if (tapCount >= 25 && tapCount < 30) {
+      showHint("🎬 باقي " + (30 - tapCount) + " ضغطات لفتح الريلز");
+    } else if (tapCount >= 30) {
       tapCount = 0;
       lastTapTime = 0;
-      openSecretReelStudio(extractExactFromTarget(lastTargetEl));
+      window.location.href = "reels.html";
     }
   }, true);
-
-  function isArabicText(str) {
-    var ar = (str.match(/[\u0600-\u06FF]/g) || []).length;
-    var en = (str.match(/[A-Za-z]/g) || []).length;
-    return ar > 0 && ar >= en * 0.55;
-  }
-
-  function wrapCanvasText(ctx, text, maxW) {
-    var words = String(text || "").trim().split(/\s+/);
-    var lines = [];
-    var cur = "";
-    for (var i = 0; i < words.length; i++) {
-      var cand = (cur ? cur + " " : "") + words[i];
-      if (ctx.measureText(cand).width <= maxW || !cur) {
-        cur = cand;
-      } else {
-        lines.push(cur);
-        cur = words[i];
-      }
-    }
-    if (cur) lines.push(cur);
-    return lines;
-  }
-
-  function drawRoundRect(ctx, x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
-  }
-
-  function ensureModal() {
-    if (document.getElementById("alpSecretReelModal")) return;
-    var st = document.createElement("style");
-    st.textContent = [
-      "#alpSecretReelModal{position:fixed;inset:0;z-index:10060;background:rgba(2,4,10,0.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:14px;direction:rtl;font-family:'Cairo',system-ui,sans-serif;}",
-      "#alpSecretReelModal.open{display:flex;}",
-      ".alp-sr-card{width:100%;max-width:460px;max-height:92vh;overflow-y:auto;background:linear-gradient(160deg,#111827,#070a12);border:1px solid rgba(245,200,76,0.52);border-radius:22px;padding:18px;color:#f8fafc;box-shadow:0 30px 70px rgba(0,0,0,0.85);}",
-      ".alp-sr-lbl{display:block;font-size:11.5px;font-weight:800;color:#fde68a;margin:8px 0 4px;}",
-      ".alp-sr-inp,.alp-sr-txt{width:100%;box-sizing:border-box;background:#04060c;border:1px solid rgba(255,255,255,0.18);border-radius:11px;padding:9px 11px;color:#fff;font-family:inherit;font-size:13px;outline:none;line-height:1.5;}",
-      ".alp-sr-txt{min-height:150px;resize:vertical;}",
-      ".alp-sr-check{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:#cbd5e1;cursor:pointer;}",
-      ".alp-sr-btn{width:100%;border:none;border-radius:12px;padding:12px;font-family:inherit;font-size:13.5px;font-weight:900;cursor:pointer;margin-top:10px;background:linear-gradient(135deg,#f5c84c,#d4af37);color:#090702;}",
-      ".alp-sr-btn-green{background:linear-gradient(135deg,#10b981,#059669);color:#fff;text-decoration:none;display:block;text-align:center;box-sizing:border-box;}",
-      ".alp-sr-close{background:transparent;border:none;color:#94a3b8;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;width:100%;margin-top:8px;padding:6px;}"
-    ].join("");
-    document.head.appendChild(st);
-
-    var wrap = document.createElement("div");
-    wrap.id = "alpSecretReelModal";
-    wrap.innerHTML = [
-      '<div class="alp-sr-card">',
-        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">',
-          '<h3 style="margin:0;font-size:16px;font-weight:900;color:#fde68a;">🎬 تصدير المحتوى الحالي فيديو</h3>',
-          '<span style="font-size:10px;font-weight:800;color:#6ee7b7;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.4);padding:2px 8px;border-radius:999px;">9:16 • نفس اللي فتحته</span>',
-        '</div>',
-        '<div style="font-size:11.5px;color:#cbd5e1;line-height:1.5;margin-bottom:6px;">سحبت نفس النص والصوت من الحاجة اللي إنت فاتحها بالظبط. راجع أو عدّل لو حابب وبعدين صدّر.</div>',
-        '<label class="alp-sr-lbl">العنوان:</label>',
-        '<input id="alpSrTitle" class="alp-sr-inp" />',
-        '<label class="alp-sr-lbl">المحتوى كامل زي ما هو:</label>',
-        '<textarea id="alpSrBody" class="alp-sr-txt"></textarea>',
-        '<label class="alp-sr-lbl">الصوت المربوط (MP3 كامل بدون قص):</label>',
-        '<input id="alpSrAudio" class="alp-sr-inp" dir="ltr" placeholder="اختياري — بيتم سحبه تلقائي لو شغلت صوت" />',
-        '<label class="alp-sr-check"><input type="checkbox" id="alpSrAddEnd" /> إضافة شاشة ختامية صغيرة في آخر 3 ثواني</label>',
-        '<div id="alpSrStatus" style="font-size:12px;font-weight:800;color:#7dd3fc;margin-top:8px;min-height:18px;text-align:center;"></div>',
-        '<div id="alpSrProgWrap" style="display:none;height:8px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden;margin-top:6px;"><div id="alpSrProgBar" style="height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#f5c84c);transition:width .2s;"></div></div>',
-        '<button type="button" id="alpSrRenderBtn" class="alp-sr-btn">🎬 تصدير ده فيديو جاهز</button>',
-        '<video id="alpSrPreview" controls playsinline style="display:none;width:100%;max-height:320px;border-radius:14px;margin-top:10px;background:#000;border:1px solid rgba(255,255,255,0.16);"></video>',
-        '<a id="alpSrDownload" class="alp-sr-btn alp-sr-btn-green" style="display:none;" download="american-listening-export.mp4">⬇️ تحميل الفيديو</a>',
-        '<button type="button" id="alpSrClose" class="alp-sr-close">إغلاق</button>',
-      '</div>'
-    ].join("");
-    document.body.appendChild(wrap);
-
-    document.getElementById("alpSrClose").onclick = function () {
-      wrap.classList.remove("open");
-    };
-  }
-
-  function openSecretReelStudio(data) {
-    ensureModal();
-    var modal = document.getElementById("alpSecretReelModal");
-    document.getElementById("alpSrTitle").value = data.title || "";
-    document.getElementById("alpSrBody").value = data.body || "";
-    document.getElementById("alpSrAudio").value = data.audioUrl || "";
-    document.getElementById("alpSrAddEnd").checked = false;
-    document.getElementById("alpSrStatus").textContent = "";
-    document.getElementById("alpSrProgWrap").style.display = "none";
-    document.getElementById("alpSrPreview").style.display = "none";
-    document.getElementById("alpSrDownload").style.display = "none";
-
-    var renderBtn = document.getElementById("alpSrRenderBtn");
-    renderBtn.disabled = false;
-    renderBtn.onclick = function () {
-      startExactExport({
-        title: document.getElementById("alpSrTitle").value.trim(),
-        body: document.getElementById("alpSrBody").value.trim(),
-        audioUrl: document.getElementById("alpSrAudio").value.trim(),
-        addEndCard: !!document.getElementById("alpSrAddEnd").checked
-      });
-    };
-    modal.classList.add("open");
-  }
-
-  function pickRecorderMime() {
-    var candidates = [
-      "video/mp4;codecs=avc1.42E01E,mp4a.40.2",
-      "video/mp4;codecs=avc1,mp4a.40.2",
-      "video/mp4",
-      "video/webm;codecs=vp9,opus",
-      "video/webm;codecs=vp8,opus",
-      "video/webm"
-    ];
-    if (typeof MediaRecorder === "undefined") return "";
-    for (var i = 0; i < candidates.length; i++) {
-      try {
-        if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(candidates[i])) {
-          return candidates[i];
-        }
-      } catch (e) {}
-    }
-    return "";
-  }
-
-  function layoutBodyLines(ctx, bodyText, maxW) {
-    var paras = String(bodyText || "").split(/\n+/);
-    var totalLen = bodyText.length;
-    var fontSize = totalLen > 700 ? 23 : totalLen > 380 ? 26 : totalLen > 180 ? 30 : 34;
-    var lineH = Math.round(fontSize * 1.52);
-    var items = [];
-
-    for (var p = 0; p < paras.length; p++) {
-      var raw = paras[p].trim();
-      if (!raw) continue;
-      var ar = isArabicText(raw);
-      ctx.font = (ar ? "700 " : "700 ") + fontSize + "px " + (ar ? "'Cairo', system-ui, sans-serif" : "system-ui, -apple-system, sans-serif");
-      var wrapped = wrapCanvasText(ctx, raw, maxW);
-      for (var w = 0; w < wrapped.length; w++) {
-        items.push({ text: wrapped[w], isAr: ar, gapAfter: w === wrapped.length - 1 ? 16 : 0 });
-      }
-    }
-
-    var totalH = 0;
-    for (var i = 0; i < items.length; i++) {
-      totalH += lineH + items[i].gapAfter;
-    }
-    return { items: items, fontSize: fontSize, lineH: lineH, totalH: totalH };
-  }
-
-  function startExactExport(payload) {
-    var statusEl = document.getElementById("alpSrStatus");
-    var progWrap = document.getElementById("alpSrProgWrap");
-    var progBar = document.getElementById("alpSrProgBar");
-    var renderBtn = document.getElementById("alpSrRenderBtn");
-    var previewEl = document.getElementById("alpSrPreview");
-    var dlEl = document.getElementById("alpSrDownload");
-
-    if (!payload.body && !payload.title) {
-      statusEl.textContent = "مفيش نص لتصديره — افتح أي محتوى واضغط 20 مرة تاني.";
-      return;
-    }
-
-    var mime = pickRecorderMime();
-    if (!mime || !HTMLCanvasElement.prototype.captureStream) {
-      statusEl.textContent = "متصفحك لا يدعم تسجيل الفيديو المباشر — افتح التطبيق في Chrome أو Safari الحديث.";
-      return;
-    }
-
-    renderBtn.disabled = true;
-    progWrap.style.display = "block";
-    progBar.style.width = "2%";
-    previewEl.style.display = "none";
-    dlEl.style.display = "none";
-    statusEl.textContent = "⏳ جاري تجهيز المحتوى والصوت...";
-
-    var W = 720, H = 1280;
-    var canvas = document.createElement("canvas");
-    canvas.width = W;
-    canvas.height = H;
-    var ctx = canvas.getContext("2d");
-
-    var audioCtx = null;
-    var audioBuffer = null;
-    var analyser = null;
-    var freqData = null;
-    var loadAudioPromise = Promise.resolve(null);
-
-    if (payload.audioUrl) {
-      try {
-        var AC = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AC();
-        loadAudioPromise = fetch(payload.audioUrl)
-          .then(function (r) { if (!r.ok) throw new Error("fetch"); return r.arrayBuffer(); })
-          .then(function (ab) { return audioCtx.decodeAudioData(ab); })
-          .then(function (buf) { audioBuffer = buf; })
-          .catch(function () { audioBuffer = null; });
-      } catch (e) {}
-    }
-
-    loadAudioPromise.then(function () {
-      var layout = layoutBodyLines(ctx, payload.body, W - 148);
-      var cardTop = 210;
-      var cardBottom = 1110;
-      var cardPadTop = 44;
-      var cardPadBot = 44;
-      var visibleH = cardBottom - cardTop - cardPadTop - cardPadBot;
-      var overflow = Math.max(0, layout.totalH - visibleH);
-
-      // Duration matches EXACT full audio duration (no 9.5s chopping!)
-      // If no audio, compute comfortable reading duration proportional to text length
-      var readDur = Math.max(6, Math.min(28, 4.5 + payload.body.length / 42));
-      var mainDur = audioBuffer ? audioBuffer.duration : readDur;
-      var endDur = payload.addEndCard ? 3.0 : 0.0;
-      var totalDur = mainDur + endDur;
-
-      var stream = canvas.captureStream(30);
-      var dest = null;
-      if (audioCtx && audioBuffer && audioCtx.createMediaStreamDestination) {
-        dest = audioCtx.createMediaStreamDestination();
-        analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 64;
-        freqData = new Uint8Array(analyser.frequencyBinCount);
-        dest.stream.getAudioTracks().forEach(function (tr) { stream.addTrack(tr); });
-      }
-
-      var chunks = [];
-      var rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 2500000 });
-      rec.ondataavailable = function (ev) { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
-      rec.onstop = function () {
-        try { if (audioCtx) audioCtx.close(); } catch (e) {}
-        var isMp4 = mime.indexOf("mp4") !== -1;
-        var ext = isMp4 ? "mp4" : "webm";
-        var blob = new Blob(chunks, { type: isMp4 ? "video/mp4" : "video/webm" });
-        var url = URL.createObjectURL(blob);
-        previewEl.src = url;
-        previewEl.style.display = "block";
-        dlEl.href = url;
-        dlEl.download = "american-listening-export." + ext;
-        dlEl.style.display = "block";
-        progBar.style.width = "100%";
-        statusEl.textContent = "✅ تم تصدير نفس المحتوى! (" + (blob.size / (1024 * 1024)).toFixed(2) + " MB • " + Math.round(totalDur) + "ث • " + ext.toUpperCase() + ")";
-        renderBtn.disabled = false;
-      };
-
-      if (audioCtx && audioBuffer && dest && analyser) {
-        try {
-          var srcNode = audioCtx.createBufferSource();
-          srcNode.buffer = audioBuffer;
-          srcNode.connect(analyser);
-          analyser.connect(dest);
-          srcNode.start(audioCtx.currentTime + 0.05);
-        } catch (e) {}
-      }
-
-      rec.start(250);
-      var t0 = performance.now();
-
-      function drawFrame(now) {
-        var t = (now - t0) / 1000;
-        var pct = Math.min(99, Math.round((t / totalDur) * 100));
-        progBar.style.width = pct + "%";
-        statusEl.textContent = "⏳ جاري تصدير المحتوى... " + pct + "%";
-
-        // Luxury midnight navy canvas background
-        var bg = ctx.createLinearGradient(0, 0, 0, H);
-        bg.addColorStop(0, "#101a35");
-        bg.addColorStop(0.5, "#080d1d");
-        bg.addColorStop(1, "#05070f");
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, W, H);
-
-        var glow = ctx.createRadialGradient(W / 2, 160, 20, W / 2, 160, 340);
-        glow.addColorStop(0, "rgba(245,200,76,0.14)");
-        glow.addColorStop(1, "rgba(245,200,76,0)");
-        ctx.fillStyle = glow;
-        ctx.fillRect(0, 0, W, 520);
-
-        if (t < mainDur) {
-          // Exact Title Header
-          if (payload.title) {
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            var titleAr = isArabicText(payload.title);
-            ctx.direction = titleAr ? "rtl" : "ltr";
-            ctx.fillStyle = "#f5c84c";
-            ctx.font = "900 32px " + (titleAr ? "'Cairo', system-ui, sans-serif" : "system-ui, sans-serif");
-            var titleLines = wrapCanvasText(ctx, payload.title, W - 96).slice(0, 2);
-            for (var ti = 0; ti < titleLines.length; ti++) {
-              ctx.fillText(titleLines[ti], W / 2, 86 + ti * 40);
-            }
-          }
-
-          // Live Audio Reactive Waveform Bar (if audio present)
-          if (audioBuffer) {
-            if (analyser && freqData) analyser.getByteFrequencyData(freqData);
-            var bars = 26;
-            for (var b = 0; b < bars; b++) {
-              var energy = freqData ? (freqData[b % freqData.length] / 255) : (0.25 + 0.45 * Math.abs(Math.sin(t * 7 + b * 0.5)));
-              var bh = 8 + energy * 40;
-              var bx = W / 2 - bars * 10 + b * 20 + 4;
-              ctx.fillStyle = b % 2 === 0 ? "#38bdf8" : "#f5c84c";
-              drawRoundRect(ctx, bx, 174 - bh / 2, 10, bh, 5);
-              ctx.fill();
-            }
-          } else {
-            ctx.strokeStyle = "rgba(245,200,76,0.35)";
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(120, 176);
-            ctx.lineTo(W - 120, 176);
-            ctx.stroke();
-          }
-
-          // Exact Content Card
-          drawRoundRect(ctx, 42, cardTop, W - 84, cardBottom - cardTop, 28);
-          ctx.fillStyle = "rgba(13,20,38,0.92)";
-          ctx.fill();
-          ctx.strokeStyle = "rgba(245,200,76,0.45)";
-          ctx.lineWidth = 2;
-          ctx.stroke();
-
-          // Clip & draw exact body text (auto-scrolls smoothly if taller than card)
-          ctx.save();
-          drawRoundRect(ctx, 46, cardTop + 8, W - 92, cardBottom - cardTop - 16, 24);
-          ctx.clip();
-
-          var scrollProgress = 0;
-          if (overflow > 0) {
-            var holdStart = Math.min(1.5, mainDur * 0.12);
-            var holdEnd = Math.min(1.5, mainDur * 0.12);
-            var scrollWindow = Math.max(0.5, mainDur - holdStart - holdEnd);
-            scrollProgress = Math.max(0, Math.min(1, (t - holdStart) / scrollWindow));
-          }
-          var y = cardTop + cardPadTop - scrollProgress * overflow;
-          if (overflow === 0) {
-            y += Math.max(0, (visibleH - layout.totalH) / 2);
-          }
-
-          ctx.textBaseline = "top";
-          for (var i = 0; i < layout.items.length; i++) {
-            var it = layout.items[i];
-            ctx.direction = it.isAr ? "rtl" : "ltr";
-            ctx.textAlign = it.isAr ? "right" : "left";
-            ctx.fillStyle = it.isAr ? "#fde68a" : "#ffffff";
-            ctx.font = "700 " + layout.fontSize + "px " + (it.isAr ? "'Cairo', system-ui, sans-serif" : "system-ui, -apple-system, sans-serif");
-            var xPos = it.isAr ? (W - 74) : 74;
-            ctx.fillText(it.text, xPos, y);
-            y += layout.lineH + it.gapAfter;
-          }
-          ctx.restore();
-
-          // Subtle playback progress bar inside bottom of card
-          var pRatio = Math.min(1, t / mainDur);
-          drawRoundRect(ctx, 74, cardBottom - 16, W - 148, 5, 3);
-          ctx.fillStyle = "rgba(255,255,255,0.12)";
-          ctx.fill();
-          drawRoundRect(ctx, 74, cardBottom - 16, (W - 148) * pRatio, 5, 3);
-          ctx.fillStyle = "#f5c84c";
-          ctx.fill();
-        } else {
-          // Optional 3s clean end card ONLY when user checked the box
-          ctx.direction = "rtl";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillStyle = "#f5c84c";
-          ctx.font = "900 42px 'Cairo', system-ui, sans-serif";
-          ctx.fillText("أكاديمية الاستماع الأمريكي", W / 2, 460);
-          ctx.direction = "ltr";
-          ctx.fillStyle = "#7dd3fc";
-          ctx.font = "800 24px system-ui, sans-serif";
-          ctx.fillText("AMERICAN LISTENING PRO • A1 – B2+", W / 2, 525);
-          ctx.direction = "rtl";
-          ctx.fillStyle = "#f8fafc";
-          ctx.font = "800 28px 'Cairo', system-ui, sans-serif";
-          ctx.fillText("اكتب تم في التعليقات وهبعتلك الرابط", W / 2, 650);
-        }
-
-        // Minimal clean footer watermark
-        ctx.direction = "ltr";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillStyle = "#94a3b8";
-        ctx.font = "800 20px system-ui, sans-serif";
-        ctx.fillText("American Listening Pro", W / 2, 1185);
-        ctx.fillStyle = "rgba(245,200,76,0.75)";
-        ctx.font = "700 15px system-ui, sans-serif";
-        ctx.fillText("UPTODOWN (ANDROID) • WEB APP (iPHONE)", W / 2, 1218);
-
-        if (t < totalDur) {
-          requestAnimationFrame(drawFrame);
-        } else {
-          try { rec.stop(); } catch (e) {}
-        }
-      }
-      requestAnimationFrame(drawFrame);
-    });
-  }
-
-  window.ALP_SECRET_REEL = {
-    open: function () { openSecretReelStudio(extractExactFromTarget(document.body)); }
-  };
 })();

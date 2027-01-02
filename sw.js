@@ -1,4 +1,4 @@
-const CACHE_NAME = "alp-cache-v59";
+const CACHE_NAME = "alp-cache-v60";
 const AUDIO_CACHE = "alp-audio-v1";
 const CORE_ASSETS = [
   "./",
@@ -15,7 +15,6 @@ const CORE_ASSETS = [
   "./stories-data.js",
   "./novellas-data.js",
   "./certificate.html",
-  "./vault.html",
   "./accent.html",
   "./grammar.html",
   "./reading.html",
