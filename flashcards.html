@@ -314,7 +314,7 @@
               <div class="ctx-ar" id="cCtxAr"></div>
               <div class="aud-row" style="margin-top:6px;margin-bottom:0;">
                 <button type="button" class="aud-btn" id="playCtxBtn">🔊 اسمع المثال</button>
-                <button type="button" class="aud-btn studio hidden" id="playStoryAudioBtn">🎧 صوت القصة الأصلي</button>
+                <button type="button" class="aud-btn studio hidden" id="playStoryAudioBtn">🎧 الصوت الأصلي</button>
               </div>
             </div>
             <div class="f-src">قيّم حفظك تحت للانتقال للكارت التالي</div>
@@ -388,6 +388,7 @@
   <script src="config.js"></script>
   <script src="stories-data.js"></script>
   <script src="novellas-data.js"></script>
+  <script src="vocab-1000.js"></script>
   <script>
     (function () {
       const FREE_LIMIT = 15;
@@ -457,6 +458,21 @@
       });
       (window.ALP_NOVELLAS_DATA || []).forEach((n) => {
         (n.chapters || []).forEach((ch) => mineParas(ch.paras, "NOVELLA", "📖 " + n.titleAr, ch.audio || ""));
+      });
+      (window.ALP_VOCAB_1000 || []).forEach((v) => {
+        const key = (v.en || "").toLowerCase().trim();
+        if (!key || seen.has(key)) return;
+        seen.add(key);
+        ALL_CARDS.push({
+          id: v.id || ("v1k_" + key.replace(/[^a-z0-9]/g, "_")),
+          en: v.en,
+          tip: v.tip,
+          level: v.level || "B1",
+          ctx: v.ctx || "",
+          ctxAr: v.ctxAr || "",
+          audio: v.audio || "",
+          src: v.src || "⭐ بنك الـ 1000 تعبير"
+        });
       });
 
       // Clear American Audio Engine (prefers US English voice + supports Studio Story MP3)
